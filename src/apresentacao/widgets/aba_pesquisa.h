@@ -26,6 +26,9 @@ public:
         QWidget* parent = nullptr
     );
 
+    // Chamado pela JanelaPrincipal quando a busca vem da tela inicial
+    void pesquisarExterno(const QString& consulta);
+
 signals:
     void cartaSelecionada(const dominio::CartaPokemon& carta);
 

@@ -8,6 +8,7 @@
 #include "servico/servico_resultados_competitivos.h"
 
 #include <QMainWindow>
+#include <QStackedWidget>
 #include <QTabWidget>
 #include <QPushButton>
 #include <QToolButton>
@@ -47,12 +48,19 @@ private:
     std::shared_ptr<servico::ServicoConsultaCartas>         m_servico_cartas;
     std::shared_ptr<servico::ServicoResultadosCompetitivos> m_servico_resultados;
 
+    void mostrarTelaInicial();
+    void mostrarAbas();
+    void abrirAbaPesquisa(const QString& consulta);
+    void abrirNovaAbaInicial();
+
     // UI
-    QWidget*     m_barra_titulo{nullptr};
-    QTabWidget*  m_tab_widget{nullptr};
-    QToolButton* m_btn_nova_aba{nullptr};
-    QPushButton* m_btn_configuracoes{nullptr};
-    QToolButton* m_btn_tema{nullptr};
+    QWidget*        m_barra_titulo{nullptr};
+    QStackedWidget* m_stack{nullptr};
+    QTabWidget*     m_tab_widget{nullptr};
+    QWidget*        m_tela_inicial{nullptr};
+    QToolButton*    m_btn_nova_aba{nullptr};
+    QPushButton*    m_btn_configuracoes{nullptr};
+    QToolButton*    m_btn_tema{nullptr};
 };
 
 } // namespace apresentacao

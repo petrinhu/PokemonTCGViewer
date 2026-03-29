@@ -1,6 +1,7 @@
 add_library(apresentacao STATIC
     tema/tema.cpp
     janelas/janela_principal.cpp
+    widgets/tela_inicial.cpp
     widgets/aba_pesquisa.cpp
     widgets/aba_carta.cpp
     widgets/grid_cartas.cpp

@@ -176,6 +176,12 @@ void AbaPesquisa::mostrarStatus(const QString& mensagem, bool erro)
     }
 }
 
+void AbaPesquisa::pesquisarExterno(const QString& consulta)
+{
+    m_campo_pesquisa->setText(consulta);
+    pesquisar();
+}
+
 void AbaPesquisa::pesquisar()
 {
     const QString consulta = m_campo_pesquisa->text().trimmed();

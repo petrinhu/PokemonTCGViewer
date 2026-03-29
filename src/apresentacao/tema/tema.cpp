@@ -191,6 +191,18 @@ static QString gerarQss()
         }
         QPushButton#reload:hover   { border-color: %4; color: %4; }
         QPushButton#reload:pressed { background-color: %9; }
+        /* ── Barra de busca da tela inicial ── */
+        QWidget#splashSearch {
+            background-color: rgba(255,255,255,210);
+            border: none;
+            border-radius: 26px;
+        }
+        QWidget#splashSearch QLineEdit {
+            color: #232629;
+            selection-background-color: %4;
+            border: none;
+            background: transparent;
+        }
         /* ── Botão de tema ── */
         QToolButton#themeBtn {
             border: none;

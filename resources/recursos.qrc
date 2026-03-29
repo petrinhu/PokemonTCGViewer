@@ -16,6 +16,9 @@
         <file alias="Psychic.png">images/Psychic.png</file>
         <file alias="Water.png">images/Water.png</file>
     </qresource>
+    <qresource prefix="/splash">
+        <file alias="pikachu_splash.png">images/pikachu_splash.png</file>
+    </qresource>
     <qresource prefix="/tema">
         <file alias="sun.png">images/sun.png</file>
         <file alias="moon.png">images/moon.png</file>

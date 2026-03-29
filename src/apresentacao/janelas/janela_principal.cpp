@@ -3,11 +3,13 @@
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/widgets/aba_pesquisa.h"
 #include "apresentacao/widgets/aba_carta.h"
+#include "apresentacao/widgets/tela_inicial.h"
 #include "apresentacao/dialogos/dialogo_configuracoes.h"
 #include "infraestrutura/repositorios/repositorio_cartas_scrydex.h"
 #include "infraestrutura/repositorios/repositorio_resultados_limitless.h"
 
 #include <QApplication>
+#include <QStackedWidget>
 #include <QVBoxLayout>
 #include <QFrame>
 #include <QIcon>
@@ -61,30 +63,32 @@ void JanelaPrincipal::configurarUI()
     m_barra_titulo = new QWidget(centralWidget);
     m_barra_titulo->setFixedHeight(48);
 
-    // Separador visual entre barra de título e as abas
     auto* separador = new QFrame(centralWidget);
     separador->setObjectName("separador");
     separador->setFixedHeight(1);
     separador->setFrameShape(QFrame::NoFrame);
 
-    m_tab_widget = new QTabWidget(centralWidget);
+    // ── Stack: página 0 = tela inicial, página 1 = abas ──────────────────────
+    m_stack = new QStackedWidget(centralWidget);
+
+    auto* splash = new TelaInicial(m_stack);
+    m_tela_inicial = splash;
+    connect(splash, &TelaInicial::pesquisarSolicitado,
+            this, &JanelaPrincipal::abrirAbaPesquisa);
+    m_stack->addWidget(splash);                  // index 0
+
+    m_tab_widget = new QTabWidget(m_stack);
     m_tab_widget->setTabsClosable(true);
     m_tab_widget->setMovable(true);
     connect(m_tab_widget, &QTabWidget::tabCloseRequested,
             this, &JanelaPrincipal::fecharAba);
 
-    // Botão nova aba (+) no canto do TabWidget
     m_btn_nova_aba = new QToolButton();
     m_btn_nova_aba->setObjectName("novaAba");
     m_btn_nova_aba->setText("+");
     m_btn_nova_aba->setFixedSize(34, 34);
-    connect(m_btn_nova_aba, &QToolButton::clicked, this, [this]() {
-        auto* aba = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
-        connect(aba, &AbaPesquisa::cartaSelecionada,
-                this, &JanelaPrincipal::abrirAbaCarta);
-        m_tab_widget->addTab(aba, "Pesquisa");
-        m_tab_widget->setCurrentWidget(aba);
-    });
+    connect(m_btn_nova_aba, &QToolButton::clicked,
+            this, &JanelaPrincipal::abrirNovaAbaInicial);
 
     auto* cornerWrapper = new QWidget(m_tab_widget);
     auto* cornerLayout  = new QHBoxLayout(cornerWrapper);
@@ -92,16 +96,61 @@ void JanelaPrincipal::configurarUI()
     cornerLayout->addWidget(m_btn_nova_aba);
     m_tab_widget->setCornerWidget(cornerWrapper, Qt::TopRightCorner);
 
+    m_stack->addWidget(m_tab_widget);            // index 1
+    m_stack->setCurrentIndex(0);                 // começa na tela inicial
+
     layoutCentral->addWidget(m_barra_titulo);
     layoutCentral->addWidget(separador);
-    layoutCentral->addWidget(m_tab_widget);
+    layoutCentral->addWidget(m_stack, 1);
     setCentralWidget(centralWidget);
+}
 
-    // Aba de pesquisa inicial
-    auto* abaInicial = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
-    connect(abaInicial, &AbaPesquisa::cartaSelecionada,
+void JanelaPrincipal::abrirNovaAbaInicial()
+{
+    auto* tela = new TelaInicial(m_tab_widget);
+    int idx = m_tab_widget->addTab(tela, "Nova aba");
+    m_tab_widget->setCurrentIndex(idx);
+    mostrarAbas();
+
+    connect(tela, &TelaInicial::pesquisarSolicitado,
+            this, [this, tela](const QString& consulta) {
+        const int i = m_tab_widget->indexOf(tela);
+
+        auto* aba = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
+        connect(aba, &AbaPesquisa::cartaSelecionada,
+                this, &JanelaPrincipal::abrirAbaCarta);
+
+        m_tab_widget->insertTab(i, aba, consulta);
+        m_tab_widget->setCurrentIndex(i);
+        m_tab_widget->removeTab(m_tab_widget->indexOf(tela));
+        tela->deleteLater();
+
+        aba->pesquisarExterno(consulta);
+    });
+}
+
+void JanelaPrincipal::abrirAbaPesquisa(const QString& consulta)
+{
+    auto* aba = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
+    connect(aba, &AbaPesquisa::cartaSelecionada,
             this, &JanelaPrincipal::abrirAbaCarta);
-    m_tab_widget->addTab(abaInicial, "Pesquisa");
+    const QString titulo = consulta.isEmpty() ? "Pesquisa" : consulta;
+    m_tab_widget->addTab(aba, titulo);
+    m_tab_widget->setCurrentWidget(aba);
+    mostrarAbas();
+
+    if (!consulta.isEmpty())
+        aba->pesquisarExterno(consulta);
+}
+
+void JanelaPrincipal::mostrarTelaInicial()
+{
+    m_stack->setCurrentIndex(0);
+}
+
+void JanelaPrincipal::mostrarAbas()
+{
+    m_stack->setCurrentIndex(1);
 }
 
 void JanelaPrincipal::configurarBarraTitulo()
@@ -188,10 +237,12 @@ void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
 
 void JanelaPrincipal::fecharAba(int index)
 {
-    if (m_tab_widget->count() <= 1) return;
     QWidget* w = m_tab_widget->widget(index);
     m_tab_widget->removeTab(index);
     w->deleteLater();
+
+    if (m_tab_widget->count() == 0)
+        mostrarTelaInicial();
 }
 
 void JanelaPrincipal::abrirConfiguracoes()
