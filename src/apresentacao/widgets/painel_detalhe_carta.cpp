@@ -1,0 +1,296 @@
+#include "painel_detalhe_carta.h"
+#include "apresentacao/tema/tema.h"
+
+#include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QPixmap>
+#include <QBuffer>
+#include <QDebug>
+
+static QString pixmapParaDataUri(const QString& resourcePath, int w, int h)
+{
+    QPixmap px(resourcePath);
+    if (px.isNull()) return {};
+    px = px.scaled(w, h, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    QByteArray ba;
+    QBuffer buf(&ba);
+    buf.open(QIODevice::WriteOnly);
+    px.save(&buf, "PNG");
+    buf.close();
+    return "data:image/png;base64," + QString::fromLatin1(ba.toBase64());
+}
+
+namespace apresentacao {
+
+PainelDetalheCarta::PainelDetalheCarta(
+    infraestrutura::ClienteHttp& cliente,
+    infraestrutura::GerenciadorCacheCartas& cache,
+    QWidget* parent)
+    : QWidget(parent), m_cliente(cliente), m_cache(cache)
+{
+    configurarLayout();
+}
+
+void PainelDetalheCarta::configurarLayout()
+{
+    auto* layoutPrincipal = new QHBoxLayout(this);
+    layoutPrincipal->setContentsMargins(16, 16, 16, 16);
+    layoutPrincipal->setSpacing(24);
+
+    m_imagem = new QLabel(this);
+    m_imagem->setFixedSize(260, 360);
+    m_imagem->setAlignment(Qt::AlignCenter);
+    m_imagem->setStyleSheet(
+        QString("QLabel { border: 1px solid %1; border-radius: 8px; }")
+            .arg(tema::borda()));
+
+    auto* layoutDireito = new QVBoxLayout();
+    layoutDireito->setSpacing(6);
+
+    m_titulo = new QLabel(this);
+    m_titulo->setStyleSheet("font-size: 18px; font-weight: 600;");
+
+    m_dados = new QLabel(this);
+    m_dados->setWordWrap(true);
+    m_dados->setAlignment(Qt::AlignTop | Qt::AlignLeft);
+    m_dados->setTextFormat(Qt::RichText);
+
+    layoutDireito->addWidget(m_titulo);
+    layoutDireito->addWidget(m_dados);
+    layoutDireito->addStretch();
+
+    layoutPrincipal->addWidget(m_imagem);
+    layoutPrincipal->addLayout(layoutDireito, 1);
+}
+
+void PainelDetalheCarta::exibirCarregando()
+{
+    m_titulo->setText("Carregando...");
+    m_dados->setText(
+        QString("<span style='color:%1'>Buscando dados completos da carta...</span>")
+            .arg(tema::subTexto()));
+    m_imagem->setText("...");
+    qDebug() << "PainelDetalheCarta: aguardando dados completos";
+}
+
+void PainelDetalheCarta::exibirErro(const QString& mensagem)
+{
+    qWarning() << "PainelDetalheCarta: erro —" << mensagem;
+    m_titulo->setText("Erro");
+    m_dados->setText(
+        QString("<span style='color:%1'>%2</span>").arg(tema::negativo(), mensagem));
+}
+
+void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
+{
+    qDebug() << "PainelDetalheCarta: exibindo carta id=" << carta.id
+             << "nome=" << carta.nome
+             << "numero=" << carta.numero_impresso
+             << "HP=" << carta.hp
+             << "tipos=" << carta.tipos
+             << "ataques=" << carta.ataques.size();
+
+    m_titulo->setText(
+        QString("%1  <span style='color:%2;font-size:14px;'>%3</span>")
+            .arg(carta.nome)
+            .arg(tema::subTexto())
+            .arg(carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso));
+
+    const QString corTexto   = tema::texto();
+    const QString corSubText = tema::subTexto();
+    const QString corNeg     = tema::negativo();
+
+    QString html;
+    auto linha = [&](const QString& chave, const QString& valor) {
+        if (!valor.isEmpty())
+            html += QString("<b style='color:%1'>%2:</b> <span style='color:%3'>%4</span><br>")
+                .arg(corSubText, chave, corTexto, valor);
+    };
+
+    linha("HP",       carta.hp);
+
+    // Tipo com ícones inline (data URI para compatibilidade com QLabel RichText)
+    if (!carta.tipos.isEmpty()) {
+        QString tipoHtml = QString("<b style='color:%1'>Tipo:</b> ").arg(corSubText);
+        for (const QString& t : carta.tipos) {
+            const QString uri = pixmapParaDataUri(
+                QString(":/tipos/%1.webp").arg(t), 16, 16);
+            if (!uri.isEmpty())
+                tipoHtml += QString("<img src='%1' width='16' height='16' "
+                                    "style='vertical-align:middle'>&nbsp;").arg(uri);
+            tipoHtml += QString("<span style='color:%1'>%2</span> ").arg(corTexto, t);
+        }
+        html += tipoHtml + "<br>";
+    }
+
+    linha("Subtipo",  carta.subtipos.join(", "));
+    linha("Raridade", carta.raridade);
+    linha("Coleção",  carta.colecao_nome);
+    linha("Artista",  carta.artista);
+
+    if (html.isEmpty())
+        qWarning() << "PainelDetalheCarta: carta" << carta.id
+                   << "sem dados textuais — verifique parsearCarta";
+
+    if (!carta.fraquezas.isEmpty()) {
+        QStringList fq;
+        for (const auto& f : carta.fraquezas)
+            fq << QString("%1 %2").arg(f.tipo, f.valor);
+        linha("Fraqueza", fq.join(", "));
+    }
+
+    if (!carta.custo_recuo.isEmpty())
+        linha("Recuo", QString("[%1]").arg(carta.custo_recuo.join("][")));
+
+    // ── Habilidades ─────────────────────────────────────────────────────────
+    // Separação: habilidades normais primeiro, VSTAR Power ao final com separador
+    const QString corAcc = tema::acento();
+
+    auto renderHabilidade = [&](const dominio::Habilidade& h, bool vstar) {
+        const QString labelCor  = vstar ? QStringLiteral("#C0992A") : corAcc;
+        const QString labelText = vstar
+            ? QStringLiteral("VSTAR POWER")
+            : h.tipo.toUpper().replace("POKE-", "POKÉ ");
+        html += QString("<span style='background:%1;color:white;border-radius:3px;"
+                        "padding:1px 5px;font-size:10px;font-weight:600'>%2</span>"
+                        "&nbsp;<b style='color:%3'>%4</b><br>")
+            .arg(labelCor, labelText, corTexto, h.nome);
+        if (!h.descricao.isEmpty())
+            html += QString("&nbsp;&nbsp;<span style='color:%1;font-size:11px'>%2</span><br>")
+                .arg(corSubText, h.descricao);
+    };
+
+    QVector<dominio::Habilidade> habNormais, habVstar;
+    for (const auto& h : carta.habilidades) {
+        if (h.tipo.contains("VSTAR", Qt::CaseInsensitive))
+            habVstar.append(h);
+        else
+            habNormais.append(h);
+    }
+
+    if (!habNormais.isEmpty()) {
+        html += QString("<br><b style='color:%1'>Habilidades:</b><br>").arg(corSubText);
+        for (const auto& h : habNormais)
+            renderHabilidade(h, false);
+    }
+
+    // ── Ataques ──────────────────────────────────────────────────────────────
+    QVector<dominio::Ataque> atkNormais, atkGx;
+    for (const auto& a : carta.ataques) {
+        if (a.nome.endsWith("-GX", Qt::CaseInsensitive))
+            atkGx.append(a);
+        else
+            atkNormais.append(a);
+    }
+
+    auto renderAtaque = [&](const dominio::Ataque& a) {
+        const QString custo = a.custo.isEmpty()
+            ? "" : QString("[%1]  ").arg(a.custo.join("]["));
+        html += QString("&nbsp;&nbsp;<span style='color:%1'>%2%3</span>")
+            .arg(corTexto, custo, a.nome);
+        if (!a.dano.isEmpty())
+            html += QString("  <span style='color:%1;font-weight:600'>%2</span>").arg(corNeg, a.dano);
+        if (!a.descricao.isEmpty())
+            html += QString("<br>&nbsp;&nbsp;&nbsp;&nbsp;"
+                            "<span style='color:%1;font-size:11px'>%2</span>")
+                .arg(corSubText, a.descricao);
+        html += "<br>";
+    };
+
+    if (!atkNormais.isEmpty()) {
+        html += QString("<br><b style='color:%1'>Ataques:</b><br>").arg(corSubText);
+        for (const auto& a : atkNormais)
+            renderAtaque(a);
+    }
+
+    if (!atkGx.isEmpty()) {
+        html += QString("<hr style='border:none;border-top:1px solid %1;margin:6px 0;'>").arg(corSubText);
+        html += QString("<span style='color:%1;font-size:11px;font-weight:600'>ATAQUE GX</span><br>")
+            .arg(corAcc);
+        for (const auto& a : atkGx)
+            renderAtaque(a);
+    }
+
+    if (!habVstar.isEmpty()) {
+        html += QString("<hr style='border:none;border-top:1px solid %1;margin:6px 0;'>").arg(corSubText);
+        for (const auto& h : habVstar)
+            renderHabilidade(h, true);
+    }
+
+    m_dados->setText(html);
+
+    const QString urlImg = carta.url_imagem_grande.isEmpty()
+        ? carta.url_imagem_pequena : carta.url_imagem_grande;
+
+    qDebug() << "PainelDetalheCarta: carregando imagem url=" << urlImg;
+    carregarImagem(urlImg);
+}
+
+static QStringList urlsComFallback(const QString& url)
+{
+    if (url.isEmpty()) return {};
+    QString base = url;
+    for (const auto* ext : {".webp", ".jpg", ".png"}) {
+        if (base.endsWith(ext)) { base.chop(qstrlen(ext)); break; }
+    }
+    return { base + ".webp", base + ".jpg", base + ".png" };
+}
+
+void PainelDetalheCarta::carregarImagem(const QString& url)
+{
+    if (url.isEmpty()) {
+        qWarning() << "PainelDetalheCarta: URL vazia — sem imagem";
+        m_imagem->setText("Sem imagem");
+        return;
+    }
+
+    if (auto cached = m_cache.recuperarImagem(url); cached.has_value()) {
+        qDebug() << "PainelDetalheCarta: cache hit url=" << url;
+        m_imagem->setPixmap(cached->scaled(
+            260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        m_imagem->setText({});
+        return;
+    }
+
+    m_imagem->setText("Carregando...");
+    tentarFormatos(urlsComFallback(url));
+}
+
+void PainelDetalheCarta::tentarFormatos(const QStringList& urls)
+{
+    if (urls.isEmpty()) {
+        qWarning() << "PainelDetalheCarta: todos os formatos falharam";
+        m_imagem->setText("Erro ao carregar\nimagem");
+        return;
+    }
+
+    const QString url = urls.first();
+    const QStringList restantes = urls.mid(1);
+
+    qDebug() << "PainelDetalheCarta: tentando" << url;
+
+    m_cliente.get(url, {}, [this, url, restantes](QByteArray dados, QString erro) {
+        if (!erro.isEmpty() || dados.isEmpty()) {
+            qWarning() << "PainelDetalheCarta: falha" << url << erro
+                       << "— tentando próximo formato";
+            tentarFormatos(restantes);
+            return;
+        }
+
+        QPixmap px;
+        if (!px.loadFromData(dados)) {
+            qWarning() << "PainelDetalheCarta: decodificação falhou" << url
+                       << "— tentando próximo formato";
+            tentarFormatos(restantes);
+            return;
+        }
+
+        qDebug() << "PainelDetalheCarta: imagem ok" << url
+                 << "(" << dados.size() << "bytes)";
+        m_cache.salvarImagem(url, dados);
+        m_imagem->setPixmap(px.scaled(260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        m_imagem->setText({});
+    });
+}
+
+} // namespace apresentacao

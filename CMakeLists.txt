@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.16)
+project(PokemonTCGViewer VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
+
+# Flags de compilação rigorosas
+add_compile_options(-Wall -Wextra -Wpedantic)
+
+find_package(Qt6 REQUIRED COMPONENTS
+    Core
+    Gui
+    Widgets
+    Network
+    Sql
+    Charts
+)
+
+find_package(OpenSSL REQUIRED)
+
+# Subdiretórios por camada
+add_subdirectory(src/dominio)
+add_subdirectory(src/infraestrutura)
+add_subdirectory(src/servico)
+add_subdirectory(src/apresentacao)
+add_subdirectory(src/main)

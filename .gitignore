@@ -1,0 +1,40 @@
+# Build
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.a
+*.so
+*.o
+
+# Qt
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.autosave
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temporários
+*.log
+*.tmp
+prompt_testes_projeto.txt
+reports/
+
+# Exemplos (referência interna, não distribuir)
+exemplos/

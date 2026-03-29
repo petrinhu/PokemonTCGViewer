@@ -1,0 +1,179 @@
+#include "gerenciador_cache_cartas.h"
+
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QDateTime>
+#include <QDebug>
+
+namespace infraestrutura {
+
+GerenciadorCacheCartas::GerenciadorCacheCartas(QSqlDatabase& banco)
+    : m_banco(banco)
+{}
+
+bool GerenciadorCacheCartas::expirado(qint64 timestamp, qint64 ttl_seg)
+{
+    const qint64 agora = QDateTime::currentSecsSinceEpoch();
+    return (agora - timestamp) > ttl_seg;
+}
+
+bool GerenciadorCacheCartas::salvarCarta(const dominio::CartaPokemon& carta)
+{
+    QSqlQuery q(m_banco);
+    q.prepare(
+        "INSERT OR REPLACE INTO cache_cartas (id, json_dados, fonte_api, atualizado_em)"
+        " VALUES (:id, :json, :fonte, :ts)"
+    );
+    q.bindValue(":id",    carta.id);
+    q.bindValue(":json",  cartaParaJson(carta));
+    q.bindValue(":fonte", carta.fonte_api);
+    q.bindValue(":ts",    QDateTime::currentSecsSinceEpoch());
+    return q.exec();
+}
+
+std::optional<dominio::CartaPokemon> GerenciadorCacheCartas::recuperarCarta(const QString& id) const
+{
+    QSqlQuery q(m_banco);
+    q.prepare("SELECT json_dados, atualizado_em FROM cache_cartas WHERE id = :id");
+    q.bindValue(":id", id);
+
+    if (!q.exec() || !q.next()) return std::nullopt;
+
+    const qint64 ts = q.value(1).toLongLong();
+    if (expirado(ts, TTL_METADADOS_SEG)) return std::nullopt;
+
+    return cartaDeJson(q.value(0).toString());
+}
+
+bool GerenciadorCacheCartas::salvarImagem(const QString& url, const QByteArray& dados)
+{
+    QSqlQuery q(m_banco);
+    q.prepare(
+        "INSERT OR REPLACE INTO cache_imagens (url, dados, atualizado_em)"
+        " VALUES (:url, :dados, :ts)"
+    );
+    q.bindValue(":url",   url);
+    q.bindValue(":dados", dados);
+    q.bindValue(":ts",    QDateTime::currentSecsSinceEpoch());
+    return q.exec();
+}
+
+std::optional<QPixmap> GerenciadorCacheCartas::recuperarImagem(const QString& url) const
+{
+    QSqlQuery q(m_banco);
+    q.prepare("SELECT dados, atualizado_em FROM cache_imagens WHERE url = :url");
+    q.bindValue(":url", url);
+
+    if (!q.exec() || !q.next()) return std::nullopt;
+
+    const qint64 ts = q.value(1).toLongLong();
+    if (expirado(ts, TTL_IMAGENS_SEG)) return std::nullopt;
+
+    QPixmap px;
+    px.loadFromData(q.value(0).toByteArray());
+    return px;
+}
+
+QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)
+{
+    QJsonObject obj;
+    obj["id"]              = c.id;
+    obj["nome"]            = c.nome;
+    obj["numero"]          = c.numero;
+    obj["numero_impresso"] = c.numero_impresso;
+    obj["total_colecao"]   = c.total_colecao;
+    obj["supertipo"]       = c.supertipo;
+    obj["subtipos"]        = QJsonArray::fromStringList(c.subtipos);
+    obj["tipos"]           = QJsonArray::fromStringList(c.tipos);
+    obj["raridade"]        = c.raridade;
+    obj["colecao_id"]      = c.colecao_id;
+    obj["colecao_nome"]    = c.colecao_nome;
+    obj["hp"]              = c.hp;
+    obj["artista"]         = c.artista;
+    obj["idioma"]          = c.idioma;
+    obj["url_imagem_pequena"] = c.url_imagem_pequena;
+    obj["url_imagem_grande"]  = c.url_imagem_grande;
+    obj["fonte_api"]       = c.fonte_api;
+    obj["custo_recuo_convertido"] = c.custo_recuo_convertido;
+    obj["custo_recuo"]     = QJsonArray::fromStringList(c.custo_recuo);
+
+    QJsonArray ataques;
+    for (const auto& a : c.ataques) {
+        QJsonObject ao;
+        ao["nome"]             = a.nome;
+        ao["descricao"]        = a.descricao;
+        ao["dano"]             = a.dano;
+        ao["custo_convertido"] = a.custo_convertido;
+        ao["custo"]            = QJsonArray::fromStringList(a.custo);
+        ataques.append(ao);
+    }
+    obj["ataques"] = ataques;
+
+    QJsonArray fraquezas;
+    for (const auto& f : c.fraquezas) {
+        QJsonObject fo;
+        fo["tipo"]  = f.tipo;
+        fo["valor"] = f.valor;
+        fraquezas.append(fo);
+    }
+    obj["fraquezas"] = fraquezas;
+
+    return QJsonDocument(obj).toJson(QJsonDocument::Compact);
+}
+
+dominio::CartaPokemon GerenciadorCacheCartas::cartaDeJson(const QString& json)
+{
+    const QJsonObject obj = QJsonDocument::fromJson(json.toUtf8()).object();
+    dominio::CartaPokemon c;
+
+    c.id              = obj["id"].toString();
+    c.nome            = obj["nome"].toString();
+    c.numero          = obj["numero"].toString();
+    c.numero_impresso = obj["numero_impresso"].toString();
+    c.total_colecao   = obj["total_colecao"].toInt();
+    c.supertipo       = obj["supertipo"].toString();
+    c.raridade        = obj["raridade"].toString();
+    c.colecao_id      = obj["colecao_id"].toString();
+    c.colecao_nome    = obj["colecao_nome"].toString();
+    c.hp              = obj["hp"].toString();
+    c.artista         = obj["artista"].toString();
+    c.idioma          = obj["idioma"].toString();
+    c.url_imagem_pequena = obj["url_imagem_pequena"].toString();
+    c.url_imagem_grande  = obj["url_imagem_grande"].toString();
+    c.fonte_api       = obj["fonte_api"].toString();
+    c.custo_recuo_convertido = obj["custo_recuo_convertido"].toInt();
+
+    for (const auto& v : obj["subtipos"].toArray())
+        c.subtipos << v.toString();
+    for (const auto& v : obj["tipos"].toArray())
+        c.tipos << v.toString();
+    for (const auto& v : obj["custo_recuo"].toArray())
+        c.custo_recuo << v.toString();
+
+    for (const auto& av : obj["ataques"].toArray()) {
+        const QJsonObject ao = av.toObject();
+        dominio::Ataque a;
+        a.nome             = ao["nome"].toString();
+        a.descricao        = ao["descricao"].toString();
+        a.dano             = ao["dano"].toString();
+        a.custo_convertido = ao["custo_convertido"].toInt();
+        for (const auto& cv : ao["custo"].toArray())
+            a.custo << cv.toString();
+        c.ataques.append(a);
+    }
+
+    for (const auto& fv : obj["fraquezas"].toArray()) {
+        const QJsonObject fo = fv.toObject();
+        dominio::Fraqueza f;
+        f.tipo  = fo["tipo"].toString();
+        f.valor = fo["valor"].toString();
+        c.fraquezas.append(f);
+    }
+
+    return c;
+}
+
+} // namespace infraestrutura

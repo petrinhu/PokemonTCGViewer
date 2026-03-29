@@ -1,0 +1,61 @@
+#pragma once
+
+#include "dominio/entidades/carta_pokemon.h"
+#include "servico/servico_consulta_cartas.h"
+#include "infraestrutura/rede/cliente_http.h"
+#include "infraestrutura/cache/gerenciador_cache_cartas.h"
+
+#include <QWidget>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QLabel>
+#include <QVector>
+#include <memory>
+
+namespace apresentacao {
+
+class GridCartas;
+
+class AbaPesquisa : public QWidget {
+    Q_OBJECT
+public:
+    explicit AbaPesquisa(
+        std::shared_ptr<servico::ServicoConsultaCartas> servico,
+        infraestrutura::ClienteHttp& cliente,
+        infraestrutura::GerenciadorCacheCartas& cache,
+        QWidget* parent = nullptr
+    );
+
+signals:
+    void cartaSelecionada(const dominio::CartaPokemon& carta);
+
+private slots:
+    void pesquisar();
+    void aplicarFiltros();
+
+private:
+    void configurarLayout();
+    void mostrarStatus(const QString& mensagem, bool erro);
+
+    std::shared_ptr<servico::ServicoConsultaCartas> m_servico;
+    infraestrutura::ClienteHttp&                    m_cliente;
+    infraestrutura::GerenciadorCacheCartas&          m_cache;
+
+    QLineEdit*   m_campo_pesquisa{nullptr};
+    QPushButton* m_btn_buscar{nullptr};
+    QPushButton* m_btn_reload{nullptr};
+    QLabel*      m_lbl_status{nullptr};
+    GridCartas*  m_grid{nullptr};
+
+    // Chips de filtro (toggleáveis)
+    QPushButton* m_filtro_ex{nullptr};
+    QPushButton* m_filtro_mega{nullptr};
+    QPushButton* m_filtro_gx{nullptr};
+    QPushButton* m_filtro_v{nullptr};
+    QPushButton* m_filtro_single{nullptr};
+
+    // Resultados brutos da última busca
+    QVector<dominio::CartaPokemon> m_cartas_atuais;
+};
+
+} // namespace apresentacao

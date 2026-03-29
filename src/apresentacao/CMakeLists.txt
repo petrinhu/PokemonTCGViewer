@@ -1,0 +1,21 @@
+add_library(apresentacao STATIC
+    tema/tema.cpp
+    janelas/janela_principal.cpp
+    widgets/aba_pesquisa.cpp
+    widgets/aba_carta.cpp
+    widgets/grid_cartas.cpp
+    widgets/painel_detalhe_carta.cpp
+    widgets/painel_resultados_torneios.cpp
+    dialogos/dialogo_configuracoes.cpp
+)
+
+target_include_directories(apresentacao PUBLIC ${CMAKE_SOURCE_DIR}/src)
+
+target_link_libraries(apresentacao PUBLIC
+    dominio
+    servico
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+    Qt6::Charts
+)

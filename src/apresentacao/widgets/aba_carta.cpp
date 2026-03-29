@@ -1,0 +1,131 @@
+#include "aba_carta.h"
+#include "apresentacao/tema/tema.h"
+
+#include <QVBoxLayout>
+#include <QFrame>
+#include <QTimer>
+#include <QDebug>
+
+namespace apresentacao {
+
+AbaCarta::AbaCarta(
+    const dominio::CartaPokemon& carta,
+    std::shared_ptr<servico::ServicoConsultaCartas> servico_cartas,
+    std::shared_ptr<servico::ServicoResultadosCompetitivos> servico_resultados,
+    infraestrutura::ClienteHttp& cliente,
+    infraestrutura::GerenciadorCacheCartas& cache,
+    QWidget* parent)
+    : QWidget(parent)
+    , m_carta(carta)
+    , m_servico_cartas(std::move(servico_cartas))
+    , m_servico_resultados(std::move(servico_resultados))
+    , m_cliente(cliente)
+    , m_cache(cache)
+{
+    configurarLayout();
+    carregarDetalhesCarta();
+    carregarResultados();
+}
+
+void AbaCarta::configurarLayout()
+{
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+
+    // ── Barra de status ────────────────────────────────────────────────────
+    m_lbl_status = new QLabel(this);
+    m_lbl_status->setFixedHeight(24);
+    m_lbl_status->setContentsMargins(12, 0, 12, 0);
+    m_lbl_status->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
+    m_lbl_status->setText("Carregando dados da carta...");
+    layout->addWidget(m_lbl_status);
+
+    // Separador abaixo da barra de status
+    auto* sep = new QFrame(this);
+    sep->setObjectName("separador");
+    sep->setFixedHeight(1);
+    sep->setFrameShape(QFrame::NoFrame);
+    layout->addWidget(sep);
+
+    m_painel_detalhe = new PainelDetalheCarta(m_cliente, m_cache, this);
+    m_painel_detalhe->exibirCarregando();
+    layout->addWidget(m_painel_detalhe);
+
+    auto* linha = new QFrame(this);
+    linha->setObjectName("separador");
+    linha->setFixedHeight(1);
+    linha->setFrameShape(QFrame::NoFrame);
+    layout->addWidget(linha);
+
+    m_painel_resultados = new PainelResultadosTorneios(this);
+    m_painel_resultados->exibirCarregando();
+    layout->addWidget(m_painel_resultados);
+}
+
+void AbaCarta::mostrarStatus(const QString& mensagem, bool erro)
+{
+    m_lbl_status->setStyleSheet(
+        QString("color: %1; font-size: 12px;")
+            .arg(erro ? tema::negativo() : tema::positivo()));
+    m_lbl_status->setText("  " + mensagem);
+
+    if (!erro) {
+        QTimer::singleShot(5000, m_lbl_status, [this]() {
+            m_lbl_status->setStyleSheet({});
+            m_lbl_status->setText("  " + m_carta.nome);
+        });
+    }
+}
+
+void AbaCarta::carregarDetalhesCarta()
+{
+    qDebug() << "AbaCarta: buscando detalhes completos para id=" << m_carta.id;
+
+    m_servico_cartas->consultarCartaPorId(m_carta.id,
+        [this](dominio::CartaPokemon carta, QString erro) {
+            if (!erro.isEmpty()) {
+                qWarning() << "AbaCarta: erro ao buscar detalhes de"
+                           << m_carta.id << ":" << erro;
+                m_painel_detalhe->exibirErro("Erro ao carregar detalhes: " + erro);
+                mostrarStatus("Erro ao carregar dados: " + erro, true);
+                return;
+            }
+
+            qDebug() << "AbaCarta: detalhes recebidos para" << carta.nome
+                     << "| HP:" << carta.hp
+                     << "| tipos:" << carta.tipos
+                     << "| numero:" << carta.numero_impresso
+                     << "| ataques:" << carta.ataques.size();
+
+            m_carta = carta;
+            m_painel_detalhe->exibirCarta(carta);
+            mostrarStatus(
+                QString("%1 — %2 | HP %3 | %4")
+                    .arg(carta.nome)
+                    .arg(carta.numero_impresso.isEmpty()
+                         ? carta.colecao_nome : carta.numero_impresso + "  " + carta.colecao_nome)
+                    .arg(carta.hp.isEmpty() ? "?" : carta.hp)
+                    .arg(carta.tipos.isEmpty() ? carta.supertipo : carta.tipos.join("/")),
+                false);
+        });
+}
+
+void AbaCarta::carregarResultados()
+{
+    qDebug() << "AbaCarta: buscando resultados competitivos para" << m_carta.nome;
+
+    m_servico_resultados->buscarResultados(m_carta.nome, 20,
+        [this](QVector<dominio::ResultadoCompetitivo> resultados, QString erro) {
+            if (!erro.isEmpty()) {
+                qWarning() << "AbaCarta: erro ao buscar resultados:" << erro;
+                m_painel_resultados->exibirErro("Erro ao buscar resultados: " + erro);
+                return;
+            }
+            qDebug() << "AbaCarta: recebidos" << resultados.size()
+                     << "resultados competitivos";
+            m_painel_resultados->exibirResultados(resultados);
+        });
+}
+
+} // namespace apresentacao

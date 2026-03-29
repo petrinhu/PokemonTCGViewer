@@ -1,0 +1,58 @@
+#pragma once
+
+#include "infraestrutura/cache/gerenciador_banco_dados.h"
+#include "infraestrutura/cache/gerenciador_cache_cartas.h"
+#include "infraestrutura/seguranca/gerenciador_chaves.h"
+#include "infraestrutura/rede/cliente_http.h"
+#include "servico/servico_consulta_cartas.h"
+#include "servico/servico_resultados_competitivos.h"
+
+#include <QMainWindow>
+#include <QTabWidget>
+#include <QPushButton>
+#include <QToolButton>
+#include <QLabel>
+#include <QHBoxLayout>
+
+namespace dominio { struct CartaPokemon; }
+
+namespace apresentacao {
+
+class JanelaPrincipal : public QMainWindow {
+    Q_OBJECT
+public:
+    explicit JanelaPrincipal(QWidget* parent = nullptr);
+    ~JanelaPrincipal() override;
+
+    void abrirAbaCarta(const dominio::CartaPokemon& carta);
+
+private slots:
+    void fecharAba(int index);
+    void abrirConfiguracoes();
+
+private:
+    void configurarUI();
+    void configurarServicos();
+    void configurarBarraTitulo();
+    void ciclarTema();
+    void atualizarBotaoTema();
+
+    // Infraestrutura (owned)
+    infraestrutura::GerenciadorBancoDados    m_banco;
+    infraestrutura::GerenciadorCacheCartas*  m_cache{nullptr};
+    infraestrutura::GerenciadorChaves*       m_gerenciador_chaves{nullptr};
+    infraestrutura::ClienteHttp*             m_cliente_http{nullptr};
+
+    // Serviços (owned via shared_ptr para DIP)
+    std::shared_ptr<servico::ServicoConsultaCartas>         m_servico_cartas;
+    std::shared_ptr<servico::ServicoResultadosCompetitivos> m_servico_resultados;
+
+    // UI
+    QWidget*     m_barra_titulo{nullptr};
+    QTabWidget*  m_tab_widget{nullptr};
+    QToolButton* m_btn_nova_aba{nullptr};
+    QPushButton* m_btn_configuracoes{nullptr};
+    QToolButton* m_btn_tema{nullptr};
+};
+
+} // namespace apresentacao
