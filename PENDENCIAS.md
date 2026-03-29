@@ -42,6 +42,7 @@
 | T3 | Fuzzing de inputs de busca de cartas (afl++ ou libFuzzer) | MÉDIA | ❌ |
 | T4 | Análise dinâmica de memória: AddressSanitizer (ASan) + UndefinedBehaviorSanitizer (UBSan) | ALTA | ❌ |
 | T5 | Scanning de dependências: trivy ou dependency-check | MÉDIA | ❌ |
+| T12 | Busca de CVEs nas dependências (Qt6, OpenSSL, SQLite): `trivy fs .` + `grype` + consulta ao NVD/OSV | ALTA | ❌ |
 | T6 | Teste de API com hurl ou ffuf (TCGdex, Scrydex, Limitless) | MÉDIA | ❌ |
 | T7 | Scanning de binário Qt: ghidra headless ou radare2 | BAIXA | ❌ |
 | T8 | Verificação de secrets no repositório: gitleaks ou trufflehog | ALTA | ❌ |
