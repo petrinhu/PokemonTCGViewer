@@ -8,7 +8,7 @@
 
 namespace infraestrutura {
 
-// URL base: https://api.scrydex.com/pokemon/v1/
+// URL base: https://api.pokemontcg.io/v2/ (substituiu Scrydex que passou a exigir auth)
 class RepositorioCartasScrydex : public QObject, public dominio::IRepositorioCartas {
     Q_OBJECT
 public:

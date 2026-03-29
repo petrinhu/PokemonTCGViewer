@@ -9,7 +9,8 @@
 
 namespace infraestrutura {
 
-const QString RepositorioCartasScrydex::URL_BASE = "https://api.scrydex.com/pokemon/v1";
+// pokemontcg.io substituiu Scrydex (que passou a exigir autenticação em todos os endpoints)
+const QString RepositorioCartasScrydex::URL_BASE = "https://api.pokemontcg.io/v2";
 
 RepositorioCartasScrydex::RepositorioCartasScrydex(
     ClienteHttp& cliente,
@@ -29,17 +30,16 @@ void RepositorioCartasScrydex::buscarCartas(
     params.addQueryItem("page",     QString::number(pagina));
     params.addQueryItem("pageSize", QString::number(tamanho_pagina));
 
-    if (!consulta.isEmpty()) {
-        params.addQueryItem("name", consulta);
-    }
+    if (!consulta.isEmpty())
+        params.addQueryItem("q", "name:" + consulta);
+
     url.setQuery(params);
 
     m_cliente.get(url.toString(), {}, [this, callback](QByteArray dados, QString erro) {
         if (!erro.isEmpty()) {
-            // Scrydex retorna HTTP 401 ou 404 quando nenhuma carta é encontrada.
-            // Não é falha de autenticação — tratar como lista vazia.
-            if (erro.contains("HTTP 401") || erro.contains("HTTP 404")) {
-                qDebug() << "RepositorioScrydex: nenhuma carta encontrada (sem resultados)";
+            // pokemontcg.io retorna 404 para termo sem resultados
+            if (erro.contains("HTTP 404")) {
+                qDebug() << "RepositorioCartasPokemonTcg: nenhuma carta encontrada";
                 callback({}, {});
                 return;
             }
@@ -52,9 +52,8 @@ void RepositorioCartasScrydex::buscarCartas(
         const QJsonArray  array = root["data"].toArray();
         QVector<dominio::CartaPokemon> cartas;
 
-        for (const auto& item : array) {
+        for (const auto& item : array)
             cartas.append(parsearCarta(item.toObject()));
-        }
 
         callback(cartas, {});
     });
@@ -78,7 +77,10 @@ void RepositorioCartasScrydex::buscarCartaPorId(
             return;
         }
 
-        const QJsonObject obj = QJsonDocument::fromJson(dados).object();
+        // pokemontcg.io envolve o card em { "data": {...} }
+        const QJsonObject root = QJsonDocument::fromJson(dados).object();
+        const QJsonObject obj  = root.contains("data") ? root["data"].toObject() : root;
+
         dominio::CartaPokemon carta = parsearCarta(obj);
         m_cache.salvarCarta(carta);
         callback(carta, {});
@@ -88,7 +90,7 @@ void RepositorioCartasScrydex::buscarCartaPorId(
 dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& obj) const
 {
     dominio::CartaPokemon c;
-    c.fonte_api       = "scrydex";
+    c.fonte_api       = "pokemontcg.io";
     c.id              = obj["id"].toString();
     c.nome            = obj["name"].toString();
     c.hp              = obj["hp"].toString();
@@ -96,7 +98,7 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
     c.supertipo       = obj["supertype"].toString();
     c.raridade        = obj["rarity"].toString();
     c.numero          = obj["number"].toString();
-    c.numero_impresso = obj["printed_number"].toString();
+    c.numero_impresso = obj["number"].toString();   // pokemontcg.io usa "number" para ambos
 
     // Imagens
     const QJsonObject images = obj["images"].toObject();
@@ -132,8 +134,8 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
         dominio::Ataque a;
         a.nome             = ao["name"].toString();
         a.descricao        = ao["text"].toString();
-        a.dano             = ao["damage"].toVariant().toString();
-        a.custo_convertido = ao["converted_energy_cost"].toInt();
+        a.dano             = ao["damage"].toString();   // já é string no pokemontcg.io
+        a.custo_convertido = ao["convertedEnergyCost"].toInt();
         for (const auto& cv : ao["cost"].toArray())
             a.custo << cv.toString();
         c.ataques.append(a);
@@ -148,10 +150,10 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
         c.fraquezas.append(f);
     }
 
-    // Recuo
-    for (const auto& rv : obj["retreat_cost"].toArray())
+    // Recuo (pokemontcg.io usa camelCase)
+    for (const auto& rv : obj["retreatCost"].toArray())
         c.custo_recuo << rv.toString();
-    c.custo_recuo_convertido = obj["converted_retreat_cost"].toInt();
+    c.custo_recuo_convertido = obj["convertedRetreatCost"].toInt();
 
     return c;
 }
