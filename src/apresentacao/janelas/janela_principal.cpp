@@ -176,9 +176,11 @@ void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
 
     auto* aba = new AbaCarta(carta, m_servico_cartas, m_servico_resultados,
                              *m_cliente_http, *m_cache, this);
-    const QString titulo = QString("%1 %2")
-        .arg(carta.nome)
-        .arg(carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso);
+    const QString num    = carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso;
+    const QString total  = carta.total_colecao > 0 ? QString::number(carta.total_colecao) : "?";
+    const QString titulo = num.isEmpty()
+        ? carta.nome
+        : QString("%1 %2/%3").arg(carta.nome, num, total);
 
     m_tab_widget->addTab(aba, titulo);
     m_tab_widget->setCurrentWidget(aba);

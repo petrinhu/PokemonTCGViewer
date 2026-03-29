@@ -98,11 +98,18 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
              << "tipos=" << carta.tipos
              << "ataques=" << carta.ataques.size();
 
+    const QString num   = carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso;
+    const QString total = carta.total_colecao > 0 ? QString::number(carta.total_colecao) : "?";
+    const QString numTotal = num.isEmpty() ? QString() : num + "/" + total;
+
     m_titulo->setText(
-        QString("%1  <span style='color:%2;font-size:14px;'>%3</span>")
+        QString("%1<span style='color:%2;font-size:14px;'>"
+                "%3%4%5</span>")
             .arg(carta.nome)
             .arg(tema::subTexto())
-            .arg(carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso));
+            .arg(numTotal.isEmpty()        ? QString() : "  " + numTotal)
+            .arg(carta.colecao_nome.isEmpty() ? QString() : " | ")
+            .arg(carta.colecao_nome));
 
     const QString corTexto   = tema::texto();
     const QString corSubText = tema::subTexto();
@@ -147,8 +154,26 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
         linha("Fraqueza", fq.join(", "));
     }
 
-    if (!carta.custo_recuo.isEmpty())
-        linha("Recuo", QString("[%1]").arg(carta.custo_recuo.join("][")));
+    // Converte lista de tipos em ícones HTML — usada em recuo e em ataques
+    auto iconesCusto = [&](const QStringList& custo) -> QString {
+        if (custo.isEmpty()) return {};
+        QString s;
+        for (const QString& t : custo) {
+            const QString uri = pixmapParaDataUri(
+                QString(":/tipos/%1.png").arg(t), 14, 14);
+            if (!uri.isEmpty())
+                s += QString("<img src='%1' width='14' height='14' "
+                             "style='vertical-align:middle'>&nbsp;").arg(uri);
+            else
+                s += QString("[%1]").arg(t);
+        }
+        return s;
+    };
+
+    if (!carta.custo_recuo.isEmpty()) {
+        html += QString("<b style='color:%1'>Recuo:</b> %2<br>")
+            .arg(corSubText, iconesCusto(carta.custo_recuo));
+    }
 
     // ── Habilidades ─────────────────────────────────────────────────────────
     // Separação: habilidades normais primeiro, VSTAR Power ao final com separador
@@ -191,28 +216,14 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
             atkNormais.append(a);
     }
 
-    // Converte lista de tipos de custo em ícones HTML (14×14)
-    auto iconesCusto = [&](const QStringList& custo) -> QString {
-        if (custo.isEmpty()) return {};
-        QString s;
-        for (const QString& t : custo) {
-            const QString uri = pixmapParaDataUri(
-                QString(":/tipos/%1.png").arg(t), 14, 14);
-            if (!uri.isEmpty())
-                s += QString("<img src='%1' width='14' height='14' "
-                             "style='vertical-align:middle'>&nbsp;").arg(uri);
-            else
-                s += QString("[%1]").arg(t);
-        }
-        return s + "&nbsp;";
-    };
-
     auto renderAtaque = [&](const dominio::Ataque& a) {
         const QString custo = iconesCusto(a.custo);
+        const QString sep   = custo.isEmpty() ? "&nbsp;&nbsp;" : custo + "&nbsp;";
         html += QString("&nbsp;&nbsp;%1<span style='color:%2'>%3</span>")
-            .arg(custo, corTexto, a.nome);
+            .arg(sep, corTexto, a.nome);
         if (!a.dano.isEmpty())
-            html += QString("  <span style='color:%1;font-weight:600'>%2</span>").arg(corNeg, a.dano);
+            html += QString("&nbsp;<span style='color:%1;font-weight:600'>%2</span>")
+                .arg(corNeg, a.dano);
         if (!a.descricao.isEmpty())
             html += QString("<br>&nbsp;&nbsp;&nbsp;&nbsp;"
                             "<span style='color:%1;font-size:11px'>%2</span>")
