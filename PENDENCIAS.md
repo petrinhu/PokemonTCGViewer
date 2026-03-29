@@ -64,3 +64,16 @@
 | A8 | A1 | **Consistência .h vs .cpp**: validar funções declaradas mas não implementadas, implementadas mas não declaradas, assinaturas divergentes, inline incorreto, const-correctness e qualificadores (noexcept) | MÉDIA | MÉDIA | ❌ |
 | A9 | A2 · A7 | **Análise Arquitetural Geral**: classificar coesão (alta/baixa), acoplamento (baixo/médio/alto), detectar "god objects" e violações de SRP/OCP/LSP/ISP/DIP | ALTA | ALTA | ❌ |
 | A10 | A3–A9 | **Relatório Final de Auditoria**: score global (UX, QA, C/C++, Arquitetura); cobertura total; sumário de problemas por severidade (CRÍTICO/MÉDIO/BAIXO); top issues; análise de dependências; correções propostas com patches unificados | CRÍTICA | ALTA | ❌ |
+
+## Conformidade com CONTRACT.md
+
+| # | Seção CONTRACT | Descrição | Prioridade | Status |
+|---|---------------|-----------|-----------|--------|
+| C1 | §5.1 Arquitetura + §3-D DIP | **Violação crítica de arquitetura**: `apresentacao/` inclui diretamente `infraestrutura/` (`ClienteHttp`, `GerenciadorCacheCartas`, `GerenciadorBancoDados`, `GerenciadorChaves`) em `janela_principal`, `aba_pesquisa`, `aba_carta`, `grid_cartas`, `painel_detalhe_carta`. Deve depender apenas de `servico/` e `dominio/` via interfaces | CRÍTICA | ❌ |
+| C2 | §2.1 Abstração + §3-D DIP | **Faltam interfaces de infraestrutura**: criar `IClienteHttp` e `IGerenciadorCache` para desacoplar a camada de apresentação das implementações concretas de rede e cache | ALTA | ❌ |
+| C3 | §6.2 Funções | **Funções acima de 40 linhas (MUST)**: `tema.cpp:gerarQss()` (270L), `painel_detalhe_carta.cpp:exibirCarta()` (158L), `aba_pesquisa.cpp:configurarLayout()` (75L), `aba_pesquisa.cpp:aplicarFiltros()` (60L), `janela_principal.cpp:configurarUI()` (54L) — todas devem ser decompostas | MÉDIA | ❌ |
+| C4 | §6.5 Constantes | **Magic numbers sem nome**: `260×360` (tamanho carta) repetido 3x em `painel_detalhe_carta.cpp`; `36` (botão tema); `16/14` (ícones de tipo) — substituir por `constexpr` nomeadas | BAIXA | ❌ |
+| C5 | §7.3 Acessibilidade | **Tooltips ausentes em elementos interativos (MUST)**: chips de filtro (ex, mega, gx, v, single) e campo/botão de busca não têm `setToolTip()` — apenas `m_btn_reload` e `m_btn_tema` têm | ALTA | ❌ |
+| C6 | §7.3 Acessibilidade | **Imagens de carta sem `setAccessibleName()` (MUST)**: imagens no `GridCartas` não têm nome acessível descritivo (WCAG AA) | MÉDIA | ❌ |
+| C7 | §7.3 Acessibilidade | **Tab order não definido (MUST)**: nenhuma chamada a `setTabOrder()` em `apresentacao/` — navegação por teclado na tela de pesquisa é indefinida | MÉDIA | ❌ |
+| C8 | §7.1 Responsividade | **Requisições sem cancelamento (MUST)**: operações de rede > 3s não são canceláveis — falta mecanismo de abort/timeout configurável no `ClienteHttp` exposto via serviço | MÉDIA | ❌ |
