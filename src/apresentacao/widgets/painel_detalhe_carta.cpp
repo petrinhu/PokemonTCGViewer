@@ -5,6 +5,12 @@
 #include <QVBoxLayout>
 #include <QPixmap>
 #include <QBuffer>
+#include <QDialog>
+#include <QEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QScreen>
+#include <QApplication>
 #include <QDebug>
 
 static QString pixmapParaDataUri(const QString& resourcePath, int w, int h)
@@ -43,6 +49,8 @@ void PainelDetalheCarta::configurarLayout()
     m_imagem->setStyleSheet(
         QString("QLabel { border: 1px solid %1; border-radius: 8px; }")
             .arg(tema::borda()));
+    m_imagem->setCursor(Qt::PointingHandCursor);
+    m_imagem->installEventFilter(this);
 
     auto* layoutDireito = new QVBoxLayout();
     layoutDireito->setSpacing(6);
@@ -261,6 +269,7 @@ void PainelDetalheCarta::carregarImagem(const QString& url)
 
     if (auto cached = m_cache.recuperarImagem(url); cached.has_value()) {
         qDebug() << "PainelDetalheCarta: cache hit url=" << url;
+        m_pixmap_zoom = *cached;
         m_imagem->setPixmap(cached->scaled(
             260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         m_imagem->setText({});
@@ -303,9 +312,57 @@ void PainelDetalheCarta::tentarFormatos(const QStringList& urls)
         qDebug() << "PainelDetalheCarta: imagem ok" << url
                  << "(" << dados.size() << "bytes)";
         m_cache.salvarImagem(url, dados);
+        m_pixmap_zoom = px;
         m_imagem->setPixmap(px.scaled(260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         m_imagem->setText({});
     });
+}
+
+bool PainelDetalheCarta::eventFilter(QObject* obj, QEvent* event)
+{
+    if (obj == m_imagem && event->type() == QEvent::MouseButtonPress
+            && !m_pixmap_zoom.isNull()) {
+        mostrarZoom();
+        return true;
+    }
+    return QWidget::eventFilter(obj, event);
+}
+
+void PainelDetalheCarta::mostrarZoom()
+{
+    // Diálogo local — fecha ao clicar ou pressionar qualquer tecla
+    class ZoomDialog : public QDialog {
+    public:
+        using QDialog::QDialog;
+    protected:
+        void mousePressEvent(QMouseEvent*) override { close(); }
+        void keyPressEvent(QKeyEvent*)     override { close(); }
+    };
+
+    const QRect tela = QApplication::primaryScreen()->availableGeometry();
+    const int maxW = int(tela.width()  * 0.90);
+    const int maxH = int(tela.height() * 0.90);
+
+    QPixmap px = m_pixmap_zoom.scaled(
+        maxW, maxH, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+    auto* dlg = new ZoomDialog(this,
+        Qt::Dialog | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    dlg->setCursor(Qt::PointingHandCursor);
+    dlg->setToolTip("Clique para fechar");
+
+    auto* lbl = new QLabel(dlg);
+    lbl->setPixmap(px);
+    lbl->setAlignment(Qt::AlignCenter);
+
+    auto* layout = new QVBoxLayout(dlg);
+    layout->setContentsMargins(8, 8, 8, 8);
+    layout->addWidget(lbl);
+
+    dlg->adjustSize();
+    dlg->move(tela.center() - dlg->rect().center());
+    dlg->exec();
 }
 
 } // namespace apresentacao

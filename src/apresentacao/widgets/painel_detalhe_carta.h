@@ -6,6 +6,7 @@
 
 #include <QWidget>
 #include <QLabel>
+#include <QPixmap>
 #include <QStringList>
 
 namespace apresentacao {
@@ -27,13 +28,16 @@ private:
     void configurarLayout();
     void carregarImagem(const QString& url);
     void tentarFormatos(const QStringList& urls);
+    void mostrarZoom();
+    bool eventFilter(QObject* obj, QEvent* event) override;
 
     infraestrutura::ClienteHttp&            m_cliente;
     infraestrutura::GerenciadorCacheCartas& m_cache;
 
-    QLabel* m_imagem{nullptr};
-    QLabel* m_titulo{nullptr};
-    QLabel* m_dados{nullptr};
+    QLabel*  m_imagem{nullptr};
+    QLabel*  m_titulo{nullptr};
+    QLabel*  m_dados{nullptr};
+    QPixmap  m_pixmap_zoom;
 };
 
 } // namespace apresentacao

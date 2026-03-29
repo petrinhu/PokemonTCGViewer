@@ -30,7 +30,7 @@
 | 20 | Ícone de tipo do Pokémon ainda não aparece (QLabel RichText não renderiza `<img src='qrc://...'>`) | ALTA | ✅ |
 | 21 | Botão de reload (⟳) na barra de pesquisa para recarregar o último resultado | MÉDIA | ✅ |
 | 22 | Refatorar filtros: substituir dropdown por chips/pills toggleáveis inline abaixo da barra de busca | ALTA | ✅ |
-| 23 | Na tela da carta, clicar na imagem abre splash com zoom (limitado ao tamanho da tela) | ALTA | ❌ |
+| 23 | Na tela da carta, clicar na imagem abre splash com zoom (limitado ao tamanho da tela) | ALTA | ✅ |
 | 24 | Na tela da carta, exibir quantidade de dano dos golpes | ALTA | ❌ |
 
 ## Testes e Qualidade
