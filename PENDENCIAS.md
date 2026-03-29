@@ -26,7 +26,7 @@
 | 16 | Ícones de tipo do Pokémon (Fire, Water etc.) usando imagens webp de `/resources/images`, alinhados na mesma linha do texto de tipo | ALTA | ✅ |
 | 17 | Botão alternar tema: usar sun.png / moon.png / os_dois.png como ícone, tamanho fixo 36×36 | ALTA | ✅ |
 | 18 | Filtros devem aplicar ao grid já carregado (reaplicar ao marcar/desmarcar chip) | ALTA | ✅ |
-| 19 | Não buscar cartas da API TCGdex/Poke — remover ou desabilitar esta fonte de busca | ALTA | ❌ |
+| 19 | Não buscar cartas da API TCGdex/Poke — remover ou desabilitar esta fonte de busca | ALTA | ✅ |
 | 20 | Ícone de tipo do Pokémon ainda não aparece (QLabel RichText não renderiza `<img src='qrc://...'>`) | ALTA | ✅ |
 | 21 | Botão de reload (⟳) na barra de pesquisa para recarregar o último resultado | MÉDIA | ✅ |
 | 22 | Refatorar filtros: substituir dropdown por chips/pills toggleáveis inline abaixo da barra de busca | ALTA | ✅ |

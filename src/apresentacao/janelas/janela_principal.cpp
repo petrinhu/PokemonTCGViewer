@@ -4,9 +4,7 @@
 #include "apresentacao/widgets/aba_pesquisa.h"
 #include "apresentacao/widgets/aba_carta.h"
 #include "apresentacao/dialogos/dialogo_configuracoes.h"
-#include "infraestrutura/repositorios/repositorio_cartas_tcgdex.h"
 #include "infraestrutura/repositorios/repositorio_cartas_scrydex.h"
-#include "infraestrutura/repositorios/repositorio_cartas_composto.h"
 #include "infraestrutura/repositorios/repositorio_resultados_limitless.h"
 
 #include <QApplication>
@@ -40,14 +38,10 @@ void JanelaPrincipal::configurarServicos()
     m_gerenciador_chaves->inicializar();
     m_cliente_http       = new infraestrutura::ClienteHttp(this);
 
-    auto tcgdex  = std::make_unique<infraestrutura::RepositorioCartasTcgdex>(
+    auto scrydex = std::make_shared<infraestrutura::RepositorioCartasScrydex>(
         *m_cliente_http, *m_cache);
-    auto scrydex = std::make_unique<infraestrutura::RepositorioCartasScrydex>(
-        *m_cliente_http, *m_cache);
-    auto composto = std::make_shared<infraestrutura::RepositorioCartasComposto>(
-        std::move(tcgdex), std::move(scrydex));
 
-    m_servico_cartas = std::make_shared<servico::ServicoConsultaCartas>(composto);
+    m_servico_cartas = std::make_shared<servico::ServicoConsultaCartas>(scrydex);
 
     auto rep_limitless = std::make_shared<infraestrutura::RepositorioResultadosLimitless>(
         *m_cliente_http, *m_cache, *m_gerenciador_chaves);
