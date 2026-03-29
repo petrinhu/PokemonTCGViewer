@@ -36,6 +36,13 @@ void RepositorioCartasScrydex::buscarCartas(
 
     m_cliente.get(url.toString(), {}, [this, callback](QByteArray dados, QString erro) {
         if (!erro.isEmpty()) {
+            // Scrydex retorna HTTP 401 ou 404 quando nenhuma carta é encontrada.
+            // Não é falha de autenticação — tratar como lista vazia.
+            if (erro.contains("HTTP 401") || erro.contains("HTTP 404")) {
+                qDebug() << "RepositorioScrydex: nenhuma carta encontrada (sem resultados)";
+                callback({}, {});
+                return;
+            }
             m_disponivel = false;
             callback({}, erro);
             return;

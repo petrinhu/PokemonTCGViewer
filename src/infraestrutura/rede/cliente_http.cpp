@@ -40,9 +40,13 @@ void ClienteHttp::get(
                      << url << "—" << dados.size() << "bytes";
             callback(dados, {});
         } else {
-            qWarning() << "ClienteHttp: erro" << status
-                       << url << "—" << reply->errorString();
-            callback({}, reply->errorString());
+            // Inclui o status HTTP no erro para que repositórios possam
+            // distinguir "não encontrado" (401/404) de falha real de rede.
+            const QString erro = status > 0
+                ? QString("HTTP %1: %2").arg(status).arg(reply->errorString())
+                : reply->errorString();
+            qWarning() << "ClienteHttp: erro" << status << url << "—" << erro;
+            callback({}, erro);
         }
         reply->deleteLater();
     });
