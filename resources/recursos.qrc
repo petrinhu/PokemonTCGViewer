@@ -6,15 +6,15 @@
         <file>fontes/Inter-SemiBold.ttf</file>
     </qresource>
     <qresource prefix="/tipos">
-        <file alias="Colorless.webp">images/Colorless.webp</file>
-        <file alias="Darkness.webp">images/Darkness.webp</file>
-        <file alias="Dragon.webp">images/Dragon.webp</file>
-        <file alias="Fighting.webp">images/Fighting.webp</file>
-        <file alias="Fire.webp">images/Fire.webp</file>
-        <file alias="Grass.webp">images/Grass.webp</file>
-        <file alias="Lightning.webp">images/Lightning.webp</file>
-        <file alias="Psychic.webp">images/Psychic.webp</file>
-        <file alias="Water.webp">images/Water.webp</file>
+        <file alias="Colorless.png">images/Colorless.png</file>
+        <file alias="Darkness.png">images/Darkness.png</file>
+        <file alias="Dragon.png">images/Dragon.png</file>
+        <file alias="Fighting.png">images/Fighting.png</file>
+        <file alias="Fire.png">images/Fire.png</file>
+        <file alias="Grass.png">images/Grass.png</file>
+        <file alias="Lightning.png">images/Lightning.png</file>
+        <file alias="Psychic.png">images/Psychic.png</file>
+        <file alias="Water.png">images/Water.png</file>
     </qresource>
     <qresource prefix="/tema">
         <file alias="sun.png">images/sun.png</file>
