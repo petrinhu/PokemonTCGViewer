@@ -169,7 +169,7 @@ dominio::CartaPokemon RepositorioCartasTcgdex::parsearCarta(const QJsonObject& o
         dominio::Ataque a;
         a.nome      = ao["name"].toString();
         a.descricao = ao["effect"].toString();
-        a.dano      = ao["damage"].toString();
+        a.dano      = ao["damage"].toVariant().toString();
         for (const auto& cv : ao["cost"].toArray())
             a.custo << cv.toString();
         a.custo_convertido = a.custo.size();

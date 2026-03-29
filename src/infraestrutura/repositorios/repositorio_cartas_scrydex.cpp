@@ -125,7 +125,7 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
         dominio::Ataque a;
         a.nome             = ao["name"].toString();
         a.descricao        = ao["text"].toString();
-        a.dano             = ao["damage"].toString();
+        a.dano             = ao["damage"].toVariant().toString();
         a.custo_convertido = ao["converted_energy_cost"].toInt();
         for (const auto& cv : ao["cost"].toArray())
             a.custo << cv.toString();
