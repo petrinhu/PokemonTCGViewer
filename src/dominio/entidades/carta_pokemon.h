@@ -26,6 +26,7 @@ struct CartaPokemon {
     QString     raridade;
     QString     colecao_id;
     QString     colecao_nome;
+    QString     colecao_ptcgo;  // código PTCG/Limitless — ex: "TWM", "OBF", "ASC"
 
     // Estatísticas
     QString     hp;

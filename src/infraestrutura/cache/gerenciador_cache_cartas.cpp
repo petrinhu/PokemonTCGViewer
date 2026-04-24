@@ -91,6 +91,7 @@ QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)
     obj["raridade"]        = c.raridade;
     obj["colecao_id"]      = c.colecao_id;
     obj["colecao_nome"]    = c.colecao_nome;
+    obj["colecao_ptcgo"]   = c.colecao_ptcgo;
     obj["hp"]              = c.hp;
     obj["artista"]         = c.artista;
     obj["idioma"]          = c.idioma;
@@ -157,6 +158,7 @@ dominio::CartaPokemon GerenciadorCacheCartas::cartaDeJson(const QString& json)
     c.raridade        = obj["raridade"].toString();
     c.colecao_id      = obj["colecao_id"].toString();
     c.colecao_nome    = obj["colecao_nome"].toString();
+    c.colecao_ptcgo   = obj["colecao_ptcgo"].toString();
     c.hp              = obj["hp"].toString();
     c.artista         = obj["artista"].toString();
     c.idioma          = obj["idioma"].toString();

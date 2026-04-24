@@ -31,7 +31,14 @@ void RepositorioDecklistsLimitless::buscarResultadosPorCarta(
     int            limite,
     std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback)
 {
-    // 2 requests sequenciais no total: busca → decklists
+    // Formato "SET/NUMERO" (ex: "TWM/130") → URL direta, sem scraping de busca
+    if (nome_carta.contains('/')) {
+        qDebug() << "RepositorioDecklistsLimitless: caminho direto" << nome_carta;
+        buscarDecklists("/" + nome_carta, limite, callback);
+        return;
+    }
+
+    // Fallback: busca por nome via scraping (pode falhar em sites CSR)
     buscarLinkDaCarta(nome_carta,
         [this, limite, callback](QString caminho, QString erro)
     {
@@ -98,12 +105,20 @@ void RepositorioDecklistsLimitless::buscarDecklists(
 /*static*/ QString RepositorioDecklistsLimitless::extrairPrimeiroCaminhoCarta(
     const QByteArray& html)
 {
+    const QString texto = QString::fromUtf8(html);
+
+    // Log diagnóstico: primeiros 800 chars para inspecionar estrutura real do HTML
+    qDebug() << "RepositorioDecklistsLimitless: HTML busca (800 chars):"
+             << texto.left(800);
+
     static const QRegularExpression re(
         "href=\"(/cards/[A-Za-z0-9-]+/[A-Za-z0-9]+)\"");
-    const auto m = re.match(QString::fromUtf8(html));
-    if (!m.hasMatch()) return {};
+    const auto m = re.match(texto);
+    if (!m.hasMatch()) {
+        qWarning() << "RepositorioDecklistsLimitless: nenhum link /cards/SET/ID encontrado";
+        return {};
+    }
 
-    // Ignora links de navegação /cards que não sejam SET/ID (ex: /cards/ raiz)
     const QString caminho = m.captured(1);
     const QStringList partes = caminho.split('/', Qt::SkipEmptyParts);
     return partes.size() == 3 ? caminho : QString();

@@ -114,6 +114,7 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
     const QJsonObject set = obj["set"].toObject();
     c.colecao_id    = set["id"].toString();
     c.colecao_nome  = set["name"].toString();
+    c.colecao_ptcgo = set["ptcgoCode"].toString();  // ex: "TWM" — igual ao código Limitless
     c.total_colecao = set["total"].toInt();
 
     // Tipos/subtipos

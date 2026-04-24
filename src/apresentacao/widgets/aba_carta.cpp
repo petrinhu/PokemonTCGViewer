@@ -115,7 +115,13 @@ void AbaCarta::carregarResultados()
 {
     qDebug() << "AbaCarta: buscando resultados competitivos para" << m_carta.nome;
 
-    m_servico_resultados->buscarResultados(m_carta.nome, 20,
+    // Usa ptcgoCode/numero (ex: "TWM/130") se disponível — permite URL direta no Limitless.
+    // Fallback para nome da carta quando ptcgoCode não está nos metadados.
+    const QString chave = (!m_carta.colecao_ptcgo.isEmpty() && !m_carta.numero.isEmpty())
+        ? m_carta.colecao_ptcgo + "/" + m_carta.numero
+        : m_carta.nome;
+    qDebug() << "AbaCarta: buscando resultados com chave" << chave;
+    m_servico_resultados->buscarResultados(chave, 20,
         [this](QVector<dominio::ResultadoCompetitivo> resultados, QString erro) {
             if (!erro.isEmpty()) {
                 qWarning() << "AbaCarta: erro ao buscar resultados:" << erro;
