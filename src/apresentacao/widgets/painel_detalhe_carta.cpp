@@ -45,7 +45,7 @@ void PainelDetalheCarta::configurarLayout()
     layoutPrincipal->setSpacing(24);
 
     m_imagem = new QLabel(this);
-    m_imagem->setFixedSize(260, 360);
+    m_imagem->setFixedSize(LARGURA_IMAGEM, ALTURA_IMAGEM);
     m_imagem->setAlignment(Qt::AlignCenter);
     m_imagem->setStyleSheet(
         QString("QLabel { border: 1px solid %1; border-radius: 8px; }")
@@ -130,10 +130,11 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
         QString tipoHtml = QString("<b style='color:%1'>Tipo:</b> ").arg(corSubText);
         for (const QString& t : carta.tipos) {
             const QString uri = pixmapParaDataUri(
-                QString(":/tipos/%1.png").arg(t), 16, 16);
+                QString(":/tipos/%1.png").arg(t), TAMANHO_ICONE_GRANDE, TAMANHO_ICONE_GRANDE);
             if (!uri.isEmpty())
-                tipoHtml += QString("<img src='%1' width='16' height='16' "
-                                    "style='vertical-align:middle'>&nbsp;").arg(uri);
+                tipoHtml += QString("<img src='%1' width='%2' height='%2' "
+                                    "style='vertical-align:middle'>&nbsp;")
+                                .arg(uri).arg(TAMANHO_ICONE_GRANDE);
             tipoHtml += QString("<span style='color:%1'>%2</span> ").arg(corTexto, t);
         }
         html += tipoHtml + "<br>";
@@ -161,10 +162,11 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
         QString s;
         for (const QString& t : custo) {
             const QString uri = pixmapParaDataUri(
-                QString(":/tipos/%1.png").arg(t), 14, 14);
+                QString(":/tipos/%1.png").arg(t), TAMANHO_ICONE_PEQUENO, TAMANHO_ICONE_PEQUENO);
             if (!uri.isEmpty())
-                s += QString("<img src='%1' width='14' height='14' "
-                             "style='vertical-align:middle'>&nbsp;").arg(uri);
+                s += QString("<img src='%1' width='%2' height='%2' "
+                             "style='vertical-align:middle'>&nbsp;")
+                        .arg(uri).arg(TAMANHO_ICONE_PEQUENO);
             else
                 s += QString("[%1]").arg(t);
         }
@@ -283,7 +285,7 @@ void PainelDetalheCarta::carregarImagem(const QString& url)
         qDebug() << "PainelDetalheCarta: cache hit url=" << url;
         m_pixmap_zoom = *cached;
         m_imagem->setPixmap(cached->scaled(
-            260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+            LARGURA_IMAGEM, ALTURA_IMAGEM, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         m_imagem->setText({});
         return;
     }
@@ -326,7 +328,7 @@ void PainelDetalheCarta::tentarFormatos(const QStringList& urls)
                  << "(" << dados.size() << "bytes)";
         self->m_cache.salvarImagem(url, dados);
         self->m_pixmap_zoom = px;
-        self->m_imagem->setPixmap(px.scaled(260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        self->m_imagem->setPixmap(px.scaled(LARGURA_IMAGEM, ALTURA_IMAGEM, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         self->m_imagem->setText({});
     });
 }

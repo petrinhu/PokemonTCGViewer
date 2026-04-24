@@ -75,11 +75,11 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | C1 | CONTRATO | **Violação DIP**: `apresentacao/` inclui diretamente `infraestrutura/` em 15 pontos (4 em `janela_principal.h/cpp`, 2 em cada um de `aba_carta.h`, `aba_pesquisa.h`, `grid_cartas.h`, `painel_detalhe_carta.h`, 1 em `dialogo_configuracoes.h`). Deve depender apenas de `servico/` e `dominio/` via interfaces | Crítica | — | Alta | ⏳ Pendente | ⚠ (confirmado, não corrigido) |
 | C2 | CONTRATO | Faltam interfaces: criar `IClienteHttp` e `IGerenciadorCache` em `dominio/interfaces/` | Alta | — | Alta | ⏳ Pendente | ⚠ |
 | C3 | CONTRATO | Funções acima de 40 linhas: `tema.cpp::gerarQss()` (270L), `painel_detalhe_carta.cpp::exibirCarta()` (158L), `aba_pesquisa.cpp::configurarLayout()` (75L), `aba_pesquisa.cpp::aplicarFiltros()` (60L), `janela_principal.cpp::configurarUI()` (54L) | Média | — | Média | ⏳ Pendente | ⚠ |
-| C4 | CONTRATO | Magic numbers (82× no clang-tidy): `260×360`, `36`, `16/14` — extrair para `constexpr` nomeadas | Baixa | — | Baixa | ⏳ Pendente | ⚠ |
-| C5 | CONTRATO | Tooltips ausentes nos chips de filtro (ex, mega, gx, v, single) e campo/botão de busca | Alta | — | Baixa | ⏳ Pendente | ⚠ |
-| C6 | CONTRATO | Imagens no `GridCartas` sem `setAccessibleName()` descritivo | Média | — | Baixa | ⏳ Pendente | ⚠ |
-| C7 | CONTRATO | `setTabOrder()` ausente em `apresentacao/` — navegação por teclado indefinida | Média | — | Baixa | ⏳ Pendente | ⚠ |
-| C8 | CONTRATO | Requests > 3s sem cancelamento: adicionar `abort()`/timeout configurável no `ClienteHttp` via serviço | Média | C2 | Média | ⏳ Pendente | ⚠ |
+| C4 | CONTRATO | Magic numbers (82× no clang-tidy): `260×360`, `36`, `16/14` — extrair para `constexpr` nomeadas | Baixa | — | Baixa | ✅ Concluído | ✓ |
+| C5 | CONTRATO | Tooltips ausentes nos chips de filtro (ex, mega, gx, v, single) e campo/botão de busca | Alta | — | Baixa | ✅ Concluído | ✓ |
+| C6 | CONTRATO | Imagens no `GridCartas` sem `setAccessibleName()` descritivo | Média | — | Baixa | ✅ Concluído | ✓ |
+| C7 | CONTRATO | `setTabOrder()` ausente em `apresentacao/` — navegação por teclado indefinida | Média | — | Baixa | ✅ Concluído | ✓ |
+| C8 | CONTRATO | Requests > 3s sem cancelamento: adicionar `abort()`/timeout configurável no `ClienteHttp` via serviço | Média | C2 | Média | ✅ Concluído | ✓ |
 | N1 | BUG | `janela_principal.h:3-7` inclui 4 headers concretos de `infraestrutura/` como membros por valor → cascata de acoplamento de compilação para todo dependente | Alta | C2 | Média | ✅ Concluído | ✓ |
 | N2 | BUG | `src/servico/CMakeLists.txt` linka `infraestrutura` → viola DIP na configuração de build | Alta | C2 | Baixa | ✅ Concluído | ✓ |
 | N3 | BUG | Em `janela_principal.h:43-45`, `m_cache` e `m_gerenciador_chaves` são raw pointers `new` sem parent Qt e sem `unique_ptr` → memory leak confirmado ao fechar a janela | Alta | — | Baixa | ✅ Concluído | ✓ |

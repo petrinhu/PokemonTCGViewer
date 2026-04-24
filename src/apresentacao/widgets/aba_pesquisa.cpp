@@ -35,6 +35,7 @@ void AbaPesquisa::configurarLayout()
     m_campo_pesquisa = new QLineEdit(this);
     m_campo_pesquisa->setPlaceholderText("Pesquisar carta por nome...");
     m_campo_pesquisa->setMinimumHeight(40);
+    m_campo_pesquisa->setToolTip("Digite o nome da carta e pressione Enter ou clique em Buscar");
     connect(m_campo_pesquisa, &QLineEdit::returnPressed,
             this, &AbaPesquisa::pesquisar);
 
@@ -42,6 +43,7 @@ void AbaPesquisa::configurarLayout()
     m_btn_buscar->setObjectName("primary");
     m_btn_buscar->setMinimumHeight(40);
     m_btn_buscar->setMinimumWidth(90);
+    m_btn_buscar->setToolTip("Buscar cartas pelo nome digitado");
     connect(m_btn_buscar, &QPushButton::clicked,
             this, &AbaPesquisa::pesquisar);
 
@@ -78,6 +80,12 @@ void AbaPesquisa::configurarLayout()
     m_filtro_v      = criarChip("V / VMAX");
     m_filtro_single = criarChip("Single Prizer");
 
+    m_filtro_ex    ->setToolTip("Filtrar cartas com mecânica EX ou ex");
+    m_filtro_mega  ->setToolTip("Filtrar cartas Mega");
+    m_filtro_gx    ->setToolTip("Filtrar cartas GX");
+    m_filtro_v     ->setToolTip("Filtrar cartas V, VMAX e VSTAR");
+    m_filtro_single->setToolTip("Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios");
+
     layoutChips->addWidget(m_filtro_ex);
     layoutChips->addWidget(m_filtro_mega);
     layoutChips->addWidget(m_filtro_gx);
@@ -97,6 +105,15 @@ void AbaPesquisa::configurarLayout()
     connect(m_grid, &GridCartas::cartaClicada,
             this, &AbaPesquisa::cartaSelecionada);
     layoutPrincipal->addWidget(m_grid);
+
+    // C7 — ordem de navegação por teclado
+    QWidget::setTabOrder(m_campo_pesquisa, m_btn_buscar);
+    QWidget::setTabOrder(m_btn_buscar,     m_btn_reload);
+    QWidget::setTabOrder(m_btn_reload,     m_filtro_ex);
+    QWidget::setTabOrder(m_filtro_ex,      m_filtro_mega);
+    QWidget::setTabOrder(m_filtro_mega,    m_filtro_gx);
+    QWidget::setTabOrder(m_filtro_gx,      m_filtro_v);
+    QWidget::setTabOrder(m_filtro_v,       m_filtro_single);
 }
 
 void AbaPesquisa::aplicarFiltros()

@@ -38,6 +38,11 @@ private:
     QLabel*  m_titulo{nullptr};
     QLabel*  m_dados{nullptr};
     QPixmap  m_pixmap_zoom;
+
+    static constexpr int LARGURA_IMAGEM        = 260;
+    static constexpr int ALTURA_IMAGEM         = 360;
+    static constexpr int TAMANHO_ICONE_GRANDE  = 16;
+    static constexpr int TAMANHO_ICONE_PEQUENO = 14;
 };
 
 } // namespace apresentacao

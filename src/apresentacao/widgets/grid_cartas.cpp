@@ -189,6 +189,7 @@ void GridCartas::exibirCartas(const QVector<dominio::CartaPokemon>& cartas)
         );
         label->setFixedSize(LARGURA_CARD, ALTURA_CARD);
         label->setAlignment(Qt::AlignCenter);
+        label->setAccessibleName(carta.nome.isEmpty() ? "Carta sem nome" : carta.nome);
 
         if (!carta.url_imagem_pequena.isEmpty() && m_cliente && m_cache) {
             label->setText(carta.nome.isEmpty() ? "..." : carta.nome);

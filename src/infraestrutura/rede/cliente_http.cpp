@@ -21,6 +21,7 @@ void ClienteHttp::get(
 
     requisicao.setHeader(QNetworkRequest::UserAgentHeader,
         "PokemonTCGViewer/1.0 (Qt6; Linux)");
+    requisicao.setTransferTimeout(10'000);
 
     for (auto it = cabecalhos.cbegin(); it != cabecalhos.cend(); ++it) {
         requisicao.setRawHeader(it.key().toUtf8(), it.value().toUtf8());
