@@ -184,30 +184,39 @@ void AbaPesquisa::pesquisarExterno(const QString& consulta)
 
 void AbaPesquisa::pesquisar()
 {
+    if (!m_btn_buscar->isEnabled()) return;
+
     const QString consulta = m_campo_pesquisa->text().trimmed();
     m_lbl_status->hide();
     m_cartas_atuais.clear();
     m_grid->limpar();
     m_grid->mostrarCarregando("Buscando cartas...");
 
+    m_btn_buscar->setEnabled(false);
+    m_btn_reload->setEnabled(false);
+
     m_servico->consultarCartas(consulta, 1, 50,
-        [this](QVector<dominio::CartaPokemon> cartas, QString erro) {
+        [self = QPointer<AbaPesquisa>(this)](QVector<dominio::CartaPokemon> cartas, QString erro) {
+            if (!self) return;
+            self->m_btn_buscar->setEnabled(true);
+            self->m_btn_reload->setEnabled(true);
+
             if (!erro.isEmpty()) {
                 qWarning() << "AbaPesquisa: erro na pesquisa:" << erro;
-                m_grid->esconderCarregando();
-                mostrarStatus("Erro: " + erro, true);
+                self->m_grid->esconderCarregando();
+                self->mostrarStatus("Erro: " + erro, true);
                 return;
             }
             qDebug() << "AbaPesquisa: recebidas" << cartas.size() << "cartas";
 
             if (cartas.isEmpty()) {
-                m_grid->esconderCarregando();
-                mostrarStatus("Nenhuma carta encontrada.", false);
+                self->m_grid->esconderCarregando();
+                self->mostrarStatus("Nenhuma carta encontrada.", false);
                 return;
             }
 
-            m_cartas_atuais = cartas;
-            aplicarFiltros();
+            self->m_cartas_atuais = cartas;
+            self->aplicarFiltros();
         });
 }
 

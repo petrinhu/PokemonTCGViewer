@@ -10,6 +10,7 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QVector>
+#include <QPointer>
 #include <memory>
 
 namespace apresentacao {
