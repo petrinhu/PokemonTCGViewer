@@ -61,7 +61,7 @@ bool GerenciadorCacheCartas::salvarImagem(const QString& url, const QByteArray& 
     return q.exec();
 }
 
-std::optional<QPixmap> GerenciadorCacheCartas::recuperarImagem(const QString& url) const
+std::optional<QByteArray> GerenciadorCacheCartas::recuperarImagem(const QString& url) const
 {
     QSqlQuery q(m_banco);
     q.prepare("SELECT dados, atualizado_em FROM cache_imagens WHERE url = :url");
@@ -72,9 +72,9 @@ std::optional<QPixmap> GerenciadorCacheCartas::recuperarImagem(const QString& ur
     const qint64 ts = q.value(1).toLongLong();
     if (expirado(ts, TTL_IMAGENS_SEG)) return std::nullopt;
 
-    QPixmap px;
-    if (!px.loadFromData(q.value(0).toByteArray())) return std::nullopt;
-    return px;
+    const QByteArray dados = q.value(0).toByteArray();
+    if (dados.isEmpty()) return std::nullopt;
+    return dados;
 }
 
 QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)

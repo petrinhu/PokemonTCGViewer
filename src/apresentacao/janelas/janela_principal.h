@@ -1,7 +1,5 @@
 #pragma once
 
-#include "infraestrutura/cache/gerenciador_banco_dados.h"
-
 #include <QMainWindow>
 #include <memory>
 
@@ -12,7 +10,12 @@ class QPushButton;
 class QToolButton;
 
 namespace dominio        { struct CartaPokemon; }
-namespace infraestrutura { class GerenciadorCacheCartas; class GerenciadorChaves; class ClienteHttp; }
+namespace infraestrutura {
+    class GerenciadorBancoDados;
+    class GerenciadorCacheCartas;
+    class GerenciadorChaves;
+    class ClienteHttp;
+}
 namespace servico        { class ServicoConsultaCartas; class ServicoResultadosCompetitivos; }
 
 namespace apresentacao {
@@ -37,8 +40,8 @@ private:
     void ciclarTema();
     void atualizarBotaoTema();
 
-    // Infraestrutura (owned)
-    infraestrutura::GerenciadorBancoDados                    m_banco;
+    // Infraestrutura (owned) — todos como unique_ptr para isolamento de includes
+    std::unique_ptr<infraestrutura::GerenciadorBancoDados>   m_banco;
     std::unique_ptr<infraestrutura::GerenciadorCacheCartas>  m_cache;
     std::unique_ptr<infraestrutura::GerenciadorChaves>       m_gerenciador_chaves;
     infraestrutura::ClienteHttp*                             m_cliente_http{nullptr};

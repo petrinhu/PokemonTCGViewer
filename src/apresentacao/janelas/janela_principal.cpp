@@ -5,6 +5,7 @@
 #include "apresentacao/widgets/aba_carta.h"
 #include "apresentacao/widgets/tela_inicial.h"
 #include "apresentacao/dialogos/dialogo_configuracoes.h"
+#include "infraestrutura/cache/gerenciador_banco_dados.h"
 #include "infraestrutura/cache/gerenciador_cache_cartas.h"
 #include "infraestrutura/seguranca/gerenciador_chaves.h"
 #include "infraestrutura/rede/cliente_http.h"
@@ -40,13 +41,14 @@ JanelaPrincipal::~JanelaPrincipal() = default;
 
 void JanelaPrincipal::configurarServicos()
 {
-    if (!m_banco.inicializar()) {
+    m_banco = std::make_unique<infraestrutura::GerenciadorBancoDados>();
+    if (!m_banco->inicializar()) {
         qCritical() << "JanelaPrincipal: falha ao inicializar banco de dados";
         return;
     }
 
-    m_cache              = std::make_unique<infraestrutura::GerenciadorCacheCartas>(m_banco.banco());
-    m_gerenciador_chaves = std::make_unique<infraestrutura::GerenciadorChaves>(m_banco.banco());
+    m_cache              = std::make_unique<infraestrutura::GerenciadorCacheCartas>(m_banco->banco());
+    m_gerenciador_chaves = std::make_unique<infraestrutura::GerenciadorChaves>(m_banco->banco());
     m_gerenciador_chaves->inicializar();
     m_cliente_http       = new infraestrutura::ClienteHttp(this);
 

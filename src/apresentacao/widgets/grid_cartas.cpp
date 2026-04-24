@@ -222,11 +222,13 @@ void GridCartas::carregarImagem(
     QLabel* label,
     const dominio::CartaPokemon& /*carta*/)
 {
-    if (auto cached = m_cache->recuperarImagem(url); cached.has_value()) {
-        label->setPixmap(cached->scaled(
-            LARGURA_CARD, ALTURA_CARD, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-        label->setText({});
-        return;
+    if (auto dados = m_cache->recuperarImagem(url); dados.has_value()) {
+        QPixmap px;
+        if (px.loadFromData(*dados)) {
+            label->setPixmap(px.scaled(LARGURA_CARD, ALTURA_CARD, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+            label->setText({});
+            return;
+        }
     }
 
     tentarFormatos(urlsComFallback(url), QPointer<QLabel>(label), m_geracao);
@@ -251,16 +253,18 @@ void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label,
     const QString url      = urls.first();
     const QStringList rest = urls.mid(1);
 
-    if (auto cached = m_cache->recuperarImagem(url); cached.has_value()) {
+    if (auto dados = m_cache->recuperarImagem(url); dados.has_value()) {
         if (m_geracao != gen) return;
-        qDebug() << "GridCartas: cache hit (fallback)" << url;
-        label->setPixmap(cached->scaled(
-            LARGURA_CARD, ALTURA_CARD, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-        label->setText({});
-        ++m_imagens_carregadas;
-        if (m_imagens_carregadas >= m_imagens_total) esconderCarregando();
-        else atualizarProgresso();
-        return;
+        QPixmap px;
+        if (px.loadFromData(*dados)) {
+            qDebug() << "GridCartas: cache hit (fallback)" << url;
+            label->setPixmap(px.scaled(LARGURA_CARD, ALTURA_CARD, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+            label->setText({});
+            ++m_imagens_carregadas;
+            if (m_imagens_carregadas >= m_imagens_total) esconderCarregando();
+            else atualizarProgresso();
+            return;
+        }
     }
 
     m_cliente->get(url, {}, [self = QPointer<GridCartas>(this), label, url, rest, gen](QByteArray dados, QString erro) {

@@ -4,7 +4,6 @@
 
 #include <QString>
 #include <QByteArray>
-#include <QPixmap>
 #include <optional>
 
 namespace dominio {
@@ -16,7 +15,7 @@ public:
     virtual bool salvarCarta(const CartaPokemon& carta) = 0;
     virtual std::optional<CartaPokemon> recuperarCarta(const QString& id) const = 0;
     virtual bool salvarImagem(const QString& url, const QByteArray& dados) = 0;
-    virtual std::optional<QPixmap> recuperarImagem(const QString& url) const = 0;
+    virtual std::optional<QByteArray> recuperarImagem(const QString& url) const = 0;
 };
 
 } // namespace dominio

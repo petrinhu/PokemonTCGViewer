@@ -4,7 +4,7 @@
 #include "dominio/interfaces/i_gerenciador_cache.h"
 
 #include <QString>
-#include <QPixmap>
+#include <QByteArray>
 #include <QSqlDatabase>
 #include <optional>
 
@@ -24,7 +24,7 @@ public:
 
     // Imagens
     bool salvarImagem(const QString& url, const QByteArray& dados) override;
-    std::optional<QPixmap> recuperarImagem(const QString& url) const override;
+    std::optional<QByteArray> recuperarImagem(const QString& url) const override;
 
 private:
     QSqlDatabase& m_banco;

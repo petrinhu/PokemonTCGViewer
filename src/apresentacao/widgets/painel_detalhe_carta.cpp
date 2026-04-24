@@ -264,13 +264,17 @@ void PainelDetalheCarta::carregarImagem(const QString& url)
         return;
     }
 
-    if (auto cached = m_cache.recuperarImagem(url); cached.has_value()) {
-        qDebug() << "PainelDetalheCarta: cache hit url=" << url;
-        m_pixmap_zoom = *cached;
-        m_imagem->setPixmap(cached->scaled(
-            LARGURA_IMAGEM, ALTURA_IMAGEM, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-        m_imagem->setText({});
-        return;
+    if (auto dados = m_cache.recuperarImagem(url); dados.has_value()) {
+        QPixmap px;
+        if (px.loadFromData(*dados)) {
+            qDebug() << "PainelDetalheCarta: cache hit url=" << url;
+            m_pixmap_zoom = px;
+            m_imagem->setPixmap(px.scaled(
+                LARGURA_IMAGEM, ALTURA_IMAGEM, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+            m_imagem->setText({});
+            return;
+        }
+        qWarning() << "PainelDetalheCarta: dados corrompidos no cache para" << url;
     }
 
     m_imagem->setText("Carregando...");
