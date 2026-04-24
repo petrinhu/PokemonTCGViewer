@@ -347,6 +347,48 @@ public:
 [ ] No domain entity imports Qt network/SQL/widget modules?
 ```
 
+### 5.3 Regras mandatórias desta base de código (PokemonTCGViewer C++/Qt)
+
+O projeto usa exactamente 4 camadas mapeadas nos diretórios abaixo:
+
+```
+apresentacao/  →  servico/  →  dominio/  ←  infraestrutura/
+```
+
+**`dominio/`** (Backend/Domain)
+
+- MUST NOT include any Qt module other than `Qt6::Core` (`QString`, `QVector`, `QByteArray`, `QDateTime` são Core — `QPixmap`, `QNetworkAccessManager`, `QSqlDatabase` são **PROIBIDOS** aqui).
+- MUST NOT include headers from `servico/`, `infraestrutura/` or `apresentacao/`.
+- Interfaces em `dominio/interfaces/` definem contratos via classes puramente virtuais. Todos os retornos e parâmetros MUST use types available in `Qt6::Core` or the C++ standard library only.
+
+**`servico/`** (Middleware/Application)
+
+- MUST NOT include headers from `infraestrutura/` or `apresentacao/`.
+- MUST NOT link to `infraestrutura` in its `CMakeLists.txt`.
+- Depends on `dominio/` interfaces only.
+
+**`infraestrutura/`** (Infrastructure/Data)
+
+- MUST NOT include headers from `servico/` or `apresentacao/`.
+- Implements interfaces declared in `dominio/interfaces/`.
+- MUST mark every interface method with `override`.
+
+**`apresentacao/`** (Frontend/Presentation)
+
+- Widget headers (`.h`) MUST NOT include headers from `infraestrutura/` — use `dominio::I*` interfaces.
+- The sole exception is `janela_principal.cpp` (composition root): it MUST instantiate concrete infrastructure objects and inject them as interface references. Even so, `janela_principal.h` MUST NOT include any `infraestrutura/` header — forward declarations and `unique_ptr` suffice.
+- `apresentacao/CMakeLists.txt` MAY link `infraestrutura` because `janela_principal.cpp` is the composition root.
+- Conversion of `QByteArray` → `QPixmap` (or other GUI-specific type transforms) MUST happen in `apresentacao/`, not in `dominio/` or `infraestrutura/`.
+
+**Verificação automática antes de todo commit:**
+
+```
+[ ] Nenhum #include de infraestrutura/ em headers de apresentacao/ (exceto janela_principal.cpp)?
+[ ] dominio/interfaces/ retorna apenas tipos de Qt::Core ou std?
+[ ] servico/CMakeLists.txt não linka infraestrutura?
+[ ] Toda classe que implementa interface de dominio/ usa override em todos os métodos?
+```
+
 ---
 
 ## 6. Clean Code Rules
