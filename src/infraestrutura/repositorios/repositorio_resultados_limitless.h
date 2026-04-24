@@ -45,10 +45,10 @@ private:
         int               limite,
         std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback
     );
-    dominio::ResultadoCompetitivo parsearResultado(
+    static dominio::ResultadoCompetitivo parsearResultado(
         const QJsonObject& standing,
         const QJsonObject& torneio
-    ) const;
+    );
 };
 
 } // namespace infraestrutura

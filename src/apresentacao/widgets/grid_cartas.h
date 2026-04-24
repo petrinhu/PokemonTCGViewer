@@ -45,7 +45,8 @@ private:
     );
     void tentarFormatos(
         const QStringList& urls,
-        QPointer<QLabel> label
+        QPointer<QLabel> label,
+        int gen
     );
     void atualizarProgresso();
 
@@ -65,6 +66,7 @@ private:
     // Progresso real de imagens
     int m_imagens_total{0};
     int m_imagens_carregadas{0};
+    int m_geracao{0};
 
     static constexpr int LARGURA_CARD = 200;
     static constexpr int ALTURA_CARD  = 280;

@@ -147,6 +147,7 @@ void GridCartas::atualizarProgresso()
 
 void GridCartas::limpar()
 {
+    ++m_geracao;
     QLayoutItem* item;
     while ((item = m_grid_layout->takeAt(0)) != nullptr) {
         delete item->widget();
@@ -227,10 +228,10 @@ void GridCartas::carregarImagem(
         return;
     }
 
-    tentarFormatos(urlsComFallback(url), QPointer<QLabel>(label));
+    tentarFormatos(urlsComFallback(url), QPointer<QLabel>(label), m_geracao);
 }
 
-void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label)
+void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label, int gen)
 {
     if (!label) {
         qDebug() << "GridCartas: label destruído, descartando tentativa";
@@ -238,6 +239,7 @@ void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label)
     }
 
     if (urls.isEmpty()) {
+        if (m_geracao != gen) return;
         qWarning() << "GridCartas: todos os formatos falharam";
         ++m_imagens_carregadas;
         if (m_imagens_carregadas >= m_imagens_total) esconderCarregando();
@@ -249,20 +251,24 @@ void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label)
     const QStringList rest = urls.mid(1);
 
     if (auto cached = m_cache->recuperarImagem(url); cached.has_value()) {
+        if (m_geracao != gen) return;
         qDebug() << "GridCartas: cache hit (fallback)" << url;
         label->setPixmap(cached->scaled(
             LARGURA_CARD, ALTURA_CARD, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         label->setText({});
+        ++m_imagens_carregadas;
+        if (m_imagens_carregadas >= m_imagens_total) esconderCarregando();
+        else atualizarProgresso();
         return;
     }
 
-    m_cliente->get(url, {}, [self = QPointer<GridCartas>(this), label, url, rest](QByteArray dados, QString erro) {
-        if (!self || !label) return;
+    m_cliente->get(url, {}, [self = QPointer<GridCartas>(this), label, url, rest, gen](QByteArray dados, QString erro) {
+        if (!self || !label || self->m_geracao != gen) return;
 
         if (!erro.isEmpty() || dados.isEmpty()) {
             qWarning() << "GridCartas: falha" << url << erro
                        << "— tentando próximo formato";
-            self->tentarFormatos(rest, label);
+            self->tentarFormatos(rest, label, gen);
             return;
         }
 
@@ -270,7 +276,7 @@ void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label)
         if (!px.loadFromData(dados)) {
             qWarning() << "GridCartas: decodificação falhou" << url
                        << "— tentando próximo formato";
-            self->tentarFormatos(rest, label);
+            self->tentarFormatos(rest, label, gen);
             return;
         }
 

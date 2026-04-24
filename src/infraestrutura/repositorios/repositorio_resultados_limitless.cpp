@@ -5,6 +5,8 @@
 #include <QJsonArray>
 #include <QDebug>
 #include <QDateTime>
+#include <algorithm>
+#include <memory>
 
 namespace infraestrutura {
 
@@ -66,55 +68,72 @@ void RepositorioResultadosLimitless::filtrarResultadosPorCarta(
     int               limite,
     std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback)
 {
-    // Coleta standings de todos os torneios em paralelo
+    if (torneios.isEmpty()) { callback({}, {}); return; }
+
+    constexpr int MAX_CONCORRENTES = 4;
+
     auto resultados = std::make_shared<QVector<dominio::ResultadoCompetitivo>>();
-    auto pendentes  = std::make_shared<int>(torneios.size());
     auto concluido  = std::make_shared<bool>(false);
+    auto pendentes  = std::make_shared<int>(torneios.size());
+    auto proximo    = std::make_shared<int>(0);
+    auto cb         = std::make_shared<std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)>>(
+                          std::move(callback));
 
-    if (torneios.isEmpty()) {
-        callback({}, {});
-        return;
-    }
+    auto lista = std::make_shared<QList<QJsonObject>>();
+    for (const auto& tv : torneios) lista->append(tv.toObject());
 
-    for (const auto& tv : torneios) {
-        const QJsonObject torneio = tv.toObject();
-        const QString id_torneio  = torneio["id"].toString();
-        const QString url = URL_BASE + "/tournaments/" + id_torneio + "/standings";
+    // Dispatcher: inicia a próxima requisição da fila.
+    // Usa weak_ptr para evitar ciclo de referência — os callbacks da rede
+    // mantêm o shared_ptr vivo enquanto houver requisições pendentes.
+    auto despachar       = std::make_shared<std::function<void()>>();
+    std::weak_ptr<std::function<void()>> despachar_fraco = despachar;
+
+    *despachar = [this, lista, resultados, concluido, pendentes, proximo,
+                  nome_carta, limite, cb, despachar_fraco]() mutable
+    {
+        if (*concluido || *proximo >= lista->size()) return;
+
+        const int         idx = (*proximo)++;
+        const QJsonObject tor = (*lista)[idx];
+        const QString     url = URL_BASE + "/tournaments/" + tor["id"].toString() + "/standings";
+
+        auto despachar_forte = despachar_fraco.lock();
+        if (!despachar_forte) return;
 
         m_cliente.get(url, cabecalhosAutenticados(),
-            [this, resultados, pendentes, concluido, torneio, nome_carta, limite, callback]
-            (QByteArray dados, QString /*erro*/) mutable
+            [resultados, concluido, pendentes, tor, nome_carta, limite, cb, despachar_forte]
+            (QByteArray dados, QString) mutable
         {
-            if (*concluido) return;
-
-            const QJsonArray standings = QJsonDocument::fromJson(dados).array();
-            for (const auto& sv : standings) {
-                const QJsonObject standing = sv.toObject();
-                // Verifica se o decklist contém a carta buscada
-                const QJsonObject deck = standing["deck"].toObject();
-                const QString deck_nome = deck["name"].toString();
-
-                if (deck_nome.contains(nome_carta, Qt::CaseInsensitive)) {
-                    resultados->append(parsearResultado(standing, torneio));
-                    if (resultados->size() >= limite) {
-                        *concluido = true;
-                        callback(*resultados, {});
-                        return;
+            if (!*concluido) {
+                for (const auto& sv : QJsonDocument::fromJson(dados).array()) {
+                    const QJsonObject standing = sv.toObject();
+                    if (standing["deck"].toObject()["name"].toString()
+                            .contains(nome_carta, Qt::CaseInsensitive)) {
+                        resultados->append(parsearResultado(standing, tor));
+                        if (resultados->size() >= limite) {
+                            *concluido = true;
+                            (*cb)(*resultados, {});
+                            return;
+                        }
                     }
                 }
             }
 
-            (*pendentes)--;
-            if (*pendentes == 0 && !*concluido) {
-                callback(*resultados, {});
+            if (--(*pendentes) == 0 && !*concluido) {
+                (*cb)(*resultados, {});
+                return;
             }
+            (*despachar_forte)();
         });
-    }
+    };
+
+    const int n0 = std::min(MAX_CONCORRENTES, (int)lista->size());
+    for (int i = 0; i < n0; ++i) (*despachar)();
 }
 
-dominio::ResultadoCompetitivo RepositorioResultadosLimitless::parsearResultado(
+/*static*/ dominio::ResultadoCompetitivo RepositorioResultadosLimitless::parsearResultado(
     const QJsonObject& standing,
-    const QJsonObject& torneio) const
+    const QJsonObject& torneio)
 {
     dominio::ResultadoCompetitivo r;
     r.id_torneio   = torneio["id"].toString();
