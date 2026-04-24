@@ -10,8 +10,9 @@ namespace infraestrutura {
 ClienteHttp::ClienteHttp(QObject* parent)
     : QObject(parent)
 {
-    // Segue redirects 3xx automaticamente, sem rebaixar segurança (ex: HTTPS→HTTP é bloqueado)
-    m_gerenciador.setRedirectPolicy(QNetworkRequest::NoLessSafeRedirectPolicy);
+    // Aprovação manual de cada redirect — permite cross-origin (ex: limitlesstcg.com → www.)
+    // sem depender dos critérios de "segurança" do Qt que bloqueiam redirects legítimos.
+    m_gerenciador.setRedirectPolicy(QNetworkRequest::ManualRedirectPolicy);
 }
 
 void ClienteHttp::get(
@@ -33,6 +34,12 @@ void ClienteHttp::get(
     qDebug() << "ClienteHttp: GET" << url;
 
     QNetworkReply* reply = m_gerenciador.get(requisicao);
+
+    // Aprova todos os redirects (3xx) sem restrição de origem
+    connect(reply, &QNetworkReply::redirected, reply, [reply](const QUrl& destino) {
+        qDebug() << "ClienteHttp: redirect aprovado para" << destino.toString();
+        reply->redirectAllowed();
+    });
 
     connect(reply, &QNetworkReply::finished, reply, [reply, callback, url]() {
         const int status = reply->attribute(
