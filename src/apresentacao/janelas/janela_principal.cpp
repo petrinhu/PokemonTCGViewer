@@ -35,8 +35,8 @@ void JanelaPrincipal::configurarServicos()
         return;
     }
 
-    m_cache              = new infraestrutura::GerenciadorCacheCartas(m_banco.banco());
-    m_gerenciador_chaves = new infraestrutura::GerenciadorChaves(m_banco.banco());
+    m_cache              = std::make_unique<infraestrutura::GerenciadorCacheCartas>(m_banco.banco());
+    m_gerenciador_chaves = std::make_unique<infraestrutura::GerenciadorChaves>(m_banco.banco());
     m_gerenciador_chaves->inicializar();
     m_cliente_http       = new infraestrutura::ClienteHttp(this);
 

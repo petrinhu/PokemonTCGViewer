@@ -11,6 +11,7 @@
 #include <QMouseEvent>
 #include <QScreen>
 #include <QApplication>
+#include <QPointer>
 #include <QDebug>
 
 static QString pixmapParaDataUri(const QString& resourcePath, int w, int h)
@@ -304,11 +305,12 @@ void PainelDetalheCarta::tentarFormatos(const QStringList& urls)
 
     qDebug() << "PainelDetalheCarta: tentando" << url;
 
-    m_cliente.get(url, {}, [this, url, restantes](QByteArray dados, QString erro) {
+    m_cliente.get(url, {}, [self = QPointer<PainelDetalheCarta>(this), url, restantes](QByteArray dados, QString erro) {
+        if (!self) return;
         if (!erro.isEmpty() || dados.isEmpty()) {
             qWarning() << "PainelDetalheCarta: falha" << url << erro
                        << "— tentando próximo formato";
-            tentarFormatos(restantes);
+            self->tentarFormatos(restantes);
             return;
         }
 
@@ -316,16 +318,16 @@ void PainelDetalheCarta::tentarFormatos(const QStringList& urls)
         if (!px.loadFromData(dados)) {
             qWarning() << "PainelDetalheCarta: decodificação falhou" << url
                        << "— tentando próximo formato";
-            tentarFormatos(restantes);
+            self->tentarFormatos(restantes);
             return;
         }
 
         qDebug() << "PainelDetalheCarta: imagem ok" << url
                  << "(" << dados.size() << "bytes)";
-        m_cache.salvarImagem(url, dados);
-        m_pixmap_zoom = px;
-        m_imagem->setPixmap(px.scaled(260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-        m_imagem->setText({});
+        self->m_cache.salvarImagem(url, dados);
+        self->m_pixmap_zoom = px;
+        self->m_imagem->setPixmap(px.scaled(260, 360, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        self->m_imagem->setText({});
     });
 }
 

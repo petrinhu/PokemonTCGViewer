@@ -1,0 +1,93 @@
+# PokemonTCGViewer — Planejamento
+
+Arquivo canônico de pendências, auditoria técnica e conformidade com o contrato.
+
+## Legenda
+
+- **Grupo**: `FUNC` (funcionalidade) · `TESTE` (teste/qualidade) · `AUDIT` (auditoria técnica) · `CONTRATO` (conformidade com regras mandatórias) · `BUG` (achado concreto de auditoria de código)
+- **Prioridade**: `Crítica` · `Alta` · `Média` · `Baixa`
+- **Pré-requisito**: `—` (nenhum) ou ID(s) de itens que precisam ser concluídos antes
+- **Dificuldade**: `Alta` · `Média` · `Baixa`
+- **Status**: ✅ Concluído · 🔄 Em andamento · 🟡 Parcial · ⏳ Pendente · 💡 Decisão tomada · 🎨 Pendente design · 🔍 Pendente verificação
+- **Estado Auditado**: `—` (não auditado) · `✓` (auditado e aprovado) · `⚠` (auditado com ressalvas)
+
+Última auditoria executada: **2026-04-24** — relatório completo em `reports/auditoria_final.md`.
+
+## Tabela consolidada
+
+| ID | Grupo | Descrição Técnica | Prioridade | Pré-requisito | Dificuldade | Status | Estado Auditado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| F1 | FUNC | Arquitetura em 4 camadas (`dominio` / `servico` / `infraestrutura` / `apresentacao`) com dependências dirigidas de cima para baixo | Crítica | — | Alta | ✅ Concluído | ⚠ (violação DIP — ver C1, N1, N2) |
+| F2 | FUNC | Integração inicial com APIs TCGdex e Scrydex (posteriormente substituídas por pokemontcg.io em 4632bfb) | Crítica | F1 | Alta | ✅ Concluído | ✓ |
+| F3 | FUNC | Integração com API Limitless TCG (resultados de torneios via endpoints públicos) | Alta | F1 | Média | ✅ Concluído | ⚠ (N9 — sem limite de concorrência) |
+| F4 | FUNC | Cache local em SQLite com TTL e limpeza de entradas obsoletas | Alta | F1 | Média | ✅ Concluído | ⚠ (N6 — `habilidades` omitida no cache) |
+| F5 | FUNC | Criptografia AES-256 para chaves de API no armazenamento local | Alta | F1 | Alta | ✅ Concluído | ⚠ (N4 — retornos `EVP_*` ignorados) |
+| F6 | FUNC | UI dark com sistema de abas (QTabWidget) para janela principal | Alta | F1 | Média | ✅ Concluído | ⚠ (N7 — `setStyleSheet` hardcoded) |
+| F7 | FUNC | Correção de pilha de rede: URL, validação SSL e parsing de respostas | Crítica | F2 | Alta | ✅ Concluído | ⚠ (C8 — sem timeout/abort) |
+| F7.1 | FUNC | Loading spinner com porcentagem real baseada em `QNetworkReply::downloadProgress` | Alta | F7 | Média | ✅ Concluído | ✓ |
+| F7.2 | FUNC | Avisos visuais de erro e sucesso na UI (toast/status bar) | Alta | F7 | Baixa | ✅ Concluído | ✓ |
+| F8 | FUNC | `AbaCarta` busca e exibe dados completos da carta (HP, tipos, ataques, habilidades) | Crítica | F2 | Alta | ✅ Concluído | ⚠ (N10 — lambda com `this` sem `QPointer`) |
+| F9 | FUNC | Número da carta no formato `NUMERO/TOTAL` no título da aba | Alta | F8 | Baixa | ✅ Concluído | ✓ |
+| F10 | FUNC | Fallback de imagem `webp → jpg → png` com `QPointer` para segurança pós-delete | Alta | F8 | Média | ✅ Concluído | ⚠ (N11 — `loadFromData` sem checar retorno) |
+| F11 | FUNC | Logs `qDebug/qWarning` em pontos críticos (rede, parsing, cache) | Alta | F1 | Baixa | ✅ Concluído | ✓ |
+| F12 | FUNC | Status bar sempre visível na `AbaCarta` | Alta | F8 | Baixa | ✅ Concluído | ✓ |
+| F13 | FUNC | Tela de Pokémon: habilidades, separador de VSTAR Power e GX Attack quando existirem | Alta | F8 | Alta | ✅ Concluído | ⚠ (N10 no `painel_detalhe_carta`) |
+| F14 | FUNC | Filtros funcionais na tela de pesquisa (por subtipo EX/Mega/GX/V/Single) | Alta | F6 | Média | ✅ Concluído | ⚠ (N12 — botão não desabilita) |
+| F15 | FUNC | Sistema de tema Breeze Light/Dark: `Theme::aplicar()` centralizado | Alta | F6 | Alta | ✅ Concluído | ⚠ (C3 — `gerarQss` 270L; N7 parcial) |
+| F15.1 | FUNC | Botão Light/Dark/Auto na barra de título invocando `Theme::setMode()` | Alta | F15 | Média | ✅ Concluído | ✓ |
+| F15.2 | FUNC | Estilos QSS consistentes em botões, abas e inputs em todos os widgets | Alta | F15 | Alta | ✅ Concluído | ⚠ (N7 — `setStyleSheet` local restante) |
+| F16 | FUNC | Ícones de tipo usando `.webp` de `resources/images/` alinhados inline | Alta | F13 | Média | ✅ Concluído | ✓ |
+| F17 | FUNC | Ícones `sun.png` / `moon.png` / `os_dois.png` no botão de alternância, 36×36 | Alta | F15.1 | Baixa | ✅ Concluído | ⚠ (C4 — magic number 36) |
+| F18 | FUNC | Filtros reaplicados dinamicamente ao grid carregado | Alta | F14 | Média | ✅ Concluído | ✓ |
+| F19 | FUNC | Remoção/desabilitação das fontes TCGdex e Pokémon TCG API v1 | Alta | F2 | Baixa | ✅ Concluído | ✓ |
+| F20 | FUNC | Render correto de ícone de tipo em `QLabel` (via construção manual) | Alta | F16 | Média | ✅ Concluído | ✓ |
+| F21 | FUNC | Botão de reload (⟳) na barra de pesquisa | Média | F14 | Baixa | ✅ Concluído | ✓ |
+| F22 | FUNC | Filtros como chips/pills toggleáveis abaixo da barra de busca | Alta | F14 | Média | ✅ Concluído | ⚠ (C5 — sem tooltip nos chips) |
+| F23 | FUNC | Splash com zoom na carta ao clicar na imagem | Alta | F13 | Média | ✅ Concluído | ✓ |
+| F24 | FUNC | Exibir quantidade de dano de cada golpe | Alta | F13 | Média | ✅ Concluído | ✓ |
+| F25 | FUNC | Deckbuilder: criar, editar e salvar decks de 60 cartas; validar 4 cópias e energia básica ilimitada; exportar texto | Alta | F6, F8 | Alta | ⏳ Pendente | — |
+| F26 | FUNC | Decklist: gerar lista visual do deck e exportar em PDF | Alta | F25 | Média | ⏳ Pendente | — |
+| F27 | FUNC | Scraping de torneios no Limitless sem API: busca por nome via `https://limitlesstcg.com/cards/?q=NOME`, extrair `/cards/SET/ID`, obter decklists em `/cards/SET/ID/decklists` via HTTP GET + parser HTML (ver `exemplos/usar busca de torneio sem api.txt`) | Alta | F3 | Média | ⏳ Pendente | — |
+| T1 | TESTE | Testes unitários com QtTest por módulo (cobertura alvo ≥ 70% em `dominio/` e `servico/`) | Média | F1 | Alta | ⏳ Pendente | — |
+| T2 | TESTE | Análise estática: `cppcheck` + `clang-tidy` — executado em 2026-04-24; 0 erros reais no cppcheck, 308 warnings clang-tidy (ver `reports/`) | Média | F1 | Baixa | ✅ Concluído | ✓ |
+| T3 | TESTE | Fuzzing de inputs de busca (`afl++` ou `libFuzzer`) — requer instalar `afl-g++` | Média | T1 | Alta | ⏳ Pendente | — |
+| T4 | TESTE | Análise dinâmica: AddressSanitizer + UndefinedBehaviorSanitizer via build instrumentado | Alta | F1 | Média | 🟡 Parcial (build OK, execução requer UI) | ⚠ |
+| T5 | TESTE | Scanning de dependências (`trivy` / `dependency-check`) — `trivy` ausente, instalar ou usar OSV | Média | F1 | Baixa | 🟡 Parcial (OSV usado como fallback) | ⚠ |
+| T6 | TESTE | Teste de API com `hurl` / `ffuf` — ausentes, instalar | Média | F2 | Média | ⏳ Pendente | — |
+| T7 | TESTE | Scanning de binário (`checksec`) — executado; **FALHOU**: No PIE, No canary, Partial RELRO | Baixa | F1 | Média | ✅ Concluído | ⚠ (hardening flags faltando) |
+| T8 | TESTE | Verificação de secrets — binário `gitleaks` do sistema está corrompido; grep manual em `src/` e `git log` retornou 0 matches | Alta | F1 | Baixa | 🟡 Parcial (fallback manual) | ⚠ |
+| T9 | TESTE | Teste de superfície de rede com `nmap` + `strace` (app em execução) | Baixa | F1 | Baixa | ⏳ Pendente | — |
+| T10 | TESTE | Revisão SQL injection: 13× `bindValue` detectados, 0 concatenações de input em queries | Média | F4 | Média | ✅ Concluído | ✓ |
+| T11 | TESTE | Fuzzing de respostas de rede via servidor mock com payloads malformados | Média | T3 | Alta | ⏳ Pendente | — |
+| T12 | TESTE | Busca de CVEs via OSV: OpenSSL 3.5.4 / SQLite 3.50.2 / Qt 6.10.2 — nenhum CVE crítico aberto | Alta | F1 | Baixa | ✅ Concluído | ✓ |
+| A1 | AUDIT | Descoberta e modelagem: inventário de 51 arquivos em 4 camadas — executado | Alta | — | Baixa | ✅ Concluído | ✓ |
+| A2 | AUDIT | Auditoria de arquitetura: 15 inclusões `apresentacao → infraestrutura` detectadas | Crítica | A1 | Média | ✅ Concluído | ⚠ (violações mapeadas em C1, N1) |
+| A3 | AUDIT | UI/UX e acessibilidade: `setToolTip` em 3 arquivos, `setTabOrder` 0×, `setAccessibleName` 0× | Média | A1 | Média | ✅ Concluído | ⚠ (gaps C5/C6/C7) |
+| A4 | AUDIT | QA geral C++: build `-Werror` estrito com C++23 — 0 warnings, 0 errors | Alta | A1 | Média | ✅ Concluído | ✓ |
+| A5 | AUDIT | Análise estática profunda: `cppcheck --enable=all,inconclusive`, `clang-tidy` bugprone/performance/cppcoreguidelines — 308 warnings | Alta | A4 | Alta | ✅ Concluído | ⚠ (débito técnico) |
+| A6 | AUDIT | Cobertura de testes: bloqueado por T1 (sem testes escritos) | Alta | T1 | Alta | ⏳ Pendente | — |
+| A7 | AUDIT | Análise de dependências: headers mais incluídos — `tema.h` (9×), `cliente_http.h` (8×), `gerenciador_cache_cartas.h` (8×); sem ciclos reais | Alta | A2 | Alta | ✅ Concluído | ⚠ (acoplamento em `tema.h`) |
+| A8 | AUDIT | Consistência `.h` vs `.cpp`: 0 inconsistências reais (4 suspeitas eram signals Qt sem impl esperada) | Média | A1 | Média | ✅ Concluído | ✓ |
+| A9 | AUDIT | Análise arquitetural geral: arquivos grandes — `tema.cpp` 428L, `painel_detalhe_carta.cpp` 379L (21 métodos), `janela_principal.cpp` 254L (22 métodos), `grid_cartas.cpp` 290L (19 métodos) | Alta | A2, A7 | Alta | ✅ Concluído | ⚠ (god modules mapeados) |
+| A10 | AUDIT | Relatório final de auditoria consolidado em `reports/auditoria_final.md` — score médio 61/100 | Crítica | A3–A9 | Alta | ✅ Concluído | ✓ |
+| C1 | CONTRATO | **Violação DIP**: `apresentacao/` inclui diretamente `infraestrutura/` em 15 pontos (4 em `janela_principal.h/cpp`, 2 em cada um de `aba_carta.h`, `aba_pesquisa.h`, `grid_cartas.h`, `painel_detalhe_carta.h`, 1 em `dialogo_configuracoes.h`). Deve depender apenas de `servico/` e `dominio/` via interfaces | Crítica | — | Alta | ⏳ Pendente | ⚠ (confirmado, não corrigido) |
+| C2 | CONTRATO | Faltam interfaces: criar `IClienteHttp` e `IGerenciadorCache` em `dominio/interfaces/` | Alta | — | Alta | ⏳ Pendente | ⚠ |
+| C3 | CONTRATO | Funções acima de 40 linhas: `tema.cpp::gerarQss()` (270L), `painel_detalhe_carta.cpp::exibirCarta()` (158L), `aba_pesquisa.cpp::configurarLayout()` (75L), `aba_pesquisa.cpp::aplicarFiltros()` (60L), `janela_principal.cpp::configurarUI()` (54L) | Média | — | Média | ⏳ Pendente | ⚠ |
+| C4 | CONTRATO | Magic numbers (82× no clang-tidy): `260×360`, `36`, `16/14` — extrair para `constexpr` nomeadas | Baixa | — | Baixa | ⏳ Pendente | ⚠ |
+| C5 | CONTRATO | Tooltips ausentes nos chips de filtro (ex, mega, gx, v, single) e campo/botão de busca | Alta | — | Baixa | ⏳ Pendente | ⚠ |
+| C6 | CONTRATO | Imagens no `GridCartas` sem `setAccessibleName()` descritivo | Média | — | Baixa | ⏳ Pendente | ⚠ |
+| C7 | CONTRATO | `setTabOrder()` ausente em `apresentacao/` — navegação por teclado indefinida | Média | — | Baixa | ⏳ Pendente | ⚠ |
+| C8 | CONTRATO | Requests > 3s sem cancelamento: adicionar `abort()`/timeout configurável no `ClienteHttp` via serviço | Média | C2 | Média | ⏳ Pendente | ⚠ |
+| N1 | BUG | `janela_principal.h:3-7` inclui 4 headers concretos de `infraestrutura/` como membros por valor → cascata de acoplamento de compilação para todo dependente | Alta | C2 | Média | ⏳ Pendente | ⚠ |
+| N2 | BUG | `src/servico/CMakeLists.txt` linka `infraestrutura` → viola DIP na configuração de build | Alta | C2 | Baixa | ⏳ Pendente | ⚠ |
+| N3 | BUG | Em `janela_principal.h:43-45`, `m_cache` e `m_gerenciador_chaves` são raw pointers `new` sem parent Qt e sem `unique_ptr` → memory leak confirmado ao fechar a janela | Alta | — | Baixa | ✅ Concluído | ✓ |
+| N4 | BUG | Em `gerenciador_chaves.cpp:112-117, 160-165`, retornos de `EVP_EncryptInit_ex` / `EVP_EncryptUpdate` / `EVP_EncryptFinal_ex` (e análogos de decrypt) são ignorados → falha criptográfica silenciosa pode gerar payload truncado | Alta | — | Baixa | ✅ Concluído | ✓ |
+| N5 | BUG | Em `cliente_http.h:24`, `QNetworkAccessManager` é membro por valor; `ClienteHttp` é raw pointer sem controle de lifetime claro → replies em vôo na destruição causam UB | Alta | N3 | Média | ⏳ Pendente | ⚠ |
+| N6 | BUG | Em `gerenciador_cache_cartas.cpp:80-125`, `cartaParaJson`/`cartaDeJson` **omitem `habilidades`** → carta com Abilities servida do cache aparece sem habilidades. Bug funcional real | Alta | — | Baixa | ✅ Concluído | ✓ |
+| N7 | BUG | `janela_principal.cpp:165-167` e `tela_inicial.cpp:29,34` usam `setStyleSheet()` com cores hardcoded (`#e74c3c`, `color:white`) — violam §7.4 e §13.1 do contrato | Média | — | Baixa | ⏳ Pendente | ⚠ |
+| N8 | BUG | Em `grid_cartas.cpp:172-173, 241-285`, contadores `m_imagens_total` / `m_imagens_carregadas` podem dessincronizar ao trocar busca durante carregamento → `esconderCarregando()` chamado prematuramente ou nunca | Alta | — | Baixa | ⏳ Pendente | ⚠ |
+| N9 | BUG | Em `repositorio_resultados_limitless.cpp:79-113`, até 20 GETs paralelos disparados sem limite de concorrência | Média | — | Média | ⏳ Pendente | ⚠ |
+| N10 | BUG | **CRÍTICO** — Em `painel_detalhe_carta.cpp:307` e `grid_cartas.cpp:259`, lambdas de callback de rede capturam `this` sem `QPointer`. Fechar a aba durante carregamento → UB/crash. Usar `QPointer<ClasseWidget>` e verificar antes de desreferenciar | Crítica | — | Baixa | ✅ Concluído | ✓ |
+| N11 | BUG | **CRÍTICO** — Em `gerenciador_cache_cartas.cpp:75-77`, `QPixmap::loadFromData()` pode retornar `false` (dados corrompidos), mas o pixmap nulo é devolvido em `optional` sem validação. Chamador (`painel_detalhe_carta.cpp:281`) pinta `QPixmap` vazio sem tentar re-download | Crítica | — | Baixa | ✅ Concluído | ✓ |
+| N12 | BUG | Em `aba_pesquisa.cpp:185-211`, botão "Buscar" não é desabilitado durante request; cliques repetidos → sobreposição de callbacks, 1ª resposta pode sobrescrever 2ª. Também falta debounce | Alta | — | Baixa | ⏳ Pendente | ⚠ |
+| H1 | AUDIT | Hardening do binário: adicionar ao CMake `-fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now` para resolver No PIE / No canary / Partial RELRO detectados pelo `checksec` | Alta | — | Baixa | ⏳ Pendente | — |

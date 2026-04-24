@@ -6,7 +6,7 @@
 
 ## Português
 
-Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, desenvolvido em **C++20 / Qt6**.
+Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, desenvolvido em **C++23 / Qt6**.
 
 ### Funcionalidades
 
@@ -21,16 +21,15 @@ Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, des
 
 | API | Dados |
 |-----|-------|
-| [TCGdex](https://tcgdex.net) | Cartas, sets, habilidades, ataques |
-| [Scrydex](https://scrydex.com) | Dados complementares |
-| [Limitless TCG](https://limitlesstcg.com) | Resultados de torneios |
+| [pokemontcg.io](https://pokemontcg.io) | Cartas, sets, habilidades, ataques |
+| [Limitless TCG](https://limitlesstcg.com) | Resultados de torneios (scraping quando sem API) |
 
 ### Requisitos
 
-- Qt 6.5+
+- Qt 6.5+ (testado com 6.10.2)
 - CMake 3.16+
-- Compilador C++20 (GCC 12+ / Clang 15+)
-- OpenSSL (para HTTPS)
+- Compilador C++23 (GCC 13+ / Clang 16+)
+- OpenSSL (para HTTPS e AES-256)
 
 ### Build
 
@@ -38,17 +37,34 @@ Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, des
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 ./build/PokemonTCGViewer
+
+# Build estrito (para auditoria/CI):
+cmake -B build_strict -DCMAKE_BUILD_TYPE=Debug -DSTRICT_BUILD=ON
+cmake --build build_strict -j$(nproc)
 ```
 
 ### Arquitetura
 
 ```
 src/
-├── dominio/        # Entidades e interfaces (puro C++)
-├── infraestrutura/ # HTTP, SQLite, cache, criptografia, repositórios
-├── servico/        # Casos de uso e regras de negócio
-└── apresentacao/   # UI Qt6 (janelas, widgets, tema)
+├── dominio/        # Entidades e interfaces (puro C++, sem Qt/UI/rede/SQL)
+├── servico/        # Casos de uso e regras de negócio (depende de dominio)
+├── infraestrutura/ # HTTP, SQLite, cache, criptografia (implementa interfaces de dominio)
+└── apresentacao/   # UI Qt6 (depende apenas de servico e dominio)
 ```
+
+### Documentos
+
+Todos os documentos são autossuficientes; este README é o hub.
+
+| Arquivo | Propósito |
+| :--- | :--- |
+| [CLAUDE.md](CLAUDE.md) | Guia rápido para agentes de IA |
+| [CONTRACT.md](CONTRACT.md) | Padrões mandatórios (MUST/SHOULD), arquitetura, segurança |
+| [TESTES.md](TESTES.md) | Procedimentos completos de teste e auditoria (T1–T12 · A1–A10) |
+| [TODO.md](TODO.md) | Tabela consolidada de pendências |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Como contribuir |
 
 ### Licença
 
@@ -60,7 +76,7 @@ src/
 
 ## English
 
-Desktop application for browsing and searching Pokémon TCG cards, built with **C++20 / Qt6**.
+Desktop application for browsing and searching Pokémon TCG cards, built with **C++23 / Qt6**.
 
 ### Features
 
@@ -75,16 +91,15 @@ Desktop application for browsing and searching Pokémon TCG cards, built with **
 
 | API | Data |
 |-----|------|
-| [TCGdex](https://tcgdex.net) | Cards, sets, abilities, attacks |
-| [Scrydex](https://scrydex.com) | Supplementary card data |
-| [Limitless TCG](https://limitlesstcg.com) | Tournament results |
+| [pokemontcg.io](https://pokemontcg.io) | Cards, sets, abilities, attacks |
+| [Limitless TCG](https://limitlesstcg.com) | Tournament results (scraping when no API) |
 
 ### Requirements
 
-- Qt 6.5+
+- Qt 6.5+ (tested with 6.10.2)
 - CMake 3.16+
-- C++20 compiler (GCC 12+ / Clang 15+)
-- OpenSSL (for HTTPS)
+- C++23 compiler (GCC 13+ / Clang 16+)
+- OpenSSL (for HTTPS and AES-256)
 
 ### Build
 
@@ -92,17 +107,34 @@ Desktop application for browsing and searching Pokémon TCG cards, built with **
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 ./build/PokemonTCGViewer
+
+# Strict build (for audit/CI):
+cmake -B build_strict -DCMAKE_BUILD_TYPE=Debug -DSTRICT_BUILD=ON
+cmake --build build_strict -j$(nproc)
 ```
 
 ### Architecture
 
 ```
 src/
-├── dominio/        # Domain entities and interfaces (pure C++)
-├── infraestrutura/ # HTTP, SQLite, cache, encryption, repositories
-├── servico/        # Use cases and business rules
-└── apresentacao/   # Qt6 UI (windows, widgets, theme)
+├── dominio/        # Domain entities and interfaces (pure C++, no Qt/UI/network/SQL)
+├── servico/        # Use cases and business rules (depends on dominio)
+├── infraestrutura/ # HTTP, SQLite, cache, encryption (implements dominio interfaces)
+└── apresentacao/   # Qt6 UI (depends only on servico and dominio)
 ```
+
+### Documents
+
+All documents are self-contained; this README is the hub.
+
+| File | Purpose |
+| :--- | :--- |
+| [CLAUDE.md](CLAUDE.md) | Quick guide for AI agents |
+| [CONTRACT.md](CONTRACT.md) | Mandatory standards (MUST/SHOULD), architecture, security |
+| [TESTES.md](TESTES.md) | Complete testing and audit procedures (T1–T12 · A1–A10) |
+| [TODO.md](TODO.md) | Consolidated planning table |
+| [CHANGELOG.md](CHANGELOG.md) | Change history |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guide |
 
 ### License
 

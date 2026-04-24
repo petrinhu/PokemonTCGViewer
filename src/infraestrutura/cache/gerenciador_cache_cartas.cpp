@@ -73,7 +73,7 @@ std::optional<QPixmap> GerenciadorCacheCartas::recuperarImagem(const QString& ur
     if (expirado(ts, TTL_IMAGENS_SEG)) return std::nullopt;
 
     QPixmap px;
-    px.loadFromData(q.value(0).toByteArray());
+    if (!px.loadFromData(q.value(0).toByteArray())) return std::nullopt;
     return px;
 }
 
@@ -120,6 +120,16 @@ QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)
         fraquezas.append(fo);
     }
     obj["fraquezas"] = fraquezas;
+
+    QJsonArray habilidades;
+    for (const auto& h : c.habilidades) {
+        QJsonObject ho;
+        ho["tipo"]      = h.tipo;
+        ho["nome"]      = h.nome;
+        ho["descricao"] = h.descricao;
+        habilidades.append(ho);
+    }
+    obj["habilidades"] = habilidades;
 
     return QJsonDocument(obj).toJson(QJsonDocument::Compact);
 }
@@ -171,6 +181,15 @@ dominio::CartaPokemon GerenciadorCacheCartas::cartaDeJson(const QString& json)
         f.tipo  = fo["tipo"].toString();
         f.valor = fo["valor"].toString();
         c.fraquezas.append(f);
+    }
+
+    for (const auto& hv : obj["habilidades"].toArray()) {
+        const QJsonObject ho = hv.toObject();
+        dominio::Habilidade h;
+        h.tipo      = ho["tipo"].toString();
+        h.nome      = ho["nome"].toString();
+        h.descricao = ho["descricao"].toString();
+        c.habilidades.append(h);
     }
 
     return c;

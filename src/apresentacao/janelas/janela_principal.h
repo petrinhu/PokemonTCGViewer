@@ -14,6 +14,7 @@
 #include <QToolButton>
 #include <QLabel>
 #include <QHBoxLayout>
+#include <memory>
 
 namespace dominio { struct CartaPokemon; }
 
@@ -39,10 +40,10 @@ private:
     void atualizarBotaoTema();
 
     // Infraestrutura (owned)
-    infraestrutura::GerenciadorBancoDados    m_banco;
-    infraestrutura::GerenciadorCacheCartas*  m_cache{nullptr};
-    infraestrutura::GerenciadorChaves*       m_gerenciador_chaves{nullptr};
-    infraestrutura::ClienteHttp*             m_cliente_http{nullptr};
+    infraestrutura::GerenciadorBancoDados                    m_banco;
+    std::unique_ptr<infraestrutura::GerenciadorCacheCartas>  m_cache;
+    std::unique_ptr<infraestrutura::GerenciadorChaves>       m_gerenciador_chaves;
+    infraestrutura::ClienteHttp*                             m_cliente_http{nullptr};
 
     // Serviços (owned via shared_ptr para DIP)
     std::shared_ptr<servico::ServicoConsultaCartas>         m_servico_cartas;

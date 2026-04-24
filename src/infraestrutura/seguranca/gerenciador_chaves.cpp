@@ -109,12 +109,18 @@ QByteArray GerenciadorChaves::criptografar(const QByteArray& dados) const
     QByteArray saida(dados.size() + EVP_MAX_BLOCK_LENGTH, '\0');
     int len1 = 0, len2 = 0;
 
-    EVP_EncryptInit_ex(ctx, EVP_aes_256_cbc(), nullptr, chave, iv);
-    EVP_EncryptUpdate(ctx,
-        reinterpret_cast<unsigned char*>(saida.data()), &len1,
-        reinterpret_cast<const unsigned char*>(dados.constData()), dados.size());
-    EVP_EncryptFinal_ex(ctx,
-        reinterpret_cast<unsigned char*>(saida.data()) + len1, &len2);
+    if (EVP_EncryptInit_ex(ctx, EVP_aes_256_cbc(), nullptr, chave, iv) != 1) {
+        EVP_CIPHER_CTX_free(ctx); return {};
+    }
+    if (EVP_EncryptUpdate(ctx,
+            reinterpret_cast<unsigned char*>(saida.data()), &len1,
+            reinterpret_cast<const unsigned char*>(dados.constData()), dados.size()) != 1) {
+        EVP_CIPHER_CTX_free(ctx); return {};
+    }
+    if (EVP_EncryptFinal_ex(ctx,
+            reinterpret_cast<unsigned char*>(saida.data()) + len1, &len2) != 1) {
+        EVP_CIPHER_CTX_free(ctx); return {};
+    }
     EVP_CIPHER_CTX_free(ctx);
 
     saida.resize(len1 + len2);
@@ -157,13 +163,19 @@ QByteArray GerenciadorChaves::descriptografar(const QByteArray& dados_cifrados) 
     QByteArray saida(tamanho_enc + EVP_MAX_BLOCK_LENGTH, '\0');
     int len1 = 0, len2 = 0;
 
-    EVP_DecryptInit_ex(ctx, EVP_aes_256_cbc(), nullptr, chave, iv);
-    EVP_DecryptUpdate(ctx,
-        reinterpret_cast<unsigned char*>(saida.data()), &len1,
-        reinterpret_cast<const unsigned char*>(dados_cifrados.constData()) + offset,
-        tamanho_enc);
-    EVP_DecryptFinal_ex(ctx,
-        reinterpret_cast<unsigned char*>(saida.data()) + len1, &len2);
+    if (EVP_DecryptInit_ex(ctx, EVP_aes_256_cbc(), nullptr, chave, iv) != 1) {
+        EVP_CIPHER_CTX_free(ctx); return {};
+    }
+    if (EVP_DecryptUpdate(ctx,
+            reinterpret_cast<unsigned char*>(saida.data()), &len1,
+            reinterpret_cast<const unsigned char*>(dados_cifrados.constData()) + offset,
+            tamanho_enc) != 1) {
+        EVP_CIPHER_CTX_free(ctx); return {};
+    }
+    if (EVP_DecryptFinal_ex(ctx,
+            reinterpret_cast<unsigned char*>(saida.data()) + len1, &len2) != 1) {
+        EVP_CIPHER_CTX_free(ctx); return {};
+    }
     EVP_CIPHER_CTX_free(ctx);
 
     saida.resize(len1 + len2);

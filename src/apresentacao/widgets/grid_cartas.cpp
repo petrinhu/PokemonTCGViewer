@@ -256,13 +256,13 @@ void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label)
         return;
     }
 
-    m_cliente->get(url, {}, [this, label, url, rest](QByteArray dados, QString erro) {
-        if (!label) return;
+    m_cliente->get(url, {}, [self = QPointer<GridCartas>(this), label, url, rest](QByteArray dados, QString erro) {
+        if (!self || !label) return;
 
         if (!erro.isEmpty() || dados.isEmpty()) {
             qWarning() << "GridCartas: falha" << url << erro
                        << "— tentando próximo formato";
-            tentarFormatos(rest, label);
+            self->tentarFormatos(rest, label);
             return;
         }
 
@@ -270,20 +270,20 @@ void GridCartas::tentarFormatos(const QStringList& urls, QPointer<QLabel> label)
         if (!px.loadFromData(dados)) {
             qWarning() << "GridCartas: decodificação falhou" << url
                        << "— tentando próximo formato";
-            tentarFormatos(rest, label);
+            self->tentarFormatos(rest, label);
             return;
         }
 
         qDebug() << "GridCartas: imagem ok" << url
                  << "(" << dados.size() << "bytes)";
-        m_cache->salvarImagem(url, dados);
+        self->m_cache->salvarImagem(url, dados);
         label->setPixmap(px.scaled(
             LARGURA_CARD, ALTURA_CARD, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         label->setText({});
 
-        ++m_imagens_carregadas;
-        if (m_imagens_carregadas >= m_imagens_total) esconderCarregando();
-        else atualizarProgresso();
+        ++self->m_imagens_carregadas;
+        if (self->m_imagens_carregadas >= self->m_imagens_total) self->esconderCarregando();
+        else self->atualizarProgresso();
     });
 }
 

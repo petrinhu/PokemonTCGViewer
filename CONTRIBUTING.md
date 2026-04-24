@@ -17,7 +17,7 @@
 
 ### Padrões de código
 
-- **Linguagem:** C++20, Qt6
+- **Linguagem:** C++23, Qt6
 - **Build:** CMake 3.16+
 - **Nomes:** snake_case para variáveis/funções, PascalCase para classes
 - **Namespaces:** `dominio`, `infraestrutura`, `servico`, `apresentacao`
@@ -28,10 +28,10 @@
 ### Arquitetura (4 camadas)
 
 ```
-dominio → infraestrutura → servico → apresentacao
+apresentacao → servico → dominio ← infraestrutura
 ```
 
-Dependências apenas fluem para a esquerda (DIP).
+`apresentacao` depende de `servico`. `servico` depende de `dominio`. `infraestrutura` implementa as interfaces de `dominio`. Nenhuma dependência volta (DIP).
 
 ### Contato
 
@@ -52,7 +52,7 @@ DragonDRV — petrinhu@yahoo.com.br
 
 ### Coding standards
 
-- **Language:** C++20, Qt6
+- **Language:** C++23, Qt6
 - **Build:** CMake 3.16+
 - **Naming:** snake_case for variables/functions, PascalCase for classes
 - **Namespaces:** `dominio`, `infraestrutura`, `servico`, `apresentacao`
@@ -63,10 +63,10 @@ DragonDRV — petrinhu@yahoo.com.br
 ### Architecture (4 layers)
 
 ```
-dominio → infraestrutura → servico → apresentacao
+apresentacao → servico → dominio ← infraestrutura
 ```
 
-Dependencies only flow left (DIP).
+`apresentacao` depends on `servico`. `servico` depends on `dominio`. `infraestrutura` implements `dominio` interfaces. No dependency flows back (DIP).
 
 ### Contact
 
