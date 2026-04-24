@@ -64,13 +64,13 @@ void RepositorioCartasScrydex::buscarCartaPorId(
     std::function<void(dominio::CartaPokemon, QString)> callback)
 {
     if (auto cached = m_cache.recuperarCarta(id); cached.has_value()) {
-        if (cached->fonte_api == "pokemontcg.io") {
+        // Aceita cache apenas se fonte correta E ptcgoCode populado (campo adicionado posteriormente)
+        if (cached->fonte_api == "pokemontcg.io" && !cached->colecao_ptcgo.isEmpty()) {
             callback(*cached, {});
             return;
         }
-        // Cache de API anterior (tcgdex/scrydex) pode ter dano vazio — rebuscar
-        qDebug() << "RepositorioCartasPokemonTcg: cache desatualizado para" << id
-                 << "(fonte:" << cached->fonte_api << ") — rebuscando";
+        qDebug() << "RepositorioCartasScrydex: rebuscando" << id
+                 << "(colecao_ptcgo vazio ou fonte:" << cached->fonte_api << ")";
     }
 
     const QString url = URL_BASE + "/cards/" + id;
