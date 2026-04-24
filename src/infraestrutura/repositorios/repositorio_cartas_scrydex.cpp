@@ -155,6 +155,15 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
         c.fraquezas.append(f);
     }
 
+    // Resistências
+    for (const auto& rv : obj["resistances"].toArray()) {
+        const QJsonObject ro = rv.toObject();
+        dominio::Resistencia r;
+        r.tipo  = ro["type"].toString();
+        r.valor = ro["value"].toString();
+        c.resistencias.append(r);
+    }
+
     // Recuo (pokemontcg.io usa camelCase)
     for (const auto& rv : obj["retreatCost"].toArray())
         c.custo_recuo << rv.toString();

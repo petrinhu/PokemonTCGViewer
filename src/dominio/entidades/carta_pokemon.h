@@ -3,6 +3,7 @@
 #include "ataque.h"
 #include "fraqueza.h"
 #include "habilidade.h"
+#include "resistencia.h"
 
 #include <QString>
 #include <QStringList>
@@ -28,9 +29,10 @@ struct CartaPokemon {
 
     // Estatísticas
     QString     hp;
-    QVector<Habilidade> habilidades;
-    QVector<Ataque>     ataques;
-    QVector<Fraqueza>   fraquezas;
+    QVector<Habilidade>  habilidades;
+    QVector<Ataque>      ataques;
+    QVector<Fraqueza>    fraquezas;
+    QVector<Resistencia> resistencias;
     QStringList custo_recuo;
     int         custo_recuo_convertido{0};
 

@@ -2,6 +2,7 @@ add_library(dominio STATIC
     entidades/carta_pokemon.cpp
     entidades/ataque.cpp
     entidades/fraqueza.cpp
+    entidades/resistencia.cpp
     entidades/resultado_competitivo.cpp
 )
 

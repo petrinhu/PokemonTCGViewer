@@ -121,6 +121,15 @@ QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)
     }
     obj["fraquezas"] = fraquezas;
 
+    QJsonArray resistencias;
+    for (const auto& r : c.resistencias) {
+        QJsonObject ro;
+        ro["tipo"]  = r.tipo;
+        ro["valor"] = r.valor;
+        resistencias.append(ro);
+    }
+    obj["resistencias"] = resistencias;
+
     QJsonArray habilidades;
     for (const auto& h : c.habilidades) {
         QJsonObject ho;
@@ -181,6 +190,14 @@ dominio::CartaPokemon GerenciadorCacheCartas::cartaDeJson(const QString& json)
         f.tipo  = fo["tipo"].toString();
         f.valor = fo["valor"].toString();
         c.fraquezas.append(f);
+    }
+
+    for (const auto& rv : obj["resistencias"].toArray()) {
+        const QJsonObject ro = rv.toObject();
+        dominio::Resistencia r;
+        r.tipo  = ro["tipo"].toString();
+        r.valor = ro["valor"].toString();
+        c.resistencias.append(r);
     }
 
     for (const auto& hv : obj["habilidades"].toArray()) {

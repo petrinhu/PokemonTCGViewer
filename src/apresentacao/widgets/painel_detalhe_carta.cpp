@@ -145,6 +145,13 @@ void PainelDetalheCarta::renderizarStats(const dominio::CartaPokemon& carta, QSt
         linha("Fraqueza", fq.join(", "));
     }
 
+    if (!carta.resistencias.isEmpty()) {
+        QStringList rs;
+        for (const auto& r : carta.resistencias)
+            rs << QString("%1 %2").arg(r.tipo, r.valor);
+        linha("Resistência", rs.join(", "));
+    }
+
     if (!carta.custo_recuo.isEmpty())
         html += QString("<b style='color:%1'>Recuo:</b> %2<br>")
             .arg(corSubText, iconesCustoHtml(carta.custo_recuo, TAMANHO_ICONE_PEQUENO));
