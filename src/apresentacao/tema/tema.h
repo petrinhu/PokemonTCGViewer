@@ -21,5 +21,6 @@ QString superficie();
 QString texto();
 QString subTexto();
 QString borda();
+QString branco();   // #ffffff — texto sobre fundos coloridos ou escuros fixos
 
 } // namespace tema

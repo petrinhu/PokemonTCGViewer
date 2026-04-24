@@ -45,10 +45,12 @@ void TelaInicial::configurar()
 
     // ── Texto de boas-vindas ──────────────────────────────────────────────────
     m_texto_bv = new QLabel(this);
+    const QString branco = tema::branco();
     m_texto_bv->setText(
-        "<span style='font-size:28px;font-weight:700;color:white;'>Bem-vindo ao</span><br>"
-        "<span style='font-size:28px;font-weight:700;color:white;'>Pokemon TCG</span><br>"
-        "<span style='font-size:28px;font-weight:700;color:white;'>Viewer</span>");
+        QString("<span style='font-size:28px;font-weight:700;color:%1;'>Bem-vindo ao</span><br>"
+                "<span style='font-size:28px;font-weight:700;color:%1;'>Pokemon TCG</span><br>"
+                "<span style='font-size:28px;font-weight:700;color:%1;'>Viewer</span>")
+            .arg(branco));
     m_texto_bv->setTextFormat(Qt::RichText);
     m_texto_bv->setWordWrap(false);
     m_texto_bv->setAttribute(Qt::WA_TranslucentBackground);

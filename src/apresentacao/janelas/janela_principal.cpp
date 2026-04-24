@@ -173,7 +173,8 @@ void JanelaPrincipal::configurarBarraTitulo()
     auto* lblIcone = new QLabel(this);
     lblIcone->setFixedSize(28, 28);
     lblIcone->setStyleSheet(
-        "background: #e74c3c; border-radius: 4px; color: #fff; font-weight: bold;");
+        QString("background: %1; border-radius: 4px; color: %2; font-weight: bold;")
+            .arg(tema::negativo(), tema::branco()));
     lblIcone->setAlignment(Qt::AlignCenter);
     lblIcone->setText("P");
 

@@ -58,6 +58,7 @@ QString superficie(){ return eEscuro() ? Cor::SuperficieEscuro : Cor::Superficie
 QString texto()     { return eEscuro() ? Cor::TextoEscuro      : Cor::TextoClaro;      }
 QString subTexto()  { return eEscuro() ? Cor::SubTextoEscuro   : Cor::SubTextoClaro;   }
 QString borda()     { return eEscuro() ? Cor::BordaEscuro      : Cor::BordaClaro;      }
+QString branco()    { return QStringLiteral("#ffffff"); }
 
 // ── Geração do QSS ───────────────────────────────────────────────────────────
 static QString gerarQss()

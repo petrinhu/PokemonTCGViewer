@@ -30,7 +30,7 @@ void ClienteHttp::get(
 
     QNetworkReply* reply = m_gerenciador.get(requisicao);
 
-    connect(reply, &QNetworkReply::finished, [reply, callback, url]() {
+    connect(reply, &QNetworkReply::finished, reply, [reply, callback, url]() {
         const int status = reply->attribute(
             QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
