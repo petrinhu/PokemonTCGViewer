@@ -9,7 +9,10 @@ namespace infraestrutura {
 
 ClienteHttp::ClienteHttp(QObject* parent)
     : QObject(parent)
-{}
+{
+    // Segue redirects 3xx automaticamente, sem rebaixar segurança (ex: HTTPS→HTTP é bloqueado)
+    m_gerenciador.setRedirectPolicy(QNetworkRequest::NoLessSafeRedirectPolicy);
+}
 
 void ClienteHttp::get(
     const QString& url,
