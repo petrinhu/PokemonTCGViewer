@@ -80,7 +80,7 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | C6 | CONTRATO | Imagens no `GridCartas` sem `setAccessibleName()` descritivo | Média | — | Baixa | ⏳ Pendente | ⚠ |
 | C7 | CONTRATO | `setTabOrder()` ausente em `apresentacao/` — navegação por teclado indefinida | Média | — | Baixa | ⏳ Pendente | ⚠ |
 | C8 | CONTRATO | Requests > 3s sem cancelamento: adicionar `abort()`/timeout configurável no `ClienteHttp` via serviço | Média | C2 | Média | ⏳ Pendente | ⚠ |
-| N1 | BUG | `janela_principal.h:3-7` inclui 4 headers concretos de `infraestrutura/` como membros por valor → cascata de acoplamento de compilação para todo dependente | Alta | C2 | Média | ⏳ Pendente | ⚠ |
+| N1 | BUG | `janela_principal.h:3-7` inclui 4 headers concretos de `infraestrutura/` como membros por valor → cascata de acoplamento de compilação para todo dependente | Alta | C2 | Média | ✅ Concluído | ✓ |
 | N2 | BUG | `src/servico/CMakeLists.txt` linka `infraestrutura` → viola DIP na configuração de build | Alta | C2 | Baixa | ⏳ Pendente | ⚠ |
 | N3 | BUG | Em `janela_principal.h:43-45`, `m_cache` e `m_gerenciador_chaves` são raw pointers `new` sem parent Qt e sem `unique_ptr` → memory leak confirmado ao fechar a janela | Alta | — | Baixa | ✅ Concluído | ✓ |
 | N4 | BUG | Em `gerenciador_chaves.cpp:112-117, 160-165`, retornos de `EVP_EncryptInit_ex` / `EVP_EncryptUpdate` / `EVP_EncryptFinal_ex` (e análogos de decrypt) são ignorados → falha criptográfica silenciosa pode gerar payload truncado | Alta | — | Baixa | ✅ Concluído | ✓ |

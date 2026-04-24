@@ -5,12 +5,22 @@
 #include "apresentacao/widgets/aba_carta.h"
 #include "apresentacao/widgets/tela_inicial.h"
 #include "apresentacao/dialogos/dialogo_configuracoes.h"
+#include "infraestrutura/cache/gerenciador_cache_cartas.h"
+#include "infraestrutura/seguranca/gerenciador_chaves.h"
+#include "infraestrutura/rede/cliente_http.h"
 #include "infraestrutura/repositorios/repositorio_cartas_scrydex.h"
 #include "infraestrutura/repositorios/repositorio_resultados_limitless.h"
+#include "servico/servico_consulta_cartas.h"
+#include "servico/servico_resultados_competitivos.h"
 
 #include <QApplication>
 #include <QStackedWidget>
+#include <QTabWidget>
+#include <QPushButton>
+#include <QToolButton>
+#include <QLabel>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include <QFrame>
 #include <QIcon>
 #include <QPixmap>

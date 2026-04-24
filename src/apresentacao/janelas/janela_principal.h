@@ -1,22 +1,19 @@
 #pragma once
 
 #include "infraestrutura/cache/gerenciador_banco_dados.h"
-#include "infraestrutura/cache/gerenciador_cache_cartas.h"
-#include "infraestrutura/seguranca/gerenciador_chaves.h"
-#include "infraestrutura/rede/cliente_http.h"
-#include "servico/servico_consulta_cartas.h"
-#include "servico/servico_resultados_competitivos.h"
 
 #include <QMainWindow>
-#include <QStackedWidget>
-#include <QTabWidget>
-#include <QPushButton>
-#include <QToolButton>
-#include <QLabel>
-#include <QHBoxLayout>
 #include <memory>
 
-namespace dominio { struct CartaPokemon; }
+// Forward declarations — tipos completos só necessários no .cpp
+class QStackedWidget;
+class QTabWidget;
+class QPushButton;
+class QToolButton;
+
+namespace dominio        { struct CartaPokemon; }
+namespace infraestrutura { class GerenciadorCacheCartas; class GerenciadorChaves; class ClienteHttp; }
+namespace servico        { class ServicoConsultaCartas; class ServicoResultadosCompetitivos; }
 
 namespace apresentacao {
 
