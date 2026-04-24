@@ -34,7 +34,7 @@ void RepositorioDecklistsLimitless::buscarResultadosPorCarta(
     // Formato "SET/NUMERO" (ex: "TWM/130") → URL direta, sem scraping de busca
     if (nome_carta.contains('/')) {
         qDebug() << "RepositorioDecklistsLimitless: caminho direto" << nome_carta;
-        buscarDecklists("/" + nome_carta, limite, callback);
+        buscarDecklists("/cards/" + nome_carta, limite, callback);
         return;
     }
 
