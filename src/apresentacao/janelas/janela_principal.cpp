@@ -11,6 +11,7 @@
 #include "infraestrutura/rede/cliente_http.h"
 #include "infraestrutura/repositorios/repositorio_cartas_scrydex.h"
 #include "infraestrutura/repositorios/repositorio_resultados_limitless.h"
+#include "infraestrutura/repositorios/repositorio_decklists_limitless.h"
 #include "servico/servico_consulta_cartas.h"
 #include "servico/servico_resultados_competitivos.h"
 
@@ -57,8 +58,17 @@ void JanelaPrincipal::configurarServicos()
 
     m_servico_cartas = std::make_shared<servico::ServicoConsultaCartas>(scrydex);
 
-    auto rep_limitless = std::make_shared<infraestrutura::RepositorioResultadosLimitless>(
-        *m_cliente_http, *m_cache, *m_gerenciador_chaves);
+    // Usa API (com chave) se configurada; caso contrário, scraping público (F27)
+    std::shared_ptr<dominio::IRepositorioResultados> rep_limitless;
+    if (!m_gerenciador_chaves->recuperarChave("limitless").isEmpty()) {
+        qDebug() << "JanelaPrincipal: Limitless via API (chave configurada)";
+        rep_limitless = std::make_shared<infraestrutura::RepositorioResultadosLimitless>(
+            *m_cliente_http, *m_cache, *m_gerenciador_chaves);
+    } else {
+        qDebug() << "JanelaPrincipal: Limitless via scraping (sem chave de API)";
+        rep_limitless = std::make_shared<infraestrutura::RepositorioDecklistsLimitless>(
+            *m_cliente_http, *m_cache);
+    }
     m_servico_resultados = std::make_shared<servico::ServicoResultadosCompetitivos>(rep_limitless);
 }
 

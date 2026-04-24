@@ -7,6 +7,7 @@ add_library(infraestrutura STATIC
     repositorios/repositorio_cartas_scrydex.cpp
     repositorios/repositorio_cartas_composto.cpp
     repositorios/repositorio_resultados_limitless.cpp
+    repositorios/repositorio_decklists_limitless.cpp
 )
 
 target_include_directories(infraestrutura PUBLIC ${CMAKE_SOURCE_DIR}/src)

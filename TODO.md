@@ -49,7 +49,7 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | F29 | FUNC | Botão [Stop] na aba de pesquisa para cancelar a busca em andamento (`QNetworkReply::abort()`) e exibir no grid apenas as imagens já baixadas, sem aguardar o carregamento completo — requer desabilitar o botão Buscar enquanto Stop estiver ativo | Alta | F14 | Média | ⏳ Pendente | — |
 | F25 | FUNC | Deckbuilder: criar, editar e salvar decks de 60 cartas; validar 4 cópias e energia básica ilimitada; exportar texto | Alta | F6, F8 | Alta | ⏳ Pendente | — |
 | F26 | FUNC | Decklist: gerar lista visual do deck e exportar em PDF | Alta | F25 | Média | ⏳ Pendente | — |
-| F27 | FUNC | Scraping de torneios no Limitless sem API: busca por nome via `https://limitlesstcg.com/cards/?q=NOME`, extrair `/cards/SET/ID`, obter decklists em `/cards/SET/ID/decklists` via HTTP GET + parser HTML (ver `exemplos/usar busca de torneio sem api.txt`) | Alta | F3 | Média | ⏳ Pendente | — |
+| F27 | FUNC | Scraping de torneios no Limitless sem API: busca por nome via `https://limitlesstcg.com/cards/?q=NOME`, extrair `/cards/SET/ID`, obter decklists em `/cards/SET/ID/decklists` via HTTP GET + parser HTML (ver `exemplos/usar busca de torneio sem api.txt`) | Alta | F3 | Média | ✅ Concluído | ✓ |
 | T1 | TESTE | Testes unitários com QtTest por módulo (cobertura alvo ≥ 70% em `dominio/` e `servico/`) | Média | F1 | Alta | ⏳ Pendente | — |
 | T2 | TESTE | Análise estática: `cppcheck` + `clang-tidy` — executado em 2026-04-24; 0 erros reais no cppcheck, 308 warnings clang-tidy (ver `reports/`) | Média | F1 | Baixa | ✅ Concluído | ✓ |
 | T3 | TESTE | Fuzzing de inputs de busca (`afl++` ou `libFuzzer`) — requer instalar `afl-g++` | Média | T1 | Alta | ⏳ Pendente | — |
