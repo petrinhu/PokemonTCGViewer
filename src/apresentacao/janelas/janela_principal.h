@@ -33,6 +33,7 @@ private:
     void configurarUI();
     void configurarServicos();
     void configurarBarraTitulo();
+    QTabWidget* criarWidgetAbas(QStackedWidget* stack);
     void ciclarTema();
     void atualizarBotaoTema();
 

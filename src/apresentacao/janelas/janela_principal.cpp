@@ -60,6 +60,27 @@ void JanelaPrincipal::configurarServicos()
     m_servico_resultados = std::make_shared<servico::ServicoResultadosCompetitivos>(rep_limitless);
 }
 
+QTabWidget* JanelaPrincipal::criarWidgetAbas(QStackedWidget* stack)
+{
+    auto* tab = new QTabWidget(stack);
+    tab->setTabsClosable(true);
+    tab->setMovable(true);
+    connect(tab, &QTabWidget::tabCloseRequested, this, &JanelaPrincipal::fecharAba);
+
+    m_btn_nova_aba = new QToolButton();
+    m_btn_nova_aba->setObjectName("novaAba");
+    m_btn_nova_aba->setText("+");
+    m_btn_nova_aba->setFixedSize(34, 34);
+    connect(m_btn_nova_aba, &QToolButton::clicked, this, &JanelaPrincipal::abrirNovaAbaInicial);
+
+    auto* cornerWrapper = new QWidget(tab);
+    auto* cornerLayout  = new QHBoxLayout(cornerWrapper);
+    cornerLayout->setContentsMargins(4, 0, 8, 0);
+    cornerLayout->addWidget(m_btn_nova_aba);
+    tab->setCornerWidget(cornerWrapper, Qt::TopRightCorner);
+    return tab;
+}
+
 void JanelaPrincipal::configurarUI()
 {
     setWindowTitle("PokemonTCGViewer");
@@ -78,7 +99,6 @@ void JanelaPrincipal::configurarUI()
     separador->setFixedHeight(1);
     separador->setFrameShape(QFrame::NoFrame);
 
-    // ── Stack: página 0 = tela inicial, página 1 = abas ──────────────────────
     m_stack = new QStackedWidget(centralWidget);
 
     auto* splash = new TelaInicial(m_stack);
@@ -87,27 +107,9 @@ void JanelaPrincipal::configurarUI()
             this, &JanelaPrincipal::abrirAbaPesquisa);
     m_stack->addWidget(splash);                  // index 0
 
-    m_tab_widget = new QTabWidget(m_stack);
-    m_tab_widget->setTabsClosable(true);
-    m_tab_widget->setMovable(true);
-    connect(m_tab_widget, &QTabWidget::tabCloseRequested,
-            this, &JanelaPrincipal::fecharAba);
-
-    m_btn_nova_aba = new QToolButton();
-    m_btn_nova_aba->setObjectName("novaAba");
-    m_btn_nova_aba->setText("+");
-    m_btn_nova_aba->setFixedSize(34, 34);
-    connect(m_btn_nova_aba, &QToolButton::clicked,
-            this, &JanelaPrincipal::abrirNovaAbaInicial);
-
-    auto* cornerWrapper = new QWidget(m_tab_widget);
-    auto* cornerLayout  = new QHBoxLayout(cornerWrapper);
-    cornerLayout->setContentsMargins(4, 0, 8, 0);
-    cornerLayout->addWidget(m_btn_nova_aba);
-    m_tab_widget->setCornerWidget(cornerWrapper, Qt::TopRightCorner);
-
+    m_tab_widget = criarWidgetAbas(m_stack);
     m_stack->addWidget(m_tab_widget);            // index 1
-    m_stack->setCurrentIndex(0);                 // começa na tela inicial
+    m_stack->setCurrentIndex(0);
 
     layoutCentral->addWidget(m_barra_titulo);
     layoutCentral->addWidget(separador);

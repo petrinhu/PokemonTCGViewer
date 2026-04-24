@@ -14,9 +14,11 @@
 #include <QPointer>
 #include <QDebug>
 
-static QString pixmapParaDataUri(const QString& resourcePath, int w, int h)
+namespace apresentacao {
+
+/*static*/ QString PainelDetalheCarta::pixmapUri(const QString& recurso, int w, int h)
 {
-    QPixmap px(resourcePath);
+    QPixmap px(recurso);
     if (px.isNull()) return {};
     px = px.scaled(w, h, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     QByteArray ba;
@@ -27,7 +29,20 @@ static QString pixmapParaDataUri(const QString& resourcePath, int w, int h)
     return "data:image/png;base64," + QString::fromLatin1(ba.toBase64());
 }
 
-namespace apresentacao {
+/*static*/ QString PainelDetalheCarta::iconesCustoHtml(const QStringList& custo, int tamanho)
+{
+    if (custo.isEmpty()) return {};
+    QString s;
+    for (const QString& t : custo) {
+        const QString uri = pixmapUri(QString(":/tipos/%1.png").arg(t), tamanho, tamanho);
+        if (!uri.isEmpty())
+            s += QString("<img src='%1' width='%2' height='%2' "
+                         "style='vertical-align:middle'>&nbsp;").arg(uri).arg(tamanho);
+        else
+            s += QString("[%1]").arg(t);
+    }
+    return s;
+}
 
 PainelDetalheCarta::PainelDetalheCarta(
     dominio::IClienteHttp& cliente,
@@ -90,51 +105,26 @@ void PainelDetalheCarta::exibirErro(const QString& mensagem)
         QString("<span style='color:%1'>%2</span>").arg(tema::negativo(), mensagem));
 }
 
-void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
+void PainelDetalheCarta::renderizarStats(const dominio::CartaPokemon& carta, QString& html) const
 {
-    qDebug() << "PainelDetalheCarta: exibindo carta id=" << carta.id
-             << "nome=" << carta.nome
-             << "numero=" << carta.numero_impresso
-             << "HP=" << carta.hp
-             << "tipos=" << carta.tipos
-             << "ataques=" << carta.ataques.size();
-
-    const QString num   = carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso;
-    const QString total = carta.total_colecao > 0 ? QString::number(carta.total_colecao) : "?";
-    const QString numTotal = num.isEmpty() ? QString() : num + "/" + total;
-
-    m_titulo->setText(
-        QString("%1<span style='color:%2;font-size:14px;'>"
-                "%3%4%5</span>")
-            .arg(carta.nome)
-            .arg(tema::subTexto())
-            .arg(numTotal.isEmpty()        ? QString() : "  " + numTotal)
-            .arg(carta.colecao_nome.isEmpty() ? QString() : " | ")
-            .arg(carta.colecao_nome));
-
     const QString corTexto   = tema::texto();
     const QString corSubText = tema::subTexto();
-    const QString corNeg     = tema::negativo();
 
-    QString html;
     auto linha = [&](const QString& chave, const QString& valor) {
         if (!valor.isEmpty())
             html += QString("<b style='color:%1'>%2:</b> <span style='color:%3'>%4</span><br>")
                 .arg(corSubText, chave, corTexto, valor);
     };
 
-    linha("HP",       carta.hp);
+    linha("HP", carta.hp);
 
-    // Tipo com ícones inline (data URI para compatibilidade com QLabel RichText)
     if (!carta.tipos.isEmpty()) {
         QString tipoHtml = QString("<b style='color:%1'>Tipo:</b> ").arg(corSubText);
         for (const QString& t : carta.tipos) {
-            const QString uri = pixmapParaDataUri(
-                QString(":/tipos/%1.png").arg(t), TAMANHO_ICONE_GRANDE, TAMANHO_ICONE_GRANDE);
+            const QString uri = pixmapUri(QString(":/tipos/%1.png").arg(t), TAMANHO_ICONE_GRANDE, TAMANHO_ICONE_GRANDE);
             if (!uri.isEmpty())
                 tipoHtml += QString("<img src='%1' width='%2' height='%2' "
-                                    "style='vertical-align:middle'>&nbsp;")
-                                .arg(uri).arg(TAMANHO_ICONE_GRANDE);
+                                    "style='vertical-align:middle'>&nbsp;").arg(uri).arg(TAMANHO_ICONE_GRANDE);
             tipoHtml += QString("<span style='color:%1'>%2</span> ").arg(corTexto, t);
         }
         html += tipoHtml + "<br>";
@@ -146,8 +136,7 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
     linha("Artista",  carta.artista);
 
     if (html.isEmpty())
-        qWarning() << "PainelDetalheCarta: carta" << carta.id
-                   << "sem dados textuais — verifique parsearCarta";
+        qWarning() << "PainelDetalheCarta: carta" << carta.id << "sem dados textuais";
 
     if (!carta.fraquezas.isEmpty()) {
         QStringList fq;
@@ -156,37 +145,25 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
         linha("Fraqueza", fq.join(", "));
     }
 
-    // Converte lista de tipos em ícones HTML — usada em recuo e em ataques
-    auto iconesCusto = [&](const QStringList& custo) -> QString {
-        if (custo.isEmpty()) return {};
-        QString s;
-        for (const QString& t : custo) {
-            const QString uri = pixmapParaDataUri(
-                QString(":/tipos/%1.png").arg(t), TAMANHO_ICONE_PEQUENO, TAMANHO_ICONE_PEQUENO);
-            if (!uri.isEmpty())
-                s += QString("<img src='%1' width='%2' height='%2' "
-                             "style='vertical-align:middle'>&nbsp;")
-                        .arg(uri).arg(TAMANHO_ICONE_PEQUENO);
-            else
-                s += QString("[%1]").arg(t);
-        }
-        return s;
-    };
-
-    if (!carta.custo_recuo.isEmpty()) {
+    if (!carta.custo_recuo.isEmpty())
         html += QString("<b style='color:%1'>Recuo:</b> %2<br>")
-            .arg(corSubText, iconesCusto(carta.custo_recuo));
-    }
+            .arg(corSubText, iconesCustoHtml(carta.custo_recuo, TAMANHO_ICONE_PEQUENO));
+}
 
-    // ── Habilidades ─────────────────────────────────────────────────────────
-    // Separação: habilidades normais primeiro, VSTAR Power ao final com separador
-    const QString corAcc = tema::acento();
+void PainelDetalheCarta::renderizarHabilidades(const dominio::CartaPokemon& carta, QString& html) const
+{
+    const QString corTexto   = tema::texto();
+    const QString corSubText = tema::subTexto();
+    const QString corAcc     = tema::acento();
 
-    auto renderHabilidade = [&](const dominio::Habilidade& h, bool vstar) {
+    QVector<dominio::Habilidade> habNormais, habVstar;
+    for (const auto& h : carta.habilidades)
+        (h.tipo.contains("VSTAR", Qt::CaseInsensitive) ? habVstar : habNormais).append(h);
+
+    auto renderUma = [&](const dominio::Habilidade& h, bool vstar) {
         const QString labelCor  = vstar ? QStringLiteral("#C0992A") : corAcc;
-        const QString labelText = vstar
-            ? QStringLiteral("VSTAR POWER")
-            : h.tipo.toUpper().replace("POKE-", "POKÉ ");
+        const QString labelText = vstar ? QStringLiteral("VSTAR POWER")
+                                        : h.tipo.toUpper().replace("POKE-", "POKÉ ");
         html += QString("<span style='background:%1;color:white;border-radius:3px;"
                         "padding:1px 5px;font-size:10px;font-weight:600'>%2</span>"
                         "&nbsp;<b style='color:%3'>%4</b><br>")
@@ -196,69 +173,75 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
                 .arg(corSubText, h.descricao);
     };
 
-    QVector<dominio::Habilidade> habNormais, habVstar;
-    for (const auto& h : carta.habilidades) {
-        if (h.tipo.contains("VSTAR", Qt::CaseInsensitive))
-            habVstar.append(h);
-        else
-            habNormais.append(h);
-    }
-
     if (!habNormais.isEmpty()) {
         html += QString("<br><b style='color:%1'>Habilidades:</b><br>").arg(corSubText);
-        for (const auto& h : habNormais)
-            renderHabilidade(h, false);
+        for (const auto& h : habNormais) renderUma(h, false);
     }
+    if (!habVstar.isEmpty()) {
+        html += QString("<hr style='border:none;border-top:1px solid %1;margin:6px 0;'>").arg(corSubText);
+        for (const auto& h : habVstar) renderUma(h, true);
+    }
+}
 
-    // ── Ataques ──────────────────────────────────────────────────────────────
+void PainelDetalheCarta::renderizarAtaques(const dominio::CartaPokemon& carta, QString& html) const
+{
+    const QString corTexto   = tema::texto();
+    const QString corSubText = tema::subTexto();
+    const QString corNeg     = tema::negativo();
+    const QString corAcc     = tema::acento();
+
     QVector<dominio::Ataque> atkNormais, atkGx;
-    for (const auto& a : carta.ataques) {
-        if (a.nome.endsWith("-GX", Qt::CaseInsensitive))
-            atkGx.append(a);
-        else
-            atkNormais.append(a);
-    }
+    for (const auto& a : carta.ataques)
+        (a.nome.endsWith("-GX", Qt::CaseInsensitive) ? atkGx : atkNormais).append(a);
 
-    auto renderAtaque = [&](const dominio::Ataque& a) {
-        const QString custo = iconesCusto(a.custo);
-        const QString sep   = custo.isEmpty() ? "&nbsp;&nbsp;" : custo + "&nbsp;";
+    auto renderUm = [&](const dominio::Ataque& a) {
+        const QString custo = iconesCustoHtml(a.custo, TAMANHO_ICONE_PEQUENO);
         html += QString("&nbsp;&nbsp;%1<span style='color:%2'>%3</span>")
-            .arg(sep, corTexto, a.nome);
+            .arg(custo.isEmpty() ? "&nbsp;&nbsp;" : custo + "&nbsp;", corTexto, a.nome);
         if (!a.dano.isEmpty())
-            html += QString("&nbsp;<span style='color:%1;font-weight:600'>%2</span>")
-                .arg(corNeg, a.dano);
+            html += QString("&nbsp;<span style='color:%1;font-weight:600'>%2</span>").arg(corNeg, a.dano);
         if (!a.descricao.isEmpty())
-            html += QString("<br>&nbsp;&nbsp;&nbsp;&nbsp;"
-                            "<span style='color:%1;font-size:11px'>%2</span>")
+            html += QString("<br>&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:%1;font-size:11px'>%2</span>")
                 .arg(corSubText, a.descricao);
         html += "<br>";
     };
 
     if (!atkNormais.isEmpty()) {
         html += QString("<br><b style='color:%1'>Ataques:</b><br>").arg(corSubText);
-        for (const auto& a : atkNormais)
-            renderAtaque(a);
+        for (const auto& a : atkNormais) renderUm(a);
     }
-
     if (!atkGx.isEmpty()) {
         html += QString("<hr style='border:none;border-top:1px solid %1;margin:6px 0;'>").arg(corSubText);
-        html += QString("<span style='color:%1;font-size:11px;font-weight:600'>ATAQUE GX</span><br>")
-            .arg(corAcc);
-        for (const auto& a : atkGx)
-            renderAtaque(a);
+        html += QString("<span style='color:%1;font-size:11px;font-weight:600'>ATAQUE GX</span><br>").arg(corAcc);
+        for (const auto& a : atkGx) renderUm(a);
     }
+}
 
-    if (!habVstar.isEmpty()) {
-        html += QString("<hr style='border:none;border-top:1px solid %1;margin:6px 0;'>").arg(corSubText);
-        for (const auto& h : habVstar)
-            renderHabilidade(h, true);
-    }
+void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
+{
+    qDebug() << "PainelDetalheCarta: exibindo carta id=" << carta.id
+             << "nome=" << carta.nome << "HP=" << carta.hp
+             << "ataques=" << carta.ataques.size();
 
+    const QString num      = carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso;
+    const QString total    = carta.total_colecao > 0 ? QString::number(carta.total_colecao) : "?";
+    const QString numTotal = num.isEmpty() ? QString() : num + "/" + total;
+
+    m_titulo->setText(
+        QString("%1<span style='color:%2;font-size:14px;'>%3%4%5</span>")
+            .arg(carta.nome, tema::subTexto(),
+                 numTotal.isEmpty()           ? QString() : "  " + numTotal,
+                 carta.colecao_nome.isEmpty() ? QString() : " | ",
+                 carta.colecao_nome));
+
+    QString html;
+    renderizarStats(carta, html);
+    renderizarHabilidades(carta, html);
+    renderizarAtaques(carta, html);
     m_dados->setText(html);
 
     const QString urlImg = carta.url_imagem_grande.isEmpty()
         ? carta.url_imagem_pequena : carta.url_imagem_grande;
-
     qDebug() << "PainelDetalheCarta: carregando imagem url=" << urlImg;
     carregarImagem(urlImg);
 }

@@ -22,55 +22,48 @@ AbaPesquisa::AbaPesquisa(
     configurarLayout();
 }
 
-void AbaPesquisa::configurarLayout()
+QLayout* AbaPesquisa::criarBarraBusca()
 {
-    auto* layoutPrincipal = new QVBoxLayout(this);
-    layoutPrincipal->setContentsMargins(8, 8, 8, 8);
-    layoutPrincipal->setSpacing(6);
-
-    // ── Barra de pesquisa ─────────────────────────────────────────────────
-    auto* layoutTopo = new QHBoxLayout();
-    layoutTopo->setSpacing(6);
+    auto* layout = new QHBoxLayout();
+    layout->setSpacing(6);
 
     m_campo_pesquisa = new QLineEdit(this);
     m_campo_pesquisa->setPlaceholderText("Pesquisar carta por nome...");
     m_campo_pesquisa->setMinimumHeight(40);
     m_campo_pesquisa->setToolTip("Digite o nome da carta e pressione Enter ou clique em Buscar");
-    connect(m_campo_pesquisa, &QLineEdit::returnPressed,
-            this, &AbaPesquisa::pesquisar);
+    connect(m_campo_pesquisa, &QLineEdit::returnPressed, this, &AbaPesquisa::pesquisar);
 
     m_btn_buscar = new QPushButton("Buscar", this);
     m_btn_buscar->setObjectName("primary");
     m_btn_buscar->setMinimumHeight(40);
     m_btn_buscar->setMinimumWidth(90);
     m_btn_buscar->setToolTip("Buscar cartas pelo nome digitado");
-    connect(m_btn_buscar, &QPushButton::clicked,
-            this, &AbaPesquisa::pesquisar);
+    connect(m_btn_buscar, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
     m_btn_reload = new QPushButton("⟳", this);
     m_btn_reload->setObjectName("reload");
     m_btn_reload->setFixedSize(40, 40);
     m_btn_reload->setToolTip("Recarregar última busca");
-    connect(m_btn_reload, &QPushButton::clicked,
-            this, &AbaPesquisa::pesquisar);
+    connect(m_btn_reload, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
-    layoutTopo->addWidget(m_campo_pesquisa);
-    layoutTopo->addWidget(m_btn_buscar);
-    layoutTopo->addWidget(m_btn_reload);
-    layoutPrincipal->addLayout(layoutTopo);
+    layout->addWidget(m_campo_pesquisa);
+    layout->addWidget(m_btn_buscar);
+    layout->addWidget(m_btn_reload);
+    return layout;
+}
 
-    // ── Chips de filtro ───────────────────────────────────────────────────
-    auto* layoutChips = new QHBoxLayout();
-    layoutChips->setSpacing(6);
-    layoutChips->setContentsMargins(0, 0, 0, 0);
+QLayout* AbaPesquisa::criarChipsFiltro()
+{
+    auto* layout = new QHBoxLayout();
+    layout->setSpacing(6);
+    layout->setContentsMargins(0, 0, 0, 0);
 
     auto criarChip = [&](const QString& label) -> QPushButton* {
         auto* btn = new QPushButton(label, this);
         btn->setObjectName("chip");
         btn->setCheckable(true);
         btn->setFixedHeight(28);
-        connect(btn, &QPushButton::toggled,
-                this, &AbaPesquisa::aplicarFiltros);
+        connect(btn, &QPushButton::toggled, this, &AbaPesquisa::aplicarFiltros);
         return btn;
     };
 
@@ -86,27 +79,33 @@ void AbaPesquisa::configurarLayout()
     m_filtro_v     ->setToolTip("Filtrar cartas V, VMAX e VSTAR");
     m_filtro_single->setToolTip("Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios");
 
-    layoutChips->addWidget(m_filtro_ex);
-    layoutChips->addWidget(m_filtro_mega);
-    layoutChips->addWidget(m_filtro_gx);
-    layoutChips->addWidget(m_filtro_v);
-    layoutChips->addWidget(m_filtro_single);
-    layoutChips->addStretch();
-    layoutPrincipal->addLayout(layoutChips);
+    layout->addWidget(m_filtro_ex);
+    layout->addWidget(m_filtro_mega);
+    layout->addWidget(m_filtro_gx);
+    layout->addWidget(m_filtro_v);
+    layout->addWidget(m_filtro_single);
+    layout->addStretch();
+    return layout;
+}
 
-    // ── Label de status ───────────────────────────────────────────────────
+void AbaPesquisa::configurarLayout()
+{
+    auto* layoutPrincipal = new QVBoxLayout(this);
+    layoutPrincipal->setContentsMargins(8, 8, 8, 8);
+    layoutPrincipal->setSpacing(6);
+
+    layoutPrincipal->addLayout(criarBarraBusca());
+    layoutPrincipal->addLayout(criarChipsFiltro());
+
     m_lbl_status = new QLabel(this);
     m_lbl_status->setFixedHeight(20);
     m_lbl_status->hide();
     layoutPrincipal->addWidget(m_lbl_status);
 
-    // ── Grid de cartas ────────────────────────────────────────────────────
     m_grid = new GridCartas(m_cliente, m_cache, this);
-    connect(m_grid, &GridCartas::cartaClicada,
-            this, &AbaPesquisa::cartaSelecionada);
+    connect(m_grid, &GridCartas::cartaClicada, this, &AbaPesquisa::cartaSelecionada);
     layoutPrincipal->addWidget(m_grid);
 
-    // C7 — ordem de navegação por teclado
     QWidget::setTabOrder(m_campo_pesquisa, m_btn_buscar);
     QWidget::setTabOrder(m_btn_buscar,     m_btn_reload);
     QWidget::setTabOrder(m_btn_reload,     m_filtro_ex);

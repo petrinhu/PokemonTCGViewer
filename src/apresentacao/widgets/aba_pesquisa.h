@@ -13,6 +13,8 @@
 #include <QPointer>
 #include <memory>
 
+class QLayout;
+
 namespace apresentacao {
 
 class GridCartas;
@@ -40,6 +42,8 @@ private slots:
 private:
     void configurarLayout();
     void mostrarStatus(const QString& mensagem, bool erro);
+    QLayout* criarBarraBusca();
+    QLayout* criarChipsFiltro();
 
     std::shared_ptr<servico::ServicoConsultaCartas> m_servico;
     dominio::IClienteHttp&                          m_cliente;
