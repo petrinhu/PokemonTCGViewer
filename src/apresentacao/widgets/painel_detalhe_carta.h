@@ -1,8 +1,8 @@
 #pragma once
 
 #include "dominio/entidades/carta_pokemon.h"
-#include "infraestrutura/rede/cliente_http.h"
-#include "infraestrutura/cache/gerenciador_cache_cartas.h"
+#include "dominio/interfaces/i_cliente_http.h"
+#include "dominio/interfaces/i_gerenciador_cache.h"
 
 #include <QWidget>
 #include <QLabel>
@@ -15,8 +15,8 @@ class PainelDetalheCarta : public QWidget {
     Q_OBJECT
 public:
     explicit PainelDetalheCarta(
-        infraestrutura::ClienteHttp& cliente,
-        infraestrutura::GerenciadorCacheCartas& cache,
+        dominio::IClienteHttp& cliente,
+        dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
     );
 
@@ -31,8 +31,8 @@ private:
     void mostrarZoom();
     bool eventFilter(QObject* obj, QEvent* event) override;
 
-    infraestrutura::ClienteHttp&            m_cliente;
-    infraestrutura::GerenciadorCacheCartas& m_cache;
+    dominio::IClienteHttp&      m_cliente;
+    dominio::IGerenciadorCache& m_cache;
 
     QLabel*  m_imagem{nullptr};
     QLabel*  m_titulo{nullptr};

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "infraestrutura/seguranca/gerenciador_chaves.h"
+#include "dominio/interfaces/i_gerenciador_chaves.h"
 
 #include <QDialog>
 #include <QLineEdit>
@@ -14,7 +14,7 @@ class DialogoConfiguracoes : public QDialog {
     Q_OBJECT
 public:
     explicit DialogoConfiguracoes(
-        infraestrutura::GerenciadorChaves& chaves,
+        dominio::IGerenciadorChaves& chaves,
         QWidget* parent = nullptr
     );
 
@@ -26,7 +26,7 @@ private:
     void configurarLayout();
     void carregarChavesSalvas();
 
-    infraestrutura::GerenciadorChaves& m_chaves;
+    dominio::IGerenciadorChaves& m_chaves;
 
     // Limitless TCG
     QLineEdit* m_campo_limitless{nullptr};

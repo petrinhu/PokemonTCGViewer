@@ -1,9 +1,9 @@
 #pragma once
 
 #include "dominio/entidades/carta_pokemon.h"
+#include "dominio/interfaces/i_cliente_http.h"
+#include "dominio/interfaces/i_gerenciador_cache.h"
 #include "servico/servico_consulta_cartas.h"
-#include "infraestrutura/rede/cliente_http.h"
-#include "infraestrutura/cache/gerenciador_cache_cartas.h"
 
 #include <QWidget>
 #include <QLineEdit>
@@ -22,8 +22,8 @@ class AbaPesquisa : public QWidget {
 public:
     explicit AbaPesquisa(
         std::shared_ptr<servico::ServicoConsultaCartas> servico,
-        infraestrutura::ClienteHttp& cliente,
-        infraestrutura::GerenciadorCacheCartas& cache,
+        dominio::IClienteHttp& cliente,
+        dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
     );
 
@@ -42,8 +42,8 @@ private:
     void mostrarStatus(const QString& mensagem, bool erro);
 
     std::shared_ptr<servico::ServicoConsultaCartas> m_servico;
-    infraestrutura::ClienteHttp&                    m_cliente;
-    infraestrutura::GerenciadorCacheCartas&          m_cache;
+    dominio::IClienteHttp&                          m_cliente;
+    dominio::IGerenciadorCache&                     m_cache;
 
     QLineEdit*   m_campo_pesquisa{nullptr};
     QPushButton* m_btn_buscar{nullptr};

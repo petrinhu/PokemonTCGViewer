@@ -12,8 +12,8 @@ AbaCarta::AbaCarta(
     const dominio::CartaPokemon& carta,
     std::shared_ptr<servico::ServicoConsultaCartas> servico_cartas,
     std::shared_ptr<servico::ServicoResultadosCompetitivos> servico_resultados,
-    infraestrutura::ClienteHttp& cliente,
-    infraestrutura::GerenciadorCacheCartas& cache,
+    dominio::IClienteHttp& cliente,
+    dominio::IGerenciadorCache& cache,
     QWidget* parent)
     : QWidget(parent)
     , m_carta(carta)

@@ -30,8 +30,8 @@ static QString pixmapParaDataUri(const QString& resourcePath, int w, int h)
 namespace apresentacao {
 
 PainelDetalheCarta::PainelDetalheCarta(
-    infraestrutura::ClienteHttp& cliente,
-    infraestrutura::GerenciadorCacheCartas& cache,
+    dominio::IClienteHttp& cliente,
+    dominio::IGerenciadorCache& cache,
     QWidget* parent)
     : QWidget(parent), m_cliente(cliente), m_cache(cache)
 {

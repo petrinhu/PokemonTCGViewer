@@ -13,7 +13,7 @@
 namespace apresentacao {
 
 DialogoConfiguracoes::DialogoConfiguracoes(
-    infraestrutura::GerenciadorChaves& chaves,
+    dominio::IGerenciadorChaves& chaves,
     QWidget* parent)
     : QDialog(parent), m_chaves(chaves)
 {

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "dominio/entidades/carta_pokemon.h"
-#include "infraestrutura/rede/cliente_http.h"
-#include "infraestrutura/cache/gerenciador_cache_cartas.h"
+#include "dominio/interfaces/i_cliente_http.h"
+#include "dominio/interfaces/i_gerenciador_cache.h"
 
 #include <QWidget>
 #include <QScrollArea>
@@ -22,8 +22,8 @@ class GridCartas : public QWidget {
     Q_OBJECT
 public:
     explicit GridCartas(
-        infraestrutura::ClienteHttp& cliente,
-        infraestrutura::GerenciadorCacheCartas& cache,
+        dominio::IClienteHttp& cliente,
+        dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
     );
     explicit GridCartas(QWidget* parent = nullptr);
@@ -50,8 +50,8 @@ private:
     );
     void atualizarProgresso();
 
-    infraestrutura::ClienteHttp*            m_cliente{nullptr};
-    infraestrutura::GerenciadorCacheCartas* m_cache{nullptr};
+    dominio::IClienteHttp*      m_cliente{nullptr};
+    dominio::IGerenciadorCache* m_cache{nullptr};
 
     QScrollArea* m_scroll{nullptr};
     QWidget*     m_container{nullptr};

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dominio/entidades/carta_pokemon.h"
+#include "dominio/interfaces/i_gerenciador_cache.h"
 
 #include <QString>
 #include <QPixmap>
@@ -13,17 +14,17 @@ namespace infraestrutura {
 static constexpr qint64 TTL_METADADOS_SEG = 86400;
 static constexpr qint64 TTL_IMAGENS_SEG   = 604800;
 
-class GerenciadorCacheCartas {
+class GerenciadorCacheCartas : public dominio::IGerenciadorCache {
 public:
     explicit GerenciadorCacheCartas(QSqlDatabase& banco);
 
     // Metadados de carta
-    bool salvarCarta(const dominio::CartaPokemon& carta);
-    std::optional<dominio::CartaPokemon> recuperarCarta(const QString& id) const;
+    bool salvarCarta(const dominio::CartaPokemon& carta) override;
+    std::optional<dominio::CartaPokemon> recuperarCarta(const QString& id) const override;
 
     // Imagens
-    bool salvarImagem(const QString& url, const QByteArray& dados);
-    std::optional<QPixmap> recuperarImagem(const QString& url) const;
+    bool salvarImagem(const QString& url, const QByteArray& dados) override;
+    std::optional<QPixmap> recuperarImagem(const QString& url) const override;
 
 private:
     QSqlDatabase& m_banco;

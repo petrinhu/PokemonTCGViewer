@@ -11,8 +11,8 @@ namespace apresentacao {
 
 AbaPesquisa::AbaPesquisa(
     std::shared_ptr<servico::ServicoConsultaCartas> servico,
-    infraestrutura::ClienteHttp& cliente,
-    infraestrutura::GerenciadorCacheCartas& cache,
+    dominio::IClienteHttp& cliente,
+    dominio::IGerenciadorCache& cache,
     QWidget* parent)
     : QWidget(parent)
     , m_servico(std::move(servico))

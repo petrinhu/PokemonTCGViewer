@@ -1,5 +1,7 @@
 #pragma once
 
+#include "dominio/interfaces/i_cliente_http.h"
+
 #include <QObject>
 #include <QNetworkAccessManager>
 #include <QString>
@@ -8,7 +10,7 @@
 
 namespace infraestrutura {
 
-class ClienteHttp : public QObject {
+class ClienteHttp : public QObject, public dominio::IClienteHttp {
     Q_OBJECT
 public:
     explicit ClienteHttp(QObject* parent = nullptr);
@@ -18,7 +20,7 @@ public:
         const QString& url,
         const QMap<QString, QString>& cabecalhos,
         std::function<void(QByteArray, QString)> callback
-    );
+    ) override;
 
 private:
     QNetworkAccessManager m_gerenciador;
