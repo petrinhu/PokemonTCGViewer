@@ -15,6 +15,7 @@ target_include_directories(apresentacao PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(apresentacao PUBLIC
     dominio
     servico
+    infraestrutura
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets

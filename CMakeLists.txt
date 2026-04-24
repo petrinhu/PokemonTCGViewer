@@ -12,6 +12,10 @@ set(CMAKE_AUTOUIC ON)
 # Flags de compilação rigorosas
 add_compile_options(-Wall -Wextra -Wpedantic)
 
+# Hardening do binário (H1)
+add_compile_options(-fstack-protector-strong -fPIE)
+add_link_options(-pie -Wl,-z,relro,-z,now)
+
 option(STRICT_BUILD "Trata todos os avisos como erros e ativa análises extras" OFF)
 if(STRICT_BUILD)
     add_compile_options(-Werror -Wshadow -Wnull-dereference -Wdouble-promotion
