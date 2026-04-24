@@ -24,7 +24,7 @@ AbaCarta::AbaCarta(
 {
     configurarLayout();
     carregarDetalhesCarta();
-    carregarResultados();
+    // carregarResultados() é chamado após detalhes chegarem — garante ptcgoCode disponível
 }
 
 void AbaCarta::configurarLayout()
@@ -98,8 +98,9 @@ void AbaCarta::carregarDetalhesCarta()
                      << "| numero:" << carta.numero_impresso
                      << "| ataques:" << carta.ataques.size();
 
-            m_carta = carta;
+            m_carta = carta;          // ptcgoCode agora disponível
             m_painel_detalhe->exibirCarta(carta);
+            carregarResultados();     // usa ptcgoCode/numero da carta fresca
             mostrarStatus(
                 QString("%1 — %2 | HP %3 | %4")
                     .arg(carta.nome)
