@@ -74,10 +74,14 @@ void PainelResultadosTorneios::exibirResultados(
 
         m_tabela->setRowHeight(i, ALTURA_LINHA);
         m_tabela->setItem(i, 0, new QTableWidgetItem(r.nome_torneio));
-        m_tabela->setItem(i, 1, new QTableWidgetItem(r.data.toString("yyyy-MM-dd")));
+        m_tabela->setItem(i, 1, new QTableWidgetItem(
+            r.data.isValid() ? r.data.toString("yyyy-MM-dd") : QString()));
+        const bool temRecord = r.vitorias > 0 || r.derrotas > 0 || r.empates > 0;
         m_tabela->setItem(i, 2, new QTableWidgetItem(
-            QString("%1º  (%2-%3-%4)")
-                .arg(r.colocacao).arg(r.vitorias).arg(r.derrotas).arg(r.empates)));
+            temRecord
+                ? QString("%1º  (%2-%3-%4)")
+                    .arg(r.colocacao).arg(r.vitorias).arg(r.derrotas).arg(r.empates)
+                : QString("%1º").arg(r.colocacao)));
         m_tabela->setItem(i, 3, new QTableWidgetItem(r.deck_nome));
         m_tabela->setItem(i, 4, new QTableWidgetItem(
             r.nome_jogador.isEmpty() ? r.jogador : r.nome_jogador));

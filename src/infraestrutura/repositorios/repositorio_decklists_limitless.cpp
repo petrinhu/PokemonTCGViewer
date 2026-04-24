@@ -107,10 +107,6 @@ void RepositorioDecklistsLimitless::buscarDecklists(
 {
     const QString texto = QString::fromUtf8(html);
 
-    // Log diagnóstico: primeiros 800 chars para inspecionar estrutura real do HTML
-    qDebug() << "RepositorioDecklistsLimitless: HTML busca (800 chars):"
-             << texto.left(800);
-
     static const QRegularExpression re(
         "href=\"(/cards/[A-Za-z0-9-]+/[A-Za-z0-9]+)\"");
     const auto m = re.match(texto);
@@ -137,9 +133,15 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
     QVector<dominio::ResultadoCompetitivo> resultados;
     const QString texto = QString::fromUtf8(html);
 
-    // Limita a busca ao <tbody> para evitar capturar o <thead>
-    static const QRegularExpression reTbody(
-        R"(<tbody[^>]*>(.*?)</tbody>)",
+    // A página do Limitless é server-rendered e coloca os decklists numa tabela
+    // <table class="data-table striped"> com 4 colunas:
+    //   td0: ícones dos Pokémon (<img alt="nome_pokemon">)
+    //   td1: <a href=".../decks/list/{ID}">Deck Nome by Jogador</a>
+    //   td2: <a href="/tournaments/{ID}">Nome Torneio</a>
+    //   td3: Colocação textual ("1st", "13th", "461st")
+    // Data, país e record não estão disponíveis nesta rota.
+    static const QRegularExpression reTabela(
+        R"(<table class="data-table striped">(.*?)</table>)",
         QRegularExpression::DotMatchesEverythingOption);
     static const QRegularExpression reTr(
         R"(<tr[^>]*>(.*?)</tr>)",
@@ -147,50 +149,62 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
     static const QRegularExpression reTd(
         R"(<td[^>]*>(.*?)</td>)",
         QRegularExpression::DotMatchesEverythingOption);
+    static const QRegularExpression reDeckLink(
+        R"RE(<a[^>]+href="[^"]*/decks/list/(\d+)"[^>]*>([^<]+)</a>)RE");
+    static const QRegularExpression reTournamentLink(
+        R"RE(<a[^>]+href="[^"]*/tournaments/(\d+)"[^>]*>([^<]+)</a>)RE");
+    static const QRegularExpression reAlt(R"RE(alt="([^"]+)")RE");
+    static const QRegularExpression reNum(R"(\d+)");
 
-    const auto tbodyMatch = reTbody.match(texto);
-    const QString tbody   = tbodyMatch.hasMatch() ? tbodyMatch.captured(1) : texto;
+    const auto tabelaMatch = reTabela.match(texto);
+    if (!tabelaMatch.hasMatch()) {
+        qWarning() << "RepositorioDecklistsLimitless: tabela .data-table striped não encontrada";
+        return resultados;
+    }
+    const QString tabela = tabelaMatch.captured(1);
 
-    auto trIt = reTr.globalMatch(tbody);
+    auto trIt = reTr.globalMatch(tabela);
     while (trIt.hasNext() && resultados.size() < limite) {
         const QString tr = trIt.next().captured(1);
 
-        QStringList celulas;
+        QStringList tds;
         auto tdIt = reTd.globalMatch(tr);
-        while (tdIt.hasNext())
-            celulas << removerTags(tdIt.next().captured(1));
-
-        if (celulas.size() < 4) continue;
-
-        // Colunas esperadas (limitlesstcg.com/cards/SET/ID/decklists):
-        // 0: Colocação  1: Jogador  2: País(flag)  3: Deck  4: Torneio  5: Data  6: Record
-        bool ok;
-        const int colocacao = QString(celulas[0])
-            .remove(QRegularExpression("[^0-9]")).toInt(&ok);
-        if (!ok || colocacao <= 0) continue;
+        while (tdIt.hasNext()) tds << tdIt.next().captured(1);
+        if (tds.size() < 4) continue; // linha de cabeçalho <th> ou inválida
 
         dominio::ResultadoCompetitivo r;
-        r.colocacao    = colocacao;
-        r.nome_jogador = celulas.value(1);
-        // celulas[2] = país/bandeira (vazio após remoção de tags)
-        r.deck_nome    = celulas.value(3);
-        r.nome_torneio = celulas.value(4);
 
-        // Data: tenta ISO "YYYY-MM-DD" ou US "M/d/yyyy"
-        const QString dataStr = celulas.value(5);
-        r.data = QDateTime::fromString(dataStr, Qt::ISODate);
-        if (!r.data.isValid())
-            r.data = QDateTime::fromString(dataStr, "M/d/yyyy");
+        // td0 — ícones do deck (alt das imagens)
+        auto altIt = reAlt.globalMatch(tds[0]);
+        while (altIt.hasNext()) r.deck_icones << altIt.next().captured(1);
 
-        // Record "W-L-T" ou "W-L"
-        const QStringList rec = celulas.value(6).split('-');
-        if (rec.size() >= 2) {
-            r.vitorias = rec[0].toInt();
-            r.derrotas = rec[1].toInt();
-            r.empates  = rec.size() > 2 ? rec[2].toInt() : 0;
+        // td1 — link do deck + "Deck Nome by Jogador"
+        const auto deckMatch = reDeckLink.match(tds[1]);
+        if (!deckMatch.hasMatch()) continue;
+        r.deck_id                = deckMatch.captured(1);
+        const QString deckTexto  = QString(deckMatch.captured(2)).simplified();
+        const int     byIdx      = deckTexto.lastIndexOf(QStringLiteral(" by "));
+        if (byIdx > 0) {
+            r.deck_nome    = deckTexto.left(byIdx).trimmed();
+            r.nome_jogador = deckTexto.mid(byIdx + 4).trimmed();
+        } else {
+            r.deck_nome = deckTexto;
         }
 
-        if (!r.nome_torneio.isEmpty())
+        // td2 — link do torneio
+        const auto torneioMatch = reTournamentLink.match(tds[2]);
+        if (torneioMatch.hasMatch()) {
+            r.id_torneio   = torneioMatch.captured(1);
+            r.nome_torneio = QString(torneioMatch.captured(2)).simplified();
+        } else {
+            r.nome_torneio = removerTags(tds[2]);
+        }
+
+        // td3 — colocação numérica a partir de texto tipo "13th"/"461st"
+        const auto numMatch = reNum.match(removerTags(tds[3]));
+        if (numMatch.hasMatch()) r.colocacao = numMatch.captured(0).toInt();
+
+        if (r.colocacao > 0 && !r.nome_torneio.isEmpty())
             resultados.append(r);
     }
 
