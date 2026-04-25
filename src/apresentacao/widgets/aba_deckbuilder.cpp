@@ -298,9 +298,9 @@ void AbaDeckbuilder::configurarLayout() {
 }
 
 void AbaDeckbuilder::rerenderizar() {
-    m_painel_lista->atualizar(m_deck);
-    m_strip->atualizar(m_deck);
     const auto e = m_servico->validar(m_deck);
+    m_painel_lista->atualizar(m_deck, e);
+    m_strip->atualizar(m_deck);
 
     const int alvo = m_deck.tamanho_alvo;
     const QString rotulo_alvo = (alvo == 60)

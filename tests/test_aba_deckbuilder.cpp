@@ -1,4 +1,5 @@
 #include "apresentacao/widgets/aba_deckbuilder.h"
+#include "apresentacao/widgets/painel_lista_deck.h"
 #include "apresentacao/widgets/popover_carta.h"
 #include "apresentacao/tema/tema.h"
 #include "dominio/interfaces/i_repositorio_decks.h"
@@ -8,6 +9,7 @@
 #include "dominio/interfaces/i_serializador_ptcgl.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
+#include "dominio/entidades/estado_validacao_deck.h"
 
 #include <QTest>
 #include <QSignalSpy>
@@ -114,6 +116,9 @@ private slots:
     void popover_quantidadeIgualA4_botaoAdicionarFicaDisabled();
     void headerValidade_renderizaCorPorEstado();
     void simularDeletarDeck_deletaERemoveAba();
+    void energiaBasicaNaoTemCheckbox();
+    void marcarPivotEmiteSinal();
+    void marcar4oPivotDesabilitaOutrosNaoMarcados();
 };
 
 void TestAbaDeckbuilder::carregaDeckPorId() {
@@ -273,6 +278,67 @@ void TestAbaDeckbuilder::simularDeletarDeck_deletaERemoveAba() {
     QCOMPARE(repo->ultimoDeletado, QStringLiteral("d1"));
     QCOMPARE(spy.count(), 1);
     QCOMPARE(spy.takeFirst().at(0).toString(), QStringLiteral("d1"));
+}
+
+void TestAbaDeckbuilder::energiaBasicaNaoTemCheckbox() {
+    apresentacao::PainelListaDeck p;
+    dominio::Deck d;
+    dominio::DeckItem energia;
+    energia.carta_id_api = "energy-1";
+    energia.nome         = "Basic Fire Energy";
+    energia.supertipo    = "Energy";
+    energia.subtipo_basic = true;
+    energia.quantidade   = 10;
+    d.itens.append(energia);
+    dominio::EstadoValidacao v;
+    p.atualizar(d, v);
+
+    QCOMPARE(p.contagemCheckboxesVisiveis(), 0);
+}
+
+void TestAbaDeckbuilder::marcarPivotEmiteSinal() {
+    apresentacao::PainelListaDeck p;
+    dominio::Deck d;
+    dominio::DeckItem it;
+    it.carta_id_api = "pal-191";
+    it.nome         = "Dragapult ex";
+    it.supertipo    = "Pokémon";
+    it.subtipo_basic = false;
+    it.quantidade   = 4;
+    d.itens.append(it);
+    dominio::EstadoValidacao v;
+    p.atualizar(d, v);
+
+    QSignalSpy spy(&p, &apresentacao::PainelListaDeck::pivotsAlterados);
+    p.simularAlternarPivot("pal-191", true);
+
+    QCOMPARE(spy.count(), 1);
+    auto recebido = spy.takeFirst().at(0).toStringList();
+    QCOMPARE(recebido, QStringList{ "pal-191" });
+}
+
+void TestAbaDeckbuilder::marcar4oPivotDesabilitaOutrosNaoMarcados() {
+    apresentacao::PainelListaDeck p;
+    dominio::Deck d;
+    for (int i = 0; i < 5; ++i) {
+        dominio::DeckItem it;
+        it.carta_id_api = QString("p-%1").arg(i);
+        it.nome         = QString("Pokemon %1").arg(i);
+        it.supertipo    = "Pokémon";
+        it.subtipo_basic = false;
+        it.quantidade   = 1;
+        d.itens.append(it);
+    }
+    dominio::EstadoValidacao v;
+    p.atualizar(d, v);
+
+    p.simularAlternarPivot("p-0", true);
+    p.simularAlternarPivot("p-1", true);
+    p.simularAlternarPivot("p-2", true);
+
+    QVERIFY(!p.checkboxHabilitado("p-3"));
+    QVERIFY(!p.checkboxHabilitado("p-4"));
+    QVERIFY(p.checkboxHabilitado("p-0"));
 }
 
 QTEST_MAIN(TestAbaDeckbuilder)
