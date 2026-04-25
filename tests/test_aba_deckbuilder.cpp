@@ -51,6 +51,7 @@ public:
         e.completo = e.total == 60;
         if (forcarItemAcimaLimite) {
             e.items_acima_limite.append("carta-violadora");
+            e.nomes_acima_limite.append("Pokemon-X");
             e.valido = false;
         } else {
             e.valido = e.completo;
