@@ -5,6 +5,7 @@
 #include <QLabel>
 #include <QPixmap>
 #include <QMouseEvent>
+#include <QPointer>
 
 namespace apresentacao {
 
@@ -50,10 +51,14 @@ private:
 
 } // anon
 
-StripCartasDeck::StripCartasDeck(dominio::IClienteHttp& cliente,
+StripCartasDeck::StripCartasDeck(dominio::IRepositorioCartas& repo_cartas,
+                                   dominio::IClienteHttp& cliente,
                                    dominio::IGerenciadorCache& cache,
                                    QWidget* parent)
-    : QWidget(parent), m_cliente(cliente), m_cache(cache)
+    : QWidget(parent)
+    , m_repo_cartas(repo_cartas)
+    , m_cliente(cliente)
+    , m_cache(cache)
 {
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -81,6 +86,32 @@ void StripCartasDeck::limpar() {
     m_linha->addStretch();
 }
 
+void StripCartasDeck::carregarImagemMini(QPointer<QWidget> mini_widget,
+                                          const QString& url_imagem,
+                                          std::function<void(const QPixmap&)> setter)
+{
+    // Tenta cache primeiro
+    if (auto dados = m_cache.recuperarImagem(url_imagem); dados.has_value()) {
+        if (mini_widget) {
+            QPixmap px;
+            px.loadFromData(*dados);
+            setter(px);
+        }
+        return;
+    }
+
+    // Busca via HTTP async
+    m_cliente.get(url_imagem, {},
+        [this, mini_widget, url_imagem, setter = std::move(setter)]
+        (QByteArray dados, QString erro) {
+            if (!erro.isEmpty() || dados.isEmpty() || !mini_widget) return;
+            m_cache.salvarImagem(url_imagem, dados);
+            QPixmap px;
+            px.loadFromData(dados);
+            setter(px);
+        });
+}
+
 void StripCartasDeck::atualizar(const dominio::Deck& deck) {
     limpar();
     for (const auto& it : deck.itens) {
@@ -88,14 +119,32 @@ void StripCartasDeck::atualizar(const dominio::Deck& deck) {
         connect(mini, &MiniCarta::clicada, this, &StripCartasDeck::cartaClicada);
         m_linha->insertWidget(m_linha->count() - 1, mini);
 
-        const QString possivel_url = QString(
-            "https://images.pokemontcg.io/%1/%2.png"
-        ).arg(it.set_ptcgo.toLower(), it.numero);
+        QPointer<QWidget> mini_ptr(mini);
 
-        if (auto dados = m_cache.recuperarImagem(possivel_url); dados.has_value()) {
-            QPixmap px; px.loadFromData(*dados);
-            mini->definirImagem(px);
-        }
+        // Monta chave de cache estável para a URL resolvida via API
+        const QString chave_lim = QString("lim:%1-%2")
+            .arg(it.set_ptcgo, it.numero);
+
+        // Verifica se já temos a URL real em cache (como bytes da imagem)
+        // Estratégia: busca a carta via repositório para obter url_imagem_pequena real
+        const QString consulta = QString("set.ptcgoCode:%1 number:%2")
+            .arg(it.set_ptcgo, it.numero);
+
+        m_repo_cartas.buscarCartas(consulta, 1, 1,
+            [this, mini_ptr, chave_lim](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
+                if (!erro.isEmpty() || cartas.isEmpty() || !mini_ptr) return;
+
+                const QString url_real = cartas.first().url_imagem_pequena;
+                if (url_real.isEmpty()) return;
+
+                carregarImagemMini(mini_ptr, url_real,
+                    [mini_ptr](const QPixmap& px) {
+                        if (mini_ptr) {
+                            auto* m = qobject_cast<MiniCarta*>(mini_ptr.data());
+                            if (m) m->definirImagem(px);
+                        }
+                    });
+            });
     }
 }
 
