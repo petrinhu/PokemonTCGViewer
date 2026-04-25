@@ -1,37 +1,25 @@
 #pragma once
 
 #include <QString>
-#include <QStringList>
 
 namespace dominio {
 
-// Reduz o nome de uma carta ao "base name" para a regra de 4 do Pokémon TCG.
-// Pokémon V, VMAX, VSTAR, V-UNION, ex, EX, GX, BREAK e formas Mega são
-// considerados o mesmo nome do Pokémon original (ex.: "Dragapult ex",
-// "Dragapult VMAX" e "Dragapult" todos compartilham o slot de 4).
-// Trainers e Energy mantêm o nome inalterado (já são únicos).
+// Reduz o nome de uma carta à sua forma canônica para a regra de 4 do Pokémon TCG.
+//
+// REGRA OFICIAL (twm_rulebook_br + Bulbapedia + comunidade):
+// "You may have up to four cards with the same name in your deck. Cards such
+// as Pokémon-EX, Pokémon ex, Pokémon V, Pokémon VMAX, Pokémon GX, Pokémon
+// BREAK e Mega Pokémon contam como cartas com nomes diferentes."
+//
+// Exemplo: você pode ter 4 Greninja + 4 Greninja-EX + 4 Ash-Greninja-EX no
+// mesmo deck (12 cartas, todas legais — cada nome literal tem seu slot de 4).
+//
+// Portanto a canonização aqui é apenas trim de espaços. Nomes diferentes na
+// impressão da carta são SEMPRE tratados como cartas diferentes.
+//
+// Exceção (já tratada fora deste helper): Energias básicas não têm limite.
 inline QString nomeCanonico(const QString& nome) {
-    QString n = nome.trimmed();
-
-    // Sufixos de mecânica do mais específico para o mais genérico.
-    static const QStringList sufixos = {
-        QStringLiteral(" V-UNION"), QStringLiteral(" VUNION"),
-        QStringLiteral(" VSTAR"),   QStringLiteral(" VMAX"),
-        QStringLiteral(" BREAK"),
-        QStringLiteral(" ex"),      QStringLiteral(" EX"),
-        QStringLiteral(" GX"),      QStringLiteral("-GX"),
-        QStringLiteral("-EX"),      QStringLiteral(" V"),
-        QStringLiteral(" LV.X"),
-    };
-    for (const auto& s : sufixos) {
-        if (n.endsWith(s)) { n.chop(s.size()); break; }
-    }
-    // Mega clássico: "M Charizard" → "Charizard"
-    if (n.startsWith(QStringLiteral("M ")) && n.size() > 2 && n.at(2).isUpper())
-        n = n.mid(2);
-    // Sufixos secundários (TAG TEAM "Magikarp & Wailord-GX" → "Magikarp & Wailord")
-    while (n.endsWith('-') || n.endsWith(' ')) n.chop(1);
-    return n;
+    return nome.trimmed();
 }
 
 } // namespace dominio

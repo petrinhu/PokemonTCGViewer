@@ -33,8 +33,8 @@ private slots:
     void tamanhoAlvo40_sessentaCartas_retornaIncompleto();
     void mesmoNomeEmSetsDiferentes_violaLimiteDe4();
     void tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4();
-    void mecanicasDoMesmoPokemon_compartilhamLimiteDe4();
-    void tentarAdicionarPokemonExEm4VMAX_recusa();
+    void mecanicasDoMesmoPokemon_naoCompartilhamLimiteDe4();
+    void tentarAdicionarPokemonExEm4VMAX_aceita();
 
     // F25.3 — Regra ACE SPEC (limite de 1 por deck)
     void tentarAdicionarPrimeiraAceSpec_retornaOk();
@@ -151,29 +151,30 @@ void TestValidacaoDeck::tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4() {
     QCOMPARE(d.itens.size(), 1); // não criou nova linha
 }
 
-void TestValidacaoDeck::mecanicasDoMesmoPokemon_compartilhamLimiteDe4() {
+void TestValidacaoDeck::mecanicasDoMesmoPokemon_naoCompartilhamLimiteDe4() {
     servico::ServicoDeckbuilder s;
-    // 2 Dragapult ex + 2 Dragapult VMAX + 1 Dragapult = 5 do mesmo base name.
-    auto a = item("p1", "Dragapult ex",   2);
-    auto b = item("p2", "Dragapult VMAX", 2);
-    auto c = item("p3", "Dragapult",      1);
+    // REGRA OFICIAL: Pokémon-EX, Pokémon ex, Pokémon V, Pokémon VMAX,
+    // Pokémon GX e Mega Pokémon contam como cartas com NOMES DIFERENTES.
+    // 4 Dragapult + 4 Dragapult ex + 4 Dragapult VMAX = 12 cartas legais.
+    auto a = item("p1", "Dragapult",      4);
+    auto b = item("p2", "Dragapult ex",   4);
+    auto c = item("p3", "Dragapult VMAX", 4);
     const auto e = s.validar(deckCom({ a, b, c }));
-    QCOMPARE(e.total, 5);
-    QVERIFY2(!e.valido, "5 cópias do mesmo Pokémon (mesmo base name) violam");
-    QVERIFY(e.items_acima_limite.contains("p1"));
-    QVERIFY(e.items_acima_limite.contains("p2"));
-    QVERIFY(e.items_acima_limite.contains("p3"));
+    QCOMPARE(e.total, 12);
+    QVERIFY2(e.items_acima_limite.isEmpty(),
+             "Mecânicas distintas (ex/VMAX) NÃO compartilham slot de 4");
 }
 
-void TestValidacaoDeck::tentarAdicionarPokemonExEm4VMAX_recusa() {
+void TestValidacaoDeck::tentarAdicionarPokemonExEm4VMAX_aceita() {
     servico::ServicoDeckbuilder s;
-    // Já tenho 4 Dragapult VMAX. Tentar adicionar um 1° "Dragapult ex" deve
-    // recusar — base name "Dragapult" já atingiu o limite.
+    // Já tenho 4 Dragapult VMAX. Adicionar 1° "Dragapult ex" deve ACEITAR —
+    // são nomes literalmente diferentes, slots de 4 separados.
     auto d = deckCom({ item("p1", "Dragapult VMAX", 4) });
     dominio::CartaPokemon c;
     c.id = "p2"; c.nome = "Dragapult ex"; c.supertipo = "Pokémon";
     c.colecao_ptcgo = "TWM"; c.numero = "130";
-    QCOMPARE(s.tentarAdicionar(d, c), dominio::ResultadoAdicao::LimiteAtingido);
+    QCOMPARE(s.tentarAdicionar(d, c), dominio::ResultadoAdicao::Ok);
+    QCOMPARE(d.itens.size(), 2);
 }
 
 // ----------------------------------------------------------------------------

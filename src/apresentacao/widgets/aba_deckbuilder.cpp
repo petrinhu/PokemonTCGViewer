@@ -285,19 +285,16 @@ void AbaDeckbuilder::configurarLayout() {
         const auto resultado = simularAdicionarCarta(c);
 
         if (resultado == dominio::ResultadoAdicao::LimiteAtingido) {
-            // Feedback explícito: outra carta de mesmo nome canônico já
-            // saturou o limite de 4 (ex.: 4 Meowth bloqueia adicionar
-            // Meowth V). A mensagem cita o NOME CANÔNICO saturado (não o
-            // nome da carta tentada) para deixar claro que mecânicas
-            // (ex/V/VMAX/VSTAR/GX) compartilham o slot.
-            const QString canonico = dominio::nomeCanonico(c.nome);
+            // Regra oficial Pokémon TCG: máximo 4 cartas com mesmo nome
+            // LITERAL. Pokémon-EX, ex, V, VMAX, VSTAR, GX e Mega contam
+            // como nomes diferentes (cada um tem seu próprio slot de 4).
             QMessageBox::information(this,
                 QStringLiteral("Limite de 4 atingido"),
-                QString("Já há 4 cópias com nome \"%1\" no deck (somando "
-                        "todas as mecânicas: ex / V / VMAX / VSTAR / GX). "
-                        "A regra oficial do Pokémon TCG limita a 4 cartas "
-                        "por nome.")
-                    .arg(canonico));
+                QString("Já há 4 cópias de \"%1\" no deck. A regra oficial "
+                        "do Pokémon TCG limita a 4 cartas com mesmo nome "
+                        "(mecânicas como ex / V / VMAX / GX são nomes "
+                        "distintos e não compartilham o limite).")
+                    .arg(c.nome));
         } else if (resultado == dominio::ResultadoAdicao::LimiteAceSpecAtingido) {
             // F25.3: regra oficial — só 1 ACE SPEC por deck somando TODAS as
             // ACE SPEC (mesmo nomes diferentes). Mostrar qual já está no deck
