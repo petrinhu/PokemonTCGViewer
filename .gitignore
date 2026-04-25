@@ -39,3 +39,4 @@ reports/
 # Exemplos (referência interna, não distribuir)
 exemplos/
 .superpowers/
+build_cxx23_strict/

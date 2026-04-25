@@ -1,8 +1,0 @@
-test_cliente_http 4 0.0525817
-test_servico_paginacao 4 0.00418259
-test_aba_pesquisa_stop 4 0.027931
-test_tema_qss 4 0.00443365
-test_validacao_deck 3 0.00425043
-test_serializador_ptcgl 3 0.00572502
-test_repositorio_decks_sqlite 2 0.0529647
----
