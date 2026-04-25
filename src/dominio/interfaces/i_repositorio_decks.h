@@ -12,7 +12,6 @@ class IRepositorioDecks {
 public:
     virtual ~IRepositorioDecks() = default;
 
-    virtual void                    migrar() = 0;
     virtual void                    criar(const Deck& deck) = 0;
     virtual void                    atualizar(const Deck& deck) = 0;
     virtual void                    deletar(const QString& deck_id) = 0;

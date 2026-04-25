@@ -76,9 +76,12 @@ void JanelaPrincipal::configurarServicos()
     }
     m_servico_resultados = std::make_shared<servico::ServicoResultadosCompetitivos>(rep_limitless);
 
-    // Deckbuilder (F25) — migrar cria tabelas se ainda não existirem
-    m_repo_decks = std::make_shared<infraestrutura::RepositorioDecksSqlite>(m_banco->banco());
-    m_repo_decks->migrar();
+    // Deckbuilder (F25) — migrar cria tabelas se ainda não existirem.
+    // Chamamos migrar() no tipo concreto (não está na interface) e depois
+    // fazemos upcast implícito para IRepositorioDecks.
+    auto repo_concreto = std::make_shared<infraestrutura::RepositorioDecksSqlite>(m_banco->banco());
+    repo_concreto->migrar();
+    m_repo_decks = repo_concreto;
     m_servico_deckbuilder = std::make_shared<servico::ServicoDeckbuilder>();
     m_serializador_ptcgl  = std::make_shared<servico::SerializadorPtcgl>();
 }

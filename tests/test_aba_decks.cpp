@@ -11,7 +11,6 @@ namespace {
 class RepoFake : public dominio::IRepositorioDecks {
 public:
     QVector<dominio::Deck> store;
-    void migrar() override {}
     void criar(const dominio::Deck& d) override { store.append(d); }
     void atualizar(const dominio::Deck&) override {}
     void deletar(const QString& id) override {

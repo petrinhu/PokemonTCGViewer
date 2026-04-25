@@ -14,7 +14,6 @@ namespace {
 class RepositorioDecksFake : public dominio::IRepositorioDecks {
 public:
     int qtdAtualizar = 0;
-    void migrar() override {}
     void criar(const dominio::Deck&) override {}
     void atualizar(const dominio::Deck&) override { ++qtdAtualizar; }
     void deletar(const QString&) override {}

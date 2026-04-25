@@ -10,7 +10,7 @@ class RepositorioDecksSqlite : public dominio::IRepositorioDecks {
 public:
     explicit RepositorioDecksSqlite(QSqlDatabase db);
 
-    void                          migrar() override;
+    void                          migrar();
     void                          criar(const dominio::Deck& deck) override;
     void                          atualizar(const dominio::Deck& deck) override;
     void                          deletar(const QString& deck_id) override;

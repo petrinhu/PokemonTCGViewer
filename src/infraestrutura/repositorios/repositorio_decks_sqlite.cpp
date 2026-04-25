@@ -26,7 +26,7 @@ void RepositorioDecksSqlite::migrar() {
 }
 
 namespace {
-void inserirItens(QSqlDatabase& db, const dominio::Deck& deck) {
+bool inserirItens(QSqlDatabase& db, const dominio::Deck& deck) {
     QSqlQuery q(db);
     q.prepare("INSERT INTO deck_cartas (deck_id, carta_id_api, nome, set_ptcgo,"
               " numero, supertipo, subtipo_basic, quantidade) VALUES (?,?,?,?,?,?,?,?)");
@@ -41,13 +41,19 @@ void inserirItens(QSqlDatabase& db, const dominio::Deck& deck) {
         q.bindValue(7, it.quantidade);
         if (!q.exec()) {
             qWarning() << "RepositorioDecksSqlite::inserirItens erro:" << q.lastError().text();
+            return false;
         }
     }
+    return true;
 }
 } // anon
 
 void RepositorioDecksSqlite::criar(const dominio::Deck& deck) {
-    m_db.transaction();
+    if (!m_db.transaction()) {
+        qWarning() << "RepositorioDecksSqlite::criar transaction falhou:" << m_db.lastError().text();
+        return;
+    }
+
     QSqlQuery q(m_db);
     q.prepare("INSERT INTO decks (id, nome, criado_em, atualizado_em) VALUES (?,?,?,?)");
     q.bindValue(0, deck.id);
@@ -55,28 +61,49 @@ void RepositorioDecksSqlite::criar(const dominio::Deck& deck) {
     q.bindValue(2, deck.criado_em);
     q.bindValue(3, deck.atualizado_em);
     if (!q.exec()) {
-        qWarning() << "RepositorioDecksSqlite::criar erro:" << q.lastError().text();
+        qWarning() << "RepositorioDecksSqlite::criar INSERT decks:" << q.lastError().text();
+        m_db.rollback();
+        return;
     }
-    inserirItens(m_db, deck);
+
+    if (!inserirItens(m_db, deck)) {
+        m_db.rollback();
+        return;
+    }
+
     m_db.commit();
 }
 
 void RepositorioDecksSqlite::atualizar(const dominio::Deck& deck) {
-    m_db.transaction();
+    if (!m_db.transaction()) {
+        qWarning() << "RepositorioDecksSqlite::atualizar transaction falhou:" << m_db.lastError().text();
+        return;
+    }
+
     QSqlQuery q(m_db);
     q.prepare("UPDATE decks SET nome=?, atualizado_em=? WHERE id=?");
     q.bindValue(0, deck.nome);
     q.bindValue(1, deck.atualizado_em);
     q.bindValue(2, deck.id);
     if (!q.exec()) {
-        qWarning() << "RepositorioDecksSqlite::atualizar erro:" << q.lastError().text();
+        qWarning() << "RepositorioDecksSqlite::atualizar UPDATE decks:" << q.lastError().text();
+        m_db.rollback();
+        return;
     }
 
     q.prepare("DELETE FROM deck_cartas WHERE deck_id=?");
     q.bindValue(0, deck.id);
-    q.exec();
+    if (!q.exec()) {
+        qWarning() << "RepositorioDecksSqlite::atualizar DELETE deck_cartas:" << q.lastError().text();
+        m_db.rollback();
+        return;
+    }
 
-    inserirItens(m_db, deck);
+    if (!inserirItens(m_db, deck)) {
+        m_db.rollback();
+        return;
+    }
+
     m_db.commit();
 }
 
