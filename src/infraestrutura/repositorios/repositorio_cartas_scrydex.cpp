@@ -64,8 +64,13 @@ void RepositorioCartasScrydex::buscarCartas(
         const QJsonArray  array = root["data"].toArray();
         QVector<dominio::CartaPokemon> cartas;
 
-        for (const auto& item : array)
-            cartas.append(parsearCarta(item.toObject()));
+        for (const auto& item : array) {
+            auto c = parsearCarta(item.toObject());
+            // Cache global por `id` (PK da pokemontcg.io). Idempotente — mesma
+            // carta vista N vezes ocupa 1 linha. Evita refetch entre decks.
+            if (!c.id.isEmpty()) m_cache.salvarCarta(c);
+            cartas.append(std::move(c));
+        }
 
         callback(cartas, {});
     });
