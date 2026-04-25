@@ -8,6 +8,7 @@ add_library(infraestrutura STATIC
     repositorios/repositorio_cartas_composto.cpp
     repositorios/repositorio_resultados_limitless.cpp
     repositorios/repositorio_decklists_limitless.cpp
+    repositorios/repositorio_decks_sqlite.cpp
 )
 
 target_include_directories(infraestrutura PUBLIC ${CMAKE_SOURCE_DIR}/src)
