@@ -150,6 +150,12 @@ void AbaPesquisa::aplicarFiltros()
         const QString& n = c.nome;
         const QString subs = c.subtipos.join(" ");
 
+        // Os chips filtram MECÂNICAS DE POKÉMON (ex/Mega/GX/V/Single Prize).
+        // Cartas Trainer e Energy não têm essas mecânicas — passam direto.
+        if (c.supertipo != QStringLiteral("Pokémon")) {
+            filtradas.append(c); continue;
+        }
+
         // "ex" minúsculo (Scarlet/Violet): "Pikachu ex"
         // "EX" maiúsculo (era EX/XY):     "Charizard-EX", "Charizard EX"
         if (filtEx && (n.contains("-ex", Qt::CaseInsensitive)
