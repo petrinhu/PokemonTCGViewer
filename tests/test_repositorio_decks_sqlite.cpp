@@ -36,6 +36,12 @@ private slots:
     void pivotsVazioAoCriarDeck();
     void aceSpecRoundTripPreservaFlag();
     void migrationAditivaAdicionaColunaAceSpec();
+    void subtipoTrainerRoundTripPreservaValor();
+    void migrationAditivaAdicionaColunaSubtipoTrainer();
+    void jogadorRoundTripPreservaValor();
+    void migrationAditivaAdicionaColunaJogador();
+    void regulationMarkRoundTripPreservaValor();
+    void migrationAditivaAdicionaColunaRegulationMark();
 private:
     QSqlDatabase m_db;
 };
@@ -266,6 +272,162 @@ void TestRepositorioDecksSqlite::migrationAditivaAdicionaColunaAceSpec() {
     }
     QSqlDatabase::removeDatabase("test_acemig2");
     QVERIFY2(encontrou, "coluna 'subtipo_ace_spec' deveria existir apos migration");
+}
+
+// F26 — subtipo_trainer deve sobreviver round-trip SQLite
+void TestRepositorioDecksSqlite::subtipoTrainerRoundTripPreservaValor() {
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+
+    dominio::Deck d; d.id = "d1"; d.nome = "Trainer mix";
+    d.criado_em = d.atualizado_em = 1700000000000;
+
+    dominio::DeckItem sup; sup.carta_id_api = "obf-186"; sup.nome = "Arven";
+    sup.set_ptcgo = "OBF"; sup.numero = "186"; sup.supertipo = "Trainer";
+    sup.subtipo_trainer = "Supporter"; sup.quantidade = 4;
+    dominio::DeckItem item; item.carta_id_api = "pal-205"; item.nome = "Ultra Ball";
+    item.set_ptcgo = "PAL"; item.numero = "205"; item.supertipo = "Trainer";
+    item.subtipo_trainer = "Item"; item.quantidade = 4;
+    dominio::DeckItem stad; stad.carta_id_api = "sit-156"; stad.nome = "Path to the Peak";
+    stad.set_ptcgo = "SIT"; stad.numero = "156"; stad.supertipo = "Trainer";
+    stad.subtipo_trainer = "Stadium"; stad.quantidade = 2;
+    dominio::DeckItem tool; tool.carta_id_api = "lor-196"; tool.nome = "Forest Seal Stone";
+    tool.set_ptcgo = "LOR"; tool.numero = "196"; tool.supertipo = "Trainer";
+    tool.subtipo_trainer = "Tool"; tool.quantidade = 1;
+    d.itens << sup << item << stad << tool;
+
+    repo.criar(d);
+    auto lido = repo.buscar("d1");
+    QVERIFY(lido.has_value());
+    QCOMPARE(lido->itens.size(), 4);
+    QCOMPARE(lido->itens[0].subtipo_trainer, QStringLiteral("Supporter"));
+    QCOMPARE(lido->itens[1].subtipo_trainer, QStringLiteral("Item"));
+    QCOMPARE(lido->itens[2].subtipo_trainer, QStringLiteral("Stadium"));
+    QCOMPARE(lido->itens[3].subtipo_trainer, QStringLiteral("Tool"));
+}
+
+void TestRepositorioDecksSqlite::migrationAditivaAdicionaColunaSubtipoTrainer() {
+    QSqlQuery q(m_db);
+    const QString sqlDrop1 = QStringLiteral("DROP TABLE IF EXISTS deck_cartas");
+    const QString sqlDrop2 = QStringLiteral("DROP TABLE IF EXISTS decks");
+    q.exec(sqlDrop1);
+    q.exec(sqlDrop2);
+
+    // Cria esquema "antigo" pré-F26 (sem subtipo_trainer)
+    const QString sqlCreateD = QStringLiteral(
+        "CREATE TABLE decks (id TEXT PRIMARY KEY, nome TEXT, criado_em INTEGER,"
+        " atualizado_em INTEGER, tamanho_alvo INTEGER NOT NULL DEFAULT 60,"
+        " pivots TEXT NOT NULL DEFAULT '')");
+    const QString sqlCreateDC = QStringLiteral(
+        "CREATE TABLE deck_cartas (deck_id TEXT, carta_id_api TEXT, nome TEXT,"
+        " set_ptcgo TEXT, numero TEXT, supertipo TEXT, subtipo_basic INTEGER,"
+        " subtipo_ace_spec INTEGER NOT NULL DEFAULT 0, quantidade INTEGER)");
+    q.exec(sqlCreateD);
+    q.exec(sqlCreateDC);
+
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+
+    QSqlQuery info(m_db);
+    const QString sqlInfo = QStringLiteral("PRAGMA table_info(deck_cartas)");
+    info.exec(sqlInfo);
+    bool tem = false;
+    while (info.next()) {
+        if (info.value(1).toString() == QStringLiteral("subtipo_trainer")) { tem = true; break; }
+    }
+    QVERIFY(tem);
+}
+
+// F26 — campo jogador deve sobreviver round-trip SQLite
+void TestRepositorioDecksSqlite::jogadorRoundTripPreservaValor() {
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+
+    auto d = deckPequeno("d1", "Pikachu Box");
+    d.jogador = "Ash Ketchum";
+    repo.criar(d);
+
+    auto lido = repo.buscar("d1");
+    QVERIFY(lido.has_value());
+    QCOMPARE(lido->jogador, QStringLiteral("Ash Ketchum"));
+}
+
+void TestRepositorioDecksSqlite::migrationAditivaAdicionaColunaJogador() {
+    QSqlQuery q(m_db);
+    const QString sqlDrop1 = QStringLiteral("DROP TABLE IF EXISTS deck_cartas");
+    const QString sqlDrop2 = QStringLiteral("DROP TABLE IF EXISTS decks");
+    q.exec(sqlDrop1);
+    q.exec(sqlDrop2);
+    const QString sqlCreateD = QStringLiteral(
+        "CREATE TABLE decks (id TEXT PRIMARY KEY, nome TEXT, criado_em INTEGER,"
+        " atualizado_em INTEGER, tamanho_alvo INTEGER NOT NULL DEFAULT 60,"
+        " pivots TEXT NOT NULL DEFAULT '')");
+    const QString sqlCreateDC = QStringLiteral(
+        "CREATE TABLE deck_cartas (deck_id TEXT, carta_id_api TEXT, nome TEXT,"
+        " set_ptcgo TEXT, numero TEXT, supertipo TEXT, subtipo_basic INTEGER,"
+        " subtipo_ace_spec INTEGER NOT NULL DEFAULT 0, quantidade INTEGER)");
+    q.exec(sqlCreateD);
+    q.exec(sqlCreateDC);
+
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+
+    QSqlQuery info(m_db);
+    const QString sqlInfo = QStringLiteral("PRAGMA table_info(decks)");
+    info.exec(sqlInfo);
+    bool tem = false;
+    while (info.next()) {
+        if (info.value(1).toString() == QStringLiteral("jogador")) { tem = true; break; }
+    }
+    QVERIFY(tem);
+}
+
+// F26 — regulation_mark deve sobreviver round-trip SQLite
+void TestRepositorioDecksSqlite::regulationMarkRoundTripPreservaValor() {
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+
+    dominio::Deck d; d.id = "d1"; d.nome = "Marks";
+    d.criado_em = d.atualizado_em = 1700000000000;
+    dominio::DeckItem it; it.carta_id_api = "obf-125"; it.nome = "Charizard ex";
+    it.set_ptcgo = "OBF"; it.numero = "125"; it.supertipo = "Pokémon";
+    it.regulation_mark = "H"; it.quantidade = 4;
+    d.itens << it;
+
+    repo.criar(d);
+    auto lido = repo.buscar("d1");
+    QVERIFY(lido.has_value());
+    QCOMPARE(lido->itens[0].regulation_mark, QStringLiteral("H"));
+}
+
+void TestRepositorioDecksSqlite::migrationAditivaAdicionaColunaRegulationMark() {
+    QSqlQuery q(m_db);
+    const QString sqlDrop1 = QStringLiteral("DROP TABLE IF EXISTS deck_cartas");
+    const QString sqlDrop2 = QStringLiteral("DROP TABLE IF EXISTS decks");
+    q.exec(sqlDrop1);
+    q.exec(sqlDrop2);
+    const QString sqlCreateD = QStringLiteral(
+        "CREATE TABLE decks (id TEXT PRIMARY KEY, nome TEXT, criado_em INTEGER,"
+        " atualizado_em INTEGER, tamanho_alvo INTEGER NOT NULL DEFAULT 60,"
+        " pivots TEXT NOT NULL DEFAULT '')");
+    const QString sqlCreateDC = QStringLiteral(
+        "CREATE TABLE deck_cartas (deck_id TEXT, carta_id_api TEXT, nome TEXT,"
+        " set_ptcgo TEXT, numero TEXT, supertipo TEXT, subtipo_basic INTEGER,"
+        " subtipo_ace_spec INTEGER NOT NULL DEFAULT 0, quantidade INTEGER)");
+    q.exec(sqlCreateD);
+    q.exec(sqlCreateDC);
+
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+
+    QSqlQuery info(m_db);
+    const QString sqlInfo = QStringLiteral("PRAGMA table_info(deck_cartas)");
+    info.exec(sqlInfo);
+    bool tem = false;
+    while (info.next()) {
+        if (info.value(1).toString() == QStringLiteral("regulation_mark")) { tem = true; break; }
+    }
+    QVERIFY(tem);
 }
 
 QTEST_MAIN(TestRepositorioDecksSqlite)
