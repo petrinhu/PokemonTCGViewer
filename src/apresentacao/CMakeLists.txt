@@ -28,4 +28,5 @@ target_link_libraries(apresentacao PUBLIC
     Qt6::Gui
     Qt6::Widgets
     Qt6::Charts
+    Qt6::PrintSupport
 )

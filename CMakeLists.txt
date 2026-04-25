@@ -29,6 +29,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Network
     Sql
     Charts
+    PrintSupport
     Test
 )
 
