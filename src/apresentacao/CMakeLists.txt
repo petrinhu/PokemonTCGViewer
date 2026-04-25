@@ -13,6 +13,7 @@ add_library(apresentacao STATIC
     widgets/painel_busca_cartas.cpp
     widgets/aba_deckbuilder.cpp
     widgets/aba_decks.cpp
+    widgets/painel_sinergia.cpp
     dialogos/dialogo_configuracoes.cpp
     widgets/dialogo_escolher_deck.cpp
 )
