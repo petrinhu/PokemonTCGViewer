@@ -15,10 +15,27 @@ void RepositorioDecksSqlite::migrar() {
     q.exec("CREATE TABLE IF NOT EXISTS decks ("
            " id TEXT PRIMARY KEY, nome TEXT NOT NULL,"
            " criado_em INTEGER NOT NULL, atualizado_em INTEGER NOT NULL,"
-           " tamanho_alvo INTEGER NOT NULL DEFAULT 60)");
+           " tamanho_alvo INTEGER NOT NULL DEFAULT 60,"
+           " pivots TEXT NOT NULL DEFAULT '')");
     // Migration aditiva: bancos existentes sem a coluna tamanho_alvo.
     // SQLite nao tem ADD COLUMN IF NOT EXISTS; ignorar erro de coluna duplicada.
     q.exec("ALTER TABLE decks ADD COLUMN tamanho_alvo INTEGER NOT NULL DEFAULT 60");
+    // Migration aditiva F25.1: bancos existentes sem a coluna pivots.
+    {
+        QSqlQuery infoP(m_db);
+        infoP.exec("PRAGMA table_info(decks)");
+        bool tem_pivots = false;
+        while (infoP.next()) {
+            if (infoP.value(1).toString() == "pivots") { tem_pivots = true; break; }
+        }
+        if (!tem_pivots) {
+            QSqlQuery alter(m_db);
+            if (!alter.exec("ALTER TABLE decks ADD COLUMN pivots TEXT NOT NULL DEFAULT ''")) {
+                qWarning() << "RepositorioDecksSqlite: falha ao adicionar coluna pivots:"
+                           << alter.lastError().text();
+            }
+        }
+    }
     q.exec("CREATE TABLE IF NOT EXISTS deck_cartas ("
            " deck_id TEXT NOT NULL, carta_id_api TEXT NOT NULL,"
            " nome TEXT NOT NULL, set_ptcgo TEXT NOT NULL, numero TEXT NOT NULL,"
@@ -59,12 +76,14 @@ void RepositorioDecksSqlite::criar(const dominio::Deck& deck) {
     }
 
     QSqlQuery q(m_db);
-    q.prepare("INSERT INTO decks (id, nome, criado_em, atualizado_em, tamanho_alvo) VALUES (?,?,?,?,?)");
+    q.prepare("INSERT INTO decks (id, nome, criado_em, atualizado_em, tamanho_alvo, pivots)"
+              " VALUES (?,?,?,?,?,?)");
     q.bindValue(0, deck.id);
     q.bindValue(1, deck.nome);
     q.bindValue(2, deck.criado_em);
     q.bindValue(3, deck.atualizado_em);
     q.bindValue(4, deck.tamanho_alvo);
+    q.bindValue(5, deck.pivots.isEmpty() ? QString("") : deck.pivots.join(","));
     if (!q.exec()) {
         qWarning() << "RepositorioDecksSqlite::criar INSERT decks:" << q.lastError().text();
         m_db.rollback();
@@ -86,11 +105,12 @@ void RepositorioDecksSqlite::atualizar(const dominio::Deck& deck) {
     }
 
     QSqlQuery q(m_db);
-    q.prepare("UPDATE decks SET nome=?, atualizado_em=?, tamanho_alvo=? WHERE id=?");
+    q.prepare("UPDATE decks SET nome=?, atualizado_em=?, tamanho_alvo=?, pivots=? WHERE id=?");
     q.bindValue(0, deck.nome);
     q.bindValue(1, deck.atualizado_em);
     q.bindValue(2, deck.tamanho_alvo);
-    q.bindValue(3, deck.id);
+    q.bindValue(3, deck.pivots.isEmpty() ? QString("") : deck.pivots.join(","));
+    q.bindValue(4, deck.id);
     if (!q.exec()) {
         qWarning() << "RepositorioDecksSqlite::atualizar UPDATE decks:" << q.lastError().text();
         m_db.rollback();
@@ -125,7 +145,7 @@ void RepositorioDecksSqlite::deletar(const QString& deck_id) {
 
 std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_id) const {
     QSqlQuery q(m_db);
-    q.prepare("SELECT id, nome, criado_em, atualizado_em, tamanho_alvo FROM decks WHERE id=?");
+    q.prepare("SELECT id, nome, criado_em, atualizado_em, tamanho_alvo, pivots FROM decks WHERE id=?");
     q.bindValue(0, deck_id);
     if (!q.exec() || !q.next()) return std::nullopt;
 
@@ -135,6 +155,10 @@ std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_
     d.criado_em = q.value(2).toLongLong();
     d.atualizado_em = q.value(3).toLongLong();
     d.tamanho_alvo = q.value(4).toInt() > 0 ? q.value(4).toInt() : 60;
+    {
+        const QString csv = q.value(5).toString();
+        d.pivots = csv.isEmpty() ? QStringList{} : csv.split(",", Qt::SkipEmptyParts);
+    }
 
     QSqlQuery qi(m_db);
     qi.prepare("SELECT carta_id_api, nome, set_ptcgo, numero, supertipo,"
@@ -158,7 +182,7 @@ std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_
 QVector<dominio::Deck> RepositorioDecksSqlite::listar() const {
     QVector<dominio::Deck> out;
     QSqlQuery q(m_db);
-    if (!q.exec("SELECT id, nome, criado_em, atualizado_em, tamanho_alvo FROM decks"
+    if (!q.exec("SELECT id, nome, criado_em, atualizado_em, tamanho_alvo, pivots FROM decks"
                 " ORDER BY atualizado_em DESC"))
         return out;
     while (q.next()) {
@@ -168,6 +192,10 @@ QVector<dominio::Deck> RepositorioDecksSqlite::listar() const {
         d.criado_em     = q.value(2).toLongLong();
         d.atualizado_em = q.value(3).toLongLong();
         d.tamanho_alvo  = q.value(4).toInt() > 0 ? q.value(4).toInt() : 60;
+        {
+            const QString csv = q.value(5).toString();
+            d.pivots = csv.isEmpty() ? QStringList{} : csv.split(",", Qt::SkipEmptyParts);
+        }
 
         // Carregar itens para que a contagem de cartas seja correta na listagem
         QSqlQuery qi(m_db);

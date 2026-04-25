@@ -4,6 +4,7 @@
 #include <QTest>
 #include <QSqlDatabase>
 #include <QSqlQuery>
+#include <QTemporaryDir>
 #include <QObject>
 
 namespace {
@@ -30,6 +31,9 @@ private slots:
     void migrar_idempotente();
     void tamanho_alvo_persiste();
     void tamanho_alvo_atualiza();
+    void migrationAditivaIdempotenteAdicionaColunaPivots();
+    void pivotsRoundTripPreservaOrdem();
+    void pivotsVazioAoCriarDeck();
 private:
     QSqlDatabase m_db;
 };
@@ -102,6 +106,99 @@ void TestRepositorioDecksSqlite::tamanho_alvo_atualiza() {
     const auto lido = repo.buscar("d1");
     QVERIFY(lido.has_value());
     QCOMPARE(lido->tamanho_alvo, 80);
+}
+
+void TestRepositorioDecksSqlite::migrationAditivaIdempotenteAdicionaColunaPivots() {
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    const QString db_path = tmp.path() + "/decks_mig.db";
+
+    {
+        QSqlDatabase db1 = QSqlDatabase::addDatabase("QSQLITE", "test_mig1");
+        db1.setDatabaseName(db_path);
+        QVERIFY(db1.open());
+        {
+            infraestrutura::RepositorioDecksSqlite repo(db1);
+            repo.migrar();
+        }
+        db1.close();
+    }
+    QSqlDatabase::removeDatabase("test_mig1");
+
+    bool encontrou = false;
+    {
+        QSqlDatabase db2 = QSqlDatabase::addDatabase("QSQLITE", "test_mig2");
+        db2.setDatabaseName(db_path);
+        QVERIFY(db2.open());
+        {
+            infraestrutura::RepositorioDecksSqlite repo2(db2);
+            repo2.migrar();
+        }
+        QSqlQuery q(db2);
+        QVERIFY(q.exec("PRAGMA table_info(decks)"));
+        while (q.next()) {
+            if (q.value(1).toString() == "pivots") { encontrou = true; break; }
+        }
+        db2.close();
+    }
+    QSqlDatabase::removeDatabase("test_mig2");
+    QVERIFY2(encontrou, "coluna 'pivots' deveria existir apos migration");
+}
+
+void TestRepositorioDecksSqlite::pivotsRoundTripPreservaOrdem() {
+    QTemporaryDir tmp;
+    const QString db_path = tmp.path() + "/decks_rt.db";
+
+    dominio::Deck d;
+    d.id = "x1";
+    d.nome = "Com pivots";
+    d.criado_em = 1;
+    d.atualizado_em = 1;
+    d.pivots = QStringList{ "sv2-191", "tef-205", "obf-080" };
+
+    std::optional<dominio::Deck> recuperado;
+    {
+        QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE", "test_rt");
+        db.setDatabaseName(db_path);
+        QVERIFY(db.open());
+        {
+            infraestrutura::RepositorioDecksSqlite repo(db);
+            repo.migrar();
+            repo.criar(d);
+            recuperado = repo.buscar("x1");
+        }
+        db.close();
+    }
+    QSqlDatabase::removeDatabase("test_rt");
+
+    QVERIFY(recuperado.has_value());
+    QCOMPARE(recuperado->pivots, d.pivots);
+}
+
+void TestRepositorioDecksSqlite::pivotsVazioAoCriarDeck() {
+    QTemporaryDir tmp;
+    const QString db_path = tmp.path() + "/decks_vz.db";
+
+    std::optional<dominio::Deck> recuperado;
+    {
+        QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE", "test_vz");
+        db.setDatabaseName(db_path);
+        QVERIFY(db.open());
+        {
+            infraestrutura::RepositorioDecksSqlite repo(db);
+            repo.migrar();
+            dominio::Deck d;
+            d.id = "vazio";
+            d.nome = "Sem pivots";
+            repo.criar(d);
+            recuperado = repo.buscar("vazio");
+        }
+        db.close();
+    }
+    QSqlDatabase::removeDatabase("test_vz");
+
+    QVERIFY(recuperado.has_value());
+    QVERIFY(recuperado->pivots.isEmpty());
 }
 
 QTEST_MAIN(TestRepositorioDecksSqlite)
