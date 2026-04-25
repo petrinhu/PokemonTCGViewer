@@ -13,6 +13,7 @@
 #include <QLineEdit>
 #include <QLabel>
 #include <QPushButton>
+#include <QSpinBox>
 #include <QTimer>
 #include <QHash>
 #include <memory>
@@ -83,6 +84,7 @@ private:
     PainelListaDeck*     m_painel_lista{nullptr};
     StripCartasDeck*     m_strip{nullptr};
     PopoverCarta*        m_popover{nullptr};
+    QSpinBox*            m_spin_tamanho{nullptr};
     QTimer*              m_timer_save{nullptr};
 
     // Cache em memória de cartas resolvidas via API (chave: "SET-NUM").

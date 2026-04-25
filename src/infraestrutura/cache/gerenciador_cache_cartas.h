@@ -21,6 +21,8 @@ public:
     // Metadados de carta
     bool salvarCarta(const dominio::CartaPokemon& carta) override;
     std::optional<dominio::CartaPokemon> recuperarCarta(const QString& id) const override;
+    std::optional<dominio::CartaPokemon> recuperarCartaPorSetNum(
+        const QString& colecao_ptcgo, const QString& numero) const override;
 
     // Imagens
     bool salvarImagem(const QString& url, const QByteArray& dados) override;

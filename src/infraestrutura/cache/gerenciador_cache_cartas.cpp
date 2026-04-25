@@ -24,13 +24,16 @@ bool GerenciadorCacheCartas::salvarCarta(const dominio::CartaPokemon& carta)
 {
     QSqlQuery q(m_banco);
     q.prepare(
-        "INSERT OR REPLACE INTO cache_cartas (id, json_dados, fonte_api, atualizado_em)"
-        " VALUES (:id, :json, :fonte, :ts)"
+        "INSERT OR REPLACE INTO cache_cartas"
+        " (id, json_dados, fonte_api, atualizado_em, colecao_ptcgo, numero)"
+        " VALUES (:id, :json, :fonte, :ts, :set, :num)"
     );
     q.bindValue(":id",    carta.id);
     q.bindValue(":json",  cartaParaJson(carta));
     q.bindValue(":fonte", carta.fonte_api);
     q.bindValue(":ts",    QDateTime::currentSecsSinceEpoch());
+    q.bindValue(":set",   carta.colecao_ptcgo);
+    q.bindValue(":num",   carta.numero);
     return q.exec();
 }
 
@@ -39,6 +42,23 @@ std::optional<dominio::CartaPokemon> GerenciadorCacheCartas::recuperarCarta(cons
     QSqlQuery q(m_banco);
     q.prepare("SELECT json_dados, atualizado_em FROM cache_cartas WHERE id = :id");
     q.bindValue(":id", id);
+
+    if (!q.exec() || !q.next()) return std::nullopt;
+
+    const qint64 ts = q.value(1).toLongLong();
+    if (expirado(ts, TTL_METADADOS_SEG)) return std::nullopt;
+
+    return cartaDeJson(q.value(0).toString());
+}
+
+std::optional<dominio::CartaPokemon> GerenciadorCacheCartas::recuperarCartaPorSetNum(
+    const QString& colecao_ptcgo, const QString& numero) const
+{
+    QSqlQuery q(m_banco);
+    q.prepare("SELECT json_dados, atualizado_em FROM cache_cartas"
+              " WHERE colecao_ptcgo = :set AND numero = :num LIMIT 1");
+    q.bindValue(":set", colecao_ptcgo);
+    q.bindValue(":num", numero);
 
     if (!q.exec() || !q.next()) return std::nullopt;
 

@@ -16,6 +16,13 @@ public:
     virtual std::optional<CartaPokemon> recuperarCarta(const QString& id) const = 0;
     virtual bool salvarImagem(const QString& url, const QByteArray& dados) = 0;
     virtual std::optional<QByteArray> recuperarImagem(const QString& url) const = 0;
+
+    // Lookup por (colecao_ptcgo, numero) — útil quando o id da API
+    // (ex.: sv2-191) não é conhecido mas o snapshot do deck guarda
+    // colecao_ptcgo + numero. Default: nullopt para implementações que não
+    // suportam (fakes de teste podem não precisar sobrescrever).
+    virtual std::optional<CartaPokemon> recuperarCartaPorSetNum(
+        const QString& /*colecao_ptcgo*/, const QString& /*numero*/) const { return std::nullopt; }
 };
 
 } // namespace dominio

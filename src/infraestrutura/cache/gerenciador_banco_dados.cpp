@@ -65,15 +65,24 @@ bool GerenciadorBancoDados::criarSchema()
     // Cache de metadados de cartas
     if (!q.exec(
         "CREATE TABLE IF NOT EXISTS cache_cartas ("
-        "  id          TEXT PRIMARY KEY,"
-        "  json_dados  TEXT NOT NULL,"
-        "  fonte_api   TEXT NOT NULL,"
-        "  atualizado_em INTEGER NOT NULL" // Unix timestamp
+        "  id            TEXT PRIMARY KEY,"
+        "  json_dados    TEXT NOT NULL,"
+        "  fonte_api     TEXT NOT NULL,"
+        "  atualizado_em INTEGER NOT NULL,"
+        "  colecao_ptcgo TEXT,"
+        "  numero        TEXT"
         ")"
     )) {
         qWarning() << "Schema cache_cartas:" << q.lastError().text();
         return false;
     }
+
+    // Migration aditiva: bancos existentes sem colunas de lookup por set+num
+    // SQLite nao tem ADD COLUMN IF NOT EXISTS; ignorar erro de coluna duplicada.
+    q.exec("ALTER TABLE cache_cartas ADD COLUMN colecao_ptcgo TEXT");
+    q.exec("ALTER TABLE cache_cartas ADD COLUMN numero TEXT");
+    q.exec("CREATE INDEX IF NOT EXISTS idx_cache_cartas_set_num"
+           " ON cache_cartas(colecao_ptcgo, numero)");
 
     // Cache de imagens (BLOB)
     if (!q.exec(

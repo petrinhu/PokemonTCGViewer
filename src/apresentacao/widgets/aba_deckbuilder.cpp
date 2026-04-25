@@ -60,6 +60,16 @@ void AbaDeckbuilder::prefetchCartasDoDeck()
         const QString chave = it.set_ptcgo + "-" + it.numero;
         if (m_cartas_resolvidas.contains(chave)) continue;
 
+        // Tenta hit no cache global (SQLite) antes de disparar busca async.
+        if (auto hit = m_cache.recuperarCartaPorSetNum(it.set_ptcgo, it.numero);
+            hit.has_value())
+        {
+            // Garante que carta_id_api do snapshot casa com o id da carta.
+            if (hit->id.isEmpty()) hit->id = it.carta_id_api;
+            m_cartas_resolvidas.insert(chave, *hit);
+            continue;
+        }
+
         const QString consulta = QString("set.ptcgoCode:%1 number:%2")
             .arg(it.set_ptcgo, it.numero);
         m_repo_cartas->buscarCartas(consulta, 1, 1,
@@ -87,7 +97,17 @@ void AbaDeckbuilder::abrirPopoverParaItem(const dominio::DeckItem& item)
         return;
     }
 
-    // Cache miss: busca async, depois exibe.
+    // Cache miss em memoria: tenta cache global (SQLite) antes de async.
+    if (auto hit = m_cache.recuperarCartaPorSetNum(item.set_ptcgo, item.numero);
+        hit.has_value())
+    {
+        if (hit->id.isEmpty()) hit->id = item.carta_id_api;
+        m_cartas_resolvidas.insert(chave, *hit);
+        exibir(*hit);
+        return;
+    }
+
+    // Cache miss total: busca async, depois exibe.
     QPointer<AbaDeckbuilder> self(this);
     const QString consulta = QString("set.ptcgoCode:%1 number:%2")
         .arg(item.set_ptcgo, item.numero);
@@ -122,9 +142,37 @@ void AbaDeckbuilder::configurarLayout() {
         QMessageBox::information(this, "Exportado",
             "Lista do deck copiada para a área de transferência.");
     });
+
+    m_spin_tamanho = new QSpinBox(this);
+    m_spin_tamanho->setObjectName("spinTamanhoAlvo");
+    m_spin_tamanho->setRange(1, 250);
+    m_spin_tamanho->setValue(m_deck.tamanho_alvo);
+    m_spin_tamanho->setToolTip("Tamanho-alvo do deck (padrão oficial: 60)");
+    connect(m_spin_tamanho, &QSpinBox::valueChanged, this, [this](int novo_valor) {
+        if (novo_valor == m_deck.tamanho_alvo) return;
+        if (novo_valor != 60) {
+            const int anterior = m_deck.tamanho_alvo;
+            const auto resp = QMessageBox::question(this,
+                QStringLiteral("Confirmar tamanho"),
+                QString("Decks oficiais sempre têm 60 cartas. "
+                        "Confirma o uso de %1 carta(s) como alvo deste deck?").arg(novo_valor),
+                QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+            if (resp != QMessageBox::Yes) {
+                // Reverter o spin sem reentrar no slot
+                const QSignalBlocker blocker(m_spin_tamanho);
+                m_spin_tamanho->setValue(anterior);
+                return;
+            }
+        }
+        m_deck.tamanho_alvo = novo_valor;
+        agendarSave();
+        rerenderizar();
+    });
+
     header->addWidget(m_campo_nome);
     header->addWidget(m_lbl_validade);
     header->addStretch();
+    header->addWidget(m_spin_tamanho);
     header->addWidget(m_btn_exportar);
     root->addLayout(header);
 
@@ -144,15 +192,14 @@ void AbaDeckbuilder::configurarLayout() {
     m_popover->setWindowFlags(Qt::Popup);
     m_popover->hide();
     connect(m_popover, &PopoverCarta::adicionar, this, [this](const dominio::CartaPokemon& c) {
-        // Aviso ao ultrapassar 60 cartas (limite oficial do TCG): pergunta
-        // antes de adicionar a 61ª. Não bloqueia — usuário pode insistir.
+        // Aviso ao atingir o tamanho-alvo: pergunta antes de ultrapassar.
         int total = 0;
         for (const auto& it : m_deck.itens) total += it.quantidade;
-        if (total >= 60) {
+        if (total >= m_deck.tamanho_alvo) {
             const auto resp = QMessageBox::question(this,
-                QStringLiteral("Limite de 60 cartas atingido"),
-                QStringLiteral("O deck já tem %1 carta(s). Decks oficiais têm "
-                               "exatamente 60. Adicionar mesmo assim?").arg(total),
+                QString("Limite de %1 cartas atingido").arg(m_deck.tamanho_alvo),
+                QString("O deck já tem %1 carta(s). O alvo configurado é %2. "
+                        "Adicionar mesmo assim?").arg(total).arg(m_deck.tamanho_alvo),
                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
             if (resp != QMessageBox::Yes) return;
         }
@@ -230,28 +277,32 @@ void AbaDeckbuilder::rerenderizar() {
     m_strip->atualizar(m_deck);
     const auto e = m_servico->validar(m_deck);
 
-    constexpr int TOTAL_OFICIAL = 60;
+    const int alvo = m_deck.tamanho_alvo;
+    const QString rotulo_alvo = (alvo == 60)
+        ? QStringLiteral("total oficial de 60")
+        : QString("alvo de %1").arg(alvo);
+
     QString cor = tema::positivo();
     QString aviso;
     if (!e.items_acima_limite.isEmpty()) {
         cor = tema::negativo();
     } else if (!e.completo) {
         cor = tema::aviso();
-        const int delta = TOTAL_OFICIAL - e.total;
+        const int delta = alvo - e.total;
         if (delta > 0) {
             aviso = QString(
                 " <span style='color:%1;font-weight:normal;font-size:12px'>"
-                "&nbsp;— faltam %2 carta(s) para o total oficial de %3</span>")
-                .arg(tema::aviso()).arg(delta).arg(TOTAL_OFICIAL);
+                "&nbsp;— faltam %2 carta(s) para o %3</span>")
+                .arg(tema::aviso()).arg(delta).arg(rotulo_alvo);
         } else {
             aviso = QString(
                 " <span style='color:%1;font-weight:normal;font-size:12px'>"
-                "&nbsp;— %2 carta(s) acima do total oficial de %3</span>")
-                .arg(tema::aviso()).arg(-delta).arg(TOTAL_OFICIAL);
+                "&nbsp;— %2 carta(s) acima do %3</span>")
+                .arg(tema::aviso()).arg(-delta).arg(rotulo_alvo);
         }
     }
     m_lbl_validade->setText(QString("<b style='color:%1'>%2/%3 %4</b>%5")
-        .arg(cor).arg(e.total).arg(TOTAL_OFICIAL)
+        .arg(cor).arg(e.total).arg(alvo)
         .arg(e.valido ? "✓" : "⚠").arg(aviso));
 }
 
