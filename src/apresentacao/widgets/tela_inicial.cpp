@@ -43,6 +43,13 @@ void TelaInicial::configurar()
     layout->addWidget(m_campo, 1);
     layout->addWidget(btn);
 
+    // ── Botão Deckbuilder ─────────────────────────────────────────────────────
+    m_btn_deckbuilder = new QPushButton("Deckbuilder", this);
+    m_btn_deckbuilder->setObjectName("primary");
+    m_btn_deckbuilder->setMinimumHeight(40);
+    connect(m_btn_deckbuilder, &QPushButton::clicked,
+            this, &TelaInicial::abrirDeckbuilder);
+
     // ── Texto de boas-vindas ──────────────────────────────────────────────────
     m_texto_bv = new QLabel(this);
     const QString branco = tema::branco();
@@ -105,6 +112,13 @@ void TelaInicial::posicionarWidgets()
     const int searchX = (width() - searchW) / 2;
     const int searchY = int(height() * 0.38);
     m_container_busca->setGeometry(searchX, searchY, searchW, searchH);
+
+    // Botão Deckbuilder: mesma largura da busca, logo abaixo com 12px de margem
+    const int deckW = searchW;
+    const int deckH = 44;
+    const int deckX = searchX;
+    const int deckY = searchY + searchH + 12;
+    m_btn_deckbuilder->setGeometry(deckX, deckY, deckW, deckH);
 
     // Texto: margem esquerda 6%, y ≈ 64%
     const int textX = int(width() * 0.06);

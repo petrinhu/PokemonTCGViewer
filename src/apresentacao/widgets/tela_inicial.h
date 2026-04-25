@@ -4,6 +4,7 @@
 #include <QLineEdit>
 #include <QLabel>
 #include <QPixmap>
+#include <QPushButton>
 
 namespace apresentacao {
 
@@ -14,6 +15,7 @@ public:
 
 signals:
     void pesquisarSolicitado(const QString& consulta);
+    void abrirDeckbuilder();
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -24,10 +26,11 @@ private:
     void posicionarWidgets();
     void aoSubmeter();
 
-    QWidget*   m_container_busca{nullptr};
-    QLineEdit* m_campo{nullptr};
-    QLabel*    m_texto_bv{nullptr};
-    QPixmap    m_splash;
+    QWidget*     m_container_busca{nullptr};
+    QLineEdit*   m_campo{nullptr};
+    QLabel*      m_texto_bv{nullptr};
+    QPixmap      m_splash;
+    QPushButton* m_btn_deckbuilder{nullptr};
 };
 
 } // namespace apresentacao

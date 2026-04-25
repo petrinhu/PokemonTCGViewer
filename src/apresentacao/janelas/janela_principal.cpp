@@ -134,6 +134,10 @@ void JanelaPrincipal::configurarUI()
     m_tela_inicial = splash;
     connect(splash, &TelaInicial::pesquisarSolicitado,
             this, &JanelaPrincipal::abrirAbaPesquisa);
+    connect(splash, &TelaInicial::abrirDeckbuilder, this, [this]() {
+        mostrarAbas();
+        m_tab_widget->setCurrentWidget(m_aba_decks);
+    });
     m_stack->addWidget(splash);                  // index 0
 
     m_tab_widget = criarWidgetAbas(m_stack);
@@ -159,7 +163,7 @@ void JanelaPrincipal::configurarUI()
 
         auto* aba = new apresentacao::AbaDeckbuilder(
             deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
-            m_serializador_ptcgl, *m_cliente_http, *m_cache);
+            m_serializador_ptcgl, m_servico_cartas, *m_cliente_http, *m_cache);
         const int idx = m_tab_widget->addTab(aba, "Deck");
         m_tab_widget->setTabsClosable(true);
         m_tab_widget->setCurrentIndex(idx);
@@ -179,6 +183,12 @@ void JanelaPrincipal::abrirNovaAbaInicial()
     m_tab_widget->setCurrentIndex(idx);
     mostrarAbas();
 
+    connect(tela, &TelaInicial::abrirDeckbuilder, this, [this, tela]() {
+        const int i = m_tab_widget->indexOf(tela);
+        m_tab_widget->removeTab(i);
+        tela->deleteLater();
+        m_tab_widget->setCurrentWidget(m_aba_decks);
+    });
     connect(tela, &TelaInicial::pesquisarSolicitado,
             this, [this, tela](const QString& consulta) {
         const int i = m_tab_widget->indexOf(tela);
