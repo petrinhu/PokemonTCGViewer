@@ -97,13 +97,25 @@ void AbaDeckbuilder::configurarLayout() {
     m_popover->hide();
     connect(m_popover, &PopoverCarta::adicionar, this, [this](const dominio::CartaPokemon& c) {
         simularAdicionarCarta(c);
-        m_popover->hide();
+        // Mantém o popover aberto e atualiza a contagem para permitir
+        // múltiplas adições em sequência. Usuário fecha clicando fora.
+        int novo_qtd = 0;
+        for (const auto& it : m_deck.itens)
+            if (it.carta_id_api == c.id) novo_qtd = it.quantidade;
+        const bool basica = (c.supertipo == "Energy" && c.subtipos.contains("Basic"));
+        m_popover->definirCarta(c, novo_qtd, basica);
     });
     connect(m_popover, &PopoverCarta::remover, this, [this](const dominio::CartaPokemon& c) {
         m_servico->remover(m_deck, c.id);
         rerenderizar();
         agendarSave();
-        m_popover->hide();
+        // Mesma política: mantém aberto. Se chegou a 0, popover ainda mostra
+        // mas botão "−" fica desabilitado (PopoverCarta já cuida disso).
+        int novo_qtd = 0;
+        for (const auto& it : m_deck.itens)
+            if (it.carta_id_api == c.id) novo_qtd = it.quantidade;
+        const bool basica = (c.supertipo == "Energy" && c.subtipos.contains("Basic"));
+        m_popover->definirCarta(c, novo_qtd, basica);
     });
 
     connect(m_painel_busca, &PainelBuscaCartas::cartaClicada, this,

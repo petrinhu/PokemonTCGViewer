@@ -32,13 +32,17 @@ void RepositorioCartasScrydex::buscarCartas(
     params.addQueryItem("pageSize", QString::number(tamanho_pagina));
 
     if (!consulta.isEmpty()) {
-        // Busca por substring com wildcard Lucene: name:*termo*.
-        // Espaços internos viram '*' para casar nomes multi-palavra
-        // (ex.: "pikachu v" → name:*pikachu*v*).
-        static const QRegularExpression reEspacos(R"(\s+)");
-        QString termo = consulta;
-        termo.replace(reEspacos, "*");
-        params.addQueryItem("q", "name:*" + termo + "*");
+        // Se a consulta já é uma expressão Lucene (contém `:` operador de campo,
+        // ex.: "set.ptcgoCode:PAL number:191"), passa direto sem envolver em
+        // wildcard. Caso contrário, é termo livre → busca por substring no nome.
+        if (consulta.contains(':')) {
+            params.addQueryItem("q", consulta);
+        } else {
+            static const QRegularExpression reEspacos(R"(\s+)");
+            QString termo = consulta;
+            termo.replace(reEspacos, "*");
+            params.addQueryItem("q", "name:*" + termo + "*");
+        }
     }
 
     url.setQuery(params);
