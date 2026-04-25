@@ -1,0 +1,136 @@
+#include "aba_deckbuilder.h"
+#include "grid_cartas.h"
+#include "painel_lista_deck.h"
+#include "strip_cartas_deck.h"
+#include "popover_carta.h"
+
+#include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QDateTime>
+#include <QCursor>
+
+namespace apresentacao {
+
+AbaDeckbuilder::AbaDeckbuilder(
+    const QString& deck_id,
+    std::shared_ptr<dominio::IRepositorioDecks> repo_decks,
+    std::shared_ptr<dominio::IServicoDeckbuilder> servico,
+    std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
+    dominio::IClienteHttp& cliente,
+    dominio::IGerenciadorCache& cache,
+    QWidget* parent)
+    : QWidget(parent)
+    , m_deck_id(deck_id)
+    , m_repo_decks(std::move(repo_decks))
+    , m_servico(std::move(servico))
+    , m_repo_cartas(std::move(repo_cartas))
+    , m_cliente(cliente)
+    , m_cache(cache)
+{
+    if (auto d = m_repo_decks->buscar(m_deck_id); d.has_value()) m_deck = *d;
+    else { m_deck.id = m_deck_id; m_deck.nome = "Deck novo";
+           m_deck.criado_em = m_deck.atualizado_em = QDateTime::currentMSecsSinceEpoch(); }
+
+    m_timer_save = new QTimer(this);
+    m_timer_save->setSingleShot(true);
+    m_timer_save->setInterval(500);
+    connect(m_timer_save, &QTimer::timeout, this, &AbaDeckbuilder::salvar);
+
+    configurarLayout();
+    rerenderizar();
+}
+
+QString AbaDeckbuilder::nomeDeck() const { return m_deck.nome; }
+
+void AbaDeckbuilder::configurarLayout() {
+    auto* root = new QVBoxLayout(this);
+    root->setContentsMargins(8, 8, 8, 8);
+
+    auto* header = new QHBoxLayout();
+    m_campo_nome = new QLineEdit(m_deck.nome, this);
+    m_campo_nome->setObjectName("campoNomeDeck");
+    m_campo_nome->setStyleSheet("font-weight:bold; font-size:14px");
+    connect(m_campo_nome, &QLineEdit::textChanged, this, [this](const QString& t) {
+        m_deck.nome = t;
+        agendarSave();
+    });
+    m_lbl_validade = new QLabel(this);
+    m_lbl_validade->setObjectName("labelValidade");
+    m_btn_exportar = new QPushButton("Exportar", this);
+    m_btn_exportar->setObjectName("primary");
+    header->addWidget(m_campo_nome);
+    header->addWidget(m_lbl_validade);
+    header->addStretch();
+    header->addWidget(m_btn_exportar);
+    root->addLayout(header);
+
+    auto* corpo = new QHBoxLayout();
+    m_grid_busca = new GridCartas(m_cliente, m_cache, this);
+    corpo->addWidget(m_grid_busca, 1);
+
+    auto* deckCol = new QVBoxLayout();
+    m_painel_lista = new PainelListaDeck(this);
+    m_strip = new StripCartasDeck(m_cliente, m_cache, this);
+    deckCol->addWidget(m_painel_lista, 1);
+    deckCol->addWidget(m_strip, 0);
+    corpo->addLayout(deckCol, 1);
+    root->addLayout(corpo);
+
+    m_popover = new PopoverCarta(m_cache, this);
+    m_popover->setWindowFlags(Qt::Popup);
+    m_popover->hide();
+    connect(m_popover, &PopoverCarta::adicionar, this, [this](const dominio::CartaPokemon& c) {
+        simularAdicionarCarta(c);
+        m_popover->hide();
+    });
+    connect(m_popover, &PopoverCarta::remover, this, [this](const dominio::CartaPokemon& c) {
+        m_servico->remover(m_deck, c.id);
+        rerenderizar();
+        agendarSave();
+        m_popover->hide();
+    });
+
+    connect(m_grid_busca, &GridCartas::cartaClicada, this,
+            [this](const dominio::CartaPokemon& c) {
+        int qtd = 0;
+        bool basica = (c.supertipo == "Energy" && c.subtipos.contains("Basic"));
+        for (const auto& it : m_deck.itens)
+            if (it.carta_id_api == c.id) qtd = it.quantidade;
+        m_popover->definirCarta(c, qtd, basica);
+        m_popover->move(QCursor::pos());
+        m_popover->show();
+    });
+}
+
+void AbaDeckbuilder::rerenderizar() {
+    m_painel_lista->atualizar(m_deck);
+    m_strip->atualizar(m_deck);
+    const auto e = m_servico->validar(m_deck);
+    QString cor = "#27AE60";
+    if (!e.items_acima_limite.isEmpty()) cor = "#DA4453";
+    else if (!e.completo) cor = "#F39C12";
+    m_lbl_validade->setText(QString("<b style='color:%1'>%2/60 %3</b>")
+        .arg(cor).arg(e.total).arg(e.valido ? "✓" : "⚠"));
+}
+
+void AbaDeckbuilder::simularAdicionarCarta(const dominio::CartaPokemon& carta) {
+    if (m_servico->tentarAdicionar(m_deck, carta) == dominio::ResultadoAdicao::Ok) {
+        rerenderizar();
+        agendarSave();
+    }
+}
+
+void AbaDeckbuilder::simularEditarNome(const QString& novo) {
+    m_campo_nome->setText(novo);
+}
+
+void AbaDeckbuilder::agendarSave() {
+    m_deck.atualizado_em = QDateTime::currentMSecsSinceEpoch();
+    m_timer_save->start();
+}
+
+void AbaDeckbuilder::salvar() {
+    m_repo_decks->atualizar(m_deck);
+}
+
+} // namespace apresentacao
