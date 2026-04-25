@@ -4,6 +4,7 @@ add_library(servico STATIC
     servico_deckbuilder.cpp
     serializador_ptcgl.cpp
     servico_sinergia.cpp
+    exportador_pdf_decklist.cpp
 )
 
 target_include_directories(servico PUBLIC ${CMAKE_SOURCE_DIR}/src)
