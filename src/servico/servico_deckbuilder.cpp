@@ -1,5 +1,7 @@
 #include "servico_deckbuilder.h"
 
+#include "dominio/entidades/normalizador_subtipo_trainer.h"
+
 #include <QHash>
 #include <QStringList>
 
@@ -87,15 +89,7 @@ dominio::ResultadoAdicao ServicoDeckbuilder::tentarAdicionar(
     // F26: capturar subtipo do Trainer (Supporter/Item/Stadium/Tool) para
     // permitir agrupamento detalhado no PDF.
     if (carta.supertipo == QStringLiteral("Trainer")) {
-        for (const QString& sub : carta.subtipos) {
-            if (sub == QStringLiteral("Supporter") || sub == QStringLiteral("Item")
-             || sub == QStringLiteral("Stadium")   || sub == QStringLiteral("Tool")
-             || sub == QStringLiteral("Pokémon Tool")) {
-                novo.subtipo_trainer = (sub == QStringLiteral("Pokémon Tool"))
-                                     ? QStringLiteral("Tool") : sub;
-                break;
-            }
-        }
+        novo.subtipo_trainer = dominio::resolverSubtipoTrainer(carta.subtipos);
     }
 
     novo.quantidade       = 1;

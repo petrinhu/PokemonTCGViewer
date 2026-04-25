@@ -78,7 +78,7 @@ private slots:
     void importar_idInvalido_retornaErro();
     void importar_404deveRetornarErro();
     void baixarDeck_retornaItensComSetENumero();
-    void importar_ResolveSujetypeTrainerERegulationMark();
+    void importar_ResolveSubtipoTrainerEMarcaRegulacao();
 };
 
 void TestImportadorLimitless::importar_idValido_retornaDeckComItens() {
@@ -179,7 +179,7 @@ void TestImportadorLimitless::baixarDeck_retornaItensComSetENumero() {
     QVERIFY(chamou);
 }
 
-void TestImportadorLimitless::importar_ResolveSujetypeTrainerERegulationMark() {
+void TestImportadorLimitless::importar_ResolveSubtipoTrainerEMarcaRegulacao() {
     ClienteFake cliente;
     RepoCartasFake repo;
     cliente.respostas["https://limitlesstcg.com/decks/list/789"] = HTML_DECK_PEQUENO;

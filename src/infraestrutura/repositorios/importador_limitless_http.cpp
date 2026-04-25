@@ -1,6 +1,7 @@
 #include "importador_limitless_http.h"
 #include "parsear_decklist_limitless.h"
 #include "dominio/entidades/carta_pokemon.h"
+#include "dominio/entidades/normalizador_subtipo_trainer.h"
 
 #include <QRegularExpression>
 #include <QStringList>
@@ -91,16 +92,8 @@ void ImportadorLimitlessHttp::importar(
                     deckSp->itens[idx].regulation_mark = c.regulation_mark;
 
                     if (deckSp->itens[idx].supertipo == QStringLiteral("Trainer")) {
-                        for (const QString& sub : c.subtipos) {
-                            if (sub == QStringLiteral("Supporter") || sub == QStringLiteral("Item")
-                                || sub == QStringLiteral("Stadium")   || sub == QStringLiteral("Tool")
-                                || sub == QStringLiteral("Pokémon Tool")) {
-                                deckSp->itens[idx].subtipo_trainer =
-                                    (sub == QStringLiteral("Pokémon Tool"))
-                                    ? QStringLiteral("Tool") : sub;
-                                break;
-                            }
-                        }
+                        deckSp->itens[idx].subtipo_trainer =
+                            dominio::resolverSubtipoTrainer(c.subtipos);
                     }
 
                     if (--(*pendentes) == 0)
