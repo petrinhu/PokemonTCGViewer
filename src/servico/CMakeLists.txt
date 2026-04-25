@@ -3,6 +3,7 @@ add_library(servico STATIC
     servico_resultados_competitivos.cpp
     servico_deckbuilder.cpp
     serializador_ptcgl.cpp
+    servico_sinergia.cpp
 )
 
 target_include_directories(servico PUBLIC ${CMAKE_SOURCE_DIR}/src)
