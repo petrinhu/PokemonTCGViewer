@@ -1,4 +1,5 @@
 #include "strip_cartas_deck.h"
+#include "apresentacao/tema/tema.h"
 
 #include <QVBoxLayout>
 #include <QLabel>
@@ -18,13 +19,13 @@ public:
         m_imagem = new QLabel(this);
         m_imagem->setGeometry(0, 0, 60, 84);
         m_imagem->setAlignment(Qt::AlignCenter);
-        m_imagem->setStyleSheet("background:#ddd; border-radius:3px;");
+        m_imagem->setStyleSheet(QString("background:%1; border-radius:3px;").arg(tema::borda()));
         m_badge = new QLabel(QString::number(qtd), this);
         m_badge->setGeometry(40, -2, 22, 22);
         m_badge->setAlignment(Qt::AlignCenter);
-        m_badge->setStyleSheet(
-            "background:#3DAEE9; color:white; border-radius:11px;"
-            " font-weight:bold; font-size:11px;");
+        m_badge->setStyleSheet(QString(
+            "background:%1; color:white; border-radius:11px;"
+            " font-weight:bold; font-size:11px;").arg(tema::acento()));
     }
     void definirImagem(const QPixmap& px) {
         if (!px.isNull())

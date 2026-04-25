@@ -21,6 +21,7 @@ QString superficie();
 QString texto();
 QString subTexto();
 QString borda();
+QString aviso();    // amarelo (validação parcial / não-bloqueante)
 QString branco();   // #ffffff — texto sobre fundos coloridos ou escuros fixos
 
 // Exposto para testes — retorna o QSS completo aplicado em `aplicar()`.

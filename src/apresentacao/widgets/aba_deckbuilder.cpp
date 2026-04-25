@@ -4,6 +4,8 @@
 #include "strip_cartas_deck.h"
 #include "popover_carta.h"
 
+#include "apresentacao/tema/tema.h"
+
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QDateTime>
@@ -117,9 +119,9 @@ void AbaDeckbuilder::rerenderizar() {
     m_painel_lista->atualizar(m_deck);
     m_strip->atualizar(m_deck);
     const auto e = m_servico->validar(m_deck);
-    QString cor = "#27AE60";
-    if (!e.items_acima_limite.isEmpty()) cor = "#DA4453";
-    else if (!e.completo) cor = "#F39C12";
+    QString cor = tema::positivo();
+    if (!e.items_acima_limite.isEmpty()) cor = tema::negativo();
+    else if (!e.completo) cor = tema::aviso();
     m_lbl_validade->setText(QString("<b style='color:%1'>%2/60 %3</b>")
         .arg(cor).arg(e.total).arg(e.valido ? "✓" : "⚠"));
 }

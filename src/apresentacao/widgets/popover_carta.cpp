@@ -1,4 +1,5 @@
 #include "popover_carta.h"
+#include "apresentacao/tema/tema.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -25,7 +26,7 @@ PopoverCarta::PopoverCarta(dominio::IGerenciadorCache& cache, QWidget* parent)
     root->addWidget(m_titulo);
 
     m_stats = new QLabel(this);
-    m_stats->setStyleSheet("color:#7F8C8D; font-size:11px");
+    m_stats->setStyleSheet(QString("color:%1; font-size:11px").arg(tema::subTexto()));
     root->addWidget(m_stats);
 
     auto* botoes = new QHBoxLayout();

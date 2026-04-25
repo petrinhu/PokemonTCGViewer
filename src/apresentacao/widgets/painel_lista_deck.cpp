@@ -1,4 +1,5 @@
 #include "painel_lista_deck.h"
+#include "apresentacao/tema/tema.h"
 
 #include <QVBoxLayout>
 #include <QListWidgetItem>
@@ -28,7 +29,7 @@ void PainelListaDeck::atualizar(const dominio::Deck& deck) {
     auto adicionarSecao = [this](const QString& rotulo, int total) {
         auto* h = new QListWidgetItem(QString("%1: %2").arg(rotulo).arg(total));
         h->setFlags(Qt::NoItemFlags);
-        h->setForeground(QColor("#7F8C8D"));
+        h->setForeground(QColor(tema::subTexto()));
         m_lista->addItem(h);
     };
 

@@ -37,6 +37,8 @@ namespace Cor {
     const QString AcentoEscuro     = QStringLiteral("#3DAEE9");
     const QString PositivoEscuro   = QStringLiteral("#27AE60");
     const QString NegativoEscuro   = QStringLiteral("#DA4453");
+    const QString AvisoClaro       = QStringLiteral("#F39C12");
+    const QString AvisoEscuro      = QStringLiteral("#F39C12");
 }
 
 // ── Estado do modo ────────────────────────────────────────────────────────────
@@ -64,6 +66,7 @@ QString superficie(){ return eEscuro() ? Cor::SuperficieEscuro : Cor::Superficie
 QString texto()     { return eEscuro() ? Cor::TextoEscuro      : Cor::TextoClaro;      }
 QString subTexto()  { return eEscuro() ? Cor::SubTextoEscuro   : Cor::SubTextoClaro;   }
 QString borda()     { return eEscuro() ? Cor::BordaEscuro      : Cor::BordaClaro;      }
+QString aviso()     { return eEscuro() ? Cor::AvisoEscuro      : Cor::AvisoClaro;      }
 QString branco()    { return QStringLiteral("#ffffff"); }
 
 // ── Geração do QSS ───────────────────────────────────────────────────────────
