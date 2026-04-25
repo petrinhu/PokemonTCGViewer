@@ -143,6 +143,16 @@ void JanelaPrincipal::configurarUI()
 
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,
             [this](const QString& deck_id) {
+        // Já existe aba aberta para este deck? foca em vez de duplicar
+        for (int i = 0; i < m_tab_widget->count(); ++i) {
+            if (auto* aba = qobject_cast<apresentacao::AbaDeckbuilder*>(m_tab_widget->widget(i));
+                aba && aba->deckId() == deck_id) {
+                m_tab_widget->setCurrentIndex(i);
+                mostrarAbas();
+                return;
+            }
+        }
+
         auto* aba = new apresentacao::AbaDeckbuilder(
             deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
             m_serializador_ptcgl, *m_cliente_http, *m_cache);

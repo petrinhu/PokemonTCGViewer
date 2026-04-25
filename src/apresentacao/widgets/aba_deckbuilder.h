@@ -37,6 +37,7 @@ public:
     );
 
     QString nomeDeck() const;
+    QString deckId() const { return m_deck_id; }
 
     // Pontos de teste expostos: simulam interação do usuário sem rede.
     void simularAdicionarCarta(const dominio::CartaPokemon& carta);
