@@ -9,6 +9,7 @@
 #include "dominio/interfaces/i_gerenciador_cache.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
 #include "dominio/interfaces/i_servico_sinergia.h"
+#include "servico/exportador_pdf_decklist.h"
 
 #include <QWidget>
 #include <QLineEdit>
@@ -107,6 +108,8 @@ private:
     PopoverCarta*        m_popover{nullptr};
     QSpinBox*            m_spin_tamanho{nullptr};
     QTimer*              m_timer_save{nullptr};
+
+    servico::ExportadorPdfDecklist        m_exportador_pdf;
 
     // Cache em memória de cartas resolvidas via API (chave: "SET-NUM").
     QHash<QString, dominio::CartaPokemon> m_cartas_resolvidas;

@@ -7,6 +7,18 @@
 
 #include "apresentacao/tema/tema.h"
 
+#include "dominio/entidades/regulamentos.h"
+#include "servico/servico_deckbuilder.h"
+
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QPageLayout>
+#include <QPageSize>
+#include <QPrintPreviewDialog>
+#include <QPrinter>
+#include <QRegularExpression>
+#include <QStandardPaths>
+#include <QTextDocument>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QSplitter>
@@ -473,7 +485,52 @@ void AbaDeckbuilder::simularClicarSugerir() {
 }
 
 void AbaDeckbuilder::salvarDeckEmPdf() {
-    // Implementado no Task 10.
+    if (m_deck.itens.isEmpty()) return;
+
+    // Preparar nome de arquivo default (sanitizado).
+    QString nome_arq = m_deck.nome;
+    nome_arq.replace(QRegularExpression("[/\\\\?%*:|\"<>]"), QStringLiteral("_"));
+    if (nome_arq.isEmpty()) nome_arq = QStringLiteral("deck");
+    const QString docs = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    const QString default_path = QStringLiteral("%1/%2.pdf").arg(docs, nome_arq);
+
+    const QString caminho = QFileDialog::getSaveFileName(
+        this, "Salvar deck em PDF", default_path, "PDF (*.pdf)");
+    if (caminho.isEmpty()) return;
+
+    // Validar deck (necessário para EstadoValidacao no cabeçalho).
+    servico::ServicoDeckbuilder val;
+    const dominio::EstadoValidacao estado = val.validar(m_deck);
+    const QString formato = dominio::detectarFormato(m_deck);
+    const QString html = m_exportador_pdf.gerarHtml(m_deck, estado, formato);
+
+    QTextDocument doc;
+    doc.setHtml(html);
+
+    QPrinter printer(QPrinter::HighResolution);
+    printer.setOutputFormat(QPrinter::PdfFormat);
+    printer.setPageSize(QPageSize(QPageSize::A4));
+    printer.setPageOrientation(QPageLayout::Portrait);
+
+    QPrintPreviewDialog preview(&printer, this);
+    preview.setWindowTitle(QStringLiteral("Pré-visualizar: %1").arg(m_deck.nome));
+    QPointer<AbaDeckbuilder> guard(this);
+    QObject::connect(&preview, &QPrintPreviewDialog::paintRequested, this,
+                     [&doc](QPrinter* p) { doc.print(p); });
+    if (preview.exec() != QDialog::Accepted) return;
+    if (!guard) return;
+
+    // Após preview aceito, salvar de fato no caminho escolhido.
+    printer.setOutputFileName(caminho);
+    doc.print(&printer);
+    QFileInfo fi(caminho);
+    if (!fi.exists() || fi.size() == 0) {
+        QMessageBox::warning(this, QStringLiteral("Erro ao salvar"),
+            QStringLiteral("Não foi possível salvar o arquivo em:\n%1").arg(caminho));
+        return;
+    }
+    QMessageBox::information(this, QStringLiteral("PDF salvo"),
+        QStringLiteral("Decklist salvo em:\n%1").arg(caminho));
 }
 
 } // namespace apresentacao
