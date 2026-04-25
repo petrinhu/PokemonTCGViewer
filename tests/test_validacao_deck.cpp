@@ -31,6 +31,8 @@ private slots:
     void cinquentaEOitoCartas_retornaIncompleto();
     void tamanhoAlvo40_quarentaCartas_retornaCompleto();
     void tamanhoAlvo40_sessentaCartas_retornaIncompleto();
+    void mesmoNomeEmSetsDiferentes_violaLimiteDe4();
+    void tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4();
 };
 
 void TestValidacaoDeck::deckVazio_validar_retornaIncompleto() {
@@ -108,6 +110,32 @@ void TestValidacaoDeck::tamanhoAlvo40_sessentaCartas_retornaIncompleto() {
     const auto e = s.validar(d);
     QCOMPARE(e.total, 60);
     QVERIFY(!e.completo); // 60 != 40
+}
+
+void TestValidacaoDeck::mesmoNomeEmSetsDiferentes_violaLimiteDe4() {
+    servico::ServicoDeckbuilder s;
+    // 4 Lickitung BUS-16 + 4 Lickitung B2-48 + 4 Lickitung DET-16 = 12 cartas
+    // do mesmo nome → deve violar (carta_id_api distinto, mas nome igual).
+    auto a = item("p1", "Lickitung", 4); a.set_ptcgo = "BUS"; a.numero = "16";
+    auto b = item("p2", "Lickitung", 4); b.set_ptcgo = "B2";  b.numero = "48";
+    auto c = item("p3", "Lickitung", 4); c.set_ptcgo = "DET"; c.numero = "16";
+    const auto e = s.validar(deckCom({ a, b, c }));
+    QCOMPARE(e.total, 12);
+    QVERIFY(!e.valido);
+    // Todos os 3 ids precisam estar marcados pra UI destacar todas as linhas.
+    QVERIFY(e.items_acima_limite.contains("p1"));
+    QVERIFY(e.items_acima_limite.contains("p2"));
+    QVERIFY(e.items_acima_limite.contains("p3"));
+}
+
+void TestValidacaoDeck::tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4() {
+    servico::ServicoDeckbuilder s;
+    auto d = deckCom({ item("p1", "Lickitung", 4) }); // já tem 4 BUS-16
+    dominio::CartaPokemon c;
+    c.id = "p2"; c.nome = "Lickitung"; c.supertipo = "Pokémon";
+    c.colecao_ptcgo = "B2"; c.numero = "48";
+    QCOMPARE(s.tentarAdicionar(d, c), dominio::ResultadoAdicao::LimiteAtingido);
+    QCOMPARE(d.itens.size(), 1); // não criou nova linha
 }
 
 QTEST_APPLESS_MAIN(TestValidacaoDeck)
