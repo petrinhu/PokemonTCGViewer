@@ -1,4 +1,6 @@
 #include "apresentacao/widgets/aba_deckbuilder.h"
+#include "apresentacao/widgets/popover_carta.h"
+#include "apresentacao/tema/tema.h"
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_servico_deckbuilder.h"
 #include "dominio/interfaces/i_repositorio_cartas.h"
@@ -8,6 +10,7 @@
 
 #include <QTest>
 #include <QObject>
+#include <QPushButton>
 
 namespace {
 
@@ -30,6 +33,7 @@ class ServicoFake : public dominio::IServicoDeckbuilder {
 public:
     int qtdTentarAdicionar = 0;
     QString ultimaCartaAdicionada;
+    bool forcarItemAcimaLimite = false; // força items_acima_limite preenchido em validar()
     dominio::ResultadoAdicao tentarAdicionar(dominio::Deck& d, const dominio::CartaPokemon& c) override {
         ++qtdTentarAdicionar;
         ultimaCartaAdicionada = c.id;
@@ -43,7 +47,13 @@ public:
     dominio::EstadoValidacao validar(const dominio::Deck& d) const override {
         dominio::EstadoValidacao e;
         for (const auto& it : d.itens) e.total += it.quantidade;
-        e.completo = e.total == 60; e.valido = e.completo;
+        e.completo = e.total == 60;
+        if (forcarItemAcimaLimite) {
+            e.items_acima_limite.append("carta-violadora");
+            e.valido = false;
+        } else {
+            e.valido = e.completo;
+        }
         return e;
     }
 };
@@ -88,6 +98,8 @@ private slots:
     void carregaDeckPorId();
     void cliqueAdicionarChamaServico();
     void editarNomeDisparaAutoSaveDebounce500ms();
+    void popover_quantidadeIgualA4_botaoAdicionarFicaDisabled();
+    void headerValidade_renderizaCorPorEstado();
 };
 
 void TestAbaDeckbuilder::carregaDeckPorId() {
@@ -130,6 +142,98 @@ void TestAbaDeckbuilder::editarNomeDisparaAutoSaveDebounce500ms() {
 
     QTest::qWait(700);
     QCOMPARE(repo->qtdAtualizar, 1);
+}
+
+void TestAbaDeckbuilder::popover_quantidadeIgualA4_botaoAdicionarFicaDisabled() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    ClienteFake cli; CacheFake cache;
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
+
+    auto* popover = aba.findChild<apresentacao::PopoverCarta*>();
+    QVERIFY2(popover, "AbaDeckbuilder deve ter um PopoverCarta filho");
+
+    dominio::CartaPokemon c;
+    c.id = "pika-001"; c.nome = "Pikachu ex"; c.supertipo = "Pokémon";
+    // Quantidade = 4, não é energia básica → botão deve ficar desabilitado.
+    popover->definirCarta(c, /*quantidade_no_deck=*/4, /*eh_basica=*/false);
+
+    auto* btnAdd = popover->findChild<QPushButton*>("primary");
+    QVERIFY2(btnAdd, "botão adicionar (objectName='primary') não encontrado no popover");
+    QVERIFY2(!btnAdd->isEnabled(),
+             "btn Adicionar deve ficar disabled quando quantidade >= 4 e não é energia básica");
+}
+
+void TestAbaDeckbuilder::headerValidade_renderizaCorPorEstado() {
+    // --- Estado 1: deck incompleto (< 60 cartas) → cor de aviso (amarelo), símbolo ⚠ ---
+    {
+        auto repo  = std::make_shared<RepositorioDecksFake>();
+        auto serv  = std::make_shared<ServicoFake>();
+        auto repC  = std::make_shared<RepositorioCartasFake>();
+        auto serial = std::make_shared<SerializadorFake>();
+        ClienteFake cli; CacheFake cache;
+        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
+
+        auto* lbl = aba.findChild<QLabel*>("labelValidade");
+        QVERIFY2(lbl, "labelValidade não encontrado (estado incompleto)");
+        QVERIFY2(lbl->text().contains("0/60"),
+                 qPrintable("esperado '0/60' no label, obtido: " + lbl->text()));
+        QVERIFY2(lbl->text().contains(QStringLiteral("⚠")),
+                 qPrintable("esperado '⚠' no label incompleto, obtido: " + lbl->text()));
+        // Cor de aviso deve aparecer no texto HTML do label.
+        QVERIFY2(lbl->text().contains(tema::aviso()),
+                 qPrintable("esperado cor aviso '" + tema::aviso() + "', obtido: " + lbl->text()));
+    }
+
+    // --- Estado 2: deck completo e válido (60 cartas, sem violação) → positivo (verde), ✓ ---
+    {
+        auto repo  = std::make_shared<RepositorioDecksFake>();
+        auto serv  = std::make_shared<ServicoFake>();
+        auto repC  = std::make_shared<RepositorioCartasFake>();
+        auto serial = std::make_shared<SerializadorFake>();
+        ClienteFake cli; CacheFake cache;
+        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
+
+        for (int i = 0; i < 60; ++i) {
+            dominio::CartaPokemon c;
+            c.id = QString("c%1").arg(i); c.nome = "Carta"; c.supertipo = "Pokémon";
+            aba.simularAdicionarCarta(c);
+        }
+
+        auto* lbl = aba.findChild<QLabel*>("labelValidade");
+        QVERIFY2(lbl, "labelValidade não encontrado (estado completo)");
+        QVERIFY2(lbl->text().contains("60/60"),
+                 qPrintable("esperado '60/60' no label, obtido: " + lbl->text()));
+        QVERIFY2(lbl->text().contains(QStringLiteral("✓")),
+                 qPrintable("esperado '✓' no label válido, obtido: " + lbl->text()));
+        QVERIFY2(lbl->text().contains(tema::positivo()),
+                 qPrintable("esperado cor positivo '" + tema::positivo() + "', obtido: " + lbl->text()));
+    }
+
+    // --- Estado 3: violação de limite (items_acima_limite não vazio) → negativo (vermelho), ⚠ ---
+    {
+        auto repo  = std::make_shared<RepositorioDecksFake>();
+        auto serv  = std::make_shared<ServicoFake>();
+        serv->forcarItemAcimaLimite = true;
+        auto repC  = std::make_shared<RepositorioCartasFake>();
+        auto serial = std::make_shared<SerializadorFake>();
+        ClienteFake cli; CacheFake cache;
+        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
+
+        // Adicionar ao menos 1 carta para que rerenderizar() seja chamado após a construção.
+        dominio::CartaPokemon c;
+        c.id = "violadora"; c.nome = "Pokémon X"; c.supertipo = "Pokémon";
+        aba.simularAdicionarCarta(c);
+
+        auto* lbl = aba.findChild<QLabel*>("labelValidade");
+        QVERIFY2(lbl, "labelValidade não encontrado (estado violação)");
+        QVERIFY2(lbl->text().contains(QStringLiteral("⚠")),
+                 qPrintable("esperado '⚠' no label com violação, obtido: " + lbl->text()));
+        QVERIFY2(lbl->text().contains(tema::negativo()),
+                 qPrintable("esperado cor negativo '" + tema::negativo() + "', obtido: " + lbl->text()));
+    }
 }
 
 QTEST_MAIN(TestAbaDeckbuilder)
