@@ -55,23 +55,26 @@ void ImportadorLimitlessHttp::importar(
                 return;
             }
 
-            // Resolver subtipo_basic via API para cartas Energy
-            QVector<int> indicesEnergy;
-            for (int i = 0; i < deck.itens.size(); ++i)
-                if (deck.itens[i].supertipo == QStringLiteral("Energy"))
-                    indicesEnergy << i;
+            // Resolver subtipo_basic (Energy) e subtipo_ace_spec (Trainer)
+            // via API. F25.3 depende do flag ACE SPEC para impedir 2ª no editor.
+            QVector<int> indicesParaResolver;
+            for (int i = 0; i < deck.itens.size(); ++i) {
+                const auto& sup = deck.itens[i].supertipo;
+                if (sup == QStringLiteral("Energy") || sup == QStringLiteral("Trainer"))
+                    indicesParaResolver << i;
+            }
 
-            if (indicesEnergy.isEmpty()) {
+            if (indicesParaResolver.isEmpty()) {
                 callback(deck);
                 return;
             }
 
             auto deckSp    = std::make_shared<dominio::Deck>(std::move(deck));
-            auto pendentes = std::make_shared<int>(indicesEnergy.size());
+            auto pendentes = std::make_shared<int>(indicesParaResolver.size());
             auto cbSp      = std::make_shared<
                 std::function<void(dominio::ResultadoParsePtcgl)>>(callback);
 
-            for (int idx : indicesEnergy) {
+            for (int idx : indicesParaResolver) {
                 const QString carta_id = deckSp->itens[idx].carta_id_api;
                 m_repo_cartas.buscarCartaPorId(carta_id,
                     [deckSp, pendentes, cbSp, idx]
@@ -79,6 +82,8 @@ void ImportadorLimitlessHttp::importar(
                 {
                     if (c.subtipos.contains(QStringLiteral("Basic")))
                         deckSp->itens[idx].subtipo_basic = true;
+                    if (c.subtipos.contains(QStringLiteral("ACE SPEC")))
+                        deckSp->itens[idx].subtipo_ace_spec = true;
                     if (--(*pendentes) == 0)
                         (*cbSp)(*deckSp);
                 });

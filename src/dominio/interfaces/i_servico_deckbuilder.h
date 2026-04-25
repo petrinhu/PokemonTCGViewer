@@ -8,7 +8,8 @@ namespace dominio {
 
 enum class ResultadoAdicao {
     Ok,
-    LimiteAtingido
+    LimiteAtingido,        // 4 cartas com mesmo nome canônico
+    LimiteAceSpecAtingido  // F25.3: deck já contém 1 ACE SPEC
 };
 
 class IServicoDeckbuilder {

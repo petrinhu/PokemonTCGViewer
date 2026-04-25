@@ -8,6 +8,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
 
 ## Português
 
+### [F25.3] - 2026-04-25
+
+#### Adicionado
+- **Regra ACE SPEC** (`F25.3`): apenas 1 carta ACE SPEC por deck, somando todas independentemente do nome (regra oficial do Pokémon TCG). `ServicoDeckbuilder::tentarAdicionar` retorna o novo `ResultadoAdicao::LimiteAceSpecAtingido` quando o deck já tem uma ACE SPEC; `validar` marca todos os IDs envolvidos em `items_acima_limite` e seta `EstadoValidacao::violou_limite_ace_spec`.
+- Campo `subtipo_ace_spec` em `DeckItem` (snapshot persistido), com migration aditiva idempotente para a coluna correspondente em `deck_cartas`.
+- UI: `QMessageBox` específico no `AbaDeckbuilder` ao bloquear a 2ª ACE SPEC, citando qual ACE SPEC já está no deck; aviso textual "limite de 1 carta ACE SPEC por deck" no header quando a validação detecta a violação (cenário possível em decks importados antigos).
+- Importador Limitless agora resolve `subtipo_ace_spec` via API em todos os Trainers (além do `subtipo_basic` em Energy), garantindo integridade da regra após importação.
+
+#### Técnico
+- 7 testes novos: 5 em `test_validacao_deck.cpp` (`tentarAdicionarPrimeira/Segunda…`, `deckCom1/2AceSpec…`, `trainerNaoAceSpec…`) e 2 em `test_repositorio_decks_sqlite.cpp` (round-trip da flag e migração aditiva).
+
 ### [F25.1] - 2026-04-25
 
 #### Adicionado
@@ -43,6 +54,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
 ---
 
 ## English
+
+### [F25.3] - 2026-04-25
+
+#### Added
+- **ACE SPEC rule** (`F25.3`): only 1 ACE SPEC card per deck, summing across all such cards regardless of name (official Pokémon TCG rule). `ServicoDeckbuilder::tentarAdicionar` returns the new `ResultadoAdicao::LimiteAceSpecAtingido` when the deck already has one ACE SPEC; `validar` marks every offending ID in `items_acima_limite` and sets `EstadoValidacao::violou_limite_ace_spec`.
+- New `subtipo_ace_spec` field in `DeckItem` (persisted snapshot), with an additive idempotent migration for the matching column in `deck_cartas`.
+- UI: dedicated `QMessageBox` in `AbaDeckbuilder` when blocking the 2nd ACE SPEC, naming the existing ACE SPEC; textual header warning "limite de 1 carta ACE SPEC por deck" when validation detects a violation (possible scenario for legacy imported decks).
+- Limitless importer now resolves `subtipo_ace_spec` via API across all Trainer cards (in addition to `subtipo_basic` for Energy), ensuring rule integrity after import.
+
+#### Technical
+- 7 new tests: 5 in `test_validacao_deck.cpp` (`tentarAdicionarPrimeira/Segunda…`, `deckCom1/2AceSpec…`, `trainerNaoAceSpec…`) and 2 in `test_repositorio_decks_sqlite.cpp` (flag round-trip and additive migration).
 
 ### [F25.1] - 2026-04-25
 

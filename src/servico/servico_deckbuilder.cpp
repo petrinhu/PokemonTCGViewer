@@ -54,6 +54,15 @@ dominio::ResultadoAdicao ServicoDeckbuilder::tentarAdicionar(
 {
     const bool basica = carta.supertipo == QStringLiteral("Energy")
                      && carta.subtipos.contains(QStringLiteral("Basic"));
+    const bool ace_spec = carta.subtipos.contains(QStringLiteral("ACE SPEC"));
+
+    // F25.3: limite de 1 ACE SPEC por deck somando TODAS as ACE SPEC,
+    // independente do nome (ex.: Maximum Belt + Hero's Cape também viola).
+    if (ace_spec) {
+        for (const auto& it : deck.itens)
+            if (it.subtipo_ace_spec)
+                return dominio::ResultadoAdicao::LimiteAceSpecAtingido;
+    }
 
     // Limite de 4 por NOME (não por set/numero). Energia básica isenta.
     if (!basica && totalPorNome(deck, carta.nome) >= 4)
@@ -66,13 +75,14 @@ dominio::ResultadoAdicao ServicoDeckbuilder::tentarAdicionar(
         }
     }
     dominio::DeckItem novo;
-    novo.carta_id_api  = carta.id;
-    novo.nome          = carta.nome;
-    novo.set_ptcgo     = carta.colecao_ptcgo;
-    novo.numero        = carta.numero;
-    novo.supertipo     = carta.supertipo;
-    novo.subtipo_basic = basica;
-    novo.quantidade    = 1;
+    novo.carta_id_api     = carta.id;
+    novo.nome             = carta.nome;
+    novo.set_ptcgo        = carta.colecao_ptcgo;
+    novo.numero           = carta.numero;
+    novo.supertipo        = carta.supertipo;
+    novo.subtipo_basic    = basica;
+    novo.subtipo_ace_spec = ace_spec;
+    novo.quantidade       = 1;
     deck.itens.append(novo);
     return dominio::ResultadoAdicao::Ok;
 }
@@ -96,11 +106,13 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
     // Pokémon — ver nomeCanonico().
     QHash<QString, int>  total_por_nome;
     QHash<QString, bool> nome_basica;
+    int total_ace_spec = 0;
     for (const auto& it : deck.itens) {
         e.total += it.quantidade;
         const QString chave = nomeCanonico(it.nome);
         total_por_nome[chave] += it.quantidade;
         if (ehBasica(it)) nome_basica[chave] = true;
+        if (it.subtipo_ace_spec) total_ace_spec += it.quantidade;
     }
 
     // Marca todos os items de um nome violador como acima do limite —
@@ -117,8 +129,21 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
             e.items_acima_limite << it.carta_id_api;
     }
 
+    // F25.3: regra ACE SPEC. Marca TODOS os items ACE SPEC quando há violação,
+    // para que a UI destaque cada linha envolvida (idêntico à semântica do
+    // limite de 4). `subtipo_ace_spec` é snapshot persistido em DeckItem.
+    e.violou_limite_ace_spec = (total_ace_spec > 1);
+    if (e.violou_limite_ace_spec) {
+        for (const auto& it : deck.itens) {
+            if (it.subtipo_ace_spec && !e.items_acima_limite.contains(it.carta_id_api))
+                e.items_acima_limite << it.carta_id_api;
+        }
+    }
+
     e.completo = (e.total == deck.tamanho_alvo);
-    e.valido   = e.completo && e.items_acima_limite.isEmpty();
+    e.valido   = e.completo
+              && e.items_acima_limite.isEmpty()
+              && !e.violou_limite_ace_spec;
     return e;
 }
 

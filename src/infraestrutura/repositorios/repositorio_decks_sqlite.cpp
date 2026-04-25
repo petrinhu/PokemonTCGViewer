@@ -40,17 +40,39 @@ void RepositorioDecksSqlite::migrar() {
            " deck_id TEXT NOT NULL, carta_id_api TEXT NOT NULL,"
            " nome TEXT NOT NULL, set_ptcgo TEXT NOT NULL, numero TEXT NOT NULL,"
            " supertipo TEXT NOT NULL, subtipo_basic INTEGER NOT NULL DEFAULT 0,"
+           " subtipo_ace_spec INTEGER NOT NULL DEFAULT 0,"
            " quantidade INTEGER NOT NULL,"
            " PRIMARY KEY (deck_id, carta_id_api),"
            " FOREIGN KEY (deck_id) REFERENCES decks(id) ON DELETE CASCADE)");
     q.exec("CREATE INDEX IF NOT EXISTS idx_deck_cartas_deck ON deck_cartas(deck_id)");
+    // Migration aditiva F25.3: bancos existentes sem a coluna subtipo_ace_spec.
+    {
+        QSqlQuery infoA(m_db);
+        infoA.exec("PRAGMA table_info(deck_cartas)");
+        bool tem_ace = false;
+        while (infoA.next()) {
+            if (infoA.value(1).toString() == QStringLiteral("subtipo_ace_spec")) {
+                tem_ace = true; break;
+            }
+        }
+        if (!tem_ace) {
+            QSqlQuery alter(m_db);
+            const QString stmt = QStringLiteral(
+                "ALTER TABLE deck_cartas ADD COLUMN subtipo_ace_spec INTEGER NOT NULL DEFAULT 0");
+            if (!alter.exec(stmt)) {
+                qWarning() << "RepositorioDecksSqlite: falha ao adicionar coluna subtipo_ace_spec:"
+                           << alter.lastError().text();
+            }
+        }
+    }
 }
 
 namespace {
 bool inserirItens(QSqlDatabase& db, const dominio::Deck& deck) {
     QSqlQuery q(db);
     q.prepare("INSERT INTO deck_cartas (deck_id, carta_id_api, nome, set_ptcgo,"
-              " numero, supertipo, subtipo_basic, quantidade) VALUES (?,?,?,?,?,?,?,?)");
+              " numero, supertipo, subtipo_basic, subtipo_ace_spec, quantidade)"
+              " VALUES (?,?,?,?,?,?,?,?,?)");
     for (const auto& it : deck.itens) {
         q.bindValue(0, deck.id);
         q.bindValue(1, it.carta_id_api);
@@ -59,7 +81,8 @@ bool inserirItens(QSqlDatabase& db, const dominio::Deck& deck) {
         q.bindValue(4, it.numero);
         q.bindValue(5, it.supertipo);
         q.bindValue(6, it.subtipo_basic ? 1 : 0);
-        q.bindValue(7, it.quantidade);
+        q.bindValue(7, it.subtipo_ace_spec ? 1 : 0);
+        q.bindValue(8, it.quantidade);
         if (!q.exec()) {
             qWarning() << "RepositorioDecksSqlite::inserirItens erro:" << q.lastError().text();
             return false;
@@ -162,18 +185,20 @@ std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_
 
     QSqlQuery qi(m_db);
     qi.prepare("SELECT carta_id_api, nome, set_ptcgo, numero, supertipo,"
-               " subtipo_basic, quantidade FROM deck_cartas WHERE deck_id=?");
+               " subtipo_basic, subtipo_ace_spec, quantidade"
+               " FROM deck_cartas WHERE deck_id=?");
     qi.bindValue(0, deck_id);
     qi.exec();
     while (qi.next()) {
         dominio::DeckItem it;
-        it.carta_id_api  = qi.value(0).toString();
-        it.nome          = qi.value(1).toString();
-        it.set_ptcgo     = qi.value(2).toString();
-        it.numero        = qi.value(3).toString();
-        it.supertipo     = qi.value(4).toString();
-        it.subtipo_basic = qi.value(5).toInt() != 0;
-        it.quantidade    = qi.value(6).toInt();
+        it.carta_id_api     = qi.value(0).toString();
+        it.nome             = qi.value(1).toString();
+        it.set_ptcgo        = qi.value(2).toString();
+        it.numero           = qi.value(3).toString();
+        it.supertipo        = qi.value(4).toString();
+        it.subtipo_basic    = qi.value(5).toInt() != 0;
+        it.subtipo_ace_spec = qi.value(6).toInt() != 0;
+        it.quantidade       = qi.value(7).toInt();
         d.itens.append(it);
     }
     return d;
@@ -200,18 +225,20 @@ QVector<dominio::Deck> RepositorioDecksSqlite::listar() const {
         // Carregar itens para que a contagem de cartas seja correta na listagem
         QSqlQuery qi(m_db);
         qi.prepare("SELECT carta_id_api, nome, set_ptcgo, numero, supertipo,"
-                   " subtipo_basic, quantidade FROM deck_cartas WHERE deck_id=?");
+                   " subtipo_basic, subtipo_ace_spec, quantidade"
+                   " FROM deck_cartas WHERE deck_id=?");
         qi.bindValue(0, d.id);
         qi.exec();
         while (qi.next()) {
             dominio::DeckItem it;
-            it.carta_id_api  = qi.value(0).toString();
-            it.nome          = qi.value(1).toString();
-            it.set_ptcgo     = qi.value(2).toString();
-            it.numero        = qi.value(3).toString();
-            it.supertipo     = qi.value(4).toString();
-            it.subtipo_basic = qi.value(5).toInt() != 0;
-            it.quantidade    = qi.value(6).toInt();
+            it.carta_id_api     = qi.value(0).toString();
+            it.nome             = qi.value(1).toString();
+            it.set_ptcgo        = qi.value(2).toString();
+            it.numero           = qi.value(3).toString();
+            it.supertipo        = qi.value(4).toString();
+            it.subtipo_basic    = qi.value(5).toInt() != 0;
+            it.subtipo_ace_spec = qi.value(6).toInt() != 0;
+            it.quantidade       = qi.value(7).toInt();
             d.itens.append(it);
         }
         out.append(d);

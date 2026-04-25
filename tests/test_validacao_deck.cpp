@@ -35,6 +35,13 @@ private slots:
     void tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4();
     void mecanicasDoMesmoPokemon_compartilhamLimiteDe4();
     void tentarAdicionarPokemonExEm4VMAX_recusa();
+
+    // F25.3 — Regra ACE SPEC (limite de 1 por deck)
+    void tentarAdicionarPrimeiraAceSpec_retornaOk();
+    void tentarAdicionarSegundaAceSpec_retornaLimiteAceSpecAtingido();
+    void deckComUmaAceSpec_naoViolaLimite();
+    void deckComDuasAceSpec_marcaViolacao();
+    void trainerNaoAceSpec_naoContaParaLimiteAceSpec();
 };
 
 void TestValidacaoDeck::deckVazio_validar_retornaIncompleto() {
@@ -163,6 +170,75 @@ void TestValidacaoDeck::tentarAdicionarPokemonExEm4VMAX_recusa() {
     c.id = "p2"; c.nome = "Dragapult ex"; c.supertipo = "Pokémon";
     c.colecao_ptcgo = "TWM"; c.numero = "130";
     QCOMPARE(s.tentarAdicionar(d, c), dominio::ResultadoAdicao::LimiteAtingido);
+}
+
+// ----------------------------------------------------------------------------
+// F25.3 — Regra ACE SPEC: só pode haver 1 carta com subtipo "ACE SPEC" no deck,
+// somando todas as cartas independente do nome (Trainers diferentes que sejam
+// ACE SPEC ainda compartilham o mesmo slot único).
+// ----------------------------------------------------------------------------
+namespace {
+dominio::CartaPokemon cartaAceSpec(const QString& id, const QString& nome) {
+    dominio::CartaPokemon c;
+    c.id = id; c.nome = nome; c.supertipo = "Trainer";
+    c.subtipos = QStringList{"Item", "ACE SPEC"};
+    c.colecao_ptcgo = "SVI"; c.numero = "1";
+    return c;
+}
+dominio::DeckItem itemAceSpec(const QString& id, const QString& nome) {
+    auto i = item(id, nome, 1, "Trainer", false);
+    i.subtipo_ace_spec = true;
+    return i;
+}
+} // anon
+
+void TestValidacaoDeck::tentarAdicionarPrimeiraAceSpec_retornaOk() {
+    servico::ServicoDeckbuilder s;
+    dominio::Deck d = deckCom({});
+    const auto r = s.tentarAdicionar(d, cartaAceSpec("ace1", "Maximum Belt"));
+    QCOMPARE(r, dominio::ResultadoAdicao::Ok);
+    QCOMPARE(d.itens.size(), 1);
+    QVERIFY2(d.itens[0].subtipo_ace_spec,
+             "Item criado deve preservar marcador ACE SPEC para validações futuras");
+}
+
+void TestValidacaoDeck::tentarAdicionarSegundaAceSpec_retornaLimiteAceSpecAtingido() {
+    servico::ServicoDeckbuilder s;
+    dominio::Deck d = deckCom({ itemAceSpec("ace1", "Maximum Belt") });
+    const auto r = s.tentarAdicionar(d, cartaAceSpec("ace2", "Hero's Cape"));
+    QCOMPARE(r, dominio::ResultadoAdicao::LimiteAceSpecAtingido);
+    QCOMPARE(d.itens.size(), 1); // 2ª ACE SPEC NÃO entra no deck
+}
+
+void TestValidacaoDeck::deckComUmaAceSpec_naoViolaLimite() {
+    servico::ServicoDeckbuilder s;
+    const auto e = s.validar(deckCom({ itemAceSpec("ace1", "Maximum Belt") }));
+    QVERIFY(!e.violou_limite_ace_spec);
+    QVERIFY(e.items_acima_limite.isEmpty());
+}
+
+void TestValidacaoDeck::deckComDuasAceSpec_marcaViolacao() {
+    servico::ServicoDeckbuilder s;
+    const auto e = s.validar(deckCom({
+        itemAceSpec("ace1", "Maximum Belt"),
+        itemAceSpec("ace2", "Hero's Cape"),
+    }));
+    QVERIFY(e.violou_limite_ace_spec);
+    QVERIFY(!e.valido);
+    // Ambos os IDs devem ser destacados na UI
+    QVERIFY(e.items_acima_limite.contains("ace1"));
+    QVERIFY(e.items_acima_limite.contains("ace2"));
+}
+
+void TestValidacaoDeck::trainerNaoAceSpec_naoContaParaLimiteAceSpec() {
+    servico::ServicoDeckbuilder s;
+    // 4 Iono + 4 Boss + 1 Maximum Belt (única ACE SPEC) → sem violação ACE SPEC
+    auto iono  = item("t1", "Iono", 4, "Trainer");
+    auto boss  = item("t2", "Boss's Orders", 4, "Trainer");
+    const auto e = s.validar(deckCom({ iono, boss, itemAceSpec("ace1", "Maximum Belt") }));
+    QVERIFY(!e.violou_limite_ace_spec);
+    QVERIFY(!e.items_acima_limite.contains("t1"));
+    QVERIFY(!e.items_acima_limite.contains("t2"));
 }
 
 QTEST_APPLESS_MAIN(TestValidacaoDeck)

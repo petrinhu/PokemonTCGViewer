@@ -15,6 +15,7 @@ struct DeckItem {
     QString numero;            // snapshot, ex: "191"
     QString supertipo;         // "Pokémon" | "Trainer" | "Energy"
     bool    subtipo_basic{false};
+    bool    subtipo_ace_spec{false}; // F25.3: limite de 1 por deck
     int     quantidade{0};
 };
 

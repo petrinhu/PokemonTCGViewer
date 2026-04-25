@@ -254,6 +254,19 @@ void AbaDeckbuilder::configurarLayout() {
                         "mecânicas: ex / V / VMAX / VSTAR / GX). A regra "
                         "oficial do Pokémon TCG limita a 4 cartas por nome.")
                     .arg(c.nome));
+        } else if (resultado == dominio::ResultadoAdicao::LimiteAceSpecAtingido) {
+            // F25.3: regra oficial — só 1 ACE SPEC por deck somando TODAS as
+            // ACE SPEC (mesmo nomes diferentes). Mostrar qual já está no deck
+            // ajuda o usuário a decidir entre remover a atual ou desistir.
+            QString existente;
+            for (const auto& it : m_deck.itens)
+                if (it.subtipo_ace_spec) { existente = it.nome; break; }
+            QMessageBox::information(this,
+                QStringLiteral("Limite de 1 carta ACE SPEC por deck"),
+                QString("\"%1\" é uma carta ACE SPEC. O deck já contém \"%2\". "
+                        "A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC "
+                        "por deck — remova \"%2\" antes de adicionar \"%1\".")
+                    .arg(c.nome, existente));
         }
 
         // Mantém o popover aberto e atualiza a contagem para permitir
@@ -362,6 +375,14 @@ void AbaDeckbuilder::rerenderizar() {
             "&nbsp;— limite de 4 violado: <b>%2</b></span>")
             .arg(tema::negativo(),
                  e.nomes_acima_limite.join(QStringLiteral(", ")));
+    } else if (e.violou_limite_ace_spec) {
+        // F25.3: deck contém ≥2 cartas ACE SPEC (cenário possível em decks
+        // importados ou bancos antigos antes da regra ser aplicada).
+        cor = tema::negativo();
+        aviso = QString(
+            " <span style='color:%1;font-weight:normal;font-size:12px'>"
+            "&nbsp;— limite de 1 carta ACE SPEC por deck</span>")
+            .arg(tema::negativo());
     } else if (!e.completo) {
         cor = tema::aviso();
         const int delta = alvo - e.total;

@@ -34,6 +34,8 @@ private slots:
     void migrationAditivaIdempotenteAdicionaColunaPivots();
     void pivotsRoundTripPreservaOrdem();
     void pivotsVazioAoCriarDeck();
+    void aceSpecRoundTripPreservaFlag();
+    void migrationAditivaAdicionaColunaAceSpec();
 private:
     QSqlDatabase m_db;
 };
@@ -199,6 +201,71 @@ void TestRepositorioDecksSqlite::pivotsVazioAoCriarDeck() {
 
     QVERIFY(recuperado.has_value());
     QVERIFY(recuperado->pivots.isEmpty());
+}
+
+// F25.3 — flag subtipo_ace_spec deve sobreviver round-trip SQLite
+void TestRepositorioDecksSqlite::aceSpecRoundTripPreservaFlag() {
+    QTemporaryDir tmp;
+    const QString db_path = tmp.path() + "/decks_ace.db";
+
+    std::optional<dominio::Deck> recuperado;
+    {
+        QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE", "test_ace");
+        db.setDatabaseName(db_path);
+        QVERIFY(db.open());
+        infraestrutura::RepositorioDecksSqlite repo(db);
+        repo.migrar();
+        dominio::Deck d;
+        d.id = "ace_deck"; d.nome = "Com ACE SPEC";
+        d.criado_em = d.atualizado_em = 1700000000000;
+        dominio::DeckItem ace;
+        ace.carta_id_api = "svi-189"; ace.nome = "Maximum Belt";
+        ace.set_ptcgo = "SVI"; ace.numero = "189";
+        ace.supertipo = "Trainer"; ace.subtipo_basic = false;
+        ace.subtipo_ace_spec = true; ace.quantidade = 1;
+        d.itens << ace;
+        repo.criar(d);
+        recuperado = repo.buscar("ace_deck");
+        db.close();
+    }
+    QSqlDatabase::removeDatabase("test_ace");
+
+    QVERIFY(recuperado.has_value());
+    QCOMPARE(recuperado->itens.size(), 1);
+    QVERIFY2(recuperado->itens[0].subtipo_ace_spec,
+             "flag ACE SPEC deve persistir e voltar true depois de buscar()");
+}
+
+void TestRepositorioDecksSqlite::migrationAditivaAdicionaColunaAceSpec() {
+    QTemporaryDir tmp;
+    const QString db_path = tmp.path() + "/decks_acemig.db";
+
+    {
+        QSqlDatabase db1 = QSqlDatabase::addDatabase("QSQLITE", "test_acemig1");
+        db1.setDatabaseName(db_path);
+        QVERIFY(db1.open());
+        infraestrutura::RepositorioDecksSqlite repo(db1);
+        repo.migrar();
+        db1.close();
+    }
+    QSqlDatabase::removeDatabase("test_acemig1");
+
+    bool encontrou = false;
+    {
+        QSqlDatabase db2 = QSqlDatabase::addDatabase("QSQLITE", "test_acemig2");
+        db2.setDatabaseName(db_path);
+        QVERIFY(db2.open());
+        infraestrutura::RepositorioDecksSqlite repo2(db2);
+        repo2.migrar();
+        QSqlQuery q(db2);
+        QVERIFY(q.exec("PRAGMA table_info(deck_cartas)"));
+        while (q.next()) {
+            if (q.value(1).toString() == "subtipo_ace_spec") { encontrou = true; break; }
+        }
+        db2.close();
+    }
+    QSqlDatabase::removeDatabase("test_acemig2");
+    QVERIFY2(encontrou, "coluna 'subtipo_ace_spec' deveria existir apos migration");
 }
 
 QTEST_MAIN(TestRepositorioDecksSqlite)
