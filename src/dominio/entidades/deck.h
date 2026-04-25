@@ -15,6 +15,7 @@ struct Deck {
     qint64            atualizado_em{0};
     int               tamanho_alvo{60};
     QStringList       pivots;             // F25.1: carta_id_api das cartas marcadas como pivot
+    QString           jogador;            // F26: nome do jogador para o cabeçalho do PDF
     QVector<DeckItem> itens;
 };
 
