@@ -143,6 +143,19 @@ void AbaDeckbuilder::configurarLayout() {
     m_popover->setWindowFlags(Qt::Popup);
     m_popover->hide();
     connect(m_popover, &PopoverCarta::adicionar, this, [this](const dominio::CartaPokemon& c) {
+        // Aviso ao ultrapassar 60 cartas (limite oficial do TCG): pergunta
+        // antes de adicionar a 61ª. Não bloqueia — usuário pode insistir.
+        int total = 0;
+        for (const auto& it : m_deck.itens) total += it.quantidade;
+        if (total >= 60) {
+            const auto resp = QMessageBox::question(this,
+                QStringLiteral("Limite de 60 cartas atingido"),
+                QStringLiteral("O deck já tem %1 carta(s). Decks oficiais têm "
+                               "exatamente 60. Adicionar mesmo assim?").arg(total),
+                QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+            if (resp != QMessageBox::Yes) return;
+        }
+
         simularAdicionarCarta(c);
         // Mantém o popover aberto e atualiza a contagem para permitir
         // múltiplas adições em sequência. Usuário fecha clicando fora.
@@ -167,13 +180,32 @@ void AbaDeckbuilder::configurarLayout() {
 
     connect(m_painel_busca, &PainelBuscaCartas::cartaClicada, this,
             [this](const dominio::CartaPokemon& c) {
-        int qtd = 0;
-        bool basica = (c.supertipo == "Energy" && c.subtipos.contains("Basic"));
-        for (const auto& it : m_deck.itens)
-            if (it.carta_id_api == c.id) qtd = it.quantidade;
-        m_popover->definirCarta(c, qtd, basica);
-        m_popover->move(QCursor::pos());
-        m_popover->show();
+        // Algumas coleções (sv1, sv2…) vêm sem ptcgoCode no card endpoint —
+        // resolver via consultarCartaPorId que tem fallback /sets/{id}.
+        // Caso contrário, snapshot do deck fica com set_ptcgo vazio e a
+        // busca posterior do popover/strip falha com 400.
+        auto exibir = [this](dominio::CartaPokemon resolvida) {
+            int qtd = 0;
+            const bool basica = (resolvida.supertipo == "Energy"
+                && resolvida.subtipos.contains("Basic"));
+            for (const auto& it : m_deck.itens)
+                if (it.carta_id_api == resolvida.id) qtd = it.quantidade;
+            m_popover->definirCarta(resolvida, qtd, basica);
+            m_popover->move(QCursor::pos());
+            m_popover->show();
+        };
+
+        if (!c.colecao_ptcgo.isEmpty() || c.id.isEmpty()) {
+            exibir(c);
+            return;
+        }
+        QPointer<AbaDeckbuilder> self(this);
+        m_servico_consulta->consultarCartaPorId(c.id,
+            [self, c, exibir](dominio::CartaPokemon resolvida, QString erro) {
+                if (!self) return;
+                if (!erro.isEmpty()) { exibir(c); return; }
+                exibir(resolvida);
+            });
     });
 
     // Clique na linha da lista textual abre o popover com +/− para a carta
