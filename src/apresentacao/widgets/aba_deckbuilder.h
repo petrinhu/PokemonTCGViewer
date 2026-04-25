@@ -4,6 +4,7 @@
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_servico_deckbuilder.h"
 #include "dominio/interfaces/i_repositorio_cartas.h"
+#include "dominio/interfaces/i_servico_consulta_cartas.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
@@ -17,7 +18,7 @@
 
 namespace apresentacao {
 
-class GridCartas;
+class PainelBuscaCartas;
 class PainelListaDeck;
 class StripCartasDeck;
 class PopoverCarta;
@@ -31,6 +32,7 @@ public:
         std::shared_ptr<dominio::IServicoDeckbuilder> servico,
         std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
         std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
+        std::shared_ptr<dominio::IServicoConsultaCartas> servico_consulta,
         dominio::IClienteHttp& cliente,
         dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
@@ -49,23 +51,24 @@ private:
     void agendarSave();
     void salvar();
 
-    QString                                        m_deck_id;
-    std::shared_ptr<dominio::IRepositorioDecks>    m_repo_decks;
-    std::shared_ptr<dominio::IServicoDeckbuilder>  m_servico;
-    std::shared_ptr<dominio::IRepositorioCartas>   m_repo_cartas;
-    std::shared_ptr<dominio::ISerializadorPtcgl>   m_serializador;
-    dominio::IClienteHttp&                         m_cliente;
-    dominio::IGerenciadorCache&                    m_cache;
+    QString                                          m_deck_id;
+    std::shared_ptr<dominio::IRepositorioDecks>      m_repo_decks;
+    std::shared_ptr<dominio::IServicoDeckbuilder>    m_servico;
+    std::shared_ptr<dominio::IRepositorioCartas>     m_repo_cartas;
+    std::shared_ptr<dominio::ISerializadorPtcgl>     m_serializador;
+    std::shared_ptr<dominio::IServicoConsultaCartas> m_servico_consulta;
+    dominio::IClienteHttp&                           m_cliente;
+    dominio::IGerenciadorCache&                      m_cache;
 
-    dominio::Deck    m_deck;
-    QLineEdit*       m_campo_nome{nullptr};
-    QLabel*          m_lbl_validade{nullptr};
-    QPushButton*     m_btn_exportar{nullptr};
-    GridCartas*      m_grid_busca{nullptr};
-    PainelListaDeck* m_painel_lista{nullptr};
-    StripCartasDeck* m_strip{nullptr};
-    PopoverCarta*    m_popover{nullptr};
-    QTimer*          m_timer_save{nullptr};
+    dominio::Deck        m_deck;
+    QLineEdit*           m_campo_nome{nullptr};
+    QLabel*              m_lbl_validade{nullptr};
+    QPushButton*         m_btn_exportar{nullptr};
+    PainelBuscaCartas*   m_painel_busca{nullptr};
+    PainelListaDeck*     m_painel_lista{nullptr};
+    StripCartasDeck*     m_strip{nullptr};
+    PopoverCarta*        m_popover{nullptr};
+    QTimer*              m_timer_save{nullptr};
 };
 
 } // namespace apresentacao

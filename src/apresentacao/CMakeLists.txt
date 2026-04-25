@@ -10,6 +10,7 @@ add_library(apresentacao STATIC
     widgets/popover_carta.cpp
     widgets/painel_lista_deck.cpp
     widgets/strip_cartas_deck.cpp
+    widgets/painel_busca_cartas.cpp
     widgets/aba_deckbuilder.cpp
     widgets/aba_decks.cpp
     dialogos/dialogo_configuracoes.cpp

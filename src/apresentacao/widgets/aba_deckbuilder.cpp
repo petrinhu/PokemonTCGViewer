@@ -1,5 +1,5 @@
 #include "aba_deckbuilder.h"
-#include "grid_cartas.h"
+#include "painel_busca_cartas.h"
 #include "painel_lista_deck.h"
 #include "strip_cartas_deck.h"
 #include "popover_carta.h"
@@ -22,6 +22,7 @@ AbaDeckbuilder::AbaDeckbuilder(
     std::shared_ptr<dominio::IServicoDeckbuilder> servico,
     std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
     std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
+    std::shared_ptr<dominio::IServicoConsultaCartas> servico_consulta,
     dominio::IClienteHttp& cliente,
     dominio::IGerenciadorCache& cache,
     QWidget* parent)
@@ -31,6 +32,7 @@ AbaDeckbuilder::AbaDeckbuilder(
     , m_servico(std::move(servico))
     , m_repo_cartas(std::move(repo_cartas))
     , m_serializador(std::move(serializador))
+    , m_servico_consulta(std::move(servico_consulta))
     , m_cliente(cliente)
     , m_cache(cache)
 {
@@ -78,12 +80,12 @@ void AbaDeckbuilder::configurarLayout() {
     root->addLayout(header);
 
     auto* corpo = new QHBoxLayout();
-    m_grid_busca = new GridCartas(m_cliente, m_cache, this);
-    corpo->addWidget(m_grid_busca, 1);
+    m_painel_busca = new PainelBuscaCartas(m_servico_consulta, m_cliente, m_cache, this);
+    corpo->addWidget(m_painel_busca, 1);
 
     auto* deckCol = new QVBoxLayout();
     m_painel_lista = new PainelListaDeck(this);
-    m_strip = new StripCartasDeck(m_cliente, m_cache, this);
+    m_strip = new StripCartasDeck(*m_repo_cartas, m_cliente, m_cache, this);
     deckCol->addWidget(m_painel_lista, 1);
     deckCol->addWidget(m_strip, 0);
     corpo->addLayout(deckCol, 1);
@@ -103,7 +105,7 @@ void AbaDeckbuilder::configurarLayout() {
         m_popover->hide();
     });
 
-    connect(m_grid_busca, &GridCartas::cartaClicada, this,
+    connect(m_painel_busca, &PainelBuscaCartas::cartaClicada, this,
             [this](const dominio::CartaPokemon& c) {
         int qtd = 0;
         bool basica = (c.supertipo == "Energy" && c.subtipos.contains("Basic"));
