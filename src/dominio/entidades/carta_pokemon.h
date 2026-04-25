@@ -49,6 +49,7 @@ struct CartaPokemon {
     QString     idioma;
 
     // Fonte dos dados
+    QString     regulation_mark; // ex: "G", "H", "I" (vazio = desconhecido)
     QString     fonte_api; // "tcgdex" ou "scrydex"
 };
 

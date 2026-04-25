@@ -3,6 +3,7 @@
 #include "deck_item.h"
 
 #include <QString>
+#include <QStringList>
 #include <QVector>
 
 namespace dominio {
@@ -12,7 +13,8 @@ struct Deck {
     QString           nome;
     qint64            criado_em{0};
     qint64            atualizado_em{0};
-    int               tamanho_alvo{60};   // F25.0.9: alvo configuravel (default oficial = 60)
+    int               tamanho_alvo{60};
+    QStringList       pivots;             // F25.1: carta_id_api das cartas marcadas como pivot
     QVector<DeckItem> itens;
 };
 
