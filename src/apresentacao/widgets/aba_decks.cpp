@@ -1,5 +1,7 @@
 #include "aba_decks.h"
 
+#include "servico/servico_deckbuilder.h"
+
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QListWidgetItem>
@@ -15,6 +17,37 @@
 #include <QShowEvent>
 
 namespace apresentacao {
+
+namespace {
+// Retorna lista de violações ou vazia. Usado para alertar o usuário no import.
+QStringList descreverViolacoes(const dominio::Deck& deck) {
+    servico::ServicoDeckbuilder val;
+    const auto e = val.validar(deck);
+    QStringList out;
+    if (!e.nomes_acima_limite.isEmpty()) {
+        out << QString("Limite de 4 cartas por nome violado: %1")
+                  .arg(e.nomes_acima_limite.join(", "));
+    }
+    if (e.violou_limite_ace_spec) {
+        out << QStringLiteral("Mais de 1 carta ACE SPEC no deck.");
+    }
+    return out;
+}
+
+// Retorna true se o usuário confirmou (ou não havia violações). Retorna false
+// se o usuário cancelou. Mostra um aviso modal listando as violações.
+bool confirmarImportComViolacoes(QWidget* parent, const dominio::Deck& deck) {
+    const QStringList viols = descreverViolacoes(deck);
+    if (viols.isEmpty()) return true;
+    const QString msg =
+        QStringLiteral("O deck importado tem regras violadas:\n\n• ")
+      + viols.join(QStringLiteral("\n• "))
+      + QStringLiteral("\n\nDeseja salvar mesmo assim?");
+    const auto resp = QMessageBox::question(parent, QStringLiteral("Deck com violações"),
+        msg, QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    return resp == QMessageBox::Yes;
+}
+} // anon
 
 AbaDecks::AbaDecks(
     std::shared_ptr<dominio::IRepositorioDecks>    repo,
@@ -129,6 +162,7 @@ void AbaDecks::importarTexto() {
                     return;
                 }
                 auto d = std::get<dominio::Deck>(r);
+                if (!confirmarImportComViolacoes(this, d)) return;
                 d.id            = QUuid::createUuid().toString(QUuid::WithoutBraces);
                 d.criado_em     = QDateTime::currentMSecsSinceEpoch();
                 d.atualizado_em = d.criado_em;
@@ -147,6 +181,7 @@ void AbaDecks::importarTexto() {
         return;
     }
     auto d = std::get<dominio::Deck>(r);
+    if (!confirmarImportComViolacoes(this, d)) return;
     d.id            = QUuid::createUuid().toString(QUuid::WithoutBraces);
     d.criado_em     = QDateTime::currentMSecsSinceEpoch();
     d.atualizado_em = d.criado_em;
