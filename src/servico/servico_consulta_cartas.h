@@ -15,8 +15,6 @@ public:
 
     void consultarCartas(
         const QString& consulta,
-        int pagina,
-        int tamanho_pagina,
         std::function<void(QVector<dominio::CartaPokemon>, QString)> callback
     ) override;
 
@@ -24,6 +22,9 @@ public:
         const QString& id,
         std::function<void(dominio::CartaPokemon, QString)> callback
     ) override;
+
+    // pageSize máximo aceito pela pokemontcg.io é 250 (limite silencioso).
+    static constexpr int TAMANHO_PAGINA = 250;
 
 private:
     std::shared_ptr<dominio::IRepositorioCartas> m_repositorio;

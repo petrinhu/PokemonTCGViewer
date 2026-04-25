@@ -12,10 +12,10 @@ class IServicoConsultaCartas {
 public:
     virtual ~IServicoConsultaCartas() = default;
 
+    // Busca todas as cartas que casam a consulta. O serviço é responsável
+    // por paginar internamente quando a fonte limita o tamanho de página.
     virtual void consultarCartas(
         const QString& consulta,
-        int            pagina,
-        int            tamanho_pagina,
         std::function<void(QVector<CartaPokemon>, QString erro)> callback
     ) = 0;
 

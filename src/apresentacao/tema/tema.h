@@ -23,4 +23,7 @@ QString subTexto();
 QString borda();
 QString branco();   // #ffffff — texto sobre fundos coloridos ou escuros fixos
 
+// Exposto para testes — retorna o QSS completo aplicado em `aplicar()`.
+QString gerarQss();
+
 } // namespace tema

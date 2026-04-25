@@ -39,4 +39,6 @@ function(adicionar_teste_widget nome)
 endfunction()
 
 adicionar_teste(test_cliente_http test_cliente_http.cpp)
+adicionar_teste(test_servico_paginacao test_servico_paginacao.cpp)
 adicionar_teste_widget(test_aba_pesquisa_stop test_aba_pesquisa_stop.cpp)
+adicionar_teste_widget(test_tema_qss test_tema_qss.cpp)
