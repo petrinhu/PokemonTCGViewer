@@ -13,6 +13,7 @@
 #include <QGuiApplication>
 #include <QClipboard>
 #include <QMessageBox>
+#include <QPointer>
 
 namespace apresentacao {
 
@@ -91,7 +92,7 @@ void AbaDeckbuilder::configurarLayout() {
     corpo->addLayout(deckCol, 1);
     root->addLayout(corpo);
 
-    m_popover = new PopoverCarta(m_cache, this);
+    m_popover = new PopoverCarta(m_cliente, m_cache, this);
     m_popover->setWindowFlags(Qt::Popup);
     m_popover->hide();
     connect(m_popover, &PopoverCarta::adicionar, this, [this](const dominio::CartaPokemon& c) {
@@ -114,6 +115,30 @@ void AbaDeckbuilder::configurarLayout() {
         m_popover->definirCarta(c, qtd, basica);
         m_popover->move(QCursor::pos());
         m_popover->show();
+    });
+
+    // Bug 2: permite remover carta clicando na lista textual do deck
+    connect(m_painel_lista, &PainelListaDeck::cartaSelecionada, this,
+            [this](const QString& carta_id_api) {
+        const dominio::DeckItem* item = nullptr;
+        for (const auto& it : m_deck.itens)
+            if (it.carta_id_api == carta_id_api) { item = &it; break; }
+        if (!item) return;
+
+        const QString consulta = QString("set.ptcgoCode:%1 number:%2")
+            .arg(item->set_ptcgo, item->numero);
+        QPointer<AbaDeckbuilder> self(this);
+        const int qtd_atual = item->quantidade;
+        const bool basica = item->subtipo_basic;
+
+        m_repo_cartas->buscarCartas(consulta, 1, 1,
+            [self, qtd_atual, basica]
+            (QVector<dominio::CartaPokemon> cartas, QString) {
+                if (!self || cartas.isEmpty()) return;
+                self->m_popover->definirCarta(cartas.first(), qtd_atual, basica);
+                self->m_popover->move(QCursor::pos());
+                self->m_popover->show();
+            });
     });
 }
 

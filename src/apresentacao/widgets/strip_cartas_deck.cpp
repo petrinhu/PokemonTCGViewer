@@ -6,6 +6,7 @@
 #include <QPixmap>
 #include <QMouseEvent>
 #include <QPointer>
+#include <QDebug>
 
 namespace apresentacao {
 
@@ -113,6 +114,7 @@ void StripCartasDeck::carregarImagemMini(QPointer<QWidget> mini_widget,
 }
 
 void StripCartasDeck::atualizar(const dominio::Deck& deck) {
+    qDebug() << "StripCartasDeck::atualizar" << deck.itens.size() << "itens";
     limpar();
     for (const auto& it : deck.itens) {
         auto* mini = new MiniCarta(it.carta_id_api, it.quantidade, m_container);
@@ -121,17 +123,17 @@ void StripCartasDeck::atualizar(const dominio::Deck& deck) {
 
         QPointer<QWidget> mini_ptr(mini);
 
-        // Monta chave de cache estável para a URL resolvida via API
-        const QString chave_lim = QString("lim:%1-%2")
-            .arg(it.set_ptcgo, it.numero);
-
-        // Verifica se já temos a URL real em cache (como bytes da imagem)
-        // Estratégia: busca a carta via repositório para obter url_imagem_pequena real
         const QString consulta = QString("set.ptcgoCode:%1 number:%2")
             .arg(it.set_ptcgo, it.numero);
 
+        qDebug() << "  fetching:" << consulta;
+
         m_repo_cartas.buscarCartas(consulta, 1, 1,
-            [this, mini_ptr, chave_lim](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
+            [this, mini_ptr, consulta](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
+                qDebug() << "  resp:" << consulta << "→" << cartas.size() << "cartas, erro:" << erro;
+                if (!cartas.isEmpty())
+                    qDebug() << "  url_real:" << cartas.first().url_imagem_pequena;
+
                 if (!erro.isEmpty() || cartas.isEmpty() || !mini_ptr) return;
 
                 const QString url_real = cartas.first().url_imagem_pequena;
@@ -139,10 +141,8 @@ void StripCartasDeck::atualizar(const dominio::Deck& deck) {
 
                 carregarImagemMini(mini_ptr, url_real,
                     [mini_ptr](const QPixmap& px) {
-                        if (mini_ptr) {
-                            auto* m = qobject_cast<MiniCarta*>(mini_ptr.data());
-                            if (m) m->definirImagem(px);
-                        }
+                        if (auto* m = qobject_cast<MiniCarta*>(mini_ptr.data()))
+                            m->definirImagem(px);
                     });
             });
     }

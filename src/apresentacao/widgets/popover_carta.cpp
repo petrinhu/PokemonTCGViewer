@@ -4,11 +4,14 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QPixmap>
+#include <QPointer>
 
 namespace apresentacao {
 
-PopoverCarta::PopoverCarta(dominio::IGerenciadorCache& cache, QWidget* parent)
-    : QWidget(parent), m_cache(cache)
+PopoverCarta::PopoverCarta(dominio::IClienteHttp& cliente,
+                           dominio::IGerenciadorCache& cache,
+                           QWidget* parent)
+    : QWidget(parent), m_cliente(cliente), m_cache(cache)
 {
     setMinimumWidth(220);
 
@@ -69,6 +72,7 @@ void PopoverCarta::definirCarta(const dominio::CartaPokemon& carta,
     const QString url = carta.url_imagem_grande.isEmpty()
         ? carta.url_imagem_pequena : carta.url_imagem_grande;
     if (url.isEmpty()) { m_imagem->setText("Sem imagem"); return; }
+
     if (auto dados = m_cache.recuperarImagem(url); dados.has_value()) {
         QPixmap px;
         if (px.loadFromData(*dados)) {
@@ -77,7 +81,24 @@ void PopoverCarta::definirCarta(const dominio::CartaPokemon& carta,
             return;
         }
     }
+
     m_imagem->setText("Carregando…");
+    QPointer<PopoverCarta> self(this);
+    m_cliente.get(url, {}, [self, url](QByteArray dados, QString erro) {
+        if (!self) return;
+        if (!erro.isEmpty() || dados.isEmpty()) {
+            self->m_imagem->setText("Erro");
+            return;
+        }
+        self->m_cache.salvarImagem(url, dados);
+        QPixmap px;
+        if (!px.loadFromData(dados)) {
+            self->m_imagem->setText("Erro");
+            return;
+        }
+        self->m_imagem->setPixmap(px.scaled(200, 280, Qt::KeepAspectRatio,
+                                              Qt::SmoothTransformation));
+    });
 }
 
 } // namespace apresentacao

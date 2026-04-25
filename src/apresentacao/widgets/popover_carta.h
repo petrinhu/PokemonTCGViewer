@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dominio/entidades/carta_pokemon.h"
+#include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
 
 #include <QWidget>
@@ -12,7 +13,9 @@ namespace apresentacao {
 class PopoverCarta : public QWidget {
     Q_OBJECT
 public:
-    explicit PopoverCarta(dominio::IGerenciadorCache& cache, QWidget* parent = nullptr);
+    explicit PopoverCarta(dominio::IClienteHttp& cliente,
+                          dominio::IGerenciadorCache& cache,
+                          QWidget* parent = nullptr);
 
     void definirCarta(const dominio::CartaPokemon& carta,
                       int quantidade_no_deck, bool eh_basica);
@@ -22,6 +25,7 @@ signals:
     void remover(const dominio::CartaPokemon& carta);
 
 private:
+    dominio::IClienteHttp&      m_cliente;
     dominio::IGerenciadorCache& m_cache;
     dominio::CartaPokemon       m_carta;
     QLabel*                     m_imagem{nullptr};
