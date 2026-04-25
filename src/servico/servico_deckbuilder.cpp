@@ -1,5 +1,6 @@
 #include "servico_deckbuilder.h"
 
+#include "dominio/entidades/normalizador_nome_canonico.h"
 #include "dominio/entidades/normalizador_subtipo_trainer.h"
 
 #include <QHash>
@@ -12,41 +13,12 @@ bool ehBasica(const dominio::DeckItem& it) {
     return it.subtipo_basic && it.supertipo == QStringLiteral("Energy");
 }
 
-// Reduz o nome ao "base name" para a regra de 4 do Pokémon TCG.
-// Pokémon V, VMAX, VSTAR, V-UNION, ex, EX, GX, BREAK e formas Mega são
-// considerados o mesmo nome do Pokémon original (ex.: "Dragapult ex",
-// "Dragapult VMAX" e "Dragapult" todos compartilham o slot de 4).
-// Trainers e Energy mantêm o nome inalterado (já são únicos).
-QString nomeCanonico(const QString& nome) {
-    QString n = nome.trimmed();
-
-    // Sufixos de mecânica do mais específico para o mais genérico.
-    static const QStringList sufixos = {
-        QStringLiteral(" V-UNION"), QStringLiteral(" VUNION"),
-        QStringLiteral(" VSTAR"),   QStringLiteral(" VMAX"),
-        QStringLiteral(" BREAK"),
-        QStringLiteral(" ex"),      QStringLiteral(" EX"),
-        QStringLiteral(" GX"),      QStringLiteral("-GX"),
-        QStringLiteral("-EX"),      QStringLiteral(" V"),
-        QStringLiteral(" LV.X"),
-    };
-    for (const auto& s : sufixos) {
-        if (n.endsWith(s)) { n.chop(s.size()); break; }
-    }
-    // Mega clássico: "M Charizard" → "Charizard"
-    if (n.startsWith(QStringLiteral("M ")) && n.size() > 2 && n.at(2).isUpper())
-        n = n.mid(2);
-    // Sufixos secundários como "-" sobrando de TAG TEAM ("Magikarp & Wailord-GX" → "Magikarp & Wailord-")
-    while (n.endsWith('-') || n.endsWith(' ')) n.chop(1);
-    return n;
-}
-
 // Soma das quantidades das cartas que canonizam para o mesmo nome.
 int totalPorNome(const dominio::Deck& deck, const QString& nome) {
-    const QString alvo = nomeCanonico(nome);
+    const QString alvo = dominio::nomeCanonico(nome);
     int total = 0;
     for (const auto& it : deck.itens)
-        if (nomeCanonico(it.nome) == alvo) total += it.quantidade;
+        if (dominio::nomeCanonico(it.nome) == alvo) total += it.quantidade;
     return total;
 }
 } // anon
@@ -119,7 +91,7 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
     int total_ace_spec = 0;
     for (const auto& it : deck.itens) {
         e.total += it.quantidade;
-        const QString chave = nomeCanonico(it.nome);
+        const QString chave = dominio::nomeCanonico(it.nome);
         total_por_nome[chave] += it.quantidade;
         if (ehBasica(it)) nome_basica[chave] = true;
         if (it.subtipo_ace_spec) total_ace_spec += it.quantidade;
@@ -134,7 +106,7 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
     }
     e.nomes_acima_limite.sort();
     for (const auto& it : deck.itens) {
-        const QString chave = nomeCanonico(it.nome);
+        const QString chave = dominio::nomeCanonico(it.nome);
         if (e.nomes_acima_limite.contains(chave))
             e.items_acima_limite << it.carta_id_api;
     }
