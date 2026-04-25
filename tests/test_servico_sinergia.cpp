@@ -257,12 +257,12 @@ void TestServicoSinergia::sugerir_intersecaoVaziaRetornaErro() {
     repo->respostas_busca["CartaA"] = { rc1 };
     repo->respostas_busca["CartaB"] = { rc2 };
 
-    servico::ServicoSinergia svc(repo, cons);
+    auto svc = std::make_shared<servico::ServicoSinergia>(repo, cons);
     dominio::ParametrosSinergia p;
     p.carta_ids_pivots = { "a", "b" };
 
     QString erro_recebido;
-    svc.sugerir(p, [&](auto, QString err) { erro_recebido = err; });
+    svc->sugerir(p, [&](auto, QString err) { erro_recebido = err; });
     QVERIFY(erro_recebido.contains("Nenhum deck"));
 }
 
@@ -271,12 +271,12 @@ void TestServicoSinergia::sugerir_pivotSemAparicoesRetornaErro() {
     auto cons = std::make_shared<ConsultaCartasFake>();
     cons->por_id["a"] = mkCarta("a","CartaA","SET","001");
 
-    servico::ServicoSinergia svc(repo, cons);
+    auto svc = std::make_shared<servico::ServicoSinergia>(repo, cons);
     dominio::ParametrosSinergia p;
     p.carta_ids_pivots = { "a" };
 
     QString erro_recebido;
-    svc.sugerir(p, [&](auto, QString err) { erro_recebido = err; });
+    svc->sugerir(p, [&](auto, QString err) { erro_recebido = err; });
     QVERIFY(erro_recebido.contains("Nao encontrei"));
 }
 
@@ -291,14 +291,14 @@ void TestServicoSinergia::sugerir_passaParametrosCorretosAoRanking() {
     repo->respostas_busca["CartaA"] = { r1 };
     repo->respostas_deck["d1"] = mkDeck(1, {{"PAF","091",4}});
 
-    servico::ServicoSinergia svc(repo, cons);
+    auto svc = std::make_shared<servico::ServicoSinergia>(repo, cons);
     dominio::ParametrosSinergia p;
     p.carta_ids_pivots = { "a" };
     p.threshold_min = 0.0;
     p.formato = dominio::FormatoLegal::Standard;
 
     QVector<dominio::SugestaoSinergia> sugs;
-    svc.sugerir(p, [&](auto s, QString) { sugs = s; });
+    svc->sugerir(p, [&](auto s, QString) { sugs = s; });
     QCOMPARE(sugs.size(), 1);
     QCOMPARE(sugs.first().carta.id, QStringLiteral("paf-091"));
 }

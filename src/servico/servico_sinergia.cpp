@@ -24,15 +24,19 @@ void ServicoSinergia::sugerir(
         return;
     }
 
+    std::weak_ptr<ServicoSinergia> weak_self = shared_from_this();
     auto nomes_pivots = std::make_shared<QHash<QString, QString>>();
     auto recebidos    = std::make_shared<int>(0);
     const int total   = parametros.carta_ids_pivots.size();
 
     for (const auto& id_pivot : parametros.carta_ids_pivots) {
         m_servico_consulta->consultarCartaPorId(id_pivot,
-            [this, parametros, callback, nomes_pivots, recebidos, total, id_pivot]
+            [weak_self, parametros, callback, nomes_pivots, recebidos, total, id_pivot]
             (dominio::CartaPokemon c, QString)
         {
+            auto self = weak_self.lock();
+            if (!self) return;
+
             if (!c.id.isEmpty()) nomes_pivots->insert(id_pivot, c.nome);
             ++(*recebidos);
             if (*recebidos < total) return;
@@ -41,7 +45,7 @@ void ServicoSinergia::sugerir(
                 callback({}, QStringLiteral("Nao consegui resolver os pivots."));
                 return;
             }
-            this->buscarAmostrasEAgrega(parametros, *nomes_pivots, callback);
+            self->buscarAmostrasEAgrega(parametros, *nomes_pivots, callback);
         });
     }
 }
@@ -51,6 +55,7 @@ void ServicoSinergia::buscarAmostrasEAgrega(
     const QHash<QString, QString>& nomes_pivots,
     std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
 {
+    std::weak_ptr<ServicoSinergia> weak_self = shared_from_this();
     auto resultados_por_pivot =
         std::make_shared<QHash<QString, QVector<dominio::ResultadoCompetitivo>>>();
     auto recebidos = std::make_shared<int>(0);
@@ -63,10 +68,13 @@ void ServicoSinergia::buscarAmostrasEAgrega(
         const QString nome     = it.value();
 
         m_repo_resultados->buscarResultadosPorCarta(nome, limite_busca,
-            [this, parametros, callback, resultados_por_pivot,
+            [weak_self, parametros, callback, resultados_por_pivot,
              recebidos, abortado, total, id_pivot, nome]
             (QVector<dominio::ResultadoCompetitivo> resultados, QString erro)
         {
+            auto self = weak_self.lock();
+            if (!self) return;
+
             if (*abortado) return;
             if (!erro.isEmpty()) {
                 *abortado = true;
@@ -113,7 +121,7 @@ void ServicoSinergia::buscarAmostrasEAgrega(
             if (ordenados.size() > parametros.amostra_alvo)
                 ordenados.resize(parametros.amostra_alvo);
 
-            this->baixarEAgrega(parametros, ordenados, callback);
+            self->baixarEAgrega(parametros, ordenados, callback);
         });
     }
 }
@@ -123,15 +131,19 @@ void ServicoSinergia::baixarEAgrega(
     const QVector<QPair<int, QString>>& deck_ids_ordenados,
     std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
 {
+    std::weak_ptr<ServicoSinergia> weak_self = shared_from_this();
     auto decks_coletados = std::make_shared<QVector<QPair<int, dominio::Deck>>>();
     auto recebidos       = std::make_shared<int>(0);
     const int total      = deck_ids_ordenados.size();
 
     for (const auto& [colocacao, deck_id] : deck_ids_ordenados) {
         m_repo_resultados->baixarDeck(deck_id,
-            [this, parametros, callback, decks_coletados, recebidos, total, colocacao]
+            [weak_self, parametros, callback, decks_coletados, recebidos, total, colocacao]
             (dominio::Deck d, QString)
         {
+            auto self = weak_self.lock();
+            if (!self) return;
+
             if (!d.itens.isEmpty()) decks_coletados->append({ colocacao, d });
             ++(*recebidos);
             if (*recebidos < total) return;
@@ -146,7 +158,7 @@ void ServicoSinergia::baixarEAgrega(
                 for (const auto& item : deck.itens)
                     chaves_unicas.insert(item.set_ptcgo + "/" + item.numero);
 
-            this->enriquecerEFinaliza(parametros, *decks_coletados, chaves_unicas, callback);
+            self->enriquecerEFinaliza(parametros, *decks_coletados, chaves_unicas, callback);
         });
     }
 }
@@ -157,6 +169,7 @@ void ServicoSinergia::enriquecerEFinaliza(
     const QSet<QString>& chaves_unicas,
     std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
 {
+    std::weak_ptr<ServicoSinergia> weak_self = shared_from_this();
     auto metadata  = std::make_shared<QHash<QString, dominio::CartaPokemon>>();
     auto recebidos = std::make_shared<int>(0);
     const int total = chaves_unicas.size();
@@ -171,8 +184,10 @@ void ServicoSinergia::enriquecerEFinaliza(
         const QStringList partes = chave.split("/");
         if (partes.size() != 2) {
             ++(*recebidos);
-            if (*recebidos == total)
-                this->finaliza(parametros, *decks_snap, *metadata, callback);
+            if (*recebidos == total) {
+                auto self = weak_self.lock();
+                if (self) self->finaliza(parametros, *decks_snap, *metadata, callback);
+            }
             continue;
         }
         const QString set_p = partes[0];
@@ -181,13 +196,16 @@ void ServicoSinergia::enriquecerEFinaliza(
                             + QStringLiteral(" number:") + num;
 
         m_servico_consulta->consultarCartas(q,
-            [this, parametros, decks_snap, metadata, recebidos, total, chave, callback]
+            [weak_self, parametros, decks_snap, metadata, recebidos, total, chave, callback]
             (QVector<dominio::CartaPokemon> cs, QString)
         {
+            auto self = weak_self.lock();
+            if (!self) return;
+
             if (!cs.isEmpty()) metadata->insert(chave, cs.first());
             ++(*recebidos);
             if (*recebidos == total)
-                this->finaliza(parametros, *decks_snap, *metadata, callback);
+                self->finaliza(parametros, *decks_snap, *metadata, callback);
         });
     }
 }

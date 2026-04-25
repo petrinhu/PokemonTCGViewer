@@ -11,7 +11,10 @@
 
 namespace servico {
 
-class ServicoSinergia : public dominio::IServicoSinergia {
+class ServicoSinergia
+    : public dominio::IServicoSinergia
+    , public std::enable_shared_from_this<ServicoSinergia>
+{
 public:
     ServicoSinergia(
         std::shared_ptr<dominio::IRepositorioResultados> repo_resultados,
