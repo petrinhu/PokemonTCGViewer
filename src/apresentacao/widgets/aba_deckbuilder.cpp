@@ -110,6 +110,7 @@ void AbaDeckbuilder::configurarLayout() {
     connect(m_campo_nome, &QLineEdit::textChanged, this, [this](const QString& t) {
         m_deck.nome = t;
         agendarSave();
+        emit nomeAlterado(t);
     });
     m_lbl_validade = new QLabel(this);
     m_lbl_validade->setObjectName("labelValidade");
@@ -228,11 +229,30 @@ void AbaDeckbuilder::rerenderizar() {
     m_painel_lista->atualizar(m_deck);
     m_strip->atualizar(m_deck);
     const auto e = m_servico->validar(m_deck);
+
+    constexpr int TOTAL_OFICIAL = 60;
     QString cor = tema::positivo();
-    if (!e.items_acima_limite.isEmpty()) cor = tema::negativo();
-    else if (!e.completo) cor = tema::aviso();
-    m_lbl_validade->setText(QString("<b style='color:%1'>%2/60 %3</b>")
-        .arg(cor).arg(e.total).arg(e.valido ? "✓" : "⚠"));
+    QString aviso;
+    if (!e.items_acima_limite.isEmpty()) {
+        cor = tema::negativo();
+    } else if (!e.completo) {
+        cor = tema::aviso();
+        const int delta = TOTAL_OFICIAL - e.total;
+        if (delta > 0) {
+            aviso = QString(
+                " <span style='color:%1;font-weight:normal;font-size:12px'>"
+                "&nbsp;— faltam %2 carta(s) para o total oficial de %3</span>")
+                .arg(tema::aviso()).arg(delta).arg(TOTAL_OFICIAL);
+        } else {
+            aviso = QString(
+                " <span style='color:%1;font-weight:normal;font-size:12px'>"
+                "&nbsp;— %2 carta(s) acima do total oficial de %3</span>")
+                .arg(tema::aviso()).arg(-delta).arg(TOTAL_OFICIAL);
+        }
+    }
+    m_lbl_validade->setText(QString("<b style='color:%1'>%2/%3 %4</b>%5")
+        .arg(cor).arg(e.total).arg(TOTAL_OFICIAL)
+        .arg(e.valido ? "✓" : "⚠").arg(aviso));
 }
 
 void AbaDeckbuilder::simularAdicionarCarta(const dominio::CartaPokemon& carta) {

@@ -164,9 +164,18 @@ void JanelaPrincipal::configurarUI()
         auto* aba = new apresentacao::AbaDeckbuilder(
             deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
             m_serializador_ptcgl, m_servico_cartas, *m_cliente_http, *m_cache);
-        const int idx = m_tab_widget->addTab(aba, "Deck");
+        const QString titulo_inicial = aba->nomeDeck().isEmpty()
+            ? QStringLiteral("Deck") : aba->nomeDeck();
+        const int idx = m_tab_widget->addTab(aba, titulo_inicial);
         m_tab_widget->setTabsClosable(true);
         m_tab_widget->setCurrentIndex(idx);
+        // Atualiza o label da aba quando o usuário renomeia o deck inline
+        connect(aba, &apresentacao::AbaDeckbuilder::nomeAlterado, this,
+                [this, aba](const QString& novo) {
+            const int i = m_tab_widget->indexOf(aba);
+            if (i >= 0) m_tab_widget->setTabText(i,
+                novo.isEmpty() ? QStringLiteral("Deck") : novo);
+        });
         mostrarAbas();
     });
 

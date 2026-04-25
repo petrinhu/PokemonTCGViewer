@@ -42,6 +42,11 @@ public:
     QString nomeDeck() const;
     QString deckId() const { return m_deck_id; }
 
+signals:
+    void nomeAlterado(const QString& novo);
+
+public:
+
     // Pontos de teste expostos: simulam interação do usuário sem rede.
     void simularAdicionarCarta(const dominio::CartaPokemon& carta);
     void simularEditarNome(const QString& novo);
