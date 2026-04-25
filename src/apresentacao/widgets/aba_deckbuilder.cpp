@@ -16,6 +16,8 @@
 #include <QClipboard>
 #include <QMessageBox>
 #include <QPointer>
+#include <QMenu>
+#include <QAction>
 
 namespace apresentacao {
 
@@ -146,14 +148,29 @@ void AbaDeckbuilder::configurarLayout() {
     });
     m_lbl_validade = new QLabel(this);
     m_lbl_validade->setObjectName("labelValidade");
-    m_btn_exportar = new QPushButton("Exportar", this);
+    m_btn_exportar = new QToolButton(this);
     m_btn_exportar->setObjectName("primary");
-    connect(m_btn_exportar, &QPushButton::clicked, this, [this]() {
+    m_btn_exportar->setText("Exportar");
+    m_btn_exportar->setPopupMode(QToolButton::InstantPopup);
+    m_btn_exportar->setToolButtonStyle(Qt::ToolButtonTextOnly);
+
+    auto* menu_exportar = new QMenu(m_btn_exportar);
+
+    m_act_copiar_ptcgl = menu_exportar->addAction("Copiar PTCGL");
+    connect(m_act_copiar_ptcgl, &QAction::triggered, this, [this]() {
         const QString texto = m_serializador->emitir(m_deck);
         QGuiApplication::clipboard()->setText(texto);
         QMessageBox::information(this, "Exportado",
             "Lista do deck copiada para a área de transferência.");
     });
+
+    m_act_salvar_pdf = menu_exportar->addAction("Salvar PDF…");
+    connect(m_act_salvar_pdf, &QAction::triggered, this, [this]() {
+        salvarDeckEmPdf();
+    });
+
+    m_btn_exportar->setMenu(menu_exportar);
+    m_act_salvar_pdf->setEnabled(!m_deck.itens.isEmpty());
 
     m_btn_deletar = new QPushButton("Deletar deck", this);
     m_btn_deletar->setObjectName("danger");
@@ -366,6 +383,10 @@ void AbaDeckbuilder::configurarLayout() {
 }
 
 void AbaDeckbuilder::rerenderizar() {
+    if (m_act_salvar_pdf) {
+        m_act_salvar_pdf->setEnabled(!m_deck.itens.isEmpty());
+    }
+
     const auto e = m_servico->validar(m_deck);
     m_painel_lista->atualizar(m_deck, e);
     m_strip->atualizar(m_deck);
@@ -449,6 +470,10 @@ void AbaDeckbuilder::simularClicarSugerir() {
     if (!m_painel_sinergia->isVisible()) m_painel_sinergia->setVisible(true);
     m_painel_sinergia->setPivots(m_deck.pivots);
     m_painel_sinergia->simularClicarSugerir();
+}
+
+void AbaDeckbuilder::salvarDeckEmPdf() {
+    // Implementado no Task 10.
 }
 
 } // namespace apresentacao

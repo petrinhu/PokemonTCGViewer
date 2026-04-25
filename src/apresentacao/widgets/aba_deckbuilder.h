@@ -14,6 +14,8 @@
 #include <QLineEdit>
 #include <QLabel>
 #include <QPushButton>
+#include <QToolButton>
+#include <QAction>
 #include <QSpinBox>
 #include <QTimer>
 #include <QHash>
@@ -68,6 +70,7 @@ private:
     void rerenderizar();
     void agendarSave();
     void salvar();
+    void salvarDeckEmPdf();
 
     // Pré-cacheia em memória a CartaPokemon (com URL real) para cada item
     // do deck. Acelera popover via clique na lista textual e elimina
@@ -92,7 +95,9 @@ private:
     QLineEdit*           m_campo_nome{nullptr};
     QLineEdit*           m_campo_jogador{nullptr};
     QLabel*              m_lbl_validade{nullptr};
-    QPushButton*         m_btn_exportar{nullptr};
+    QToolButton*         m_btn_exportar{nullptr};
+    QAction*             m_act_copiar_ptcgl{nullptr};
+    QAction*             m_act_salvar_pdf{nullptr};
     QPushButton*         m_btn_deletar{nullptr};
     QPushButton*         m_btn_toggle_sinergia{nullptr};
     PainelBuscaCartas*   m_painel_busca{nullptr};
