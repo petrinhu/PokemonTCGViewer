@@ -6,7 +6,10 @@
 #include <QNetworkAccessManager>
 #include <QString>
 #include <QByteArray>
+#include <QSet>
 #include <functional>
+
+class QNetworkReply;
 
 namespace infraestrutura {
 
@@ -22,8 +25,11 @@ public:
         std::function<void(QByteArray, QString)> callback
     ) override;
 
+    void cancelarPendentes() override;
+
 private:
-    QNetworkAccessManager m_gerenciador;
+    QNetworkAccessManager  m_gerenciador;
+    QSet<QNetworkReply*>   m_pendentes;
 };
 
 } // namespace infraestrutura

@@ -100,6 +100,7 @@ QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)
     obj["fonte_api"]       = c.fonte_api;
     obj["custo_recuo_convertido"] = c.custo_recuo_convertido;
     obj["custo_recuo"]     = QJsonArray::fromStringList(c.custo_recuo);
+    obj["regras"]          = QJsonArray::fromStringList(c.regras);
 
     QJsonArray ataques;
     for (const auto& a : c.ataques) {
@@ -173,6 +174,8 @@ dominio::CartaPokemon GerenciadorCacheCartas::cartaDeJson(const QString& json)
         c.tipos << v.toString();
     for (const auto& v : obj["custo_recuo"].toArray())
         c.custo_recuo << v.toString();
+    for (const auto& v : obj["regras"].toArray())
+        c.regras << v.toString();
 
     for (const auto& av : obj["ataques"].toArray()) {
         const QJsonObject ao = av.toObject();

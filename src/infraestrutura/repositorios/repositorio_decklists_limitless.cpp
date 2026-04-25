@@ -5,6 +5,9 @@
 #include <QDateTime>
 #include <QPointer>
 #include <QDebug>
+#include <QSet>
+#include <QMap>
+#include <memory>
 
 namespace infraestrutura {
 
@@ -85,7 +88,7 @@ void RepositorioDecklistsLimitless::buscarDecklists(
 
     if (auto dados = m_cache.recuperarImagem(url); dados.has_value()) {
         qDebug() << "RepositorioDecklistsLimitless: cache hit decklists" << caminho_carta;
-        callback(parsearDecklists(*dados, limite), {});
+        enriquecerComDatas(parsearDecklists(*dados, limite), callback);
         return;
     }
 
@@ -97,8 +100,59 @@ void RepositorioDecklistsLimitless::buscarDecklists(
         if (!self) return;
         if (!erro.isEmpty()) { callback({}, erro); return; }
         self->m_cache.salvarImagem(url, dados);
-        callback(parsearDecklists(dados, limite), {});
+        self->enriquecerComDatas(parsearDecklists(dados, limite), callback);
     });
+}
+
+void RepositorioDecklistsLimitless::enriquecerComDatas(
+    QVector<dominio::ResultadoCompetitivo> resultados,
+    std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback)
+{
+    QSet<QString> ids_unicos;
+    for (const auto& r : resultados)
+        if (!r.id_torneio.isEmpty()) ids_unicos.insert(r.id_torneio);
+
+    if (ids_unicos.isEmpty()) { callback(std::move(resultados), {}); return; }
+
+    // Estado compartilhado entre os callbacks paralelos.
+    auto pendentes    = std::make_shared<int>(ids_unicos.size());
+    auto datas_por_id = std::make_shared<QMap<QString, QDateTime>>();
+    auto resultadosSp = std::make_shared<QVector<dominio::ResultadoCompetitivo>>(std::move(resultados));
+
+    auto concluir = [callback, datas_por_id, resultadosSp]() {
+        for (auto& r : *resultadosSp) {
+            if (auto it = datas_por_id->constFind(r.id_torneio);
+                it != datas_por_id->constEnd())
+                r.data = it.value();
+        }
+        callback(*resultadosSp, {});
+    };
+
+    for (const QString& id : ids_unicos) {
+        const QString url = URL_BASE + "/tournaments/" + id;
+
+        auto processar = [id, datas_por_id, pendentes, concluir]
+            (const QByteArray& html)
+        {
+            const QDateTime data = extrairDataTorneio(html);
+            if (data.isValid()) datas_por_id->insert(id, data);
+            if (--(*pendentes) == 0) concluir();
+        };
+
+        if (auto cached = m_cache.recuperarImagem(url); cached.has_value()) {
+            processar(*cached);
+            continue;
+        }
+
+        m_cliente.get(url, cabecalhos(),
+            [self = QPointer<RepositorioDecklistsLimitless>(this), url, processar]
+            (QByteArray dados, QString erro) mutable
+        {
+            if (!self) return;
+            if (erro.isEmpty()) self->m_cache.salvarImagem(url, dados);
+            processar(dados); // mesmo em erro: decrementa contador para não travar
+        });
+    }
 }
 
 // Retorna o primeiro caminho /cards/SET/ID encontrado no HTML
@@ -124,7 +178,39 @@ void RepositorioDecklistsLimitless::buscarDecklists(
 /*static*/ QString RepositorioDecklistsLimitless::removerTags(const QString& fragmento)
 {
     static const QRegularExpression reTags(R"(<[^>]+>)");
-    return QString(fragmento).remove(reTags).simplified();
+    return decodificarEntidadesHtml(QString(fragmento).remove(reTags).simplified());
+}
+
+// Decodifica entidades HTML comuns: nomeadas (&amp; &lt; &gt; &quot; &apos; &nbsp;)
+// e numéricas (&#N; decimal, &#xN; hex).
+/*static*/ QString RepositorioDecklistsLimitless::decodificarEntidadesHtml(QString s)
+{
+    static const QRegularExpression reDec(R"RE(&#(\d+);)RE");
+    static const QRegularExpression reHex(R"RE(&#x([0-9a-fA-F]+);)RE");
+
+    auto substituir = [&s](const QRegularExpression& re, int base) {
+        int pos = 0;
+        while (true) {
+            const auto m = re.match(s, pos);
+            if (!m.hasMatch()) break;
+            bool ok = false;
+            const uint cp = m.captured(1).toUInt(&ok, base);
+            const QString ch = (ok && cp != 0) ? QString(QChar(cp)) : m.captured(0);
+            s.replace(m.capturedStart(0), m.capturedLength(0), ch);
+            pos = m.capturedStart(0) + ch.size();
+        }
+    };
+    substituir(reDec, 10);
+    substituir(reHex, 16);
+
+    // Entidades nomeadas — &amp; por último para não desfazer entidades compostas.
+    s.replace(QStringLiteral("&lt;"),   QStringLiteral("<"));
+    s.replace(QStringLiteral("&gt;"),   QStringLiteral(">"));
+    s.replace(QStringLiteral("&quot;"), QStringLiteral("\""));
+    s.replace(QStringLiteral("&apos;"), QStringLiteral("'"));
+    s.replace(QStringLiteral("&nbsp;"), QStringLiteral(" "));
+    s.replace(QStringLiteral("&amp;"),  QStringLiteral("&"));
+    return s;
 }
 
 /*static*/ QVector<dominio::ResultadoCompetitivo>
@@ -176,13 +262,15 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
 
         // td0 — ícones do deck (alt das imagens)
         auto altIt = reAlt.globalMatch(tds[0]);
-        while (altIt.hasNext()) r.deck_icones << altIt.next().captured(1);
+        while (altIt.hasNext())
+            r.deck_icones << decodificarEntidadesHtml(altIt.next().captured(1));
 
         // td1 — link do deck + "Deck Nome by Jogador"
         const auto deckMatch = reDeckLink.match(tds[1]);
         if (!deckMatch.hasMatch()) continue;
         r.deck_id                = deckMatch.captured(1);
-        const QString deckTexto  = QString(deckMatch.captured(2)).simplified();
+        const QString deckTexto  = decodificarEntidadesHtml(
+                                       QString(deckMatch.captured(2)).simplified());
         const int     byIdx      = deckTexto.lastIndexOf(QStringLiteral(" by "));
         if (byIdx > 0) {
             r.deck_nome    = deckTexto.left(byIdx).trimmed();
@@ -195,7 +283,8 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
         const auto torneioMatch = reTournamentLink.match(tds[2]);
         if (torneioMatch.hasMatch()) {
             r.id_torneio   = torneioMatch.captured(1);
-            r.nome_torneio = QString(torneioMatch.captured(2)).simplified();
+            r.nome_torneio = decodificarEntidadesHtml(
+                                 QString(torneioMatch.captured(2)).simplified());
         } else {
             r.nome_torneio = removerTags(tds[2]);
         }
@@ -211,6 +300,34 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
     qDebug() << "RepositorioDecklistsLimitless: parseados" << resultados.size()
              << "de" << limite << "solicitados";
     return resultados;
+}
+
+// Formato da meta description de /tournaments/{id}:
+//   "30th November 2024 - Regional Stuttgart - results, decklists & statistics"
+// Quando o torneio não existe, aparece um texto genérico sem data.
+/*static*/ QDateTime RepositorioDecklistsLimitless::extrairDataTorneio(
+    const QByteArray& html)
+{
+    const QString texto = QString::fromUtf8(html);
+
+    static const QRegularExpression reMeta(
+        R"RE(<meta name="description" content="(\d{1,2})(?:st|nd|rd|th)\s+(\w+)\s+(\d{4})\b)RE");
+    const auto m = reMeta.match(texto);
+    if (!m.hasMatch()) return {};
+
+    static const QMap<QString, int> meses = {
+        {"January", 1}, {"February", 2}, {"March", 3},     {"April", 4},
+        {"May", 5},     {"June", 6},     {"July", 7},      {"August", 8},
+        {"September", 9},{"October", 10},{"November", 11}, {"December", 12},
+    };
+
+    const int     dia  = m.captured(1).toInt();
+    const int     ano  = m.captured(3).toInt();
+    const auto    itm  = meses.constFind(m.captured(2));
+    if (itm == meses.constEnd()) return {};
+
+    const QDate d(ano, itm.value(), dia);
+    return d.isValid() ? QDateTime(d, QTime(0, 0)) : QDateTime{};
 }
 
 } // namespace infraestrutura

@@ -224,6 +224,26 @@ void PainelDetalheCarta::renderizarAtaques(const dominio::CartaPokemon& carta, Q
     }
 }
 
+void PainelDetalheCarta::renderizarRegras(const dominio::CartaPokemon& carta, QString& html) const
+{
+    if (carta.regras.isEmpty()) return;
+
+    const QString corTexto   = tema::texto();
+    const QString corSubText = tema::subTexto();
+
+    // Trainer (Item, Supporter, Tool) e Energy especial usam "Efeito".
+    // Pokémon com `regras` (ex/V/GX) trazem aviso de regra do tipo — rotular como "Regras".
+    const QString rotulo = carta.supertipo == QStringLiteral("Trainer")
+                         ? QStringLiteral("Efeito")
+                         : QStringLiteral("Regras");
+
+    html += QString("<br><b style='color:%1'>%2:</b><br>").arg(corSubText, rotulo);
+    for (const QString& r : carta.regras) {
+        html += QString("&nbsp;&nbsp;<span style='color:%1;font-size:11px'>%2</span><br>")
+            .arg(corTexto, r.toHtmlEscaped());
+    }
+}
+
 void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
 {
     qDebug() << "PainelDetalheCarta: exibindo carta id=" << carta.id
@@ -245,6 +265,7 @@ void PainelDetalheCarta::exibirCarta(const dominio::CartaPokemon& carta)
     renderizarStats(carta, html);
     renderizarHabilidades(carta, html);
     renderizarAtaques(carta, html);
+    renderizarRegras(carta, html);
     m_dados->setText(html);
 
     const QString urlImg = carta.url_imagem_grande.isEmpty()

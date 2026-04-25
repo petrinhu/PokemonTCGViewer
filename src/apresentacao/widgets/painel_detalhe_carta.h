@@ -34,6 +34,7 @@ private:
     void renderizarStats(const dominio::CartaPokemon& carta, QString& html) const;
     void renderizarHabilidades(const dominio::CartaPokemon& carta, QString& html) const;
     void renderizarAtaques(const dominio::CartaPokemon& carta, QString& html) const;
+    void renderizarRegras(const dominio::CartaPokemon& carta, QString& html) const;
     static QString iconesCustoHtml(const QStringList& custo, int tamanho);
     static QString pixmapUri(const QString& recurso, int w, int h);
 

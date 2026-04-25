@@ -1,0 +1,42 @@
+# Testes unitários e de integração com QtTest.
+# Cada teste é um executável independente registrado no CTest.
+
+set(CMAKE_AUTOMOC ON)
+
+function(adicionar_teste nome)
+    set(arquivos ${ARGN})
+    add_executable(${nome} ${arquivos})
+    target_link_libraries(${nome} PRIVATE
+        dominio
+        infraestrutura
+        servico
+        Qt6::Core
+        Qt6::Network
+        Qt6::Test
+    )
+    target_include_directories(${nome} PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    add_test(NAME ${nome} COMMAND ${nome})
+endfunction()
+
+# Testes que envolvem widgets precisam adicionalmente de Qt6::Widgets +
+# de linkagem com a camada de apresentacao.
+function(adicionar_teste_widget nome)
+    set(arquivos ${ARGN})
+    add_executable(${nome} ${arquivos})
+    target_link_libraries(${nome} PRIVATE
+        dominio
+        infraestrutura
+        servico
+        apresentacao
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Network
+        Qt6::Widgets
+        Qt6::Test
+    )
+    target_include_directories(${nome} PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    add_test(NAME ${nome} COMMAND ${nome})
+endfunction()
+
+adicionar_teste(test_cliente_http test_cliente_http.cpp)
+adicionar_teste_widget(test_aba_pesquisa_stop test_aba_pesquisa_stop.cpp)

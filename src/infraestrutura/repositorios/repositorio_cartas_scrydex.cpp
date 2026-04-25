@@ -6,6 +6,7 @@
 #include <QUrl>
 #include <QUrlQuery>
 #include <QDebug>
+#include <QRegularExpression>
 
 namespace infraestrutura {
 
@@ -30,8 +31,15 @@ void RepositorioCartasScrydex::buscarCartas(
     params.addQueryItem("page",     QString::number(pagina));
     params.addQueryItem("pageSize", QString::number(tamanho_pagina));
 
-    if (!consulta.isEmpty())
-        params.addQueryItem("q", "name:" + consulta);
+    if (!consulta.isEmpty()) {
+        // Busca por substring com wildcard Lucene: name:*termo*.
+        // Espaços internos viram '*' para casar nomes multi-palavra
+        // (ex.: "pikachu v" → name:*pikachu*v*).
+        static const QRegularExpression reEspacos(R"(\s+)");
+        QString termo = consulta;
+        termo.replace(reEspacos, "*");
+        params.addQueryItem("q", "name:*" + termo + "*");
+    }
 
     url.setQuery(params);
 
@@ -64,13 +72,21 @@ void RepositorioCartasScrydex::buscarCartaPorId(
     std::function<void(dominio::CartaPokemon, QString)> callback)
 {
     if (auto cached = m_cache.recuperarCarta(id); cached.has_value()) {
-        // Aceita cache apenas se fonte correta E ptcgoCode populado (campo adicionado posteriormente)
-        if (cached->fonte_api == "pokemontcg.io" && !cached->colecao_ptcgo.isEmpty()) {
+        // Aceita cache apenas se fonte correta, ptcgoCode populado E (se for
+        // Trainer) regras populadas — campo `regras` foi adicionado depois,
+        // então cache antigo de Trainer pode estar incompleto.
+        const bool fonteOk    = cached->fonte_api == "pokemontcg.io";
+        const bool ptcgoOk    = !cached->colecao_ptcgo.isEmpty();
+        const bool regrasOk   = cached->supertipo != QStringLiteral("Trainer")
+                              || !cached->regras.isEmpty();
+        if (fonteOk && ptcgoOk && regrasOk) {
             callback(*cached, {});
             return;
         }
         qDebug() << "RepositorioCartasScrydex: rebuscando" << id
-                 << "(colecao_ptcgo vazio ou fonte:" << cached->fonte_api << ")";
+                 << "(fonte:" << cached->fonte_api
+                 << " ptcgo:" << !cached->colecao_ptcgo.isEmpty()
+                 << " regras:" << !cached->regras.isEmpty() << ")";
     }
 
     const QString url = URL_BASE + "/cards/" + id;
@@ -87,8 +103,48 @@ void RepositorioCartasScrydex::buscarCartaPorId(
         const QJsonObject obj  = root.contains("data") ? root["data"].toObject() : root;
 
         dominio::CartaPokemon carta = parsearCarta(obj);
+
+        // Quando o card endpoint omite ptcgoCode (acontece com alguns sets,
+        // ex.: Paldea Evolved sv2 → "PAL"), buscar no /sets/{id} antes de
+        // entregar a carta. Caso ainda assim venha vazio, segue como está.
+        if (carta.colecao_ptcgo.isEmpty() && !carta.colecao_id.isEmpty()) {
+            resolverPtcgoCodeDoSet(carta.colecao_id,
+                [this, carta, callback](QString codigo) mutable
+            {
+                if (!codigo.isEmpty()) carta.colecao_ptcgo = codigo;
+                m_cache.salvarCarta(carta);
+                callback(carta, {});
+            });
+            return;
+        }
+
         m_cache.salvarCarta(carta);
         callback(carta, {});
+    });
+}
+
+void RepositorioCartasScrydex::resolverPtcgoCodeDoSet(
+    const QString& set_id,
+    std::function<void(QString)> callback)
+{
+    if (auto it = m_ptcgo_por_set_id.constFind(set_id);
+        it != m_ptcgo_por_set_id.constEnd()) {
+        callback(it.value());
+        return;
+    }
+
+    const QString url = URL_BASE + "/sets/" + set_id;
+    qDebug() << "RepositorioCartasScrydex: buscando ptcgoCode via" << url;
+
+    m_cliente.get(url, {}, [this, set_id, callback](QByteArray dados, QString erro) {
+        if (!erro.isEmpty()) { callback({}); return; }
+
+        const QJsonObject root = QJsonDocument::fromJson(dados).object();
+        const QJsonObject obj  = root.contains("data") ? root["data"].toObject() : root;
+        const QString codigo   = obj["ptcgoCode"].toString();
+
+        m_ptcgo_por_set_id.insert(set_id, codigo);
+        callback(codigo);
     });
 }
 
@@ -169,6 +225,10 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
     for (const auto& rv : obj["retreatCost"].toArray())
         c.custo_recuo << rv.toString();
     c.custo_recuo_convertido = obj["convertedRetreatCost"].toInt();
+
+    // Texto de regras / efeito (Trainer, Pokémon ex/V/GX, etc.)
+    for (const auto& rv : obj["rules"].toArray())
+        c.regras << rv.toString();
 
     return c;
 }

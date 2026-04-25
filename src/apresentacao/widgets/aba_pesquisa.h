@@ -3,7 +3,7 @@
 #include "dominio/entidades/carta_pokemon.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
-#include "servico/servico_consulta_cartas.h"
+#include "dominio/interfaces/i_servico_consulta_cartas.h"
 
 #include <QWidget>
 #include <QLineEdit>
@@ -23,7 +23,7 @@ class AbaPesquisa : public QWidget {
     Q_OBJECT
 public:
     explicit AbaPesquisa(
-        std::shared_ptr<servico::ServicoConsultaCartas> servico,
+        std::shared_ptr<dominio::IServicoConsultaCartas> servico,
         dominio::IClienteHttp& cliente,
         dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
@@ -37,6 +37,7 @@ signals:
 
 private slots:
     void pesquisar();
+    void pararBusca();
     void aplicarFiltros();
 
 private:
@@ -45,12 +46,13 @@ private:
     QLayout* criarBarraBusca();
     QLayout* criarChipsFiltro();
 
-    std::shared_ptr<servico::ServicoConsultaCartas> m_servico;
-    dominio::IClienteHttp&                          m_cliente;
-    dominio::IGerenciadorCache&                     m_cache;
+    std::shared_ptr<dominio::IServicoConsultaCartas> m_servico;
+    dominio::IClienteHttp&                           m_cliente;
+    dominio::IGerenciadorCache&                      m_cache;
 
     QLineEdit*   m_campo_pesquisa{nullptr};
     QPushButton* m_btn_buscar{nullptr};
+    QPushButton* m_btn_stop{nullptr};
     QPushButton* m_btn_reload{nullptr};
     QLabel*      m_lbl_status{nullptr};
     GridCartas*  m_grid{nullptr};

@@ -37,6 +37,11 @@ struct CartaPokemon {
     QStringList custo_recuo;
     int         custo_recuo_convertido{0};
 
+    // Texto de regras / efeito da carta — preenchido principalmente em
+    // cartas Trainer (Item, Supporter, Tool) e em regras especiais de
+    // Pokémon ex/V/GX. Cada string é um parágrafo de regra.
+    QStringList regras;
+
     // Arte e metadados
     QString     url_imagem_pequena;
     QString     url_imagem_grande;

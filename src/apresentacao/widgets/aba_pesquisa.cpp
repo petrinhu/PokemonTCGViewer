@@ -10,7 +10,7 @@
 namespace apresentacao {
 
 AbaPesquisa::AbaPesquisa(
-    std::shared_ptr<servico::ServicoConsultaCartas> servico,
+    std::shared_ptr<dominio::IServicoConsultaCartas> servico,
     dominio::IClienteHttp& cliente,
     dominio::IGerenciadorCache& cache,
     QWidget* parent)
@@ -28,9 +28,11 @@ QLayout* AbaPesquisa::criarBarraBusca()
     layout->setSpacing(6);
 
     m_campo_pesquisa = new QLineEdit(this);
-    m_campo_pesquisa->setPlaceholderText("Pesquisar carta por nome...");
+    m_campo_pesquisa->setPlaceholderText("Pesquisar carta por nome (mín. 3 caracteres)...");
     m_campo_pesquisa->setMinimumHeight(40);
-    m_campo_pesquisa->setToolTip("Digite o nome da carta e pressione Enter ou clique em Buscar");
+    m_campo_pesquisa->setToolTip(
+        "Digite ao menos 3 caracteres do nome (busca por substring) e "
+        "pressione Enter ou clique em Buscar");
     connect(m_campo_pesquisa, &QLineEdit::returnPressed, this, &AbaPesquisa::pesquisar);
 
     m_btn_buscar = new QPushButton("Buscar", this);
@@ -40,6 +42,14 @@ QLayout* AbaPesquisa::criarBarraBusca()
     m_btn_buscar->setToolTip("Buscar cartas pelo nome digitado");
     connect(m_btn_buscar, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
+    m_btn_stop = new QPushButton("Stop", this);
+    m_btn_stop->setObjectName("danger");
+    m_btn_stop->setMinimumHeight(40);
+    m_btn_stop->setMinimumWidth(70);
+    m_btn_stop->setEnabled(false);
+    m_btn_stop->setToolTip("Cancelar busca em andamento e exibir só o que já carregou");
+    connect(m_btn_stop, &QPushButton::clicked, this, &AbaPesquisa::pararBusca);
+
     m_btn_reload = new QPushButton("⟳", this);
     m_btn_reload->setObjectName("reload");
     m_btn_reload->setFixedSize(40, 40);
@@ -48,6 +58,7 @@ QLayout* AbaPesquisa::criarBarraBusca()
 
     layout->addWidget(m_campo_pesquisa);
     layout->addWidget(m_btn_buscar);
+    layout->addWidget(m_btn_stop);
     layout->addWidget(m_btn_reload);
     return layout;
 }
@@ -107,7 +118,8 @@ void AbaPesquisa::configurarLayout()
     layoutPrincipal->addWidget(m_grid);
 
     QWidget::setTabOrder(m_campo_pesquisa, m_btn_buscar);
-    QWidget::setTabOrder(m_btn_buscar,     m_btn_reload);
+    QWidget::setTabOrder(m_btn_buscar,     m_btn_stop);
+    QWidget::setTabOrder(m_btn_stop,       m_btn_reload);
     QWidget::setTabOrder(m_btn_reload,     m_filtro_ex);
     QWidget::setTabOrder(m_filtro_ex,      m_filtro_mega);
     QWidget::setTabOrder(m_filtro_mega,    m_filtro_gx);
@@ -203,6 +215,11 @@ void AbaPesquisa::pesquisar()
     if (!m_btn_buscar->isEnabled()) return;
 
     const QString consulta = m_campo_pesquisa->text().trimmed();
+    if (!consulta.isEmpty() && consulta.size() < 3) {
+        mostrarStatus("Digite pelo menos 3 caracteres.", true);
+        return;
+    }
+
     m_lbl_status->hide();
     m_cartas_atuais.clear();
     m_grid->limpar();
@@ -210,12 +227,14 @@ void AbaPesquisa::pesquisar()
 
     m_btn_buscar->setEnabled(false);
     m_btn_reload->setEnabled(false);
+    m_btn_stop  ->setEnabled(true);
 
-    m_servico->consultarCartas(consulta, 1, 50,
+    m_servico->consultarCartas(consulta,
         [self = QPointer<AbaPesquisa>(this)](QVector<dominio::CartaPokemon> cartas, QString erro) {
             if (!self) return;
             self->m_btn_buscar->setEnabled(true);
             self->m_btn_reload->setEnabled(true);
+            self->m_btn_stop  ->setEnabled(false);
 
             if (!erro.isEmpty()) {
                 qWarning() << "AbaPesquisa: erro na pesquisa:" << erro;
@@ -234,6 +253,20 @@ void AbaPesquisa::pesquisar()
             self->m_cartas_atuais = cartas;
             self->aplicarFiltros();
         });
+}
+
+void AbaPesquisa::pararBusca()
+{
+    // Cancela GETs em vôo (consulta da API + imagens já disparadas no grid).
+    // O callback de consultarCartas pode ainda chegar com erro de aborto e
+    // restaurará os botões; aqui já restauramos preventivamente para o caso
+    // de o callback chegar antes (síncrono).
+    m_cliente.cancelarPendentes();
+    m_grid->esconderCarregando();
+    m_btn_buscar->setEnabled(true);
+    m_btn_reload->setEnabled(true);
+    m_btn_stop  ->setEnabled(false);
+    mostrarStatus("Busca cancelada.", false);
 }
 
 } // namespace apresentacao

@@ -29,6 +29,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Network
     Sql
     Charts
+    Test
 )
 
 find_package(OpenSSL REQUIRED)
@@ -39,3 +40,9 @@ add_subdirectory(src/infraestrutura)
 add_subdirectory(src/servico)
 add_subdirectory(src/apresentacao)
 add_subdirectory(src/main)
+
+# Testes: ligados via -DBUILD_TESTING=ON (default ON pelo módulo CTest).
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()

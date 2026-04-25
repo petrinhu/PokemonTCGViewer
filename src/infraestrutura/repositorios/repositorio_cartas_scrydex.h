@@ -5,6 +5,7 @@
 #include "infraestrutura/cache/gerenciador_cache_cartas.h"
 
 #include <QObject>
+#include <QHash>
 
 namespace infraestrutura {
 
@@ -37,8 +38,19 @@ private:
     GerenciadorCacheCartas& m_cache;
     bool                    m_disponivel{true};
 
+    // Cache em memória de set.id → ptcgoCode. A pokemontcg.io ocasionalmente
+    // omite ptcgoCode no payload do card mas o endpoint /sets/{id} traz o
+    // código correto. Evita refetch redundante na mesma sessão.
+    QHash<QString, QString>  m_ptcgo_por_set_id;
+
     static const QString URL_BASE;
     dominio::CartaPokemon parsearCarta(const QJsonObject& obj) const;
+
+    // Busca o ptcgoCode em /sets/{set_id}; usa cache em memória.
+    void resolverPtcgoCodeDoSet(
+        const QString& set_id,
+        std::function<void(QString ptcgoCode)> callback
+    );
 };
 
 } // namespace infraestrutura

@@ -34,6 +34,7 @@ void ClienteHttp::get(
     qDebug() << "ClienteHttp: GET" << url;
 
     QNetworkReply* reply = m_gerenciador.get(requisicao);
+    m_pendentes.insert(reply);
 
     // Aprova todos os redirects (3xx) sem restrição de origem
     connect(reply, &QNetworkReply::redirected, reply, [reply](const QUrl& destino) {
@@ -41,7 +42,9 @@ void ClienteHttp::get(
         reply->redirectAllowed();
     });
 
-    connect(reply, &QNetworkReply::finished, reply, [reply, callback, url]() {
+    connect(reply, &QNetworkReply::finished, reply, [this, reply, callback, url]() {
+        m_pendentes.remove(reply);
+
         const int status = reply->attribute(
             QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
@@ -61,6 +64,17 @@ void ClienteHttp::get(
         }
         reply->deleteLater();
     });
+}
+
+void ClienteHttp::cancelarPendentes()
+{
+    // Aborta todos os replies em vôo. Os callbacks `finished` ainda serão
+    // invocados (com erro) e cuidarão de remover-se de m_pendentes.
+    const auto pendentes = m_pendentes; // cópia para iterar com segurança
+    for (QNetworkReply* reply : pendentes) {
+        if (reply && reply->isRunning())
+            reply->abort();
+    }
 }
 
 } // namespace infraestrutura

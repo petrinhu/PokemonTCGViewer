@@ -49,11 +49,22 @@ private:
         std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback
     );
 
+    // Resolve as datas dos torneios referenciados em `resultados` fazendo um
+    // GET por id_torneio único em `/tournaments/{id}`. Invoca o callback final
+    // apenas quando todos os fetches completarem (ou imediatamente, se todos já
+    // estiverem no cache).
+    void enriquecerComDatas(
+        QVector<dominio::ResultadoCompetitivo> resultados,
+        std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback
+    );
+
     static QString extrairPrimeiroCaminhoCarta(const QByteArray& html);
     static QString removerTags(const QString& fragmento);
+    static QString decodificarEntidadesHtml(QString texto);
     static QVector<dominio::ResultadoCompetitivo> parsearDecklists(
         const QByteArray& html, int limite
     );
+    static QDateTime extrairDataTorneio(const QByteArray& html);
 };
 
 } // namespace infraestrutura
