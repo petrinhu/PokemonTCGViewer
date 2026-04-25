@@ -157,7 +157,18 @@ void RepositorioCartasScrydex::resolverPtcgoCodeDoSet(
     });
 }
 
-dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& obj) const
+QVector<dominio::CartaPokemon> RepositorioCartasScrydex::parsearJson(const QByteArray& dados)
+{
+    const QJsonObject root  = QJsonDocument::fromJson(dados).object();
+    const QJsonArray  array = root["data"].toArray();
+    QVector<dominio::CartaPokemon> cartas;
+    cartas.reserve(array.size());
+    for (const auto& item : array)
+        cartas.append(parsearCarta(item.toObject()));
+    return cartas;
+}
+
+dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& obj)
 {
     dominio::CartaPokemon c;
     c.fonte_api       = "pokemontcg.io";
@@ -238,6 +249,9 @@ dominio::CartaPokemon RepositorioCartasScrydex::parsearCarta(const QJsonObject& 
     // Texto de regras / efeito (Trainer, Pokémon ex/V/GX, etc.)
     for (const auto& rv : obj["rules"].toArray())
         c.regras << rv.toString();
+
+    // Marca de regulamento (ex: "G", "H", "I")
+    c.regulation_mark = obj["regulationMark"].toString();
 
     return c;
 }

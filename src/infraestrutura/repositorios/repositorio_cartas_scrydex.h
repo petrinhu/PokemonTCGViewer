@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QHash>
+#include <QJsonObject>
 
 namespace infraestrutura {
 
@@ -33,6 +34,9 @@ public:
 
     bool disponivel() const override { return m_disponivel; }
 
+    // Exposto como estático para permitir testes unitários sem HTTP.
+    static QVector<dominio::CartaPokemon> parsearJson(const QByteArray& dados);
+
 private:
     ClienteHttp&            m_cliente;
     GerenciadorCacheCartas& m_cache;
@@ -44,7 +48,7 @@ private:
     QHash<QString, QString>  m_ptcgo_por_set_id;
 
     static const QString URL_BASE;
-    dominio::CartaPokemon parsearCarta(const QJsonObject& obj) const;
+    static dominio::CartaPokemon parsearCarta(const QJsonObject& obj);
 
     // Busca o ptcgoCode em /sets/{set_id}; usa cache em memória.
     void resolverPtcgoCodeDoSet(
