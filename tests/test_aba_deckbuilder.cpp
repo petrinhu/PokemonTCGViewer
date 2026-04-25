@@ -9,6 +9,7 @@
 #include "dominio/interfaces/i_serializador_ptcgl.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
+#include "dominio/interfaces/i_servico_sinergia.h"
 #include "dominio/entidades/estado_validacao_deck.h"
 
 #include <QTest>
@@ -23,8 +24,9 @@ public:
     int qtdAtualizar = 0;
     int qtdDeletar = 0;
     QString ultimoDeletado;
+    dominio::Deck ultimoDeckAtualizado;
     void criar(const dominio::Deck&) override {}
-    void atualizar(const dominio::Deck&) override { ++qtdAtualizar; }
+    void atualizar(const dominio::Deck& d) override { ++qtdAtualizar; ultimoDeckAtualizado = d; }
     void deletar(const QString& id) override { ++qtdDeletar; ultimoDeletado = id; }
     std::optional<dominio::Deck> buscar(const QString& id) const override {
         if (id == "d1") {
@@ -105,6 +107,19 @@ public:
     }
 };
 
+class ServicoSinergiaFake : public dominio::IServicoSinergia {
+public:
+    int chamadas = 0;
+    dominio::ParametrosSinergia capturado;
+    void sugerir(const dominio::ParametrosSinergia& p,
+        std::function<void(QVector<dominio::SugestaoSinergia>, QString)> cb) override
+    {
+        ++chamadas;
+        capturado = p;
+        cb({}, {});
+    }
+};
+
 } // anon
 
 class TestAbaDeckbuilder : public QObject {
@@ -119,6 +134,8 @@ private slots:
     void energiaBasicaNaoTemCheckbox();
     void marcarPivotEmiteSinal();
     void marcar4oPivotDesabilitaOutrosNaoMarcados();
+    void checkboxPivotPersisteNoDeck();
+    void botaoSugerirChamaServicoComPivotsCorretos();
 };
 
 void TestAbaDeckbuilder::carregaDeckPorId() {
@@ -127,8 +144,9 @@ void TestAbaDeckbuilder::carregaDeckPorId() {
     auto repC  = std::make_shared<RepositorioCartasFake>();
     auto serial = std::make_shared<SerializadorFake>();
     auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
     QCOMPARE(aba.nomeDeck(), QStringLiteral("Teste"));
 }
 
@@ -138,8 +156,9 @@ void TestAbaDeckbuilder::cliqueAdicionarChamaServico() {
     auto repC  = std::make_shared<RepositorioCartasFake>();
     auto serial = std::make_shared<SerializadorFake>();
     auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
     dominio::CartaPokemon c; c.id = "pal-191"; c.nome = "Pikachu ex"; c.supertipo = "Pokémon";
     aba.simularAdicionarCarta(c);
@@ -154,8 +173,9 @@ void TestAbaDeckbuilder::editarNomeDisparaAutoSaveDebounce500ms() {
     auto repC  = std::make_shared<RepositorioCartasFake>();
     auto serial = std::make_shared<SerializadorFake>();
     auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
     aba.simularEditarNome("Pikachu Box A");
     aba.simularEditarNome("Pikachu Box AB");
@@ -172,8 +192,9 @@ void TestAbaDeckbuilder::popover_quantidadeIgualA4_botaoAdicionarFicaDisabled() 
     auto repC  = std::make_shared<RepositorioCartasFake>();
     auto serial = std::make_shared<SerializadorFake>();
     auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
     auto* popover = aba.findChild<apresentacao::PopoverCarta*>();
     QVERIFY2(popover, "AbaDeckbuilder deve ter um PopoverCarta filho");
@@ -197,8 +218,9 @@ void TestAbaDeckbuilder::headerValidade_renderizaCorPorEstado() {
         auto repC  = std::make_shared<RepositorioCartasFake>();
         auto serial = std::make_shared<SerializadorFake>();
         auto servC = std::make_shared<ServicoConsultaFake>();
+        auto sin   = std::make_shared<ServicoSinergiaFake>();
         ClienteFake cli; CacheFake cache;
-        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
         auto* lbl = aba.findChild<QLabel*>("labelValidade");
         QVERIFY2(lbl, "labelValidade não encontrado (estado incompleto)");
@@ -218,8 +240,9 @@ void TestAbaDeckbuilder::headerValidade_renderizaCorPorEstado() {
         auto repC  = std::make_shared<RepositorioCartasFake>();
         auto serial = std::make_shared<SerializadorFake>();
         auto servC = std::make_shared<ServicoConsultaFake>();
+        auto sin   = std::make_shared<ServicoSinergiaFake>();
         ClienteFake cli; CacheFake cache;
-        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
         for (int i = 0; i < 60; ++i) {
             dominio::CartaPokemon c;
@@ -245,8 +268,9 @@ void TestAbaDeckbuilder::headerValidade_renderizaCorPorEstado() {
         auto repC  = std::make_shared<RepositorioCartasFake>();
         auto serial = std::make_shared<SerializadorFake>();
         auto servC = std::make_shared<ServicoConsultaFake>();
+        auto sin   = std::make_shared<ServicoSinergiaFake>();
         ClienteFake cli; CacheFake cache;
-        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+        apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
         // Adicionar ao menos 1 carta para que rerenderizar() seja chamado após a construção.
         dominio::CartaPokemon c;
@@ -268,8 +292,9 @@ void TestAbaDeckbuilder::simularDeletarDeck_deletaERemoveAba() {
     auto repC  = std::make_shared<RepositorioCartasFake>();
     auto serial = std::make_shared<SerializadorFake>();
     auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
 
     QSignalSpy spy(&aba, &apresentacao::AbaDeckbuilder::deckDeletado);
     aba.simularClicarBotaoDeletar();
@@ -339,6 +364,46 @@ void TestAbaDeckbuilder::marcar4oPivotDesabilitaOutrosNaoMarcados() {
     QVERIFY(!p.checkboxHabilitado("p-3"));
     QVERIFY(!p.checkboxHabilitado("p-4"));
     QVERIFY(p.checkboxHabilitado("p-0"));
+}
+
+void TestAbaDeckbuilder::checkboxPivotPersisteNoDeck() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
+    ClienteFake cli; CacheFake cache;
+
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC,
+                                     sin, cli, cache);
+
+    dominio::CartaPokemon c; c.id = "pal-191"; c.nome = "Dragapult ex"; c.supertipo = "Pokémon";
+    aba.simularAdicionarCarta(c);
+    aba.simularAlternarPivot("pal-191", true);
+    QTest::qWait(700);
+
+    QVERIFY(repo->ultimoDeckAtualizado.pivots.contains("pal-191"));
+}
+
+void TestAbaDeckbuilder::botaoSugerirChamaServicoComPivotsCorretos() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
+    ClienteFake cli; CacheFake cache;
+
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC,
+                                     sin, cli, cache);
+    dominio::CartaPokemon c; c.id = "pal-191"; c.nome = "Dragapult ex"; c.supertipo = "Pokémon";
+    aba.simularAdicionarCarta(c);
+    aba.simularAlternarPivot("pal-191", true);
+    aba.simularClicarSugerir();
+
+    QCOMPARE(sin->chamadas, 1);
+    QCOMPARE(sin->capturado.carta_ids_pivots, QStringList{ "pal-191" });
 }
 
 QTEST_MAIN(TestAbaDeckbuilder)

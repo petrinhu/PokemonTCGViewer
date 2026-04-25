@@ -18,6 +18,7 @@
 #include "servico/servico_resultados_competitivos.h"
 #include "servico/servico_deckbuilder.h"
 #include "servico/serializador_ptcgl.h"
+#include "servico/servico_sinergia.h"
 #include "apresentacao/widgets/aba_decks.h"
 #include "apresentacao/widgets/aba_deckbuilder.h"
 
@@ -76,6 +77,7 @@ void JanelaPrincipal::configurarServicos()
             *m_cliente_http, *m_cache);
     }
     m_servico_resultados = std::make_shared<servico::ServicoResultadosCompetitivos>(rep_limitless);
+    m_servico_sinergia   = std::make_shared<servico::ServicoSinergia>(rep_limitless, m_servico_cartas);
 
     // Deckbuilder (F25) — migrar cria tabelas se ainda não existirem.
     // Chamamos migrar() no tipo concreto (não está na interface) e depois
@@ -163,7 +165,8 @@ void JanelaPrincipal::configurarUI()
 
         auto* aba = new apresentacao::AbaDeckbuilder(
             deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
-            m_serializador_ptcgl, m_servico_cartas, *m_cliente_http, *m_cache);
+            m_serializador_ptcgl, m_servico_cartas, m_servico_sinergia,
+            *m_cliente_http, *m_cache);
         const QString titulo_inicial = aba->nomeDeck().isEmpty()
             ? QStringLiteral("Deck") : aba->nomeDeck();
         const int idx = m_tab_widget->addTab(aba, titulo_inicial);

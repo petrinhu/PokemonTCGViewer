@@ -8,6 +8,7 @@
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
+#include "dominio/interfaces/i_servico_sinergia.h"
 
 #include <QWidget>
 #include <QLineEdit>
@@ -22,6 +23,7 @@ namespace apresentacao {
 
 class PainelBuscaCartas;
 class PainelListaDeck;
+class PainelSinergia;
 class StripCartasDeck;
 class PopoverCarta;
 
@@ -35,6 +37,7 @@ public:
         std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
         std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
         std::shared_ptr<dominio::IServicoConsultaCartas> servico_consulta,
+        std::shared_ptr<dominio::IServicoSinergia> servico_sinergia,
         dominio::IClienteHttp& cliente,
         dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
@@ -57,6 +60,8 @@ public:
     dominio::ResultadoAdicao simularAdicionarCarta(const dominio::CartaPokemon& carta);
     void simularEditarNome(const QString& novo);
     void simularClicarBotaoDeletar();
+    void simularAlternarPivot(const QString& carta_id_api, bool marcar);
+    void simularClicarSugerir();
 
 private:
     void configurarLayout();
@@ -79,6 +84,7 @@ private:
     std::shared_ptr<dominio::IRepositorioCartas>     m_repo_cartas;
     std::shared_ptr<dominio::ISerializadorPtcgl>     m_serializador;
     std::shared_ptr<dominio::IServicoConsultaCartas> m_servico_consulta;
+    std::shared_ptr<dominio::IServicoSinergia>       m_servico_sinergia;
     dominio::IClienteHttp&                           m_cliente;
     dominio::IGerenciadorCache&                      m_cache;
 
@@ -87,8 +93,10 @@ private:
     QLabel*              m_lbl_validade{nullptr};
     QPushButton*         m_btn_exportar{nullptr};
     QPushButton*         m_btn_deletar{nullptr};
+    QPushButton*         m_btn_toggle_sinergia{nullptr};
     PainelBuscaCartas*   m_painel_busca{nullptr};
     PainelListaDeck*     m_painel_lista{nullptr};
+    PainelSinergia*      m_painel_sinergia{nullptr};
     StripCartasDeck*     m_strip{nullptr};
     PopoverCarta*        m_popover{nullptr};
     QSpinBox*            m_spin_tamanho{nullptr};

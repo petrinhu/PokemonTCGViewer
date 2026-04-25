@@ -5,6 +5,7 @@
 #include "dominio/interfaces/i_servico_deckbuilder.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
 #include "dominio/interfaces/i_importador_limitless.h"
+#include "dominio/interfaces/i_servico_sinergia.h"
 
 #include <QMainWindow>
 #include <memory>
@@ -66,6 +67,7 @@ private:
     std::shared_ptr<dominio::IServicoDeckbuilder>          m_servico_deckbuilder;
     std::shared_ptr<dominio::ISerializadorPtcgl>           m_serializador_ptcgl;
     std::shared_ptr<dominio::IImportadorLimitless>         m_importador_limitless;
+    std::shared_ptr<dominio::IServicoSinergia>             m_servico_sinergia;
     apresentacao::AbaDecks*                                m_aba_decks{nullptr};
 
     void mostrarTelaInicial();

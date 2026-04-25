@@ -1,6 +1,7 @@
 #include "aba_deckbuilder.h"
 #include "painel_busca_cartas.h"
 #include "painel_lista_deck.h"
+#include "painel_sinergia.h"
 #include "strip_cartas_deck.h"
 #include "popover_carta.h"
 
@@ -8,6 +9,7 @@
 
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+#include <QSplitter>
 #include <QDateTime>
 #include <QCursor>
 #include <QGuiApplication>
@@ -24,6 +26,7 @@ AbaDeckbuilder::AbaDeckbuilder(
     std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
     std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
     std::shared_ptr<dominio::IServicoConsultaCartas> servico_consulta,
+    std::shared_ptr<dominio::IServicoSinergia> servico_sinergia,
     dominio::IClienteHttp& cliente,
     dominio::IGerenciadorCache& cache,
     QWidget* parent)
@@ -34,6 +37,7 @@ AbaDeckbuilder::AbaDeckbuilder(
     , m_repo_cartas(std::move(repo_cartas))
     , m_serializador(std::move(serializador))
     , m_servico_consulta(std::move(servico_consulta))
+    , m_servico_sinergia(std::move(servico_sinergia))
     , m_cliente(cliente)
     , m_cache(cache)
 {
@@ -180,25 +184,47 @@ void AbaDeckbuilder::configurarLayout() {
         rerenderizar();
     });
 
+    m_btn_toggle_sinergia = new QPushButton("Sinergia ▶", this);
+    connect(m_btn_toggle_sinergia, &QPushButton::clicked, this, [this]() {
+        const bool visivel = !m_painel_sinergia->isVisible();
+        m_painel_sinergia->setVisible(visivel);
+        m_btn_toggle_sinergia->setText(visivel ? "Sinergia ▼" : "Sinergia ▶");
+    });
+
     header->addWidget(m_campo_nome);
     header->addWidget(m_lbl_validade);
     header->addStretch();
     header->addWidget(m_spin_tamanho);
     header->addWidget(m_btn_exportar);
     header->addWidget(m_btn_deletar);
+    header->addWidget(m_btn_toggle_sinergia);
     root->addLayout(header);
 
-    auto* corpo = new QHBoxLayout();
-    m_painel_busca = new PainelBuscaCartas(m_servico_consulta, m_cliente, m_cache, this);
-    corpo->addWidget(m_painel_busca, 1);
-
-    auto* deckCol = new QVBoxLayout();
-    m_painel_lista = new PainelListaDeck(this);
-    m_strip = new StripCartasDeck(*m_repo_cartas, m_cliente, m_cache, this);
+    // Coluna central: lista de deck + strip horizontal
+    auto* deckWidget = new QWidget(this);
+    auto* deckCol = new QVBoxLayout(deckWidget);
+    deckCol->setContentsMargins(0, 0, 0, 0);
+    m_painel_lista = new PainelListaDeck(deckWidget);
+    m_strip = new StripCartasDeck(*m_repo_cartas, m_cliente, m_cache, deckWidget);
     deckCol->addWidget(m_painel_lista, 1);
     deckCol->addWidget(m_strip, 0);
-    corpo->addLayout(deckCol, 1);
-    root->addLayout(corpo);
+
+    m_painel_busca = new PainelBuscaCartas(m_servico_consulta, m_cliente, m_cache, this);
+    m_painel_sinergia = new PainelSinergia(m_servico_sinergia, this);
+    m_painel_sinergia->setVisible(false);
+
+    auto* splitter = new QSplitter(Qt::Horizontal, this);
+    splitter->addWidget(m_painel_busca);
+    splitter->addWidget(deckWidget);
+    splitter->addWidget(m_painel_sinergia);
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 1);
+    splitter->setStretchFactor(2, 1);
+    root->addWidget(splitter);
+
+    // Sincronizar pivots ao carregar deck inicial
+    m_painel_sinergia->setPivots(m_deck.pivots);
+    m_painel_lista->setPivots(m_deck.pivots);
 
     m_popover = new PopoverCarta(m_cliente, m_cache, this);
     m_popover->setWindowFlags(Qt::Popup);
@@ -295,6 +321,26 @@ void AbaDeckbuilder::configurarLayout() {
             if (it.carta_id_api == carta_id_api) { abrirPopoverParaItem(it); return; }
     });
 
+    // Pivots alterados: persistir no deck, agendar save e propagar ao painel de sinergia
+    connect(m_painel_lista, &PainelListaDeck::pivotsAlterados, this,
+            [this](const QStringList& ids) {
+        m_deck.pivots = ids;
+        agendarSave();
+        m_painel_sinergia->setPivots(ids);
+    });
+
+    // Sinergia: carta selecionada para popover
+    connect(m_painel_sinergia, &PainelSinergia::cartaSelecionadaParaPopover, this,
+            [this](const dominio::CartaPokemon& carta) {
+        int qtd = 0;
+        const bool basica = (carta.supertipo == "Energy" && carta.subtipos.contains("Basic"));
+        for (const auto& it : m_deck.itens)
+            if (it.carta_id_api == carta.id) qtd = it.quantidade;
+        m_popover->definirCarta(carta, qtd, basica);
+        m_popover->move(QCursor::pos());
+        m_popover->show();
+    });
+
 }
 
 void AbaDeckbuilder::rerenderizar() {
@@ -363,6 +409,16 @@ void AbaDeckbuilder::agendarSave() {
 
 void AbaDeckbuilder::salvar() {
     m_repo_decks->atualizar(m_deck);
+}
+
+void AbaDeckbuilder::simularAlternarPivot(const QString& id, bool marcar) {
+    m_painel_lista->simularAlternarPivot(id, marcar);
+}
+
+void AbaDeckbuilder::simularClicarSugerir() {
+    if (!m_painel_sinergia->isVisible()) m_painel_sinergia->setVisible(true);
+    m_painel_sinergia->setPivots(m_deck.pivots);
+    m_painel_sinergia->simularClicarSugerir();
 }
 
 } // namespace apresentacao
