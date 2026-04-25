@@ -9,6 +9,7 @@ add_library(apresentacao STATIC
     widgets/painel_resultados_torneios.cpp
     widgets/popover_carta.cpp
     widgets/painel_lista_deck.cpp
+    widgets/strip_cartas_deck.cpp
     dialogos/dialogo_configuracoes.cpp
 )
 
