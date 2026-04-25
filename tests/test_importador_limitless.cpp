@@ -50,6 +50,9 @@ const QByteArray HTML_DECK_PEQUENO = R"(
 <div class="decklist-card" data-set="PAL" data-number="91">
   <a class="card-link"><span class="card-count">4</span><span class="card-name">Iono</span></a>
 </div>
+<div class="decklist-card" data-set="PAL" data-number="123">
+  <a class="card-link"><span class="card-count">1</span><span class="card-name">Rescue Board</span></a>
+</div>
 <h2>Energy (4)</h2>
 <div class="decklist-card" data-set="SVE" data-number="8">
   <a class="card-link"><span class="card-count">4</span><span class="card-name">Lightning Energy</span></a>
@@ -75,6 +78,7 @@ private slots:
     void importar_idInvalido_retornaErro();
     void importar_404deveRetornarErro();
     void baixarDeck_retornaItensComSetENumero();
+    void importar_ResolveSujetypeTrainerERegulationMark();
 };
 
 void TestImportadorLimitless::importar_idValido_retornaDeckComItens() {
@@ -99,7 +103,7 @@ void TestImportadorLimitless::importar_idValido_retornaDeckComItens() {
 
     auto* deck = std::get_if<dominio::Deck>(&resultado);
     QVERIFY2(deck, "esperava Deck, recebeu erro");
-    QCOMPARE(deck->itens.size(), 4);
+    QCOMPARE(deck->itens.size(), 5);
     QCOMPARE(deck->nome, QStringLiteral("Pikachu Box by Tester"));
     QCOMPARE(deck->itens[0].nome, QStringLiteral("Pikachu ex"));
     QCOMPARE(deck->itens[0].set_ptcgo, QStringLiteral("PAL"));
@@ -108,8 +112,8 @@ void TestImportadorLimitless::importar_idValido_retornaDeckComItens() {
     QCOMPARE(deck->itens[0].supertipo, QStringLiteral("Pokémon"));
     QVERIFY(!deck->itens[0].subtipo_basic);
 
-    QCOMPARE(deck->itens[3].supertipo, QStringLiteral("Energy"));
-    QVERIFY(deck->itens[3].subtipo_basic); // Lightning Energy SVE-8 marcada como básica
+    QCOMPARE(deck->itens[4].supertipo, QStringLiteral("Energy"));
+    QVERIFY(deck->itens[4].subtipo_basic); // Lightning Energy SVE-8 marcada como básica
 }
 
 void TestImportadorLimitless::importar_urlCompleta_extraiId() {
@@ -173,6 +177,66 @@ void TestImportadorLimitless::baixarDeck_retornaItensComSetENumero() {
         QCOMPARE(d.itens[0].quantidade, 3);
     });
     QVERIFY(chamou);
+}
+
+void TestImportadorLimitless::importar_ResolveSujetypeTrainerERegulationMark() {
+    ClienteFake cliente;
+    RepoCartasFake repo;
+    cliente.respostas["https://limitlesstcg.com/decks/list/789"] = HTML_DECK_PEQUENO;
+
+    // Resolver cartas: Energy básica, Trainer Supporter, Pokémon
+    dominio::CartaPokemon en;
+    en.id = "sve-8";
+    en.supertipo = "Energy";
+    en.subtipos = { "Basic" };
+    en.regulation_mark = "G";
+    repo.cartas["sve-8"] = en;
+
+    dominio::CartaPokemon trainerSupporter;
+    trainerSupporter.id = "pal-91";
+    trainerSupporter.supertipo = "Trainer";
+    trainerSupporter.subtipos = { "Supporter" };
+    trainerSupporter.regulation_mark = "G";
+    repo.cartas["pal-91"] = trainerSupporter;
+
+    dominio::CartaPokemon trainerTool;
+    trainerTool.id = "pal-123";
+    trainerTool.supertipo = "Trainer";
+    trainerTool.subtipos = { "Pokémon Tool" };
+    trainerTool.regulation_mark = "F";
+    repo.cartas["pal-123"] = trainerTool;
+
+    infraestrutura::ImportadorLimitlessHttp imp(cliente, repo);
+    dominio::ResultadoParsePtcgl resultado;
+    bool chamado = false;
+    imp.importar("789", [&](dominio::ResultadoParsePtcgl r) {
+        resultado = std::move(r);
+        chamado = true;
+    });
+
+    QTRY_VERIFY_WITH_TIMEOUT(chamado, 2000);
+
+    auto* deck = std::get_if<dominio::Deck>(&resultado);
+    QVERIFY2(deck, "esperava Deck, recebeu erro");
+    QCOMPARE(deck->itens.size(), 5);
+
+    // Energy (índice 4): deve ter regulation_mark "G"
+    const auto& itemEnergy = deck->itens[4];
+    QCOMPARE(itemEnergy.supertipo, QStringLiteral("Energy"));
+    QCOMPARE(itemEnergy.regulation_mark, QStringLiteral("G"));
+    QVERIFY(itemEnergy.subtipo_basic);
+
+    // Trainer Supporter (índice 2): deve ter subtipo_trainer "Supporter" e regulation_mark "G"
+    const auto& itemSupporter = deck->itens[2];
+    QCOMPARE(itemSupporter.supertipo, QStringLiteral("Trainer"));
+    QCOMPARE(itemSupporter.subtipo_trainer, QStringLiteral("Supporter"));
+    QCOMPARE(itemSupporter.regulation_mark, QStringLiteral("G"));
+
+    // Trainer Tool (índice 3): deve ter subtipo_trainer "Tool" (normalizado de "Pokémon Tool") e regulation_mark "F"
+    const auto& itemTool = deck->itens[3];
+    QCOMPARE(itemTool.supertipo, QStringLiteral("Trainer"));
+    QCOMPARE(itemTool.subtipo_trainer, QStringLiteral("Tool"));
+    QCOMPARE(itemTool.regulation_mark, QStringLiteral("F"));
 }
 
 QTEST_MAIN(TestImportadorLimitless)

@@ -55,12 +55,14 @@ void ImportadorLimitlessHttp::importar(
                 return;
             }
 
-            // Resolver subtipo_basic (Energy) e subtipo_ace_spec (Trainer)
-            // via API. F25.3 depende do flag ACE SPEC para impedir 2ª no editor.
+            // Resolver subtipo_basic (Energy), subtipo_ace_spec (Trainer),
+            // subtipo_trainer e regulation_mark (F26) via API.
+            // F25.3 depende do flag ACE SPEC para impedir 2ª no editor.
             QVector<int> indicesParaResolver;
             for (int i = 0; i < deck.itens.size(); ++i) {
                 const auto& sup = deck.itens[i].supertipo;
-                if (sup == QStringLiteral("Energy") || sup == QStringLiteral("Trainer"))
+                if (sup == QStringLiteral("Energy") || sup == QStringLiteral("Trainer")
+                    || sup == QStringLiteral("Pokémon"))
                     indicesParaResolver << i;
             }
 
@@ -84,6 +86,23 @@ void ImportadorLimitlessHttp::importar(
                         deckSp->itens[idx].subtipo_basic = true;
                     if (c.subtipos.contains(QStringLiteral("ACE SPEC")))
                         deckSp->itens[idx].subtipo_ace_spec = true;
+
+                    // F26: capturar regulation_mark e subtipo_trainer.
+                    deckSp->itens[idx].regulation_mark = c.regulation_mark;
+
+                    if (deckSp->itens[idx].supertipo == QStringLiteral("Trainer")) {
+                        for (const QString& sub : c.subtipos) {
+                            if (sub == QStringLiteral("Supporter") || sub == QStringLiteral("Item")
+                                || sub == QStringLiteral("Stadium")   || sub == QStringLiteral("Tool")
+                                || sub == QStringLiteral("Pokémon Tool")) {
+                                deckSp->itens[idx].subtipo_trainer =
+                                    (sub == QStringLiteral("Pokémon Tool"))
+                                    ? QStringLiteral("Tool") : sub;
+                                break;
+                            }
+                        }
+                    }
+
                     if (--(*pendentes) == 0)
                         (*cbSp)(*deckSp);
                 });
