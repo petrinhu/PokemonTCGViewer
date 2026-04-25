@@ -7,6 +7,7 @@
 
 #include "apresentacao/tema/tema.h"
 
+#include "dominio/entidades/normalizador_subtipo_trainer.h"
 #include "dominio/entidades/regulamentos.h"
 #include "servico/servico_deckbuilder.h"
 
@@ -498,11 +499,36 @@ void AbaDeckbuilder::salvarDeckEmPdf() {
         this, "Salvar deck em PDF", default_path, "PDF (*.pdf)");
     if (caminho.isEmpty()) return;
 
+    // Backfill in-memory de campos de snapshot que podem estar vazios em
+    // decks pré-F26 (regulation_mark, subtipo_trainer, etc). Usa o cache
+    // já populado por prefetchCartasDoDeck. Não persiste — só enriquece
+    // a cópia enviada ao PDF.
+    dominio::Deck deck_para_pdf = m_deck;
+    for (auto& it : deck_para_pdf.itens) {
+        const QString chave = it.set_ptcgo + "-" + it.numero;
+        auto cIt = m_cartas_resolvidas.find(chave);
+        if (cIt == m_cartas_resolvidas.end()) continue;
+        const auto& carta = *cIt;
+        if (it.regulation_mark.isEmpty())
+            it.regulation_mark = carta.regulation_mark;
+        if (it.subtipo_trainer.isEmpty() && it.supertipo == QStringLiteral("Trainer"))
+            it.subtipo_trainer = dominio::resolverSubtipoTrainer(carta.subtipos);
+        if (!it.subtipo_basic && it.supertipo == QStringLiteral("Energy")
+            && carta.subtipos.contains(QStringLiteral("Basic")))
+            it.subtipo_basic = true;
+        if (!it.subtipo_ace_spec
+            && carta.subtipos.contains(QStringLiteral("ACE SPEC")))
+            it.subtipo_ace_spec = true;
+        // F26: usar número impresso ("125/198") quando disponível.
+        if (!carta.numero_impresso.isEmpty())
+            it.numero = carta.numero_impresso;
+    }
+
     // Validar deck (necessário para EstadoValidacao no cabeçalho).
     servico::ServicoDeckbuilder val;
-    const dominio::EstadoValidacao estado = val.validar(m_deck);
-    const QString formato = dominio::detectarFormato(m_deck);
-    const QString html = m_exportador_pdf.gerarHtml(m_deck, estado, formato);
+    const dominio::EstadoValidacao estado = val.validar(deck_para_pdf);
+    const QString formato = dominio::detectarFormato(deck_para_pdf);
+    const QString html = m_exportador_pdf.gerarHtml(deck_para_pdf, estado, formato);
 
     QTextDocument doc;
     doc.setHtml(html);
@@ -517,10 +543,12 @@ void AbaDeckbuilder::salvarDeckEmPdf() {
     QPointer<AbaDeckbuilder> guard(this);
     QObject::connect(&preview, &QPrintPreviewDialog::paintRequested, this,
                      [&doc](QPrinter* p) { doc.print(p); });
-    if (preview.exec() != QDialog::Accepted) return;
+    preview.exec();
     if (!guard) return;
 
-    // Após preview aceito, salvar de fato no caminho escolhido.
+    // QPrintPreviewDialog não retorna Accepted ao fechar (qualquer botão da
+    // toolbar fecha como Rejected). O usuário já confirmou o caminho no
+    // QFileDialog antes; portanto salva incondicionalmente após o preview.
     printer.setOutputFileName(caminho);
     doc.print(&printer);
     QFileInfo fi(caminho);

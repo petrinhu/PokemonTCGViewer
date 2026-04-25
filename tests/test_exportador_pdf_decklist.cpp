@@ -40,7 +40,7 @@ void TestExportadorPdfDecklist::deckVazio_geraHtmlSemSections() {
     QVERIFY(html.contains(QStringLiteral("Vazio")));
     QVERIFY(html.contains(QStringLiteral("Total: 0/60")));
     QVERIFY(!html.contains(QStringLiteral("Pokémon (")));
-    QVERIFY(!html.contains(QStringLiteral("Energy (")));
+    QVERIFY(!html.contains(QStringLiteral("Energia (")));
 }
 void TestExportadorPdfDecklist::agrupamento_respeitaOrdemFixa() {
     servico::ExportadorPdfDecklist e;
@@ -56,14 +56,12 @@ void TestExportadorPdfDecklist::agrupamento_respeitaOrdemFixa() {
     const QString h = e.gerarHtml(d, v, "Standard");
 
     const int iPok = h.indexOf("Pokémon (");
-    const int iSup = h.indexOf("Supporter (");
-    const int iIte = h.indexOf("Item (");
-    const int iSta = h.indexOf("Stadium (");
-    const int iToo = h.indexOf("Tool (");
-    const int iEne = h.indexOf("Energy (");
+    const int iTrn = h.indexOf("Trainer (");
+    const int iEne = h.indexOf("Energia (");
 
-    QVERIFY(iPok > 0); QVERIFY(iSup > iPok); QVERIFY(iIte > iSup);
-    QVERIFY(iSta > iIte); QVERIFY(iToo > iSta); QVERIFY(iEne > iToo);
+    QVERIFY(iPok > 0);
+    QVERIFY(iTrn > iPok);
+    QVERIFY(iEne > iTrn);
 }
 
 void TestExportadorPdfDecklist::ordenacaoDentroDeSection_qtdDescNomeAsc() {
@@ -122,13 +120,15 @@ void TestExportadorPdfDecklist::escapeDeHtmlEspecial_evitaInjection() {
     QVERIFY( h.contains(QStringLiteral("&quot;x&quot;")));
 }
 void TestExportadorPdfDecklist::trainerSemSubtipo_caiEmTrainerOutro() {
+    // Após simplificação para 3 supersections (Pokémon/Trainer/Energia),
+    // qualquer Trainer sem subtipo_trainer cai diretamente em "Trainer".
     servico::ExportadorPdfDecklist e;
     dominio::Deck d; d.id = "d"; d.nome = "T"; d.tamanho_alvo = 60;
     d.itens << mk("t1","Trainer Velho",2,"Trainer",""); // sem subtipo_trainer
     dominio::EstadoValidacao v; v.total = 2;
 
     const QString h = e.gerarHtml(d, v, "Standard");
-    QVERIFY(h.contains(QStringLiteral("Trainer (outro)")));
+    QVERIFY(h.contains(QStringLiteral("Trainer (")));
     QVERIFY(h.contains(QStringLiteral("Trainer Velho")));
 }
 

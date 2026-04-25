@@ -27,14 +27,8 @@ struct Section {
 
 QString classificar(const dominio::DeckItem& it) {
     if (it.supertipo == QStringLiteral("Pokémon")) return QStringLiteral("Pokémon");
-    if (it.supertipo == QStringLiteral("Energy"))  return QStringLiteral("Energy");
-    if (it.supertipo == QStringLiteral("Trainer")) {
-        if (it.subtipo_trainer == QStringLiteral("Supporter")) return QStringLiteral("Supporter");
-        if (it.subtipo_trainer == QStringLiteral("Item"))      return QStringLiteral("Item");
-        if (it.subtipo_trainer == QStringLiteral("Stadium"))   return QStringLiteral("Stadium");
-        if (it.subtipo_trainer == QStringLiteral("Tool"))      return QStringLiteral("Tool");
-        return QStringLiteral("Trainer (outro)");
-    }
+    if (it.supertipo == QStringLiteral("Trainer")) return QStringLiteral("Trainer");
+    if (it.supertipo == QStringLiteral("Energy"))  return QStringLiteral("Energia");
     return QStringLiteral("Outros");
 }
 
@@ -48,11 +42,11 @@ QString ExportadorPdfDecklist::gerarHtml(
     const QString& formato_detectado) const
 {
     QString out;
-    const QString data_iso = QDateTime::currentDateTime().toString(Qt::ISODate);
+    const QString data = QDateTime::currentDateTime().toString(QStringLiteral("dd/MM/yyyy"));
 
     out += QStringLiteral("<html><body>");
-    out += QStringLiteral("<h2>DECK &middot; &quot;%1&quot; <span style='float:right;font-size:80%%'>%2</span></h2>")
-           .arg(escapaHtml(deck.nome), data_iso);
+    out += QStringLiteral("<h2>DECK &middot; &quot;%1&quot; <span style='float:right;font-size:80%%'>Data: %2</span></h2>")
+           .arg(escapaHtml(deck.nome), data);
     out += QStringLiteral("<p>Jogador: <b>%1</b> &nbsp; Formato: <b>%2</b></p>")
            .arg(escapaHtml(deck.jogador), escapaHtml(formato_detectado));
     out += QStringLiteral("<p>Total: %1/%2 &middot; Status: %3</p>")
@@ -62,12 +56,8 @@ QString ExportadorPdfDecklist::gerarHtml(
 
     static const QStringList kOrdem = {
         QStringLiteral("Pokémon"),
-        QStringLiteral("Supporter"),
-        QStringLiteral("Item"),
-        QStringLiteral("Stadium"),
-        QStringLiteral("Tool"),
-        QStringLiteral("Trainer (outro)"),
-        QStringLiteral("Energy"),
+        QStringLiteral("Trainer"),
+        QStringLiteral("Energia"),
     };
 
     QHash<QString, Section> grupos;
@@ -88,17 +78,27 @@ QString ExportadorPdfDecklist::gerarHtml(
                       if (a.quantidade != b.quantidade) return a.quantidade > b.quantidade;
                       return a.nome < b.nome;
                   });
-        out += QStringLiteral("<h3>%1 (%2)</h3><table>")
+        out += QStringLiteral("<h3>%1 (%2)</h3>"
+            "<table border='1' cellspacing='0' cellpadding='4' width='100%'>"
+            "<tr><th align='left' width='8%'>Qtd</th>"
+                "<th align='left' width='52%'>Nome</th>"
+                "<th align='left' width='18%'>Coleção</th>"
+                "<th align='left' width='22%'>Número</th></tr>")
                .arg(escapaHtml(nome)).arg(s.total);
         for (const auto& itm : s.itens) {
             const QString nome_html = itm.subtipo_ace_spec
                 ? QStringLiteral("%1 <i>(ACE SPEC)</i>").arg(escapaHtml(itm.nome))
                 : escapaHtml(itm.nome);
-            out += QStringLiteral("<tr><td>%1</td><td>%2</td><td>%3 %4</td></tr>")
+            // Energia básica: oculta coleção e número para enxugar a tabela.
+            const bool energia_basica = itm.supertipo == QStringLiteral("Energy")
+                                     && itm.subtipo_basic;
+            const QString set_html = energia_basica ? QString() : escapaHtml(itm.set_ptcgo);
+            const QString num_html = energia_basica ? QString() : escapaHtml(itm.numero);
+            out += QStringLiteral("<tr><td>%1</td><td>%2</td><td>%3</td><td>%4</td></tr>")
                    .arg(itm.quantidade)
                    .arg(nome_html)
-                   .arg(escapaHtml(itm.set_ptcgo))
-                   .arg(escapaHtml(itm.numero));
+                   .arg(set_html)
+                   .arg(num_html);
         }
         out += QStringLiteral("</table>");
     }
