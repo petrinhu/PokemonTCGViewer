@@ -27,9 +27,16 @@ public:
     void simularDuplicarDeck(const QString& deck_id) { duplicarDeck(deck_id); }
     void simularDeletarDeck(const QString& deck_id)  { deletarDeckSemConfirmacao(deck_id); }
     void simularExportarDeck(const QString& deck_id) { exportarDeckParaClipboard(deck_id); }
+    void simularExibicao() { recarregar(); }
+    int  tamanhoLista() const;
 
 signals:
     void abrirDeck(const QString& deck_id);
+
+protected:
+    // Recarrega do repo sempre que a aba volta a ser exibida — captura
+    // decks criados em outros fluxos (ex.: DialogoEscolherDeck).
+    void showEvent(QShowEvent* e) override;
 
 private slots:
     void mostrarMenuContexto(const QPoint& pos);

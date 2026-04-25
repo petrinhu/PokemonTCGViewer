@@ -12,6 +12,7 @@
 #include <QClipboard>
 #include <QGuiApplication>
 #include <QRegularExpression>
+#include <QShowEvent>
 
 namespace apresentacao {
 
@@ -61,6 +62,15 @@ void AbaDecks::recarregar() {
         item->setData(Qt::UserRole, d.id);
         m_lista->addItem(item);
     }
+}
+
+int AbaDecks::tamanhoLista() const {
+    return m_lista ? m_lista->count() : 0;
+}
+
+void AbaDecks::showEvent(QShowEvent* e) {
+    QWidget::showEvent(e);
+    recarregar();
 }
 
 void AbaDecks::simularNovoDeck() {

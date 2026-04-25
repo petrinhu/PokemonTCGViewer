@@ -67,6 +67,7 @@ private slots:
     void duplicarDeck_criaCopiaComNomeNovo();
     void deletarDeck_removeDoRepositorio();
     void exportarDeck_chamaSerializador();
+    void aoMostrarAba_recarregaListaDeRepoExterno();
 };
 
 void TestAbaDecks::clicarNovoDeck_chamaCriarERefresh() {
@@ -120,6 +121,28 @@ void TestAbaDecks::exportarDeck_chamaSerializador() {
     QCOMPARE(ser->qtdEmitir, 0);
     aba.simularExportarDeck(id);
     QCOMPARE(ser->qtdEmitir, 1);
+}
+
+// Bug: deck criado fora da AbaDecks (ex: pelo botão "+ Adicionar a deck"
+// na ficha de carta) não aparecia na lista até reiniciar o app, porque
+// AbaDecks só recarregava nos seus próprios slots. Garante que ao ser
+// exibida, a aba lê o repositório novamente.
+void TestAbaDecks::aoMostrarAba_recarregaListaDeRepoExterno() {
+    auto repo = std::make_shared<RepoFake>();
+    auto ser  = std::make_shared<SerFake>();
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
+
+    // Estado inicial: lista vazia
+    QCOMPARE(aba.tamanhoLista(), 0);
+
+    // Outro fluxo (ex: DialogoEscolherDeck) cria um deck direto no repo
+    criarDeckFake(*repo, "Deck criado fora");
+
+    // Simula a exibição da aba (showEvent)
+    aba.simularExibicao();
+
+    // Aba deve refletir o deck recém-criado
+    QCOMPARE(aba.tamanhoLista(), 1);
 }
 
 QTEST_MAIN(TestAbaDecks)
