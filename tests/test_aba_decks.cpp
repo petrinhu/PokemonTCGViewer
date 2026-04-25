@@ -68,6 +68,8 @@ private slots:
     void deletarDeck_removeDoRepositorio();
     void exportarDeck_chamaSerializador();
     void aoMostrarAba_recarregaListaDeRepoExterno();
+    void clicarBotaoDeletar_comSelecao_removeDoRepo();
+    void clicarBotaoDeletar_semSelecao_naoFaz();
 };
 
 void TestAbaDecks::clicarNovoDeck_chamaCriarERefresh() {
@@ -121,6 +123,32 @@ void TestAbaDecks::exportarDeck_chamaSerializador() {
     QCOMPARE(ser->qtdEmitir, 0);
     aba.simularExportarDeck(id);
     QCOMPARE(ser->qtdEmitir, 1);
+}
+
+void TestAbaDecks::clicarBotaoDeletar_comSelecao_removeDoRepo() {
+    auto repo = std::make_shared<RepoFake>();
+    auto ser  = std::make_shared<SerFake>();
+    const QString id = criarDeckFake(*repo, "Para deletar");
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
+
+    aba.simularSelecionar(id);
+    aba.simularClicarBotaoDeletar();
+
+    QCOMPARE(repo->store.size(), 0);
+    QCOMPARE(repo->qtdDeletar, 1);
+}
+
+void TestAbaDecks::clicarBotaoDeletar_semSelecao_naoFaz() {
+    auto repo = std::make_shared<RepoFake>();
+    auto ser  = std::make_shared<SerFake>();
+    criarDeckFake(*repo);
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
+
+    // Sem chamar simularSelecionar — nada selecionado
+    aba.simularClicarBotaoDeletar();
+
+    QCOMPARE(repo->store.size(), 1);
+    QCOMPARE(repo->qtdDeletar, 0);
 }
 
 // Bug: deck criado fora da AbaDecks (ex: pelo botão "+ Adicionar a deck"

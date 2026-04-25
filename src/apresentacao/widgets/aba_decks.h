@@ -28,6 +28,8 @@ public:
     void simularDeletarDeck(const QString& deck_id)  { deletarDeckSemConfirmacao(deck_id); }
     void simularExportarDeck(const QString& deck_id) { exportarDeckParaClipboard(deck_id); }
     void simularExibicao() { recarregar(); }
+    void simularSelecionar(const QString& deck_id);
+    void simularClicarBotaoDeletar();
     int  tamanhoLista() const;
 
 signals:
@@ -49,6 +51,7 @@ private slots:
 private:
     void recarregar();
     void importarTexto();
+    void aoClicarBotaoDeletar();
 
     std::shared_ptr<dominio::IRepositorioDecks>    m_repo;
     std::shared_ptr<dominio::ISerializadorPtcgl>   m_serializador;
@@ -56,6 +59,7 @@ private:
     QListWidget* m_lista{nullptr};
     QPushButton* m_btn_novo{nullptr};
     QPushButton* m_btn_importar{nullptr};
+    QPushButton* m_btn_deletar{nullptr};
 };
 
 } // namespace apresentacao

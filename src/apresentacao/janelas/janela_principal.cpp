@@ -176,6 +176,15 @@ void JanelaPrincipal::configurarUI()
             if (i >= 0) m_tab_widget->setTabText(i,
                 novo.isEmpty() ? QStringLiteral("Deck") : novo);
         });
+        // Fecha a aba e atualiza a lista de decks após delete
+        connect(aba, &apresentacao::AbaDeckbuilder::deckDeletado, this,
+                [this, aba](const QString&) {
+            const int i = m_tab_widget->indexOf(aba);
+            if (i >= 0) {
+                m_tab_widget->removeTab(i);
+                aba->deleteLater();
+            }
+        });
         mostrarAbas();
     });
 

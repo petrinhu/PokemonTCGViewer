@@ -45,6 +45,9 @@ public:
 
 signals:
     void nomeAlterado(const QString& novo);
+    // Emitido após confirmação de delete; JanelaPrincipal usa para fechar
+    // a aba e remover do tab widget.
+    void deckDeletado(const QString& deck_id);
 
 public:
 
@@ -53,6 +56,7 @@ public:
     // a UI possa exibir feedback quando o limite de 4 é violado.
     dominio::ResultadoAdicao simularAdicionarCarta(const dominio::CartaPokemon& carta);
     void simularEditarNome(const QString& novo);
+    void simularClicarBotaoDeletar();
 
 private:
     void configurarLayout();
@@ -82,6 +86,7 @@ private:
     QLineEdit*           m_campo_nome{nullptr};
     QLabel*              m_lbl_validade{nullptr};
     QPushButton*         m_btn_exportar{nullptr};
+    QPushButton*         m_btn_deletar{nullptr};
     PainelBuscaCartas*   m_painel_busca{nullptr};
     PainelListaDeck*     m_painel_lista{nullptr};
     StripCartasDeck*     m_strip{nullptr};

@@ -143,6 +143,17 @@ void AbaDeckbuilder::configurarLayout() {
             "Lista do deck copiada para a área de transferência.");
     });
 
+    m_btn_deletar = new QPushButton("Deletar deck", this);
+    m_btn_deletar->setObjectName("danger");
+    connect(m_btn_deletar, &QPushButton::clicked, this, [this]() {
+        const auto resp = QMessageBox::question(this, "Deletar deck",
+            QString("Tem certeza que quer deletar o deck \"%1\"? "
+                    "Esta ação não pode ser desfeita.").arg(m_deck.nome),
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+        if (resp != QMessageBox::Yes) return;
+        simularClicarBotaoDeletar();
+    });
+
     m_spin_tamanho = new QSpinBox(this);
     m_spin_tamanho->setObjectName("spinTamanhoAlvo");
     m_spin_tamanho->setRange(1, 250);
@@ -174,6 +185,7 @@ void AbaDeckbuilder::configurarLayout() {
     header->addStretch();
     header->addWidget(m_spin_tamanho);
     header->addWidget(m_btn_exportar);
+    header->addWidget(m_btn_deletar);
     root->addLayout(header);
 
     auto* corpo = new QHBoxLayout();
@@ -337,6 +349,11 @@ dominio::ResultadoAdicao AbaDeckbuilder::simularAdicionarCarta(
 
 void AbaDeckbuilder::simularEditarNome(const QString& novo) {
     m_campo_nome->setText(novo);
+}
+
+void AbaDeckbuilder::simularClicarBotaoDeletar() {
+    m_repo_decks->deletar(m_deck_id);
+    emit deckDeletado(m_deck_id);
 }
 
 void AbaDeckbuilder::agendarSave() {

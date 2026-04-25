@@ -33,8 +33,11 @@ AbaDecks::AbaDecks(
     m_btn_novo = new QPushButton("+ Novo deck", this);
     m_btn_novo->setObjectName("primary");
     m_btn_importar = new QPushButton("Importar texto", this);
+    m_btn_deletar  = new QPushButton("Deletar", this);
+    m_btn_deletar->setEnabled(false);
     topo->addWidget(m_btn_novo);
     topo->addWidget(m_btn_importar);
+    topo->addWidget(m_btn_deletar);
     topo->addStretch();
     root->addLayout(topo);
 
@@ -46,6 +49,10 @@ AbaDecks::AbaDecks(
     connect(m_lista, &QListWidget::customContextMenuRequested,
             this, &AbaDecks::mostrarMenuContexto);
     connect(m_btn_importar, &QPushButton::clicked, this, &AbaDecks::importarTexto);
+    connect(m_btn_deletar, &QPushButton::clicked, this, &AbaDecks::aoClicarBotaoDeletar);
+    connect(m_lista, &QListWidget::itemSelectionChanged, this, [this]() {
+        m_btn_deletar->setEnabled(m_lista->currentItem() != nullptr);
+    });
     connect(m_lista, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* it) {
         emit abrirDeck(it->data(Qt::UserRole).toString());
     });
@@ -66,6 +73,27 @@ void AbaDecks::recarregar() {
 
 int AbaDecks::tamanhoLista() const {
     return m_lista ? m_lista->count() : 0;
+}
+
+void AbaDecks::simularSelecionar(const QString& deck_id) {
+    for (int i = 0; i < m_lista->count(); ++i) {
+        if (m_lista->item(i)->data(Qt::UserRole).toString() == deck_id) {
+            m_lista->setCurrentRow(i);
+            return;
+        }
+    }
+}
+
+void AbaDecks::simularClicarBotaoDeletar() {
+    auto* item = m_lista->currentItem();
+    if (!item) return;
+    deletarDeckSemConfirmacao(item->data(Qt::UserRole).toString());
+}
+
+void AbaDecks::aoClicarBotaoDeletar() {
+    auto* item = m_lista->currentItem();
+    if (!item) return;
+    deletarDeck(item->data(Qt::UserRole).toString());
 }
 
 void AbaDecks::showEvent(QShowEvent* e) {

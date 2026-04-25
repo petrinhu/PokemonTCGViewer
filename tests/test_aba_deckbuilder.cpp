@@ -10,6 +10,7 @@
 #include "dominio/interfaces/i_gerenciador_cache.h"
 
 #include <QTest>
+#include <QSignalSpy>
 #include <QObject>
 #include <QPushButton>
 
@@ -18,9 +19,11 @@ namespace {
 class RepositorioDecksFake : public dominio::IRepositorioDecks {
 public:
     int qtdAtualizar = 0;
+    int qtdDeletar = 0;
+    QString ultimoDeletado;
     void criar(const dominio::Deck&) override {}
     void atualizar(const dominio::Deck&) override { ++qtdAtualizar; }
-    void deletar(const QString&) override {}
+    void deletar(const QString& id) override { ++qtdDeletar; ultimoDeletado = id; }
     std::optional<dominio::Deck> buscar(const QString& id) const override {
         if (id == "d1") {
             dominio::Deck d; d.id = "d1"; d.nome = "Teste"; return d;
@@ -110,6 +113,7 @@ private slots:
     void editarNomeDisparaAutoSaveDebounce500ms();
     void popover_quantidadeIgualA4_botaoAdicionarFicaDisabled();
     void headerValidade_renderizaCorPorEstado();
+    void simularDeletarDeck_deletaERemoveAba();
 };
 
 void TestAbaDeckbuilder::carregaDeckPorId() {
@@ -251,6 +255,24 @@ void TestAbaDeckbuilder::headerValidade_renderizaCorPorEstado() {
         QVERIFY2(lbl->text().contains(tema::negativo()),
                  qPrintable("esperado cor negativo '" + tema::negativo() + "', obtido: " + lbl->text()));
     }
+}
+
+void TestAbaDeckbuilder::simularDeletarDeck_deletaERemoveAba() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    ClienteFake cli; CacheFake cache;
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, cli, cache);
+
+    QSignalSpy spy(&aba, &apresentacao::AbaDeckbuilder::deckDeletado);
+    aba.simularClicarBotaoDeletar();
+
+    QCOMPARE(repo->qtdDeletar, 1);
+    QCOMPARE(repo->ultimoDeletado, QStringLiteral("d1"));
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.takeFirst().at(0).toString(), QStringLiteral("d1"));
 }
 
 QTEST_MAIN(TestAbaDeckbuilder)
