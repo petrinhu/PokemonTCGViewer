@@ -47,7 +47,7 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | F24 | FUNC | Exibir quantidade de dano de cada golpe | Alta | F13 | Média | ✅ Concluído | ✓ |
 | F28 | FUNC | Exibir resistências na ficha da carta entre fraqueza e recuo: adicionar `QVector<Resistencia>` em `CartaPokemon`, struct `Resistencia { tipo; valor }` em `dominio/entidades/`, parsear campo `resistances` da API pokemontcg.io, serializar/deserializar no cache JSON e renderizar em `painel_detalhe_carta` com ícone de tipo | Alta | F8 | Baixa | ✅ Concluído | ✓ |
 | F29 | FUNC | Botão [Stop] na aba de pesquisa para cancelar a busca em andamento (`QNetworkReply::abort()`) e exibir no grid apenas as imagens já baixadas, sem aguardar o carregamento completo — requer desabilitar o botão Buscar enquanto Stop estiver ativo | Alta | F14 | Média | ✅ Concluído | ✓ |
-| F25 | FUNC | Deckbuilder: criar, editar e salvar decks de 60 cartas; validar 4 cópias e energia básica ilimitada; exportar texto | Alta | F6, F8 | Alta | ⏳ Pendente | — |
+| F25 | FUNC | Deckbuilder: criar, editar e salvar decks de 60 cartas; validar 4 cópias e energia básica ilimitada; exportar texto | Alta | F6, F8 | Alta | ✅ Concluído | ✓ |
 | F26 | FUNC | Decklist: gerar lista visual do deck e exportar em PDF | Alta | F25 | Média | ⏳ Pendente | — |
 | F27 | FUNC | Scraping de torneios no Limitless sem API: busca por nome via `https://limitlesstcg.com/cards/?q=NOME`, extrair `/cards/SET/ID`, obter decklists em `/cards/SET/ID/decklists` via HTTP GET + parser HTML (ver `exemplos/usar busca de torneio sem api.txt`) | Alta | F3 | Média | ✅ Concluído | ✓ |
 | T1 | TESTE | Testes unitários com QtTest por módulo (cobertura alvo ≥ 70% em `dominio/` e `servico/`) | Média | F1 | Alta | ⏳ Pendente | — |

@@ -1,5 +1,10 @@
 #pragma once
 
+#include "dominio/interfaces/i_repositorio_cartas.h"
+#include "dominio/interfaces/i_repositorio_decks.h"
+#include "dominio/interfaces/i_servico_deckbuilder.h"
+#include "dominio/interfaces/i_serializador_ptcgl.h"
+
 #include <QMainWindow>
 #include <memory>
 
@@ -17,6 +22,8 @@ namespace infraestrutura {
     class ClienteHttp;
 }
 namespace servico        { class ServicoConsultaCartas; class ServicoResultadosCompetitivos; }
+
+namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; }
 
 namespace apresentacao {
 
@@ -46,9 +53,18 @@ private:
     std::unique_ptr<infraestrutura::GerenciadorChaves>       m_gerenciador_chaves;
     infraestrutura::ClienteHttp*                             m_cliente_http{nullptr};
 
+    // Repositório de cartas promovido a membro para reutilização no Deckbuilder
+    std::shared_ptr<dominio::IRepositorioCartas>            m_repositorio_cartas;
+
     // Serviços (owned via shared_ptr para DIP)
     std::shared_ptr<servico::ServicoConsultaCartas>         m_servico_cartas;
     std::shared_ptr<servico::ServicoResultadosCompetitivos> m_servico_resultados;
+
+    // Deckbuilder (F25)
+    std::shared_ptr<dominio::IRepositorioDecks>            m_repo_decks;
+    std::shared_ptr<dominio::IServicoDeckbuilder>          m_servico_deckbuilder;
+    std::shared_ptr<dominio::ISerializadorPtcgl>           m_serializador_ptcgl;
+    apresentacao::AbaDecks*                                m_aba_decks{nullptr};
 
     void mostrarTelaInicial();
     void mostrarAbas();

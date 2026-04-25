@@ -12,8 +12,13 @@
 #include "infraestrutura/repositorios/repositorio_cartas_scrydex.h"
 #include "infraestrutura/repositorios/repositorio_resultados_limitless.h"
 #include "infraestrutura/repositorios/repositorio_decklists_limitless.h"
+#include "infraestrutura/repositorios/repositorio_decks_sqlite.h"
 #include "servico/servico_consulta_cartas.h"
 #include "servico/servico_resultados_competitivos.h"
+#include "servico/servico_deckbuilder.h"
+#include "servico/serializador_ptcgl.h"
+#include "apresentacao/widgets/aba_decks.h"
+#include "apresentacao/widgets/aba_deckbuilder.h"
 
 #include <QApplication>
 #include <QStackedWidget>
@@ -53,10 +58,10 @@ void JanelaPrincipal::configurarServicos()
     m_gerenciador_chaves->inicializar();
     m_cliente_http       = new infraestrutura::ClienteHttp(this);
 
-    auto scrydex = std::make_shared<infraestrutura::RepositorioCartasScrydex>(
+    m_repositorio_cartas = std::make_shared<infraestrutura::RepositorioCartasScrydex>(
         *m_cliente_http, *m_cache);
 
-    m_servico_cartas = std::make_shared<servico::ServicoConsultaCartas>(scrydex);
+    m_servico_cartas = std::make_shared<servico::ServicoConsultaCartas>(m_repositorio_cartas);
 
     // Usa API (com chave) se configurada; caso contrário, scraping público (F27)
     std::shared_ptr<dominio::IRepositorioResultados> rep_limitless;
@@ -70,6 +75,12 @@ void JanelaPrincipal::configurarServicos()
             *m_cliente_http, *m_cache);
     }
     m_servico_resultados = std::make_shared<servico::ServicoResultadosCompetitivos>(rep_limitless);
+
+    // Deckbuilder (F25) — migrar cria tabelas se ainda não existirem
+    m_repo_decks = std::make_shared<infraestrutura::RepositorioDecksSqlite>(m_banco->banco());
+    m_repo_decks->migrar();
+    m_servico_deckbuilder = std::make_shared<servico::ServicoDeckbuilder>();
+    m_serializador_ptcgl  = std::make_shared<servico::SerializadorPtcgl>();
 }
 
 QTabWidget* JanelaPrincipal::criarWidgetAbas(QStackedWidget* stack)
@@ -122,6 +133,21 @@ void JanelaPrincipal::configurarUI()
     m_tab_widget = criarWidgetAbas(m_stack);
     m_stack->addWidget(m_tab_widget);            // index 1
     m_stack->setCurrentIndex(0);
+
+    // Aba "Decks" permanente (F25)
+    m_aba_decks = new apresentacao::AbaDecks(m_repo_decks, m_serializador_ptcgl, this);
+    m_tab_widget->addTab(m_aba_decks, "Decks");
+
+    connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,
+            [this](const QString& deck_id) {
+        auto* aba = new apresentacao::AbaDeckbuilder(
+            deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
+            *m_cliente_http, *m_cache);
+        const int idx = m_tab_widget->addTab(aba, "Deck");
+        m_tab_widget->setTabsClosable(true);
+        m_tab_widget->setCurrentIndex(idx);
+        mostrarAbas();
+    });
 
     layoutCentral->addWidget(m_barra_titulo);
     layoutCentral->addWidget(separador);
