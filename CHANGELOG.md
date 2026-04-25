@@ -8,6 +8,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
 
 ## Português
 
+### [F25.1] - 2026-04-25
+
+#### Adicionado
+- **Motor de Sinergia** (`F25.1`): recomenda cartas para o deck baseado em estatística de co-ocorrência em decks de torneio do Limitless. Usuário marca 1-3 pivots via checkbox na lista do deck (exceto Energias básicas), escolhe formato (Standard/Expanded/Sem filtro) e o painel lateral exibe sugestões com frequência (% de decks) e quantidade típica de cópias.
+- Coluna `pivots` no schema SQLite (migration aditiva idempotente; persistência por deck).
+- Campo `regulation_mark` em `CartaPokemon`, parseado da Scrydex.
+- Botão "Sinergia ▶" no header do `AbaDeckbuilder` com toggle do painel lateral.
+
+#### Técnico
+- `IServicoSinergia` em `dominio/`; `ServicoSinergia` em `servico/` com pipeline assíncrono protegido por `enable_shared_from_this` + `weak_ptr`.
+- Função pura `parsearDecklistLimitless` extraída para evitar duplicação entre `ImportadorLimitlessHttp` e `RepositorioDecklistsLimitless::baixarDeck`.
+- Tabelas hardcoded de regulamento em `dominio/regulamentos.h` (atualização anual com rotação).
+- Algoritmo de ranking com peso logarítmico por colocação: `peso(r) = 1 - log2(r)/log2(64)`.
+
 ### [0.1.0] - 2026-03-29
 
 #### Adicionado
@@ -29,6 +43,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
 ---
 
 ## English
+
+### [F25.1] - 2026-04-25
+
+#### Added
+- **Synergy engine** (`F25.1`): recommends cards based on co-occurrence statistics across Limitless tournament decks. User marks 1-3 pivots via checkboxes in the deck list (except basic Energies), picks a format (Standard/Expanded/No filter), and the side panel displays suggestions with deck frequency (%) and typical copy count.
+- `pivots` column in the SQLite schema (additive idempotent migration; per-deck persistence).
+- `regulation_mark` field in `CartaPokemon`, parsed from Scrydex.
+- "Synergy ▶" button in `AbaDeckbuilder` header toggling the side panel.
+
+#### Technical
+- `IServicoSinergia` in `dominio/`; `ServicoSinergia` in `servico/` with asynchronous pipeline protected by `enable_shared_from_this` + `weak_ptr`.
+- Pure function `parsearDecklistLimitless` extracted to avoid duplication between `ImportadorLimitlessHttp` and `RepositorioDecklistsLimitless::baixarDeck`.
+- Hardcoded regulation tables in `dominio/regulamentos.h` (yearly update on rotation).
+- Ranking algorithm with logarithmic weight per placement: `weight(r) = 1 - log2(r)/log2(64)`.
 
 ### [0.1.0] - 2026-03-29
 
