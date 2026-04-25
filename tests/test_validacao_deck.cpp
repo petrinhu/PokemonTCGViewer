@@ -42,6 +42,10 @@ private slots:
     void deckComUmaAceSpec_naoViolaLimite();
     void deckComDuasAceSpec_marcaViolacao();
     void trainerNaoAceSpec_naoContaParaLimiteAceSpec();
+
+    // F26 — snapshot de subtipo_trainer e regulation_mark
+    void tentarAdicionarTrainerSupporter_populaSubtipoTrainer();
+    void tentarAdicionarComRegulationMark_populaSnapshot();
 };
 
 void TestValidacaoDeck::deckVazio_validar_retornaIncompleto() {
@@ -239,6 +243,38 @@ void TestValidacaoDeck::trainerNaoAceSpec_naoContaParaLimiteAceSpec() {
     QVERIFY(!e.violou_limite_ace_spec);
     QVERIFY(!e.items_acima_limite.contains("t1"));
     QVERIFY(!e.items_acima_limite.contains("t2"));
+}
+
+void TestValidacaoDeck::tentarAdicionarTrainerSupporter_populaSubtipoTrainer() {
+    servico::ServicoDeckbuilder s;
+    dominio::Deck d; d.id = "d1"; d.nome = "T";
+
+    dominio::CartaPokemon arven;
+    arven.id = "obf-186"; arven.nome = "Arven";
+    arven.colecao_ptcgo = "OBF"; arven.numero = "186";
+    arven.supertipo = "Trainer";
+    arven.subtipos = {"Supporter"};
+    arven.regulation_mark = "H";
+
+    const auto r = s.tentarAdicionar(d, arven);
+    QCOMPARE(r, dominio::ResultadoAdicao::Ok);
+    QCOMPARE(d.itens.size(), 1);
+    QCOMPARE(d.itens[0].subtipo_trainer, QStringLiteral("Supporter"));
+}
+
+void TestValidacaoDeck::tentarAdicionarComRegulationMark_populaSnapshot() {
+    servico::ServicoDeckbuilder s;
+    dominio::Deck d; d.id = "d1"; d.nome = "T";
+
+    dominio::CartaPokemon zard;
+    zard.id = "obf-125"; zard.nome = "Charizard ex";
+    zard.colecao_ptcgo = "OBF"; zard.numero = "125";
+    zard.supertipo = "Pokémon";
+    zard.subtipos = {"Stage 2"};
+    zard.regulation_mark = "H";
+
+    s.tentarAdicionar(d, zard);
+    QCOMPARE(d.itens[0].regulation_mark, QStringLiteral("H"));
 }
 
 QTEST_APPLESS_MAIN(TestValidacaoDeck)

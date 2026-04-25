@@ -82,6 +82,22 @@ dominio::ResultadoAdicao ServicoDeckbuilder::tentarAdicionar(
     novo.supertipo        = carta.supertipo;
     novo.subtipo_basic    = basica;
     novo.subtipo_ace_spec = ace_spec;
+    novo.regulation_mark  = carta.regulation_mark;
+
+    // F26: capturar subtipo do Trainer (Supporter/Item/Stadium/Tool) para
+    // permitir agrupamento detalhado no PDF.
+    if (carta.supertipo == QStringLiteral("Trainer")) {
+        for (const QString& sub : carta.subtipos) {
+            if (sub == QStringLiteral("Supporter") || sub == QStringLiteral("Item")
+             || sub == QStringLiteral("Stadium")   || sub == QStringLiteral("Tool")
+             || sub == QStringLiteral("Pokémon Tool")) {
+                novo.subtipo_trainer = (sub == QStringLiteral("Pokémon Tool"))
+                                     ? QStringLiteral("Tool") : sub;
+                break;
+            }
+        }
+    }
+
     novo.quantidade       = 1;
     deck.itens.append(novo);
     return dominio::ResultadoAdicao::Ok;
