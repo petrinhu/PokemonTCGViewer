@@ -16,6 +16,7 @@ add_library(apresentacao STATIC
     widgets/painel_sinergia.cpp
     dialogos/dialogo_configuracoes.cpp
     widgets/dialogo_escolher_deck.cpp
+    widgets/dialogo_ajuda.cpp
 )
 
 target_include_directories(apresentacao PUBLIC ${CMAKE_SOURCE_DIR}/src)

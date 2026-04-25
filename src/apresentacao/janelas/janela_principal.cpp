@@ -21,8 +21,11 @@
 #include "servico/servico_sinergia.h"
 #include "apresentacao/widgets/aba_decks.h"
 #include "apresentacao/widgets/aba_deckbuilder.h"
+#include "apresentacao/widgets/dialogo_ajuda.h"
 
 #include <QApplication>
+#include <QShortcut>
+#include <QKeySequence>
 #include <QStackedWidget>
 #include <QTabWidget>
 #include <QPushButton>
@@ -279,10 +282,19 @@ void JanelaPrincipal::configurarBarraTitulo()
     connect(m_btn_configuracoes, &QPushButton::clicked,
             this, &JanelaPrincipal::abrirConfiguracoes);
 
+    m_btn_ajuda = new QPushButton(QStringLiteral("Ajuda"), this);
+    m_btn_ajuda->setToolTip(QStringLiteral("Ajuda — atalho F1"));
+    connect(m_btn_ajuda, &QPushButton::clicked, this, &JanelaPrincipal::abrirAjuda);
+
+    auto* atalho_f1 = new QShortcut(QKeySequence(Qt::Key_F1), this);
+    atalho_f1->setContext(Qt::ApplicationShortcut);
+    connect(atalho_f1, &QShortcut::activated, this, &JanelaPrincipal::abrirAjuda);
+
     layout->addWidget(lblIcone);
     layout->addWidget(lblTitulo);
     layout->addStretch();
     layout->addWidget(m_btn_tema);
+    layout->addWidget(m_btn_ajuda);
     layout->addWidget(m_btn_configuracoes);
 }
 
@@ -351,6 +363,21 @@ void JanelaPrincipal::abrirConfiguracoes()
 {
     DialogoConfiguracoes dlg(*m_gerenciador_chaves, this);
     dlg.exec();
+}
+
+void JanelaPrincipal::abrirAjuda()
+{
+    // Não-modal — usuário pode consultar regras enquanto interage com a app.
+    // Reutiliza o dialog se já está aberto (evita múltiplas janelas).
+    if (m_dialogo_ajuda) {
+        m_dialogo_ajuda->show();
+        m_dialogo_ajuda->raise();
+        m_dialogo_ajuda->activateWindow();
+        return;
+    }
+    m_dialogo_ajuda = new DialogoAjuda(this);
+    m_dialogo_ajuda->setAttribute(Qt::WA_DeleteOnClose);
+    m_dialogo_ajuda->show();
 }
 
 } // namespace apresentacao

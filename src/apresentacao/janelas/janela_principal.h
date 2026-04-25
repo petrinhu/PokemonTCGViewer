@@ -8,6 +8,7 @@
 #include "dominio/interfaces/i_servico_sinergia.h"
 
 #include <QMainWindow>
+#include <QPointer>
 #include <memory>
 
 // Forward declarations — tipos completos só necessários no .cpp
@@ -25,7 +26,7 @@ namespace infraestrutura {
 }
 namespace servico        { class ServicoConsultaCartas; class ServicoResultadosCompetitivos; }
 
-namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; }
+namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; class DialogoAjuda; }
 
 namespace apresentacao {
 
@@ -40,6 +41,7 @@ public:
 private slots:
     void fecharAba(int index);
     void abrirConfiguracoes();
+    void abrirAjuda();
 
 private:
     void configurarUI();
@@ -82,7 +84,9 @@ private:
     QWidget*        m_tela_inicial{nullptr};
     QToolButton*    m_btn_nova_aba{nullptr};
     QPushButton*    m_btn_configuracoes{nullptr};
+    QPushButton*    m_btn_ajuda{nullptr};
     QToolButton*    m_btn_tema{nullptr};
+    QPointer<DialogoAjuda> m_dialogo_ajuda;
 };
 
 } // namespace apresentacao

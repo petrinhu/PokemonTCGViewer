@@ -24,4 +24,8 @@
         <file alias="moon.png">images/moon.png</file>
         <file alias="os_dois.png">images/os_dois.png</file>
     </qresource>
+    <qresource prefix="/help">
+        <file alias="regras_jogo.html">help/regras_jogo.html</file>
+        <file alias="montar_deck.html">help/montar_deck.html</file>
+    </qresource>
 </RCC>
