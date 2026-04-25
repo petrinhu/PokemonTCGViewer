@@ -49,7 +49,9 @@ signals:
 public:
 
     // Pontos de teste expostos: simulam interação do usuário sem rede.
-    void simularAdicionarCarta(const dominio::CartaPokemon& carta);
+    // simularAdicionarCarta retorna o ResultadoAdicao do serviço para que
+    // a UI possa exibir feedback quando o limite de 4 é violado.
+    dominio::ResultadoAdicao simularAdicionarCarta(const dominio::CartaPokemon& carta);
     void simularEditarNome(const QString& novo);
 
 private:

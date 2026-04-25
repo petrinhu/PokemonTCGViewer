@@ -204,7 +204,20 @@ void AbaDeckbuilder::configurarLayout() {
             if (resp != QMessageBox::Yes) return;
         }
 
-        simularAdicionarCarta(c);
+        const auto resultado = simularAdicionarCarta(c);
+
+        if (resultado == dominio::ResultadoAdicao::LimiteAtingido) {
+            // Feedback explícito: outra carta de mesmo nome canônico já
+            // saturou o limite de 4 (ex.: 4 Dragapult VMAX bloqueia adicionar
+            // Dragapult ex). Sem essa mensagem o clique parecia ignorado.
+            QMessageBox::information(this,
+                QStringLiteral("Limite de 4 atingido"),
+                QString("Já há 4 cópias de \"%1\" no deck (somando todas as "
+                        "mecânicas: ex / V / VMAX / VSTAR / GX). A regra "
+                        "oficial do Pokémon TCG limita a 4 cartas por nome.")
+                    .arg(c.nome));
+        }
+
         // Mantém o popover aberto e atualiza a contagem para permitir
         // múltiplas adições em sequência. Usuário fecha clicando fora.
         int novo_qtd = 0;
@@ -311,11 +324,15 @@ void AbaDeckbuilder::rerenderizar() {
         .arg(e.valido ? "✓" : "⚠").arg(aviso));
 }
 
-void AbaDeckbuilder::simularAdicionarCarta(const dominio::CartaPokemon& carta) {
-    if (m_servico->tentarAdicionar(m_deck, carta) == dominio::ResultadoAdicao::Ok) {
+dominio::ResultadoAdicao AbaDeckbuilder::simularAdicionarCarta(
+    const dominio::CartaPokemon& carta)
+{
+    const auto resultado = m_servico->tentarAdicionar(m_deck, carta);
+    if (resultado == dominio::ResultadoAdicao::Ok) {
         rerenderizar();
         agendarSave();
     }
+    return resultado;
 }
 
 void AbaDeckbuilder::simularEditarNome(const QString& novo) {
