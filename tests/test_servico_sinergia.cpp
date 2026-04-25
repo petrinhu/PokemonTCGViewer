@@ -254,8 +254,8 @@ void TestServicoSinergia::sugerir_intersecaoVaziaRetornaErro() {
 
     dominio::ResultadoCompetitivo rc1; rc1.deck_id = "1"; rc1.colocacao = 1;
     dominio::ResultadoCompetitivo rc2; rc2.deck_id = "2"; rc2.colocacao = 1;
-    repo->respostas_busca["CartaA"] = { rc1 };
-    repo->respostas_busca["CartaB"] = { rc2 };
+    repo->respostas_busca["SET/001"] = { rc1 };
+    repo->respostas_busca["SET/002"] = { rc2 };
 
     auto svc = std::make_shared<servico::ServicoSinergia>(repo, cons);
     dominio::ParametrosSinergia p;
@@ -288,7 +288,7 @@ void TestServicoSinergia::sugerir_passaParametrosCorretosAoRanking() {
         mkCarta("paf-091","Iono","PAF","091","H");
 
     dominio::ResultadoCompetitivo r1; r1.deck_id = "d1"; r1.colocacao = 1;
-    repo->respostas_busca["CartaA"] = { r1 };
+    repo->respostas_busca["SET/001"] = { r1 };
     repo->respostas_deck["d1"] = mkDeck(1, {{"PAF","091",4}});
 
     auto svc = std::make_shared<servico::ServicoSinergia>(repo, cons);
