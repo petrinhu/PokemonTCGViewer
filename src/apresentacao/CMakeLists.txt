@@ -14,6 +14,7 @@ add_library(apresentacao STATIC
     widgets/aba_deckbuilder.cpp
     widgets/aba_decks.cpp
     dialogos/dialogo_configuracoes.cpp
+    widgets/dialogo_escolher_deck.cpp
 )
 
 target_include_directories(apresentacao PUBLIC ${CMAKE_SOURCE_DIR}/src)

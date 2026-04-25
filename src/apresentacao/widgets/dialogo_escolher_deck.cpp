@@ -1,0 +1,111 @@
+#include "dialogo_escolher_deck.h"
+
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QPushButton>
+#include <QDialogButtonBox>
+#include <QInputDialog>
+#include <QMessageBox>
+#include <QLabel>
+#include <QUuid>
+#include <QDateTime>
+
+#include <numeric>
+
+namespace apresentacao {
+
+DialogoEscolherDeck::DialogoEscolherDeck(
+    std::shared_ptr<dominio::IRepositorioDecks> repo,
+    QWidget* parent)
+    : QDialog(parent)
+    , m_repo(std::move(repo))
+{
+    setWindowTitle("Escolher deck");
+    setMinimumWidth(380);
+
+    auto* layout = new QVBoxLayout(this);
+    layout->setSpacing(8);
+    layout->setContentsMargins(12, 12, 12, 12);
+
+    // Botão "+ Novo deck" no topo
+    auto* btn_novo = new QPushButton("+ Novo deck", this);
+    btn_novo->setObjectName("primary");
+    connect(btn_novo, &QPushButton::clicked, this, &DialogoEscolherDeck::aoClicarNovoDeck);
+    layout->addWidget(btn_novo);
+
+    // Label de instrução
+    auto* lbl = new QLabel("Ou selecione um deck existente:", this);
+    lbl->setStyleSheet("font-size: 12px;");
+    layout->addWidget(lbl);
+
+    // Lista de decks
+    m_lista = new QListWidget(this);
+    m_lista->setAlternatingRowColors(true);
+    layout->addWidget(m_lista, 1);
+
+    // Botões OK / Cancelar
+    auto* botoes = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    connect(botoes, &QDialogButtonBox::accepted, this, &DialogoEscolherDeck::aoConfirmar);
+    connect(botoes, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    layout->addWidget(botoes);
+
+    recarregarLista();
+}
+
+void DialogoEscolherDeck::recarregarLista()
+{
+    m_lista->clear();
+    const auto decks = m_repo->listar();
+    for (const auto& deck : decks) {
+        const int total = std::accumulate(deck.itens.begin(), deck.itens.end(), 0,
+            [](int acc, const dominio::DeckItem& item) { return acc + item.quantidade; });
+
+        auto* item = new QListWidgetItem(
+            QString("%1  (%2 cartas)").arg(deck.nome).arg(total));
+        item->setData(Qt::UserRole, deck.id);
+        m_lista->addItem(item);
+    }
+    if (m_lista->count() > 0)
+        m_lista->setCurrentRow(0);
+}
+
+void DialogoEscolherDeck::aoClicarNovoDeck()
+{
+    bool ok = false;
+    const QString nome = QInputDialog::getText(
+        this, "Novo deck", "Nome do deck:", QLineEdit::Normal, {}, &ok);
+    if (!ok || nome.trimmed().isEmpty())
+        return;
+
+    dominio::Deck novo;
+    novo.id          = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    novo.nome        = nome.trimmed();
+    novo.criado_em   = QDateTime::currentMSecsSinceEpoch();
+    novo.atualizado_em = novo.criado_em;
+
+    m_repo->criar(novo);
+    recarregarLista();
+
+    // Selecionar o deck recém-criado
+    for (int i = 0; i < m_lista->count(); ++i) {
+        if (m_lista->item(i)->data(Qt::UserRole).toString() == novo.id) {
+            m_lista->setCurrentRow(i);
+            break;
+        }
+    }
+}
+
+void DialogoEscolherDeck::aoConfirmar()
+{
+    QListWidgetItem* item = m_lista->currentItem();
+    if (!item) {
+        QMessageBox::warning(this, "Seleção vazia",
+            "Selecione um deck ou crie um novo antes de confirmar.");
+        return;
+    }
+    m_deck_id_escolhido = item->data(Qt::UserRole).toString();
+    accept();
+}
+
+} // namespace apresentacao

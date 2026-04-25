@@ -3,6 +3,8 @@
 #include "dominio/entidades/carta_pokemon.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
+#include "dominio/interfaces/i_repositorio_decks.h"
+#include "dominio/interfaces/i_servico_deckbuilder.h"
 #include "servico/servico_consulta_cartas.h"
 #include "servico/servico_resultados_competitivos.h"
 #include "apresentacao/widgets/painel_detalhe_carta.h"
@@ -23,10 +25,15 @@ public:
         std::shared_ptr<servico::ServicoResultadosCompetitivos> servico_resultados,
         dominio::IClienteHttp& cliente,
         dominio::IGerenciadorCache& cache,
+        std::shared_ptr<dominio::IRepositorioDecks> repo_decks,
+        std::shared_ptr<dominio::IServicoDeckbuilder> servico_deckbuilder,
         QWidget* parent = nullptr
     );
 
     const QString& idCarta() const { return m_carta.id; }
+
+private slots:
+    void aoClicarAdicionarADeck();
 
 private:
     void configurarLayout();
@@ -39,6 +46,8 @@ private:
     std::shared_ptr<servico::ServicoResultadosCompetitivos>   m_servico_resultados;
     dominio::IClienteHttp&                                    m_cliente;
     dominio::IGerenciadorCache&                               m_cache;
+    std::shared_ptr<dominio::IRepositorioDecks>               m_repo_decks;
+    std::shared_ptr<dominio::IServicoDeckbuilder>             m_servico_deckbuilder;
 
     QLabel*                   m_lbl_status{nullptr};
     PainelDetalheCarta*       m_painel_detalhe{nullptr};

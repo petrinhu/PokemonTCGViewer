@@ -1,9 +1,14 @@
 #include "aba_carta.h"
+#include "dialogo_escolher_deck.h"
 #include "apresentacao/tema/tema.h"
 
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include <QFrame>
 #include <QTimer>
+#include <QPushButton>
+#include <QMessageBox>
+#include <QDateTime>
 #include <QDebug>
 
 namespace apresentacao {
@@ -14,6 +19,8 @@ AbaCarta::AbaCarta(
     std::shared_ptr<servico::ServicoResultadosCompetitivos> servico_resultados,
     dominio::IClienteHttp& cliente,
     dominio::IGerenciadorCache& cache,
+    std::shared_ptr<dominio::IRepositorioDecks> repo_decks,
+    std::shared_ptr<dominio::IServicoDeckbuilder> servico_deckbuilder,
     QWidget* parent)
     : QWidget(parent)
     , m_carta(carta)
@@ -21,6 +28,8 @@ AbaCarta::AbaCarta(
     , m_servico_resultados(std::move(servico_resultados))
     , m_cliente(cliente)
     , m_cache(cache)
+    , m_repo_decks(std::move(repo_decks))
+    , m_servico_deckbuilder(std::move(servico_deckbuilder))
 {
     configurarLayout();
     carregarDetalhesCarta();
@@ -33,13 +42,25 @@ void AbaCarta::configurarLayout()
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
 
-    // ── Barra de status ────────────────────────────────────────────────────
-    m_lbl_status = new QLabel(this);
-    m_lbl_status->setFixedHeight(24);
-    m_lbl_status->setContentsMargins(12, 0, 12, 0);
+    // ── Barra de status + botão de ação ───────────────────────────────────
+    auto* barra = new QWidget(this);
+    barra->setFixedHeight(40);
+    auto* barra_layout = new QHBoxLayout(barra);
+    barra_layout->setContentsMargins(12, 0, 12, 0);
+    barra_layout->setSpacing(8);
+
+    m_lbl_status = new QLabel(barra);
+    m_lbl_status->setContentsMargins(0, 0, 0, 0);
     m_lbl_status->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
     m_lbl_status->setText("Carregando dados da carta...");
-    layout->addWidget(m_lbl_status);
+    barra_layout->addWidget(m_lbl_status, 1);
+
+    auto* btn_add = new QPushButton("+ Adicionar a deck", barra);
+    btn_add->setObjectName("primary");
+    connect(btn_add, &QPushButton::clicked, this, &AbaCarta::aoClicarAdicionarADeck);
+    barra_layout->addWidget(btn_add);
+
+    layout->addWidget(barra);
 
     // Separador abaixo da barra de status
     auto* sep = new QFrame(this);
@@ -133,6 +154,41 @@ void AbaCarta::carregarResultados()
                      << "resultados competitivos";
             m_painel_resultados->exibirResultados(resultados);
         });
+}
+
+void AbaCarta::aoClicarAdicionarADeck()
+{
+    if (!m_repo_decks || !m_servico_deckbuilder) {
+        qWarning() << "AbaCarta: repo_decks ou servico_deckbuilder nao configurados";
+        return;
+    }
+
+    DialogoEscolherDeck dlg(m_repo_decks, this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    const QString deck_id = dlg.deckEscolhido();
+    if (deck_id.isEmpty()) return;
+
+    auto deck_opt = m_repo_decks->buscar(deck_id);
+    if (!deck_opt) {
+        QMessageBox::warning(this, "Deck nao encontrado",
+            "O deck selecionado nao pôde ser localizado.");
+        return;
+    }
+    auto deck = *deck_opt;
+
+    const auto resultado = m_servico_deckbuilder->tentarAdicionar(deck, m_carta);
+    if (resultado == dominio::ResultadoAdicao::LimiteAtingido) {
+        QMessageBox::warning(this, "Limite atingido",
+            QString("Ja ha 4 copias de \"%1\" no deck \"%2\" (somando "
+                    "mecanicas ex/V/VMAX/VSTAR/GX).")
+                .arg(m_carta.nome, deck.nome));
+        return;
+    }
+
+    deck.atualizado_em = QDateTime::currentMSecsSinceEpoch();
+    m_repo_decks->atualizar(deck);
+    QMessageBox::information(this, "Adicionada",
+        QString("\"%1\" adicionada ao deck \"%2\".").arg(m_carta.nome, deck.nome));
 }
 
 } // namespace apresentacao

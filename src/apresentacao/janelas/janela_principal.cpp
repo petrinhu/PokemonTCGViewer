@@ -311,7 +311,8 @@ void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
     }
 
     auto* aba = new AbaCarta(carta, m_servico_cartas, m_servico_resultados,
-                             *m_cliente_http, *m_cache, this);
+                             *m_cliente_http, *m_cache,
+                             m_repo_decks, m_servico_deckbuilder, this);
     const QString num    = carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso;
     const QString total  = carta.total_colecao > 0 ? QString::number(carta.total_colecao) : "?";
     const QString titulo = num.isEmpty()
