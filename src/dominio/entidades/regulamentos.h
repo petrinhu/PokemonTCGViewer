@@ -1,6 +1,7 @@
 #pragma once
 
 #include "formato_legal.h"
+#include "deck.h"
 
 #include <QSet>
 #include <QString>
@@ -13,5 +14,6 @@ inline const QSet<QString> BANS_STANDARD_2026      = {}; // preencher conforme b
 
 const QSet<QString>& regMarksParaFormato(FormatoLegal f);
 const QSet<QString>& bansParaFormato(FormatoLegal f);
+QString detectarFormato(const Deck& deck);
 
 } // namespace dominio

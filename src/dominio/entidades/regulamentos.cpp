@@ -22,4 +22,31 @@ const QSet<QString>& bansParaFormato(FormatoLegal f) {
     return kVazio;
 }
 
+QString detectarFormato(const Deck& deck) {
+    const auto& standard = REG_MARKS_STANDARD_2026;
+    const auto& expanded = REG_MARKS_EXPANDED;
+
+    bool tem_indeterminado = false;
+    bool tem_fora_standard = false;
+    bool tem_fora_expanded = false;
+
+    for (const DeckItem& it : deck.itens) {
+        // Energia básica é universal: não bloqueia formato.
+        if (it.supertipo == QStringLiteral("Energy") && it.subtipo_basic) continue;
+
+        const QString& m = it.regulation_mark;
+        if (m.isEmpty()) {
+            tem_indeterminado = true;
+            continue;
+        }
+        if (!standard.contains(m)) tem_fora_standard = true;
+        if (!expanded.contains(m)) tem_fora_expanded = true;
+    }
+
+    if (tem_indeterminado) return QStringLiteral("Indeterminado");
+    if (tem_fora_expanded) return QStringLiteral("Sem rotação");
+    if (tem_fora_standard) return QStringLiteral("Expanded");
+    return QStringLiteral("Standard");
+}
+
 } // namespace dominio
