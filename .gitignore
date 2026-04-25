@@ -8,6 +8,7 @@ Makefile
 *.a
 *.so
 *.o
+Testing/
 
 # Qt
 *.pro.user
