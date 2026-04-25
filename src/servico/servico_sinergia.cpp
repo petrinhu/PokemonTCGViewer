@@ -16,10 +16,196 @@ ServicoSinergia::ServicoSinergia(
 {}
 
 void ServicoSinergia::sugerir(
-    const dominio::ParametrosSinergia&,
+    const dominio::ParametrosSinergia& parametros,
     std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
 {
-    callback({}, QStringLiteral("nao implementado"));
+    if (parametros.carta_ids_pivots.isEmpty()) {
+        callback({}, QStringLiteral("Marque ao menos 1 pivot."));
+        return;
+    }
+
+    auto nomes_pivots = std::make_shared<QHash<QString, QString>>();
+    auto recebidos    = std::make_shared<int>(0);
+    const int total   = parametros.carta_ids_pivots.size();
+
+    for (const auto& id_pivot : parametros.carta_ids_pivots) {
+        m_servico_consulta->consultarCartaPorId(id_pivot,
+            [this, parametros, callback, nomes_pivots, recebidos, total, id_pivot]
+            (dominio::CartaPokemon c, QString)
+        {
+            if (!c.id.isEmpty()) nomes_pivots->insert(id_pivot, c.nome);
+            ++(*recebidos);
+            if (*recebidos < total) return;
+
+            if (nomes_pivots->size() < total) {
+                callback({}, QStringLiteral("Nao consegui resolver os pivots."));
+                return;
+            }
+            this->buscarAmostrasEAgrega(parametros, *nomes_pivots, callback);
+        });
+    }
+}
+
+void ServicoSinergia::buscarAmostrasEAgrega(
+    const dominio::ParametrosSinergia& parametros,
+    const QHash<QString, QString>& nomes_pivots,
+    std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
+{
+    auto resultados_por_pivot =
+        std::make_shared<QHash<QString, QVector<dominio::ResultadoCompetitivo>>>();
+    auto recebidos = std::make_shared<int>(0);
+    auto abortado  = std::make_shared<bool>(false);
+    const int total = nomes_pivots.size();
+    const int limite_busca = 80;
+
+    for (auto it = nomes_pivots.cbegin(); it != nomes_pivots.cend(); ++it) {
+        const QString id_pivot = it.key();
+        const QString nome     = it.value();
+
+        m_repo_resultados->buscarResultadosPorCarta(nome, limite_busca,
+            [this, parametros, callback, resultados_por_pivot,
+             recebidos, abortado, total, id_pivot, nome]
+            (QVector<dominio::ResultadoCompetitivo> resultados, QString erro)
+        {
+            if (*abortado) return;
+            if (!erro.isEmpty()) {
+                *abortado = true;
+                callback({}, QStringLiteral("Falha ao consultar Limitless: ") + erro);
+                return;
+            }
+            if (resultados.isEmpty()) {
+                *abortado = true;
+                callback({}, QStringLiteral("Nao encontrei o pivot '") + nome
+                    + QStringLiteral("' em torneios indexados."));
+                return;
+            }
+            resultados_por_pivot->insert(id_pivot, resultados);
+            ++(*recebidos);
+            if (*recebidos < total) return;
+
+            QSet<QString> intersecao;
+            bool primeiro = true;
+            QHash<QString, int> colocacao_por_deck;
+            for (auto it2 = resultados_por_pivot->cbegin();
+                 it2 != resultados_por_pivot->cend(); ++it2)
+            {
+                QSet<QString> ids_deck;
+                for (const auto& r : it2.value()) {
+                    ids_deck.insert(r.deck_id);
+                    if (!colocacao_por_deck.contains(r.deck_id) ||
+                        r.colocacao < colocacao_por_deck.value(r.deck_id))
+                        colocacao_por_deck[r.deck_id] = r.colocacao;
+                }
+                if (primeiro) { intersecao = ids_deck; primeiro = false; }
+                else intersecao &= ids_deck;
+            }
+            if (intersecao.isEmpty()) {
+                callback({}, QStringLiteral(
+                    "Nenhum deck de torneio contem esses pivots juntos. "
+                    "Reduza o numero de pivots ou troque a combinacao."));
+                return;
+            }
+
+            QVector<QPair<int, QString>> ordenados;
+            for (const auto& deck_id : intersecao)
+                ordenados.append({ colocacao_por_deck.value(deck_id, 9999), deck_id });
+            std::sort(ordenados.begin(), ordenados.end());
+            if (ordenados.size() > parametros.amostra_alvo)
+                ordenados.resize(parametros.amostra_alvo);
+
+            this->baixarEAgrega(parametros, ordenados, callback);
+        });
+    }
+}
+
+void ServicoSinergia::baixarEAgrega(
+    const dominio::ParametrosSinergia& parametros,
+    const QVector<QPair<int, QString>>& deck_ids_ordenados,
+    std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
+{
+    auto decks_coletados = std::make_shared<QVector<QPair<int, dominio::Deck>>>();
+    auto recebidos       = std::make_shared<int>(0);
+    const int total      = deck_ids_ordenados.size();
+
+    for (const auto& [colocacao, deck_id] : deck_ids_ordenados) {
+        m_repo_resultados->baixarDeck(deck_id,
+            [this, parametros, callback, decks_coletados, recebidos, total, colocacao]
+            (dominio::Deck d, QString)
+        {
+            if (!d.itens.isEmpty()) decks_coletados->append({ colocacao, d });
+            ++(*recebidos);
+            if (*recebidos < total) return;
+
+            if (decks_coletados->isEmpty()) {
+                callback({}, QStringLiteral("Falha ao baixar todas as decklists."));
+                return;
+            }
+
+            QSet<QString> chaves_unicas;
+            for (const auto& [_pos, deck] : *decks_coletados)
+                for (const auto& item : deck.itens)
+                    chaves_unicas.insert(item.set_ptcgo + "/" + item.numero);
+
+            this->enriquecerEFinaliza(parametros, *decks_coletados, chaves_unicas, callback);
+        });
+    }
+}
+
+void ServicoSinergia::enriquecerEFinaliza(
+    const dominio::ParametrosSinergia& parametros,
+    const QVector<QPair<int, dominio::Deck>>& decks,
+    const QSet<QString>& chaves_unicas,
+    std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
+{
+    auto metadata  = std::make_shared<QHash<QString, dominio::CartaPokemon>>();
+    auto recebidos = std::make_shared<int>(0);
+    const int total = chaves_unicas.size();
+    if (total == 0) {
+        callback({}, QStringLiteral("Decks baixados sem cartas reconheciveis."));
+        return;
+    }
+
+    auto decks_snap = std::make_shared<QVector<QPair<int, dominio::Deck>>>(decks);
+
+    for (const auto& chave : chaves_unicas) {
+        const QStringList partes = chave.split("/");
+        if (partes.size() != 2) {
+            ++(*recebidos);
+            if (*recebidos == total)
+                this->finaliza(parametros, *decks_snap, *metadata, callback);
+            continue;
+        }
+        const QString set_p = partes[0];
+        const QString num   = partes[1];
+        const QString q     = QStringLiteral("set.ptcgoCode:") + set_p
+                            + QStringLiteral(" number:") + num;
+
+        m_servico_consulta->consultarCartas(q,
+            [this, parametros, decks_snap, metadata, recebidos, total, chave, callback]
+            (QVector<dominio::CartaPokemon> cs, QString)
+        {
+            if (!cs.isEmpty()) metadata->insert(chave, cs.first());
+            ++(*recebidos);
+            if (*recebidos == total)
+                this->finaliza(parametros, *decks_snap, *metadata, callback);
+        });
+    }
+}
+
+void ServicoSinergia::finaliza(
+    const dominio::ParametrosSinergia& parametros,
+    const QVector<QPair<int, dominio::Deck>>& decks,
+    const QHash<QString, dominio::CartaPokemon>& metadata,
+    std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback)
+{
+    auto sugs = rankear(decks, parametros.carta_ids_pivots, parametros, metadata);
+    if (sugs.isEmpty()) {
+        callback({}, QStringLiteral(
+            "Nenhuma carta acima do limite minimo apos filtros. "
+            "Tente reduzir o numero de pivots ou trocar o formato."));
+        return;
+    }
+    callback(sugs, QString{});
 }
 
 double ServicoSinergia::pesoColocacao(int colocacao) {

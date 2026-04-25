@@ -6,6 +6,7 @@
 
 #include <QHash>
 #include <QPair>
+#include <QSet>
 #include <memory>
 
 namespace servico {
@@ -34,6 +35,28 @@ public:
 private:
     std::shared_ptr<dominio::IRepositorioResultados> m_repo_resultados;
     std::shared_ptr<dominio::IServicoConsultaCartas> m_servico_consulta;
+
+    void buscarAmostrasEAgrega(
+        const dominio::ParametrosSinergia& parametros,
+        const QHash<QString, QString>& nomes_pivots,
+        std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback);
+
+    void baixarEAgrega(
+        const dominio::ParametrosSinergia& parametros,
+        const QVector<QPair<int, QString>>& deck_ids_ordenados,
+        std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback);
+
+    void enriquecerEFinaliza(
+        const dominio::ParametrosSinergia& parametros,
+        const QVector<QPair<int, dominio::Deck>>& decks,
+        const QSet<QString>& chaves_unicas,
+        std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback);
+
+    void finaliza(
+        const dominio::ParametrosSinergia& parametros,
+        const QVector<QPair<int, dominio::Deck>>& decks,
+        const QHash<QString, dominio::CartaPokemon>& metadata,
+        std::function<void(QVector<dominio::SugestaoSinergia>, QString)> callback);
 };
 
 } // namespace servico
