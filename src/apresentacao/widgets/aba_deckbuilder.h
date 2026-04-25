@@ -90,6 +90,7 @@ private:
 
     dominio::Deck        m_deck;
     QLineEdit*           m_campo_nome{nullptr};
+    QLineEdit*           m_campo_jogador{nullptr};
     QLabel*              m_lbl_validade{nullptr};
     QPushButton*         m_btn_exportar{nullptr};
     QPushButton*         m_btn_deletar{nullptr};

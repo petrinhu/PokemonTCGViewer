@@ -136,6 +136,14 @@ void AbaDeckbuilder::configurarLayout() {
         agendarSave();
         emit nomeAlterado(t);
     });
+    m_campo_jogador = new QLineEdit(m_deck.jogador, this);
+    m_campo_jogador->setObjectName("campoJogadorDeck");
+    m_campo_jogador->setPlaceholderText("Jogador");
+    m_campo_jogador->setMaximumWidth(160);
+    connect(m_campo_jogador, &QLineEdit::textChanged, this, [this](const QString& t) {
+        m_deck.jogador = t;
+        agendarSave();
+    });
     m_lbl_validade = new QLabel(this);
     m_lbl_validade->setObjectName("labelValidade");
     m_btn_exportar = new QPushButton("Exportar", this);
@@ -192,6 +200,7 @@ void AbaDeckbuilder::configurarLayout() {
     });
 
     header->addWidget(m_campo_nome);
+    header->addWidget(m_campo_jogador);
     header->addWidget(m_lbl_validade);
     header->addStretch();
     header->addWidget(m_spin_tamanho);
