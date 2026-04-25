@@ -6,6 +6,7 @@
 #include "dominio/interfaces/i_repositorio_cartas.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
+#include "dominio/interfaces/i_serializador_ptcgl.h"
 
 #include <QWidget>
 #include <QLineEdit>
@@ -29,6 +30,7 @@ public:
         std::shared_ptr<dominio::IRepositorioDecks> repo_decks,
         std::shared_ptr<dominio::IServicoDeckbuilder> servico,
         std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
+        std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
         dominio::IClienteHttp& cliente,
         dominio::IGerenciadorCache& cache,
         QWidget* parent = nullptr
@@ -46,12 +48,13 @@ private:
     void agendarSave();
     void salvar();
 
-    QString                                       m_deck_id;
-    std::shared_ptr<dominio::IRepositorioDecks>   m_repo_decks;
-    std::shared_ptr<dominio::IServicoDeckbuilder> m_servico;
-    std::shared_ptr<dominio::IRepositorioCartas>  m_repo_cartas;
-    dominio::IClienteHttp&                        m_cliente;
-    dominio::IGerenciadorCache&                   m_cache;
+    QString                                        m_deck_id;
+    std::shared_ptr<dominio::IRepositorioDecks>    m_repo_decks;
+    std::shared_ptr<dominio::IServicoDeckbuilder>  m_servico;
+    std::shared_ptr<dominio::IRepositorioCartas>   m_repo_cartas;
+    std::shared_ptr<dominio::ISerializadorPtcgl>   m_serializador;
+    dominio::IClienteHttp&                         m_cliente;
+    dominio::IGerenciadorCache&                    m_cache;
 
     dominio::Deck    m_deck;
     QLineEdit*       m_campo_nome{nullptr};

@@ -129,10 +129,28 @@ QVector<dominio::Deck> RepositorioDecksSqlite::listar() const {
         return out;
     while (q.next()) {
         dominio::Deck d;
-        d.id = q.value(0).toString();
-        d.nome = q.value(1).toString();
-        d.criado_em = q.value(2).toLongLong();
+        d.id            = q.value(0).toString();
+        d.nome          = q.value(1).toString();
+        d.criado_em     = q.value(2).toLongLong();
         d.atualizado_em = q.value(3).toLongLong();
+
+        // Carregar itens para que a contagem de cartas seja correta na listagem
+        QSqlQuery qi(m_db);
+        qi.prepare("SELECT carta_id_api, nome, set_ptcgo, numero, supertipo,"
+                   " subtipo_basic, quantidade FROM deck_cartas WHERE deck_id=?");
+        qi.bindValue(0, d.id);
+        qi.exec();
+        while (qi.next()) {
+            dominio::DeckItem it;
+            it.carta_id_api  = qi.value(0).toString();
+            it.nome          = qi.value(1).toString();
+            it.set_ptcgo     = qi.value(2).toString();
+            it.numero        = qi.value(3).toString();
+            it.supertipo     = qi.value(4).toString();
+            it.subtipo_basic = qi.value(5).toInt() != 0;
+            it.quantidade    = qi.value(6).toInt();
+            d.itens.append(it);
+        }
         out.append(d);
     }
     return out;

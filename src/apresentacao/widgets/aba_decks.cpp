@@ -43,9 +43,11 @@ AbaDecks::AbaDecks(
 void AbaDecks::recarregar() {
     m_lista->clear();
     for (const auto& d : m_repo->listar()) {
-        auto* it = new QListWidgetItem(QString("%1   (%2 cartas)").arg(d.nome).arg(d.itens.size()));
-        it->setData(Qt::UserRole, d.id);
-        m_lista->addItem(it);
+        int total = 0;
+        for (const auto& it : d.itens) total += it.quantidade;
+        auto* item = new QListWidgetItem(QString("%1   (%2 cartas)").arg(d.nome).arg(total));
+        item->setData(Qt::UserRole, d.id);
+        m_lista->addItem(item);
     }
 }
 

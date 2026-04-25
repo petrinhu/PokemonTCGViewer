@@ -8,6 +8,9 @@
 #include <QVBoxLayout>
 #include <QDateTime>
 #include <QCursor>
+#include <QGuiApplication>
+#include <QClipboard>
+#include <QMessageBox>
 
 namespace apresentacao {
 
@@ -16,6 +19,7 @@ AbaDeckbuilder::AbaDeckbuilder(
     std::shared_ptr<dominio::IRepositorioDecks> repo_decks,
     std::shared_ptr<dominio::IServicoDeckbuilder> servico,
     std::shared_ptr<dominio::IRepositorioCartas> repo_cartas,
+    std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
     dominio::IClienteHttp& cliente,
     dominio::IGerenciadorCache& cache,
     QWidget* parent)
@@ -24,6 +28,7 @@ AbaDeckbuilder::AbaDeckbuilder(
     , m_repo_decks(std::move(repo_decks))
     , m_servico(std::move(servico))
     , m_repo_cartas(std::move(repo_cartas))
+    , m_serializador(std::move(serializador))
     , m_cliente(cliente)
     , m_cache(cache)
 {
@@ -58,6 +63,12 @@ void AbaDeckbuilder::configurarLayout() {
     m_lbl_validade->setObjectName("labelValidade");
     m_btn_exportar = new QPushButton("Exportar", this);
     m_btn_exportar->setObjectName("primary");
+    connect(m_btn_exportar, &QPushButton::clicked, this, [this]() {
+        const QString texto = m_serializador->emitir(m_deck);
+        QGuiApplication::clipboard()->setText(texto);
+        QMessageBox::information(this, "Exportado",
+            "Lista do deck copiada para a área de transferência.");
+    });
     header->addWidget(m_campo_nome);
     header->addWidget(m_lbl_validade);
     header->addStretch();

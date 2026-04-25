@@ -2,6 +2,7 @@
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_servico_deckbuilder.h"
 #include "dominio/interfaces/i_repositorio_cartas.h"
+#include "dominio/interfaces/i_serializador_ptcgl.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
 
@@ -72,6 +73,14 @@ public:
     bool disponivel() const override { return true; }
 };
 
+class SerializadorFake : public dominio::ISerializadorPtcgl {
+public:
+    QString emitir(const dominio::Deck&) const override { return QStringLiteral("fake"); }
+    dominio::ResultadoParsePtcgl parsear(const QString&) const override {
+        return dominio::Deck{};
+    }
+};
+
 } // anon
 
 class TestAbaDeckbuilder : public QObject {
@@ -83,20 +92,22 @@ private slots:
 };
 
 void TestAbaDeckbuilder::carregaDeckPorId() {
-    auto repo = std::make_shared<RepositorioDecksFake>();
-    auto serv = std::make_shared<ServicoFake>();
-    auto repC = std::make_shared<RepositorioCartasFake>();
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
     QCOMPARE(aba.nomeDeck(), QStringLiteral("Teste"));
 }
 
 void TestAbaDeckbuilder::cliqueAdicionarChamaServico() {
-    auto repo = std::make_shared<RepositorioDecksFake>();
-    auto serv = std::make_shared<ServicoFake>();
-    auto repC = std::make_shared<RepositorioCartasFake>();
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
 
     dominio::CartaPokemon c; c.id = "pal-191"; c.nome = "Pikachu ex"; c.supertipo = "Pokémon";
     aba.simularAdicionarCarta(c);
@@ -106,11 +117,12 @@ void TestAbaDeckbuilder::cliqueAdicionarChamaServico() {
 }
 
 void TestAbaDeckbuilder::editarNomeDisparaAutoSaveDebounce500ms() {
-    auto repo = std::make_shared<RepositorioDecksFake>();
-    auto serv = std::make_shared<ServicoFake>();
-    auto repC = std::make_shared<RepositorioCartasFake>();
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
     ClienteFake cli; CacheFake cache;
-    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, cli, cache);
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, cli, cache);
 
     aba.simularEditarNome("Pikachu Box A");
     aba.simularEditarNome("Pikachu Box AB");

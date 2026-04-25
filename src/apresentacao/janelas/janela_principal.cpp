@@ -142,7 +142,7 @@ void JanelaPrincipal::configurarUI()
             [this](const QString& deck_id) {
         auto* aba = new apresentacao::AbaDeckbuilder(
             deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
-            *m_cliente_http, *m_cache);
+            m_serializador_ptcgl, *m_cliente_http, *m_cache);
         const int idx = m_tab_widget->addTab(aba, "Deck");
         m_tab_widget->setTabsClosable(true);
         m_tab_widget->setCurrentIndex(idx);
@@ -288,6 +288,8 @@ void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
 
 void JanelaPrincipal::fecharAba(int index)
 {
+    if (m_tab_widget->widget(index) == m_aba_decks) return;
+
     QWidget* w = m_tab_widget->widget(index);
     m_tab_widget->removeTab(index);
     w->deleteLater();
