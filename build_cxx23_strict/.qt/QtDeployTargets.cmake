@@ -22,3 +22,7 @@ set(__QT_DEPLOY_TARGET_test_aba_pesquisa_stop_FILE /home/petrus/IDrive/Documento
 set(__QT_DEPLOY_TARGET_test_aba_pesquisa_stop_TYPE EXECUTABLE)
 set(__QT_DEPLOY_TARGET_test_tema_qss_FILE /home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/build_cxx23_strict/tests/test_tema_qss)
 set(__QT_DEPLOY_TARGET_test_tema_qss_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_test_aba_deckbuilder_FILE /home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/build_cxx23_strict/tests/test_aba_deckbuilder)
+set(__QT_DEPLOY_TARGET_test_aba_deckbuilder_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_test_aba_decks_FILE /home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/build_cxx23_strict/tests/test_aba_decks)
+set(__QT_DEPLOY_TARGET_test_aba_decks_TYPE EXECUTABLE)

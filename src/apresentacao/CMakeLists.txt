@@ -11,6 +11,7 @@ add_library(apresentacao STATIC
     widgets/painel_lista_deck.cpp
     widgets/strip_cartas_deck.cpp
     widgets/aba_deckbuilder.cpp
+    widgets/aba_decks.cpp
     dialogos/dialogo_configuracoes.cpp
 )
 
