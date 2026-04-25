@@ -24,6 +24,11 @@ signals:
     void adicionar(const dominio::CartaPokemon& carta);
     void remover(const dominio::CartaPokemon& carta);
 
+protected:
+    // Atalhos de teclado: + ou Insert → adicionar ; − ou Delete → remover.
+    // Esc fecha. Setas e Enter caem no comportamento padrão do Qt.
+    void keyPressEvent(QKeyEvent* e) override;
+
 private:
     dominio::IClienteHttp&      m_cliente;
     dominio::IGerenciadorCache& m_cache;

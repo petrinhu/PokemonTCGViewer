@@ -5,6 +5,7 @@
 #include <QHBoxLayout>
 #include <QPixmap>
 #include <QPointer>
+#include <QKeyEvent>
 
 namespace apresentacao {
 
@@ -99,6 +100,25 @@ void PopoverCarta::definirCarta(const dominio::CartaPokemon& carta,
         self->m_imagem->setPixmap(px.scaled(200, 280, Qt::KeepAspectRatio,
                                               Qt::SmoothTransformation));
     });
+}
+
+void PopoverCarta::keyPressEvent(QKeyEvent* e)
+{
+    switch (e->key()) {
+        case Qt::Key_Plus:
+        case Qt::Key_Insert:
+            if (m_btn_adicionar->isEnabled()) emit adicionar(m_carta);
+            return;
+        case Qt::Key_Minus:
+        case Qt::Key_Delete:
+            if (m_btn_remover->isEnabled()) emit remover(m_carta);
+            return;
+        case Qt::Key_Escape:
+            hide();
+            return;
+        default:
+            QWidget::keyPressEvent(e);
+    }
 }
 
 } // namespace apresentacao

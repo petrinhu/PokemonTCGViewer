@@ -48,9 +48,56 @@ AbaDeckbuilder::AbaDeckbuilder(
 
     configurarLayout();
     rerenderizar();
+    prefetchCartasDoDeck();
 }
 
 QString AbaDeckbuilder::nomeDeck() const { return m_deck.nome; }
+
+void AbaDeckbuilder::prefetchCartasDoDeck()
+{
+    QPointer<AbaDeckbuilder> self(this);
+    for (const auto& it : m_deck.itens) {
+        const QString chave = it.set_ptcgo + "-" + it.numero;
+        if (m_cartas_resolvidas.contains(chave)) continue;
+
+        const QString consulta = QString("set.ptcgoCode:%1 number:%2")
+            .arg(it.set_ptcgo, it.numero);
+        m_repo_cartas->buscarCartas(consulta, 1, 1,
+            [self, chave](QVector<dominio::CartaPokemon> cartas, QString) {
+                if (!self || cartas.isEmpty()) return;
+                self->m_cartas_resolvidas.insert(chave, cartas.first());
+            });
+    }
+}
+
+void AbaDeckbuilder::abrirPopoverParaItem(const dominio::DeckItem& item)
+{
+    const QString chave = item.set_ptcgo + "-" + item.numero;
+    auto exibir = [this, snapshot = item](dominio::CartaPokemon c) {
+        // Sobrescreve o id da API pelo carta_id_api do snapshot pra o
+        // ServicoDeckbuilder achar o item correto em adicionar/remover.
+        c.id = snapshot.carta_id_api;
+        m_popover->definirCarta(c, snapshot.quantidade, snapshot.subtipo_basic);
+        m_popover->move(QCursor::pos());
+        m_popover->show();
+    };
+
+    if (auto it = m_cartas_resolvidas.find(chave); it != m_cartas_resolvidas.end()) {
+        exibir(*it);
+        return;
+    }
+
+    // Cache miss: busca async, depois exibe.
+    QPointer<AbaDeckbuilder> self(this);
+    const QString consulta = QString("set.ptcgoCode:%1 number:%2")
+        .arg(item.set_ptcgo, item.numero);
+    m_repo_cartas->buscarCartas(consulta, 1, 1,
+        [self, chave, exibir](QVector<dominio::CartaPokemon> cartas, QString) {
+            if (!self || cartas.isEmpty()) return;
+            self->m_cartas_resolvidas.insert(chave, cartas.first());
+            exibir(cartas.first());
+        });
+}
 
 void AbaDeckbuilder::configurarLayout() {
     auto* root = new QVBoxLayout(this);
@@ -129,29 +176,20 @@ void AbaDeckbuilder::configurarLayout() {
         m_popover->show();
     });
 
-    // Bug 2: permite remover carta clicando na lista textual do deck
+    // Clique na linha da lista textual abre o popover com +/− para a carta
     connect(m_painel_lista, &PainelListaDeck::cartaSelecionada, this,
             [this](const QString& carta_id_api) {
-        const dominio::DeckItem* item = nullptr;
         for (const auto& it : m_deck.itens)
-            if (it.carta_id_api == carta_id_api) { item = &it; break; }
-        if (!item) return;
-
-        const QString consulta = QString("set.ptcgoCode:%1 number:%2")
-            .arg(item->set_ptcgo, item->numero);
-        QPointer<AbaDeckbuilder> self(this);
-        const int qtd_atual = item->quantidade;
-        const bool basica = item->subtipo_basic;
-
-        m_repo_cartas->buscarCartas(consulta, 1, 1,
-            [self, qtd_atual, basica]
-            (QVector<dominio::CartaPokemon> cartas, QString) {
-                if (!self || cartas.isEmpty()) return;
-                self->m_popover->definirCarta(cartas.first(), qtd_atual, basica);
-                self->m_popover->move(QCursor::pos());
-                self->m_popover->show();
-            });
+            if (it.carta_id_api == carta_id_api) { abrirPopoverParaItem(it); return; }
     });
+
+    // Strip horizontal: clicar mini-carta abre popover idêntico
+    connect(m_strip, &StripCartasDeck::cartaClicada, this,
+            [this](const QString& carta_id_api) {
+        for (const auto& it : m_deck.itens)
+            if (it.carta_id_api == carta_id_api) { abrirPopoverParaItem(it); return; }
+    });
+
 }
 
 void AbaDeckbuilder::rerenderizar() {

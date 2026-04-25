@@ -14,6 +14,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QTimer>
+#include <QHash>
 #include <memory>
 
 namespace apresentacao {
@@ -51,6 +52,15 @@ private:
     void agendarSave();
     void salvar();
 
+    // Pré-cacheia em memória a CartaPokemon (com URL real) para cada item
+    // do deck. Acelera popover via clique na lista textual e elimina
+    // chamadas repetidas à API.
+    void prefetchCartasDoDeck();
+
+    // Abre o popover usando a carta resolvida. Sobrescreve `c.id` com
+    // `carta_id_api` do snapshot para casar com o ServicoDeckbuilder.
+    void abrirPopoverParaItem(const dominio::DeckItem& item);
+
     QString                                          m_deck_id;
     std::shared_ptr<dominio::IRepositorioDecks>      m_repo_decks;
     std::shared_ptr<dominio::IServicoDeckbuilder>    m_servico;
@@ -69,6 +79,9 @@ private:
     StripCartasDeck*     m_strip{nullptr};
     PopoverCarta*        m_popover{nullptr};
     QTimer*              m_timer_save{nullptr};
+
+    // Cache em memória de cartas resolvidas via API (chave: "SET-NUM").
+    QHash<QString, dominio::CartaPokemon> m_cartas_resolvidas;
 };
 
 } // namespace apresentacao
