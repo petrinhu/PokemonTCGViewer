@@ -17,6 +17,8 @@ apresentacao_autogen/timestamp: \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/painel_detalhe_carta.h \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/painel_resultados_torneios.cpp \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/painel_resultados_torneios.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/popover_carta.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/popover_carta.h \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/tela_inicial.cpp \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/apresentacao/widgets/tela_inicial.h \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/dominio/entidades/ataque.h \

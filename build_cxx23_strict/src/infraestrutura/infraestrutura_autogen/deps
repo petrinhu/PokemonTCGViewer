@@ -26,6 +26,8 @@ infraestrutura_autogen/timestamp: \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_cartas_tcgdex.h \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_decklists_limitless.cpp \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_decklists_limitless.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_decks_sqlite.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_decks_sqlite.h \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_resultados_limitless.cpp \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/repositorios/repositorio_resultados_limitless.h \
 	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer-f25/src/infraestrutura/seguranca/gerenciador_chaves.cpp \

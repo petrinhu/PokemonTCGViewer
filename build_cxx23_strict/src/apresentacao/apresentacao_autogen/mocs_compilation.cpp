@@ -6,4 +6,5 @@
 #include "IMAN36LHMA/moc_grid_cartas.cpp"
 #include "IMAN36LHMA/moc_painel_detalhe_carta.cpp"
 #include "IMAN36LHMA/moc_painel_resultados_torneios.cpp"
+#include "IMAN36LHMA/moc_popover_carta.cpp"
 #include "IMAN36LHMA/moc_tela_inicial.cpp"
