@@ -8,6 +8,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
 
 ## Português
 
+### [F26] - 2026-04-25
+
+#### Adicionado
+- **Decklist em PDF** (`F26`): exporta o deck do `AbaDeckbuilder` em PDF textual estilo torneio (sem imagens). Gatilho via `QToolButton` "Exportar ▾" com menu (Copiar PTCGL / Salvar PDF…); item PDF desabilitado em deck vazio.
+- Cabeçalho do PDF: nome do deck, jogador (campo novo no header), formato detectado (Standard/Expanded/Sem rotação/Indeterminado), data ISO, total/tamanho-alvo e status de validade.
+- Corpo agrupado: Pokémon → Supporter → Item → Stadium → Tool → Trainer (outro) → Energy. Sections vazias são omitidas. Ordenação dentro de seção: quantidade desc, nome asc. Marcador `(ACE SPEC)` em itálico para cartas com `subtipo_ace_spec`.
+- Persistência: 3 migrations aditivas idempotentes — `Deck.jogador`, `DeckItem.subtipo_trainer` (Supporter/Item/Stadium/Tool/'') e `DeckItem.regulation_mark` (snapshot do mark da carta).
+- Função pura `dominio::detectarFormato(const Deck&)` em `regulamentos.h` (Standard/Expanded/Sem rotação/Indeterminado).
+- Helper `dominio::resolverSubtipoTrainer(const QStringList&)` extraído para reuso entre `ServicoDeckbuilder` e `ImportadorLimitless` (DRY).
+- Renderização via `QTextDocument` + HTML (paginação automática); `Qt6::PrintSupport` linkado apenas em `apresentacao/`.
+
+#### Técnico
+- 16 testes novos automatizados:
+  - `test_exportador_pdf_decklist.cpp`: 7 casos (deck vazio, agrupamento, ordenação, ACE SPEC, cabeçalho, escape de HTML, Trainer outro).
+  - `test_regulamentos.cpp`: 4 casos para `detectarFormato`.
+  - `test_repositorio_decks_sqlite.cpp`: 6 casos (round-trip + migrações aditivas para subtipo_trainer/regulation_mark/jogador).
+  - `test_validacao_deck.cpp`: 2 casos (snapshot de subtipo_trainer e regulation_mark via `tentarAdicionar`).
+  - `test_importador_limitless.cpp`: 1 caso (resolução de subtipo_trainer e regulation_mark via API).
+- Build STRICT 0 warnings; suíte completa 16/16 PASS.
+
 ### [F25.3] - 2026-04-25
 
 #### Adicionado
@@ -54,6 +74,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/)
 ---
 
 ## English
+
+### [F26] - 2026-04-25
+
+#### Added
+- **Decklist PDF export** (`F26`): exports the deck from `AbaDeckbuilder` as a tournament-style textual PDF (no images). Trigger via `QToolButton` "Exportar ▾" with menu (Copiar PTCGL / Salvar PDF…); the PDF action is disabled when the deck is empty.
+- PDF header: deck name, player (new header field), detected format (Standard/Expanded/Sem rotação/Indeterminado), ISO date, total/target size, and validity status.
+- Grouped body: Pokémon → Supporter → Item → Stadium → Tool → Trainer (other) → Energy. Empty sections are omitted. Within-section sort: quantity desc, name asc. `(ACE SPEC)` italic badge for `subtipo_ace_spec` cards.
+- Persistence: 3 additive idempotent migrations — `Deck.jogador`, `DeckItem.subtipo_trainer` (Supporter/Item/Stadium/Tool/''), and `DeckItem.regulation_mark` (card mark snapshot).
+- Pure function `dominio::detectarFormato(const Deck&)` in `regulamentos.h` (Standard/Expanded/Sem rotação/Indeterminado).
+- Helper `dominio::resolverSubtipoTrainer(const QStringList&)` extracted for reuse across `ServicoDeckbuilder` and `ImportadorLimitless` (DRY).
+- Rendering via `QTextDocument` + HTML (automatic pagination); `Qt6::PrintSupport` linked only in `apresentacao/`.
+
+#### Technical
+- 16 new automated tests:
+  - `test_exportador_pdf_decklist.cpp`: 7 cases (empty deck, grouping, ordering, ACE SPEC, header, HTML escape, Trainer (other)).
+  - `test_regulamentos.cpp`: 4 cases for `detectarFormato`.
+  - `test_repositorio_decks_sqlite.cpp`: 6 cases (round-trip + additive migrations for subtipo_trainer/regulation_mark/jogador).
+  - `test_validacao_deck.cpp`: 2 cases (snapshot of subtipo_trainer and regulation_mark via `tentarAdicionar`).
+  - `test_importador_limitless.cpp`: 1 case (resolution of subtipo_trainer and regulation_mark via API).
+- STRICT_BUILD: 0 warnings; full suite 16/16 PASS.
 
 ### [F25.3] - 2026-04-25
 
