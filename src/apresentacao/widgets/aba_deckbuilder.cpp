@@ -284,8 +284,13 @@ void AbaDeckbuilder::rerenderizar() {
 
     QString cor = tema::positivo();
     QString aviso;
-    if (!e.items_acima_limite.isEmpty()) {
+    if (!e.nomes_acima_limite.isEmpty()) {
         cor = tema::negativo();
+        aviso = QString(
+            " <span style='color:%1;font-weight:normal;font-size:12px'>"
+            "&nbsp;— limite de 4 violado: <b>%2</b></span>")
+            .arg(tema::negativo(),
+                 e.nomes_acima_limite.join(QStringLiteral(", ")));
     } else if (!e.completo) {
         cor = tema::aviso();
         const int delta = alvo - e.total;

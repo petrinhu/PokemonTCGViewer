@@ -104,10 +104,16 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
     }
 
     // Marca todos os items de um nome violador como acima do limite —
-    // assim a UI pode destacar todas as linhas envolvidas.
+    // assim a UI pode destacar todas as linhas envolvidas. Também acumula
+    // os nomes canônicos violadores em ordem estável para exibição.
+    for (auto it = total_por_nome.constBegin(); it != total_por_nome.constEnd(); ++it) {
+        if (it.value() > 4 && !nome_basica.value(it.key(), false))
+            e.nomes_acima_limite << it.key();
+    }
+    e.nomes_acima_limite.sort();
     for (const auto& it : deck.itens) {
         const QString chave = nomeCanonico(it.nome);
-        if (total_por_nome.value(chave) > 4 && !nome_basica.value(chave, false))
+        if (e.nomes_acima_limite.contains(chave))
             e.items_acima_limite << it.carta_id_api;
     }
 
