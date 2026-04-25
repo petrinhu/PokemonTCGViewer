@@ -1,6 +1,8 @@
 // F25.2 — testes do ImportadorLimitlessHttp
 #include "infraestrutura/repositorios/importador_limitless_http.h"
+#include "infraestrutura/repositorios/repositorio_decklists_limitless.h"
 #include "dominio/interfaces/i_cliente_http.h"
+#include "dominio/interfaces/i_gerenciador_cache.h"
 #include "dominio/interfaces/i_repositorio_cartas.h"
 #include "dominio/entidades/deck.h"
 
@@ -55,6 +57,14 @@ const QByteArray HTML_DECK_PEQUENO = R"(
 </body></html>
 )";
 
+class CacheVazia : public dominio::IGerenciadorCache {
+public:
+    bool salvarCarta(const dominio::CartaPokemon&) override { return true; }
+    std::optional<dominio::CartaPokemon> recuperarCarta(const QString&) const override { return std::nullopt; }
+    bool salvarImagem(const QString&, const QByteArray&) override { return true; }
+    std::optional<QByteArray> recuperarImagem(const QString&) const override { return std::nullopt; }
+};
+
 } // anon
 
 class TestImportadorLimitless : public QObject {
@@ -64,6 +74,7 @@ private slots:
     void importar_urlCompleta_extraiId();
     void importar_idInvalido_retornaErro();
     void importar_404deveRetornarErro();
+    void baixarDeck_retornaItensComSetENumero();
 };
 
 void TestImportadorLimitless::importar_idValido_retornaDeckComItens() {
@@ -134,6 +145,34 @@ void TestImportadorLimitless::importar_404deveRetornarErro() {
     imp.importar("999", [&](auto x) { r = x; chamado = true; });
     QTRY_VERIFY_WITH_TIMEOUT(chamado, 2000);
     QVERIFY(std::holds_alternative<dominio::ErroParsePtcgl>(r));
+}
+
+void TestImportadorLimitless::baixarDeck_retornaItensComSetENumero() {
+    ClienteFake cli;
+    CacheVazia cache;
+
+    cli.respostas["https://limitlesstcg.com/decks/list/12345"] = QByteArray(R"(
+<html><head><title>Test Deck – Limitless</title></head><body>
+<h2>Pokémon (8)</h2>
+<div class="decklist-card" data-set="PAL" data-number="191"><a><span class="card-count">3</span><span class="card-name">Dragapult ex</span></a></div>
+<div class="decklist-card" data-set="OBF" data-number="123"><a><span class="card-count">2</span><span class="card-name">Pikachu</span></a></div>
+<h2>Trainer (4)</h2>
+<div class="decklist-card" data-set="PAF" data-number="091"><a><span class="card-count">4</span><span class="card-name">Iono</span></a></div>
+</body></html>)");
+
+    infraestrutura::RepositorioDecklistsLimitless repo(cli, cache);
+
+    bool chamou = false;
+    repo.baixarDeck("12345", [&](dominio::Deck d, QString err) {
+        chamou = true;
+        QVERIFY(err.isEmpty());
+        QCOMPARE(d.nome, QStringLiteral("Test Deck"));
+        QCOMPARE(d.itens.size(), 3);
+        QCOMPARE(d.itens[0].set_ptcgo, QStringLiteral("PAL"));
+        QCOMPARE(d.itens[0].numero,    QStringLiteral("191"));
+        QCOMPARE(d.itens[0].quantidade, 3);
+    });
+    QVERIFY(chamou);
 }
 
 QTEST_MAIN(TestImportadorLimitless)

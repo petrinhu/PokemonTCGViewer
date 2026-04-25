@@ -1,4 +1,5 @@
 #include "repositorio_decklists_limitless.h"
+#include "parsear_decklist_limitless.h"
 
 #include <QRegularExpression>
 #include <QUrl>
@@ -331,10 +332,17 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
 }
 
 void RepositorioDecklistsLimitless::baixarDeck(
-    const QString& /*deck_id*/,
+    const QString& deck_id,
     std::function<void(dominio::Deck, QString)> callback)
 {
-    callback({}, QStringLiteral("baixarDeck nao implementado"));
+    const QString url = URL_BASE + QStringLiteral("/decks/list/") + deck_id;
+    const auto hdrs = cabecalhos();
+
+    m_cliente.get(url, hdrs,
+        [callback](QByteArray dados, QString erro) {
+            if (!erro.isEmpty()) { callback({}, erro); return; }
+            callback(parsearDecklistLimitless(dados), QString{});
+        });
 }
 
 } // namespace infraestrutura

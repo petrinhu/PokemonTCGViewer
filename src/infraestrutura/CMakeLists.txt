@@ -10,7 +10,9 @@ add_library(infraestrutura STATIC
     repositorios/repositorio_decklists_limitless.cpp
     repositorios/repositorio_decks_sqlite.cpp
     repositorios/importador_limitless_http.cpp
+    repositorios/parsear_decklist_limitless.cpp
 )
+
 
 target_include_directories(infraestrutura PUBLIC ${CMAKE_SOURCE_DIR}/src)
 
