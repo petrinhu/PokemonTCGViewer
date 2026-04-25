@@ -3,6 +3,7 @@
 #include "dominio/entidades/deck.h"
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
+#include "dominio/interfaces/i_importador_limitless.h"
 
 #include <QWidget>
 #include <QListWidget>
@@ -15,8 +16,9 @@ class AbaDecks : public QWidget {
     Q_OBJECT
 public:
     explicit AbaDecks(
-        std::shared_ptr<dominio::IRepositorioDecks> repo,
-        std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
+        std::shared_ptr<dominio::IRepositorioDecks>   repo,
+        std::shared_ptr<dominio::ISerializadorPtcgl>  serializador,
+        std::shared_ptr<dominio::IImportadorLimitless> importador = nullptr,
         QWidget* parent = nullptr
     );
 
@@ -41,8 +43,9 @@ private:
     void recarregar();
     void importarTexto();
 
-    std::shared_ptr<dominio::IRepositorioDecks>   m_repo;
-    std::shared_ptr<dominio::ISerializadorPtcgl>  m_serializador;
+    std::shared_ptr<dominio::IRepositorioDecks>    m_repo;
+    std::shared_ptr<dominio::ISerializadorPtcgl>   m_serializador;
+    std::shared_ptr<dominio::IImportadorLimitless> m_importador;
     QListWidget* m_lista{nullptr};
     QPushButton* m_btn_novo{nullptr};
     QPushButton* m_btn_importar{nullptr};

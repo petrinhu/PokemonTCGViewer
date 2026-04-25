@@ -13,6 +13,7 @@
 #include "infraestrutura/repositorios/repositorio_resultados_limitless.h"
 #include "infraestrutura/repositorios/repositorio_decklists_limitless.h"
 #include "infraestrutura/repositorios/repositorio_decks_sqlite.h"
+#include "infraestrutura/repositorios/importador_limitless_http.h"
 #include "servico/servico_consulta_cartas.h"
 #include "servico/servico_resultados_competitivos.h"
 #include "servico/servico_deckbuilder.h"
@@ -82,8 +83,10 @@ void JanelaPrincipal::configurarServicos()
     auto repo_concreto = std::make_shared<infraestrutura::RepositorioDecksSqlite>(m_banco->banco());
     repo_concreto->migrar();
     m_repo_decks = repo_concreto;
-    m_servico_deckbuilder = std::make_shared<servico::ServicoDeckbuilder>();
-    m_serializador_ptcgl  = std::make_shared<servico::SerializadorPtcgl>();
+    m_servico_deckbuilder  = std::make_shared<servico::ServicoDeckbuilder>();
+    m_serializador_ptcgl   = std::make_shared<servico::SerializadorPtcgl>();
+    m_importador_limitless = std::make_shared<infraestrutura::ImportadorLimitlessHttp>(
+        *m_cliente_http, *m_repositorio_cartas);
 }
 
 QTabWidget* JanelaPrincipal::criarWidgetAbas(QStackedWidget* stack)
@@ -137,8 +140,9 @@ void JanelaPrincipal::configurarUI()
     m_stack->addWidget(m_tab_widget);            // index 1
     m_stack->setCurrentIndex(0);
 
-    // Aba "Decks" permanente (F25)
-    m_aba_decks = new apresentacao::AbaDecks(m_repo_decks, m_serializador_ptcgl, this);
+    // Aba "Decks" permanente (F25 + F25.2)
+    m_aba_decks = new apresentacao::AbaDecks(
+        m_repo_decks, m_serializador_ptcgl, m_importador_limitless, this);
     m_tab_widget->addTab(m_aba_decks, "Decks");
 
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,

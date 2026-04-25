@@ -1,6 +1,7 @@
 #include "apresentacao/widgets/aba_decks.h"
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
+#include "dominio/interfaces/i_importador_limitless.h"
 
 #include <QTest>
 #include <QObject>
@@ -40,6 +41,12 @@ public:
     }
 };
 
+class ImportadorFake : public dominio::IImportadorLimitless {
+public:
+    void importar(const QString&,
+                  std::function<void(dominio::ResultadoParsePtcgl)>) override {}
+};
+
 // Cria um deck no repo e retorna seu id
 QString criarDeckFake(RepoFake& repo, const QString& nome = "Deck Teste") {
     dominio::Deck d;
@@ -65,7 +72,7 @@ private slots:
 void TestAbaDecks::clicarNovoDeck_chamaCriarERefresh() {
     auto repo = std::make_shared<RepoFake>();
     auto ser  = std::make_shared<SerFake>();
-    apresentacao::AbaDecks aba(repo, ser);
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
 
     aba.simularNovoDeck();
     QCOMPARE(repo->store.size(), 1);
@@ -76,7 +83,7 @@ void TestAbaDecks::duplicarDeck_criaCopiaComNomeNovo() {
     auto repo = std::make_shared<RepoFake>();
     auto ser  = std::make_shared<SerFake>();
     const QString id = criarDeckFake(*repo, "Meu Deck");
-    apresentacao::AbaDecks aba(repo, ser);
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
 
     aba.simularDuplicarDeck(id);
 
@@ -96,7 +103,7 @@ void TestAbaDecks::deletarDeck_removeDoRepositorio() {
     auto ser  = std::make_shared<SerFake>();
     const QString id = criarDeckFake(*repo);
     QCOMPARE(repo->store.size(), 1);
-    apresentacao::AbaDecks aba(repo, ser);
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
 
     aba.simularDeletarDeck(id);
 
@@ -108,7 +115,7 @@ void TestAbaDecks::exportarDeck_chamaSerializador() {
     auto repo = std::make_shared<RepoFake>();
     auto ser  = std::make_shared<SerFake>();
     const QString id = criarDeckFake(*repo);
-    apresentacao::AbaDecks aba(repo, ser);
+    apresentacao::AbaDecks aba(repo, ser, std::make_shared<ImportadorFake>());
 
     QCOMPARE(ser->qtdEmitir, 0);
     aba.simularExportarDeck(id);

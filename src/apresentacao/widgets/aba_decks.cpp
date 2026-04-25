@@ -11,14 +11,19 @@
 #include <QAction>
 #include <QClipboard>
 #include <QGuiApplication>
+#include <QRegularExpression>
 
 namespace apresentacao {
 
 AbaDecks::AbaDecks(
-    std::shared_ptr<dominio::IRepositorioDecks> repo,
-    std::shared_ptr<dominio::ISerializadorPtcgl> serializador,
+    std::shared_ptr<dominio::IRepositorioDecks>    repo,
+    std::shared_ptr<dominio::ISerializadorPtcgl>   serializador,
+    std::shared_ptr<dominio::IImportadorLimitless> importador,
     QWidget* parent)
-    : QWidget(parent), m_repo(std::move(repo)), m_serializador(std::move(serializador))
+    : QWidget(parent)
+    , m_repo(std::move(repo))
+    , m_serializador(std::move(serializador))
+    , m_importador(std::move(importador))
 {
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(8, 8, 8, 8);
@@ -72,9 +77,31 @@ void AbaDecks::simularNovoDeck() {
 void AbaDecks::importarTexto() {
     bool ok = false;
     const QString texto = QInputDialog::getMultiLineText(
-        this, "Importar deck PTCGL", "Cole a lista de cartas:", "", &ok);
+        this, "Importar deck", "Cole texto PTCGL ou URL/ID do Limitless:", "", &ok);
     if (!ok || texto.isEmpty()) return;
 
+    static const QRegularExpression reUrlOuId(
+        QStringLiteral(R"RE(^(?:https?://(?:www\.)?limitlesstcg\.com/decks/list/)?(\d+)\s*$)RE"));
+    if (m_importador && reUrlOuId.match(texto.trimmed()).hasMatch()) {
+        m_importador->importar(texto.trimmed(),
+            [this](dominio::ResultadoParsePtcgl r) {
+                if (auto* erro = std::get_if<dominio::ErroParsePtcgl>(&r)) {
+                    QMessageBox::warning(this, "Erro de import",
+                        QString("Linha %1: %2").arg(erro->linha).arg(erro->mensagem));
+                    return;
+                }
+                auto d = std::get<dominio::Deck>(r);
+                d.id            = QUuid::createUuid().toString(QUuid::WithoutBraces);
+                d.criado_em     = QDateTime::currentMSecsSinceEpoch();
+                d.atualizado_em = d.criado_em;
+                m_repo->criar(d);
+                recarregar();
+                emit abrirDeck(d.id);
+            });
+        return;
+    }
+
+    // PTCGL plain text — caminho original
     const auto r = m_serializador->parsear(texto);
     if (auto* erro = std::get_if<dominio::ErroParsePtcgl>(&r)) {
         QMessageBox::warning(this, "Erro de import",
