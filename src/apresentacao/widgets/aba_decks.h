@@ -20,10 +20,22 @@ public:
         QWidget* parent = nullptr
     );
 
+    // Wrappers públicos para testes unitários (sem diálogos modais bloqueantes)
     void simularNovoDeck();
+    void simularDuplicarDeck(const QString& deck_id) { duplicarDeck(deck_id); }
+    void simularDeletarDeck(const QString& deck_id)  { deletarDeckSemConfirmacao(deck_id); }
+    void simularExportarDeck(const QString& deck_id) { exportarDeckParaClipboard(deck_id); }
 
 signals:
     void abrirDeck(const QString& deck_id);
+
+private slots:
+    void mostrarMenuContexto(const QPoint& pos);
+    void duplicarDeck(const QString& deck_id);
+    void deletarDeck(const QString& deck_id);
+    void deletarDeckSemConfirmacao(const QString& deck_id);
+    void exportarDeck(const QString& deck_id);
+    void exportarDeckParaClipboard(const QString& deck_id);
 
 private:
     void recarregar();

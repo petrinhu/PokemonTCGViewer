@@ -7,6 +7,10 @@
 #include <QMessageBox>
 #include <QUuid>
 #include <QDateTime>
+#include <QMenu>
+#include <QAction>
+#include <QClipboard>
+#include <QGuiApplication>
 
 namespace apresentacao {
 
@@ -29,9 +33,12 @@ AbaDecks::AbaDecks(
     root->addLayout(topo);
 
     m_lista = new QListWidget(this);
+    m_lista->setContextMenuPolicy(Qt::CustomContextMenu);
     root->addWidget(m_lista);
 
     connect(m_btn_novo, &QPushButton::clicked, this, &AbaDecks::simularNovoDeck);
+    connect(m_lista, &QListWidget::customContextMenuRequested,
+            this, &AbaDecks::mostrarMenuContexto);
     connect(m_btn_importar, &QPushButton::clicked, this, &AbaDecks::importarTexto);
     connect(m_lista, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* it) {
         emit abrirDeck(it->data(Qt::UserRole).toString());
@@ -81,6 +88,69 @@ void AbaDecks::importarTexto() {
     m_repo->criar(d);
     recarregar();
     emit abrirDeck(d.id);
+}
+
+void AbaDecks::mostrarMenuContexto(const QPoint& pos) {
+    auto* item = m_lista->itemAt(pos);
+    if (!item) return;
+    const QString id = item->data(Qt::UserRole).toString();
+    if (id.isEmpty()) return;
+
+    QMenu menu(this);
+    auto* aDuplicar = menu.addAction("Duplicar");
+    auto* aExportar = menu.addAction("Exportar");
+    menu.addSeparator();
+    auto* aDeletar  = menu.addAction("Deletar");
+
+    connect(aDuplicar, &QAction::triggered, this, [this, id]() { duplicarDeck(id); });
+    connect(aExportar, &QAction::triggered, this, [this, id]() { exportarDeck(id); });
+    connect(aDeletar,  &QAction::triggered, this, [this, id]() { deletarDeck(id); });
+
+    menu.exec(m_lista->mapToGlobal(pos));
+}
+
+void AbaDecks::duplicarDeck(const QString& deck_id) {
+    auto original = m_repo->buscar(deck_id);
+    if (!original) return;
+    dominio::Deck copia = *original;
+    copia.id            = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    copia.nome          = original->nome + " (cópia)";
+    copia.criado_em     = QDateTime::currentMSecsSinceEpoch();
+    copia.atualizado_em = copia.criado_em;
+    m_repo->criar(copia);
+    recarregar();
+}
+
+void AbaDecks::deletarDeck(const QString& deck_id) {
+    auto d = m_repo->buscar(deck_id);
+    if (!d) return;
+    const auto resp = QMessageBox::question(this, "Deletar deck",
+        QString("Tem certeza que quer deletar o deck \"%1\"?").arg(d->nome),
+        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    if (resp != QMessageBox::Yes) return;
+    deletarDeckSemConfirmacao(deck_id);
+}
+
+void AbaDecks::deletarDeckSemConfirmacao(const QString& deck_id) {
+    m_repo->deletar(deck_id);
+    recarregar();
+}
+
+// Copia o texto para a área de transferência sem mostrar diálogo de confirmação.
+// Usado tanto pelos testes quanto como base de exportarDeck.
+void AbaDecks::exportarDeckParaClipboard(const QString& deck_id) {
+    auto d = m_repo->buscar(deck_id);
+    if (!d) return;
+    const QString texto = m_serializador->emitir(*d);
+    QGuiApplication::clipboard()->setText(texto);
+}
+
+void AbaDecks::exportarDeck(const QString& deck_id) {
+    auto d = m_repo->buscar(deck_id);
+    if (!d) return;
+    exportarDeckParaClipboard(deck_id);
+    QMessageBox::information(this, "Exportado",
+        QString("Lista do deck \"%1\" copiada para a área de transferência.").arg(d->nome));
 }
 
 } // namespace apresentacao
