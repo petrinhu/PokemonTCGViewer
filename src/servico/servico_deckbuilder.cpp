@@ -1,6 +1,7 @@
 #include "servico_deckbuilder.h"
 
 #include <QHash>
+#include <QStringList>
 
 namespace servico {
 
@@ -9,13 +10,41 @@ bool ehBasica(const dominio::DeckItem& it) {
     return it.subtipo_basic && it.supertipo == QStringLiteral("Energy");
 }
 
-// Soma das quantidades das cartas com o mesmo nome (case-sensitive).
-// Regra do Pokémon TCG: máximo 4 cartas com mesmo nome no deck — set/número
-// diferentes não contam como cartas diferentes para essa regra.
+// Reduz o nome ao "base name" para a regra de 4 do Pokémon TCG.
+// Pokémon V, VMAX, VSTAR, V-UNION, ex, EX, GX, BREAK e formas Mega são
+// considerados o mesmo nome do Pokémon original (ex.: "Dragapult ex",
+// "Dragapult VMAX" e "Dragapult" todos compartilham o slot de 4).
+// Trainers e Energy mantêm o nome inalterado (já são únicos).
+QString nomeCanonico(const QString& nome) {
+    QString n = nome.trimmed();
+
+    // Sufixos de mecânica do mais específico para o mais genérico.
+    static const QStringList sufixos = {
+        QStringLiteral(" V-UNION"), QStringLiteral(" VUNION"),
+        QStringLiteral(" VSTAR"),   QStringLiteral(" VMAX"),
+        QStringLiteral(" BREAK"),
+        QStringLiteral(" ex"),      QStringLiteral(" EX"),
+        QStringLiteral(" GX"),      QStringLiteral("-GX"),
+        QStringLiteral("-EX"),      QStringLiteral(" V"),
+        QStringLiteral(" LV.X"),
+    };
+    for (const auto& s : sufixos) {
+        if (n.endsWith(s)) { n.chop(s.size()); break; }
+    }
+    // Mega clássico: "M Charizard" → "Charizard"
+    if (n.startsWith(QStringLiteral("M ")) && n.size() > 2 && n.at(2).isUpper())
+        n = n.mid(2);
+    // Sufixos secundários como "-" sobrando de TAG TEAM ("Magikarp & Wailord-GX" → "Magikarp & Wailord-")
+    while (n.endsWith('-') || n.endsWith(' ')) n.chop(1);
+    return n;
+}
+
+// Soma das quantidades das cartas que canonizam para o mesmo nome.
 int totalPorNome(const dominio::Deck& deck, const QString& nome) {
+    const QString alvo = nomeCanonico(nome);
     int total = 0;
     for (const auto& it : deck.itens)
-        if (it.nome == nome) total += it.quantidade;
+        if (nomeCanonico(it.nome) == alvo) total += it.quantidade;
     return total;
 }
 } // anon
@@ -62,23 +91,23 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
 {
     dominio::EstadoValidacao e;
 
-    // Agrupa por nome para validar a regra de "≤ 4 cartas com mesmo nome"
-    // (set/numero diferentes não escapam o limite).
-    QHash<QString, int> total_por_nome;
-    QHash<QString, bool> nome_basica;       // nome → todas as cópias são básicas?
+    // Agrupa pelo nome canônico para validar a regra de "≤ 4 cartas com mesmo
+    // nome". Mecânicas (ex/V/VMAX/VSTAR/GX/BREAK/Mega) são aliases do mesmo
+    // Pokémon — ver nomeCanonico().
+    QHash<QString, int>  total_por_nome;
+    QHash<QString, bool> nome_basica;
     for (const auto& it : deck.itens) {
         e.total += it.quantidade;
-        total_por_nome[it.nome] += it.quantidade;
-        // Se qualquer cópia desse nome for básica, considera o nome como
-        // básico (na prática energia básica nunca aparece com mesmo nome
-        // em forma não-básica, mas é defensivo).
-        if (ehBasica(it)) nome_basica[it.nome] = true;
+        const QString chave = nomeCanonico(it.nome);
+        total_por_nome[chave] += it.quantidade;
+        if (ehBasica(it)) nome_basica[chave] = true;
     }
 
     // Marca todos os items de um nome violador como acima do limite —
-    // assim a UI pode destacar todas as linhas envolvidas, não só uma.
+    // assim a UI pode destacar todas as linhas envolvidas.
     for (const auto& it : deck.itens) {
-        if (total_por_nome.value(it.nome) > 4 && !nome_basica.value(it.nome, false))
+        const QString chave = nomeCanonico(it.nome);
+        if (total_por_nome.value(chave) > 4 && !nome_basica.value(chave, false))
             e.items_acima_limite << it.carta_id_api;
     }
 

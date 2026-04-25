@@ -33,6 +33,8 @@ private slots:
     void tamanhoAlvo40_sessentaCartas_retornaIncompleto();
     void mesmoNomeEmSetsDiferentes_violaLimiteDe4();
     void tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4();
+    void mecanicasDoMesmoPokemon_compartilhamLimiteDe4();
+    void tentarAdicionarPokemonExEm4VMAX_recusa();
 };
 
 void TestValidacaoDeck::deckVazio_validar_retornaIncompleto() {
@@ -136,6 +138,31 @@ void TestValidacaoDeck::tentarAdicionarMesmoNomeEmSetDiferente_recusaApos4() {
     c.colecao_ptcgo = "B2"; c.numero = "48";
     QCOMPARE(s.tentarAdicionar(d, c), dominio::ResultadoAdicao::LimiteAtingido);
     QCOMPARE(d.itens.size(), 1); // não criou nova linha
+}
+
+void TestValidacaoDeck::mecanicasDoMesmoPokemon_compartilhamLimiteDe4() {
+    servico::ServicoDeckbuilder s;
+    // 2 Dragapult ex + 2 Dragapult VMAX + 1 Dragapult = 5 do mesmo base name.
+    auto a = item("p1", "Dragapult ex",   2);
+    auto b = item("p2", "Dragapult VMAX", 2);
+    auto c = item("p3", "Dragapult",      1);
+    const auto e = s.validar(deckCom({ a, b, c }));
+    QCOMPARE(e.total, 5);
+    QVERIFY2(!e.valido, "5 cópias do mesmo Pokémon (mesmo base name) violam");
+    QVERIFY(e.items_acima_limite.contains("p1"));
+    QVERIFY(e.items_acima_limite.contains("p2"));
+    QVERIFY(e.items_acima_limite.contains("p3"));
+}
+
+void TestValidacaoDeck::tentarAdicionarPokemonExEm4VMAX_recusa() {
+    servico::ServicoDeckbuilder s;
+    // Já tenho 4 Dragapult VMAX. Tentar adicionar um 1° "Dragapult ex" deve
+    // recusar — base name "Dragapult" já atingiu o limite.
+    auto d = deckCom({ item("p1", "Dragapult VMAX", 4) });
+    dominio::CartaPokemon c;
+    c.id = "p2"; c.nome = "Dragapult ex"; c.supertipo = "Pokémon";
+    c.colecao_ptcgo = "TWM"; c.numero = "130";
+    QCOMPARE(s.tentarAdicionar(d, c), dominio::ResultadoAdicao::LimiteAtingido);
 }
 
 QTEST_APPLESS_MAIN(TestValidacaoDeck)
