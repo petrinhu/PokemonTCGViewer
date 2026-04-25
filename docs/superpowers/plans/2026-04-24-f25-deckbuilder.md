@@ -134,8 +134,8 @@ public:
     virtual void                    criar(const Deck& deck) = 0;
     virtual void                    atualizar(const Deck& deck) = 0;
     virtual void                    deletar(const QString& deck_id) = 0;
-    virtual std::optional<Deck>     buscar(const QString& deck_id) = 0;
-    virtual QVector<Deck>           listar() = 0;
+    virtual std::optional<Deck>     buscar(const QString& deck_id) const = 0;
+    virtual QVector<Deck>           listar() const = 0;
 };
 
 } // namespace dominio
@@ -813,8 +813,8 @@ public:
     void                          criar(const dominio::Deck& deck) override;
     void                          atualizar(const dominio::Deck& deck) override;
     void                          deletar(const QString& deck_id) override;
-    std::optional<dominio::Deck>  buscar(const QString& deck_id) override;
-    QVector<dominio::Deck>        listar() override;
+    std::optional<dominio::Deck>  buscar(const QString& deck_id) const override;
+    QVector<dominio::Deck>        listar() const override;
 
 private:
     QSqlDatabase m_db;
@@ -909,7 +909,7 @@ void RepositorioDecksSqlite::deletar(const QString& deck_id) {
     q.exec();
 }
 
-std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_id) {
+std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_id) const {
     QSqlQuery q(m_db);
     q.prepare("SELECT id, nome, criado_em, atualizado_em FROM decks WHERE id=?");
     q.bindValue(0, deck_id);
@@ -940,7 +940,7 @@ std::optional<dominio::Deck> RepositorioDecksSqlite::buscar(const QString& deck_
     return d;
 }
 
-QVector<dominio::Deck> RepositorioDecksSqlite::listar() {
+QVector<dominio::Deck> RepositorioDecksSqlite::listar() const {
     QVector<dominio::Deck> out;
     QSqlQuery q(m_db);
     if (!q.exec("SELECT id, nome, criado_em, atualizado_em FROM decks"
@@ -1436,13 +1436,13 @@ public:
     void criar(const dominio::Deck&) override {}
     void atualizar(const dominio::Deck&) override { ++qtdAtualizar; }
     void deletar(const QString&) override {}
-    std::optional<dominio::Deck> buscar(const QString& id) override {
+    std::optional<dominio::Deck> buscar(const QString& id) const override {
         if (id == "d1") {
             dominio::Deck d; d.id = "d1"; d.nome = "Teste"; return d;
         }
         return std::nullopt;
     }
-    QVector<dominio::Deck> listar() override { return {}; }
+    QVector<dominio::Deck> listar() const override { return {}; }
 };
 
 class ServicoFake : public dominio::IServicoDeckbuilder {
@@ -1811,11 +1811,11 @@ public:
         for (int i = 0; i < store.size(); ++i)
             if (store[i].id == id) { store.removeAt(i); return; }
     }
-    std::optional<dominio::Deck> buscar(const QString& id) override {
+    std::optional<dominio::Deck> buscar(const QString& id) const override {
         for (const auto& d : store) if (d.id == id) return d;
         return std::nullopt;
     }
-    QVector<dominio::Deck> listar() override { return store; }
+    QVector<dominio::Deck> listar() const override { return store; }
 };
 
 class SerFake : public dominio::ISerializadorPtcgl {

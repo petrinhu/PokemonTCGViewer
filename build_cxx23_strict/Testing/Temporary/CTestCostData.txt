@@ -1,0 +1,5 @@
+test_cliente_http 1 0.21593
+test_servico_paginacao 1 0.0132966
+test_aba_pesquisa_stop 1 0.120276
+test_tema_qss 1 0.019587
+---

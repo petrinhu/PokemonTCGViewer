@@ -1,7 +1,6 @@
 #pragma once
 
 #include "dominio/entidades/deck.h"
-#include "dominio/entidades/deck_item.h"
 #include "dominio/entidades/estado_validacao_deck.h"
 #include "dominio/entidades/carta_pokemon.h"
 
