@@ -29,16 +29,16 @@ dominio::Deck deckCanonico() {
 }
 
 const QString TEXTO_CANONICO = QStringLiteral(
-    "Pokémon: 3\n"
+    "Pokémon: 9\n"
     "4 Pikachu ex PAL 191\n"
     "3 Mew ex MEW 161\n"
     "2 Budew PRE 4\n"
     "\n"
-    "Trainer: 2\n"
+    "Trainer: 8\n"
     "4 Iono PAL 91\n"
     "4 Boss's Orders PAL 9\n"
     "\n"
-    "Energy: 1\n"
+    "Energy: 10\n"
     "10 Lightning Energy SVE 8\n"
     "\n"
     "Total Cards: 27\n"
@@ -82,7 +82,7 @@ void TestSerializadorPtcgl::parsear_linhaInvalida_retornaErroComLinha() {
 void TestSerializadorPtcgl::parsear_quantidadeDeBasicaIlimitada_aceita() {
     servico::SerializadorPtcgl s;
     const QString texto = QStringLiteral(
-        "Energy: 1\n15 Lightning Energy SVE 8\n\nTotal Cards: 15\n");
+        "Energy: 15\n15 Lightning Energy SVE 8\n\nTotal Cards: 15\n");
     const auto r = s.parsear(texto);
     auto* deck = std::get_if<dominio::Deck>(&r);
     QVERIFY(deck);

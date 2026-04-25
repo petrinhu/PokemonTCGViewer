@@ -31,17 +31,17 @@ QString SerializadorPtcgl::emitir(const dominio::Deck& deck) const
 
     QStringList saida;
     if (!linhasPokemon.isEmpty()) {
-        saida << QString("Pokémon: %1").arg(linhasPokemon.size());
+        saida << QString("Pokémon: %1").arg(totPokemon);
         saida += linhasPokemon;
         saida << QString();
     }
     if (!linhasTrainer.isEmpty()) {
-        saida << QString("Trainer: %1").arg(linhasTrainer.size());
+        saida << QString("Trainer: %1").arg(totTrainer);
         saida += linhasTrainer;
         saida << QString();
     }
     if (!linhasEnergy.isEmpty()) {
-        saida << QString("Energy: %1").arg(linhasEnergy.size());
+        saida << QString("Energy: %1").arg(totEnergy);
         saida += linhasEnergy;
         saida << QString();
     }
