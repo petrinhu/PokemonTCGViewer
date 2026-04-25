@@ -28,6 +28,11 @@ public:
         std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback
     ) override;
 
+    void baixarDeck(
+        const QString& deck_id,
+        std::function<void(dominio::Deck, QString)> callback
+    ) override;
+
 private:
     ClienteHttp&            m_cliente;
     GerenciadorCacheCartas& m_cache;

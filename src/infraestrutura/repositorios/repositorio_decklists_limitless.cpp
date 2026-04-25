@@ -330,4 +330,11 @@ RepositorioDecklistsLimitless::parsearDecklists(const QByteArray& html, int limi
     return d.isValid() ? QDateTime(d, QTime(0, 0)) : QDateTime{};
 }
 
+void RepositorioDecklistsLimitless::baixarDeck(
+    const QString& /*deck_id*/,
+    std::function<void(dominio::Deck, QString)> callback)
+{
+    callback({}, QStringLiteral("baixarDeck nao implementado"));
+}
+
 } // namespace infraestrutura

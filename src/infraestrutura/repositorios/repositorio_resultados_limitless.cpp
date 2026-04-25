@@ -161,4 +161,11 @@ void RepositorioResultadosLimitless::filtrarResultadosPorCarta(
     return r;
 }
 
+void RepositorioResultadosLimitless::baixarDeck(
+    const QString& /*deck_id*/,
+    std::function<void(dominio::Deck, QString)> callback)
+{
+    callback({}, QStringLiteral("baixarDeck nao implementado"));
+}
+
 } // namespace infraestrutura
