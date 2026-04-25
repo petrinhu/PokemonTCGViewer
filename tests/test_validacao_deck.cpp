@@ -29,6 +29,8 @@ private slots:
     void dezCopiasDeEnergiaBasica_naoViolaRegraDe4();
     void sessentaCartasExatas_retornaCompletoEValido();
     void cinquentaEOitoCartas_retornaIncompleto();
+    void tamanhoAlvo40_quarentaCartas_retornaCompleto();
+    void tamanhoAlvo40_sessentaCartas_retornaIncompleto();
 };
 
 void TestValidacaoDeck::deckVazio_validar_retornaIncompleto() {
@@ -72,6 +74,40 @@ void TestValidacaoDeck::cinquentaEOitoCartas_retornaIncompleto() {
     const auto d = deckCom({ item("p1", "Pi", 4), item("e1", "L", 54, "Energy", true) });
     const auto e = s.validar(d);
     QCOMPARE(e.total, 58); QVERIFY(!e.completo);
+}
+
+void TestValidacaoDeck::tamanhoAlvo40_quarentaCartas_retornaCompleto() {
+    servico::ServicoDeckbuilder s;
+    auto d = deckCom({
+        item("p1", "Eevee", 4), item("p2", "Pikachu", 4), item("p3", "Mew", 4),
+        item("p4", "Jolteon", 4), item("t1", "Iono", 4, "Trainer"),
+        item("t2", "Boss", 4, "Trainer"), item("t3", "Nest", 4, "Trainer"),
+        item("e1", "Lightning Energy", 12, "Energy", true),
+    });
+    d.tamanho_alvo = 40;
+    const auto e = s.validar(d);
+    QCOMPARE(e.total, 40);
+    QVERIFY(e.completo);
+    QVERIFY(e.valido);
+}
+
+void TestValidacaoDeck::tamanhoAlvo40_sessentaCartas_retornaIncompleto() {
+    servico::ServicoDeckbuilder s;
+    // Usa o deck de 60 cartas do teste anterior mas com alvo=40
+    const auto d_base = deckCom({
+        item("p1", "Pikachu", 4), item("p2", "Mew", 4), item("p3", "Iron", 4),
+        item("p4", "Rotom", 4),
+        item("t1", "Iono", 4, "Trainer"), item("t2", "Boss", 4, "Trainer"),
+        item("t3", "Pesq", 4, "Trainer"), item("t4", "Ultra", 4, "Trainer"),
+        item("t5", "Nest", 4, "Trainer"), item("t6", "Switch", 4, "Trainer"),
+        item("t7", "Tool", 4, "Trainer"),
+        item("e1", "Lightning Energy", 16, "Energy", true),
+    });
+    dominio::Deck d = d_base;
+    d.tamanho_alvo = 40;
+    const auto e = s.validar(d);
+    QCOMPARE(e.total, 60);
+    QVERIFY(!e.completo); // 60 != 40
 }
 
 QTEST_APPLESS_MAIN(TestValidacaoDeck)

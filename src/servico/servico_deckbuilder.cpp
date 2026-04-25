@@ -50,7 +50,7 @@ dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) 
         e.total += it.quantidade;
         if (it.quantidade > 4 && !ehBasica(it)) e.items_acima_limite << it.carta_id_api;
     }
-    e.completo = (e.total == 60);
+    e.completo = (e.total == deck.tamanho_alvo);
     e.valido   = e.completo && e.items_acima_limite.isEmpty();
     return e;
 }

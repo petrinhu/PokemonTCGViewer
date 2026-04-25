@@ -28,6 +28,8 @@ private slots:
     void atualizar_substituiItens();
     void deletar_remove_emCascata();
     void migrar_idempotente();
+    void tamanho_alvo_persiste();
+    void tamanho_alvo_atualiza();
 private:
     QSqlDatabase m_db;
 };
@@ -76,6 +78,30 @@ void TestRepositorioDecksSqlite::migrar_idempotente() {
     repo.migrar();
     repo.migrar();
     QVERIFY(true);
+}
+
+void TestRepositorioDecksSqlite::tamanho_alvo_persiste() {
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+    auto d = deckPequeno("d1", "Casual");
+    d.tamanho_alvo = 40;
+    repo.criar(d);
+    const auto lido = repo.buscar("d1");
+    QVERIFY(lido.has_value());
+    QCOMPARE(lido->tamanho_alvo, 40);
+}
+
+void TestRepositorioDecksSqlite::tamanho_alvo_atualiza() {
+    infraestrutura::RepositorioDecksSqlite repo(m_db);
+    repo.migrar();
+    auto d = deckPequeno("d1", "Casual");
+    d.tamanho_alvo = 40;
+    repo.criar(d);
+    d.tamanho_alvo = 80;
+    repo.atualizar(d);
+    const auto lido = repo.buscar("d1");
+    QVERIFY(lido.has_value());
+    QCOMPARE(lido->tamanho_alvo, 80);
 }
 
 QTEST_MAIN(TestRepositorioDecksSqlite)
