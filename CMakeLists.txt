@@ -31,6 +31,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Charts
     PrintSupport
     Test
+    LinguistTools
 )
 
 find_package(OpenSSL REQUIRED)
@@ -41,6 +42,22 @@ add_subdirectory(src/infraestrutura)
 add_subdirectory(src/servico)
 add_subdirectory(src/apresentacao)
 add_subdirectory(src/main)
+
+# F31: i18n via Qt Linguist. Os .ts ficam em i18n/, os .qm gerados são
+# embutidos automaticamente em :/i18n/ pelo qt_add_translations.
+set(F31_TS_FILES
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_pt_BR.ts
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_en.ts
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_ja_JP.ts
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_de_DE.ts
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_fr_FR.ts
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_es_419.ts
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_es_ES.ts
+)
+qt_add_translations(PokemonTCGViewer
+    TS_FILES ${F31_TS_FILES}
+    LUPDATE_OPTIONS -no-obsolete -locations none
+)
 
 # Testes: ligados via -DBUILD_TESTING=ON (default ON pelo módulo CTest).
 include(CTest)

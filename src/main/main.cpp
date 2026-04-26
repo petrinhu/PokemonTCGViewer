@@ -1,9 +1,13 @@
 #include "apresentacao/janelas/janela_principal.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
 #include "apresentacao/tema/tema.h"
 
 #include <QApplication>
 #include <QIcon>
+#include <QLocale>
+#include <QSettings>
 #include <QSize>
+#include <QTranslator>
 
 namespace {
 
@@ -26,6 +30,19 @@ int main(int argc, char* argv[])
     app.setOrganizationName("ptcgviewer");
     app.setDesktopFileName(QStringLiteral("PokemonTCGViewer"));
     app.setWindowIcon(carregarIconeAplicacao());
+
+    // F31: carregar tradução baseada em cfg::IDIOMA. No 1º launch, usa
+    // QLocale::system().name() (ex.: "ja_JP", "de_DE"). Fallback pt_BR.
+    {
+        QSettings cfg;
+        QString locale = cfg.value(::cfg::IDIOMA,
+                                   QLocale::system().name()).toString();
+        if (locale.isEmpty()) locale = QStringLiteral("pt_BR");
+        static QTranslator translator;
+        if (translator.load(QStringLiteral(":/i18n/ptcgv_") + locale)) {
+            app.installTranslator(&translator);
+        }
+    }
 
     tema::aplicar();
 
