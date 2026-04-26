@@ -15,6 +15,8 @@
         <file alias="Lightning.png">images/Lightning.png</file>
         <file alias="Psychic.png">images/Psychic.png</file>
         <file alias="Water.png">images/Water.png</file>
+        <file alias="Metal.png">images/Metal.png</file>
+        <file alias="Fairy.png">images/Fairy.png</file>
     </qresource>
     <qresource prefix="/splash">
         <file alias="pikachu_splash.png">images/pikachu_splash.png</file>
@@ -35,6 +37,9 @@
         <file alias="imagens/charizard_v.png">help/imagens/charizard_v.png</file>
         <file alias="imagens/charizard_vmax.png">help/imagens/charizard_vmax.png</file>
         <file alias="imagens/charizard_vstar.png">help/imagens/charizard_vstar.png</file>
+        <file alias="imagens/charizard_charmander.png">help/imagens/charizard_charmander.png</file>
+        <file alias="imagens/charizard_charmeleon.png">help/imagens/charizard_charmeleon.png</file>
+        <file alias="imagens/charizard_evolucao.png">help/imagens/charizard_evolucao.png</file>
     </qresource>
     <qresource prefix="/app">
         <file alias="icon_16.png">icones/app_16.png</file>

@@ -2,9 +2,11 @@
 
 #include "apresentacao/configuracoes/chaves_settings.h"
 
+#include <QDesktopServices>
 #include <QHBoxLayout>
 #include <QHash>
 #include <QLabel>
+#include <QUrl>
 #include <QLineEdit>
 #include <QRadioButton>
 #include <QSettings>
@@ -51,8 +53,22 @@ DialogoAjuda::DialogoAjuda(QWidget* parent)
     m_arvore->setHeaderHidden(true);
     m_arvore->setObjectName("ajudaArvore");
     m_browser = new QTextBrowser(splitter);
-    m_browser->setOpenExternalLinks(true);
+    // F30.3: links ajuda://nó_id navegam internamente; demais (http/https/mailto)
+    // abrem em browser externo. setOpenLinks(false) desabilita auto-open;
+    // o handler abaixo decide o destino.
+    m_browser->setOpenLinks(false);
+    m_browser->setOpenExternalLinks(false);
     m_browser->setObjectName("ajudaBrowser");
+    connect(m_browser, &QTextBrowser::anchorClicked, this, [this](const QUrl& url) {
+        if (url.scheme() == QStringLiteral("ajuda")) {
+            const QString id = url.host().isEmpty()
+                ? url.toString().mid(QStringLiteral("ajuda://").length())
+                : url.host() + url.path();
+            navegarParaId(id);
+        } else {
+            QDesktopServices::openUrl(url);
+        }
+    });
     splitter->addWidget(m_arvore);
     splitter->addWidget(m_browser);
     splitter->setStretchFactor(0, 1);
@@ -137,6 +153,25 @@ void DialogoAjuda::carregarHtmlAtual()
     const auto html = m_modelo.htmlPara(id, modoAtual());
     if (html.has_value()) m_browser->setHtml(*html);
     else m_browser->setPlainText(tr("Conteúdo não encontrado para id: %1").arg(id));
+}
+
+void DialogoAjuda::navegarParaId(const QString& id)
+{
+    // F30.3: usado por links ajuda://nó_id no QTextBrowser. Procura o
+    // item da árvore com esse id e o seleciona — carregarHtmlAtual()
+    // dispara via signal de currentItemChanged.
+    QTreeWidgetItemIterator it(m_arvore);
+    while (*it) {
+        if ((*it)->data(0, Qt::UserRole).toString() == id) {
+            m_arvore->setCurrentItem(*it);
+            return;
+        }
+        ++it;
+    }
+    // Se não encontrou, sinaliza no browser sem trocar de aba.
+    m_browser->append(QStringLiteral(
+        "<p style='color:#DA4453;'>⚠ Nó <i>%1</i> não encontrado.</p>"
+    ).arg(id.toHtmlEscaped()));
 }
 
 void DialogoAjuda::aoTrocarModo()

@@ -36,6 +36,8 @@ private:
     void reconstruirArvore();
     void aplicarFiltroBusca(const QString& texto);
     void carregarHtmlAtual();
+    // F30.3: navega para o nó de ID dado (usado por links ajuda://...)
+    void navegarParaId(const QString& id);
     [[nodiscard]] ModoAjuda modoAtual() const;
 
     ModeloAjuda m_modelo;
