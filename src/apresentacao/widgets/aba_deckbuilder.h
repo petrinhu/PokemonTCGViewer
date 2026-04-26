@@ -57,8 +57,9 @@ signals:
 
 public:
 
-    // F39: chamável de fora (menu/toolbar TCG > Exportar deck) — abre o menu de exportação.
+    // F39: chamáveis de fora (menu/toolbar TCG > Exportar deck).
     void abrirMenuExportar();
+    void exportarPdf();   // dispara o mesmo fluxo do menu "Salvar PDF…"
 
     // Pontos de teste expostos: simulam interação do usuário sem rede.
     // simularAdicionarCarta retorna o ResultadoAdicao do serviço para que

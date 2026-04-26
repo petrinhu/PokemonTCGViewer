@@ -24,6 +24,7 @@
 #include "apresentacao/widgets/aba_deckbuilder.h"
 #include "apresentacao/widgets/aba_vgc.h"
 #include "apresentacao/widgets/dialogo_ajuda.h"
+#include "apresentacao/widgets/dialogo_escolher_deck.h"
 
 #include <QAction>
 #include <QActionGroup>
@@ -319,20 +320,12 @@ void JanelaPrincipal::configurarMenuBar()
         if (m_aba_decks) m_aba_decks->solicitarImportacao();
     });
 
-    m_act_exportar_deck = new QAction(tr("Exportar deck…"), this);
+    m_act_exportar_deck = new QAction(tr("Exportar deck (PDF)…"), this);
     m_act_exportar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_E));
     m_act_exportar_deck->setIcon(iconeTema(QStringLiteral("document-export"), QStyle::SP_ArrowUp));
-    m_act_exportar_deck->setToolTip(tr("Exportar deck atual (PTCGL ou PDF) — Ctrl+E"));
-    connect(m_act_exportar_deck, &QAction::triggered, this, [this]() {
-        if (!m_aba_deckbuilder) {
-            statusBar()->showMessage(
-                tr("Abra um deck no Deckbuilder antes de exportar."), 5000);
-            mostrarDecks();
-            return;
-        }
-        m_stack->setCurrentWidget(m_aba_deckbuilder);
-        m_aba_deckbuilder->abrirMenuExportar();
-    });
+    m_act_exportar_deck->setToolTip(tr("Salvar PDF do deck atual (ou escolher um) — Ctrl+E"));
+    connect(m_act_exportar_deck, &QAction::triggered, this,
+            &JanelaPrincipal::exportarDeckAtualOuEscolher);
 
     m_act_validar_deck = new QAction(tr("Validar deck atual"), this);
     m_act_validar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_V));
@@ -543,6 +536,25 @@ void JanelaPrincipal::alternarTelaCheia()
 {
     if (isFullScreen()) showNormal();
     else showFullScreen();
+}
+
+void JanelaPrincipal::exportarDeckAtualOuEscolher()
+{
+    if (m_aba_deckbuilder) {
+        m_stack->setCurrentWidget(m_aba_deckbuilder);
+        m_aba_deckbuilder->exportarPdf();
+        return;
+    }
+    // Sem deck aberto — abre diálogo modal não-bloqueante para escolher um.
+    auto* dlg = new DialogoEscolherDeck(m_repo_decks, this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    connect(dlg, &QDialog::accepted, this, [this, dlg]() {
+        const QString id = dlg->deckEscolhido();
+        if (id.isEmpty()) return;
+        abrirDeckPorId(id);
+        if (m_aba_deckbuilder) m_aba_deckbuilder->exportarPdf();
+    });
+    dlg->open();
 }
 
 void JanelaPrincipal::abrirNovaAbaInicial()

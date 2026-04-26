@@ -47,6 +47,7 @@ private slots:
     void abrirAjuda();
     void fecharAbaAtiva();
     void alternarTelaCheia();
+    void exportarDeckAtualOuEscolher();
 
 private:
     void configurarUI();

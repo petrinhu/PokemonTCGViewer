@@ -568,4 +568,9 @@ void AbaDeckbuilder::abrirMenuExportar()
     if (m_btn_exportar) m_btn_exportar->showMenu();
 }
 
+void AbaDeckbuilder::exportarPdf()
+{
+    salvarDeckEmPdf();
+}
+
 } // namespace apresentacao
