@@ -639,6 +639,13 @@ void JanelaPrincipal::mostrarAbas()
 
 void JanelaPrincipal::mostrarDecks()
 {
+    // F39: ao voltar para a lista de decks, descarta o deck que estava aberto
+    // no Deckbuilder — evita estado "fantasma" para ações como Validar/Exportar.
+    if (m_aba_deckbuilder) {
+        m_stack->removeWidget(m_aba_deckbuilder);
+        m_aba_deckbuilder->deleteLater();
+        m_aba_deckbuilder = nullptr;
+    }
     if (m_aba_decks) m_stack->setCurrentWidget(m_aba_decks);
     if (m_act_modo_tcg) m_act_modo_tcg->setChecked(true);
 }
