@@ -1,11 +1,15 @@
 #include "dialogo_configuracoes.h"
 #include "apresentacao/configuracoes/chaves_settings.h"
+#include "apresentacao/configuracoes/idioma.h"
+#include "apresentacao/dialogos/dialogo_restart_idioma.h"
 #include "apresentacao/rotacao/notificador.h"
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/tema/notificador.h"
 #include "dominio/regulacao.h"
 
 #include <QApplication>
+#include <QLocale>
+#include <QProcess>
 #include <QDialogButtonBox>
 #include <QEvent>
 #include <QFormLayout>
@@ -194,6 +198,35 @@ void DialogoConfiguracoes::configurarLayout()
 
     layoutPrincipal->addWidget(m_grupo_regulacao);
 
+    // --- Grupo: Idioma (F31) ---
+    m_grupo_idioma = new QGroupBox(this);
+    auto* layoutIdioma = new QFormLayout(m_grupo_idioma);
+    layoutIdioma->setSpacing(8);
+
+    m_lbl_idioma = new QLabel(this);
+    m_combo_idioma = new QComboBox(this);
+    m_combo_idioma->setObjectName("idiomaCombo");
+    {
+        const QString sys_resolvido =
+            apresentacao::idioma::resolverLocale(
+                QString(apresentacao::idioma::VALOR_AUTO));
+        m_combo_idioma->addItem(
+            tr("Auto — %1").arg(apresentacao::idioma::nomeAmigavel(sys_resolvido)),
+            QString(apresentacao::idioma::VALOR_AUTO));
+        for (const QString& loc : apresentacao::idioma::localesSuportados()) {
+            m_combo_idioma->addItem(
+                apresentacao::idioma::nomeAmigavel(loc), loc);
+        }
+        QSettings s;
+        const QString atual =
+            s.value(cfg::IDIOMA, QString(apresentacao::idioma::VALOR_AUTO))
+             .toString();
+        const int idx = m_combo_idioma->findData(atual);
+        m_combo_idioma->setCurrentIndex(idx >= 0 ? idx : 0);
+    }
+    layoutIdioma->addRow(m_lbl_idioma, m_combo_idioma);
+    layoutPrincipal->addWidget(m_grupo_idioma);
+
     // --- Botões ---
     m_btn_salvar = new QPushButton(this);
     m_btn_salvar->setObjectName("primary");
@@ -234,6 +267,11 @@ void DialogoConfiguracoes::retranslateUi()
     m_radio_claro->setText( tr("Claro",      "tema: forçar Light"));
     m_radio_escuro->setText(tr("Escuro",     "tema: forçar Dark"));
     m_radio_auto->setText(  tr("Automático", "tema: seguir SO"));
+
+    m_grupo_idioma->setTitle(tr("Idioma"));
+    m_lbl_idioma->setText(tr("Idioma:"));
+    m_combo_idioma->setToolTip(
+        tr("Idioma da interface. A troca exige reiniciar o aplicativo."));
 
     m_grupo_regulacao->setTitle(tr("Regulação Standard"));
     m_lbl_regulacao_atual->setText(tr("Marca atual:"));
@@ -294,7 +332,35 @@ void DialogoConfiguracoes::salvar()
         }
     }
 
+    if (verificarTrocaIdioma()) return;
     accept();
+}
+
+bool DialogoConfiguracoes::verificarTrocaIdioma()
+{
+    QSettings s;
+    const QString antigo =
+        s.value(cfg::IDIOMA, QString(apresentacao::idioma::VALOR_AUTO)).toString();
+    const QString novo = m_combo_idioma->currentData().toString();
+    if (novo.isEmpty()) return false;
+
+    // Sempre persistir a escolha do usuário ("auto" vs explícito é
+    // significativo mesmo quando ambos resolvem para o mesmo locale).
+    if (novo != antigo) s.setValue(cfg::IDIOMA, novo);
+
+    // Restart só é necessário se o locale efetivo mudou.
+    const QString antigo_resolvido = apresentacao::idioma::resolverLocale(antigo);
+    const QString novo_resolvido   = apresentacao::idioma::resolverLocale(novo);
+    if (antigo_resolvido == novo_resolvido) return false;
+
+    DialogoRestartIdioma dlg(novo_resolvido, this);
+    const int resp = dlg.exec();
+    if (resp != QDialog::Accepted) return false;
+
+    QProcess::startDetached(
+        qApp->arguments().value(0), qApp->arguments().mid(1));
+    qApp->quit();
+    return true;
 }
 
 void DialogoConfiguracoes::limparChave(const QString& id_servico)

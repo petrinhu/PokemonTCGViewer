@@ -522,6 +522,32 @@ Contrast check reference:
 - MUST NOT clear the form on error — preserve user input.
 - Submit buttons MUST be disabled during async operations.
 
+### 7.6 Toolbar Section Separators
+
+- **MUST** separar seções lógicas de uma `QToolBar` com um `QLabel` contendo
+  o emoji `⚡` (relâmpago, U+26A1), nunca `QToolBar::addSeparator()` linha
+  vertical neutra.
+- **MUST** dar tooltip com tom cômico/leve ao separador (ex.: "Não sou um
+  botão! Sou apenas um separador, hehe 😄"). O tooltip reforça que não é
+  clicável e dá personalidade visual ao app.
+- **MUST** estilizar o relâmpago via QSS inline:
+  ```cpp
+  relampago->setStyleSheet(QStringLiteral(
+      "font-size: 22px; padding: 0 12px; color: palette(highlight);"));
+  ```
+  e o tooltip via `<span style='font-size:10pt;'>...</span>` para evitar
+  herança de font-size do label gigante (caso contrário a tooltip cresce
+  desproporcionalmente).
+- **SHOULD** usar `tr()` no texto da tooltip — separadores aparecem em
+  todos os locales e sua personalidade deve traduzir junto.
+- **MAY** ter mais de um separador na mesma toolbar quando houver 3+
+  seções lógicas distintas (ex.: `[TCG] ⚡ [VGC] ⚡ [Util]`).
+
+Justificativa: linha vertical neutra é "engenheiral" e some no Breeze;
+relâmpago é tema do app (Pokémon Elétrico ⚡), reforça identidade visual,
+e a tooltip cômica humaniza a UI alinhada com a F41 (Humanização de
+textos). Vide `JanelaPrincipal::configurarToolBar()` como referência.
+
 ---
 
 ## 8. Security

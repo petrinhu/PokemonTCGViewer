@@ -50,6 +50,14 @@
 #include "apresentacao/rotacao/notificador.h"
 #include "apresentacao/animacoes/animacao_hover.h"
 #include "apresentacao/animacoes/fade_widget.h"
+#include "apresentacao/animacoes/menu_animavel.h"
+#include "apresentacao/configuracoes/idioma.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
+#include "apresentacao/dialogos/dialogo_restart_idioma.h"
+
+#include <QCursor>
+#include <QProcess>
+#include <QSettings>
 #include <QKeySequence>
 #include <QStackedWidget>
 #include <QTabWidget>
@@ -390,6 +398,18 @@ void JanelaPrincipal::configurarMenuBar()
     // Ícone real é definido em atualizarBotaoTema (sun/moon/os_dois) com base no modo atual.
     connect(m_act_tema_cicla, &QAction::triggered, this, &JanelaPrincipal::ciclarTema);
 
+    // F31: idioma (botão de toolbar com QMenu de seleção rápida).
+    m_act_idioma = new QAction(this);
+    m_act_idioma->setIcon(iconeEmoji(QStringLiteral("🌐")));
+    {
+        const QString resolvido = apresentacao::idioma::resolvidoDoSettings();
+        m_act_idioma->setText(tr("Idioma da interface"));
+        m_act_idioma->setToolTip(
+            tr("Idioma: %1 (clique para alterar)")
+                .arg(apresentacao::idioma::nomeAmigavel(resolvido)));
+    }
+    connect(m_act_idioma, &QAction::triggered, this, &JanelaPrincipal::abrirMenuIdioma);
+
     // Configurações e Ajuda — emojis coloridos consistentes com o restante.
     m_act_configuracoes->setIcon(iconeEmoji(QStringLiteral("⚙️")));
     m_act_ajuda->setIcon(iconeEmoji(QStringLiteral("❓")));
@@ -506,13 +526,20 @@ void JanelaPrincipal::configurarToolBar()
     tb->addAction(m_act_exportar_deck);
     tb->addAction(m_act_validar_deck);
 
-    // Separador entre seções TCG e VGC: relâmpago decorativo.
-    auto* relampago = new QLabel(QStringLiteral("⚡"), tb);
-    relampago->setStyleSheet(QStringLiteral(
-        "font-size: 22px; padding: 0 12px; color: palette(highlight);"));
-    relampago->setToolTip(QStringLiteral("<span style='font-size:10pt;'>%1</span>")
-        .arg(tr("Não sou um botão! Sou apenas um separador, hehe 😄")));
-    tb->addWidget(relampago);
+    // CONTRACT §7.6: separador de seções da toolbar deve ser relâmpago
+    // ⚡ com tooltip cômico (não QToolBar::addSeparator linha neutra).
+    auto adicionarSeparadorRelampago = [tb, this](const QString& tooltip_comico) {
+        auto* relampago = new QLabel(QStringLiteral("⚡"), tb);
+        relampago->setStyleSheet(QStringLiteral(
+            "font-size: 22px; padding: 0 12px; color: palette(highlight);"));
+        relampago->setToolTip(
+            QStringLiteral("<span style='font-size:10pt;'>%1</span>")
+                .arg(tooltip_comico));
+        tb->addWidget(relampago);
+    };
+
+    adicionarSeparadorRelampago(
+        tr("Não sou um botão! Sou apenas um separador, hehe 😄"));
 
     // Seção VGC
     adicionarLabelSecao(tr("VGC"));
@@ -521,7 +548,9 @@ void JanelaPrincipal::configurarToolBar()
     tb->addAction(m_act_vgc_equipe);
     tb->addAction(m_act_vgc_estrategias);
     tb->addAction(m_act_vgc_recursos);
-    tb->addSeparator();
+
+    adicionarSeparadorRelampago(
+        tr("Continuo sem ser botão. Agora separo VGC do resto. ⚡"));
 
     // Spacer empurra ações utilitárias para a direita
     auto* spacer = new QWidget(tb);
@@ -530,6 +559,7 @@ void JanelaPrincipal::configurarToolBar()
 
     // Seção utilitária (sem label — botões falam por si).
     // Tema saiu daqui — agora é corner widget da menu bar.
+    tb->addAction(m_act_idioma);
     tb->addAction(m_act_configuracoes);
     tb->addAction(m_act_ajuda);
 
@@ -541,6 +571,7 @@ void JanelaPrincipal::configurarToolBar()
         m_act_importar_deck, m_act_exportar_deck, m_act_validar_deck,
         m_act_vgc_visao, m_act_vgc_regras, m_act_vgc_equipe,
         m_act_vgc_estrategias, m_act_vgc_recursos,
+        m_act_idioma,
         m_act_configuracoes, m_act_ajuda,
     };
     for (auto* a : acoes_anim) {
@@ -812,6 +843,64 @@ void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
 void JanelaPrincipal::fecharAba(int /*index*/)
 {
     // F39 fase 4 (revisão): vestigial — sem QTabWidget, não há índice de aba.
+}
+
+void JanelaPrincipal::abrirMenuIdioma()
+{
+    using apresentacao::idioma::VALOR_AUTO;
+    using apresentacao::idioma::nomeAmigavel;
+    using apresentacao::idioma::resolverLocale;
+
+    QSettings s;
+    const QString cfg_atual =
+        s.value(::cfg::IDIOMA, QString(VALOR_AUTO)).toString();
+    const QString sys_resolvido = resolverLocale(QString(VALOR_AUTO));
+
+    auto* menu = new apresentacao::animacoes::MenuAnimavel(this);
+    menu->setAttribute(Qt::WA_DeleteOnClose);
+
+    auto adicionar = [&](const QString& cfg_value, const QString& rotulo) {
+        QAction* a = menu->addAction(rotulo);
+        a->setCheckable(true);
+        a->setChecked(cfg_value == cfg_atual);
+        connect(a, &QAction::triggered, this, [this, cfg_value]() {
+            QSettings s2;
+            const QString antigo =
+                s2.value(::cfg::IDIOMA, QString(VALOR_AUTO)).toString();
+            if (cfg_value == antigo) return;
+            s2.setValue(::cfg::IDIOMA, cfg_value);
+            const QString antigo_resolvido = resolverLocale(antigo);
+            const QString novo_resolvido   = resolverLocale(cfg_value);
+            if (antigo_resolvido == novo_resolvido) {
+                statusBar()->showMessage(
+                    tr("Idioma salvo. Sem mudança visual (mesmo locale)."), 4000);
+                return;
+            }
+            DialogoRestartIdioma dlg(novo_resolvido, this);
+            if (dlg.exec() == QDialog::Accepted) {
+                QProcess::startDetached(
+                    qApp->arguments().value(0), qApp->arguments().mid(1));
+                qApp->quit();
+            }
+        });
+    };
+
+    adicionar(QString(VALOR_AUTO),
+              tr("Auto — %1").arg(nomeAmigavel(sys_resolvido)));
+    menu->addSeparator();
+    for (const QString& loc : apresentacao::idioma::localesSuportados()) {
+        adicionar(loc, nomeAmigavel(loc));
+    }
+
+    // Posicionar abaixo do widget que disparou (toolbar QToolButton).
+    QWidget* origem = nullptr;
+    if (auto* tb = findChild<QToolBar*>(QStringLiteral("toolbarPrincipal"))) {
+        origem = tb->widgetForAction(m_act_idioma);
+    }
+    const QPoint pos = origem
+        ? origem->mapToGlobal(QPoint(0, origem->height()))
+        : QCursor::pos();
+    menu->popup(pos);
 }
 
 void JanelaPrincipal::abrirSobre()

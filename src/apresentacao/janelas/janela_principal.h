@@ -51,6 +51,7 @@ private slots:
     void abrirDeckbuilderEscolhendoSeNecessario();
     void validarDeckEscolhendoSeNecessario();
     void abrirSobre();
+    void abrirMenuIdioma();  // F31: QMenu de seleção rápida na toolbar
 
 private:
     void configurarUI();
@@ -133,6 +134,7 @@ private:
     QAction* m_act_vgc_estrategias{nullptr};
     QAction* m_act_vgc_recursos{nullptr};
     QAction* m_act_tema_cicla{nullptr};
+    QAction* m_act_idioma{nullptr};      // F31: seletor rápido de idioma
     // (Mantidos para compatibilidade, mas não conectados a nenhum menu/toolbar)
     QAction* m_act_modo_tcg{nullptr};
     QAction* m_act_modo_vgc{nullptr};

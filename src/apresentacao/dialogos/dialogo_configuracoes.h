@@ -2,6 +2,7 @@
 
 #include "dominio/interfaces/i_gerenciador_chaves.h"
 
+#include <QComboBox>
 #include <QDialog>
 #include <QLineEdit>
 #include <QLabel>
@@ -32,6 +33,11 @@ private slots:
     void limparChave(const QString& id_servico);
 
 private:
+    // F31: detecta troca em m_combo_idioma, persiste e dispara restart.
+    // Retorna true se o app está reiniciando (caller deve sair sem accept).
+    bool verificarTrocaIdioma();
+
+private:
     void configurarLayout();
     void retranslateUi();
     void carregarChavesSalvas();
@@ -50,6 +56,11 @@ private:
     QRadioButton* m_radio_escuro{nullptr};
     QRadioButton* m_radio_auto{nullptr};
     QButtonGroup* m_grupo_radio_aparencia{nullptr};
+
+    // Idioma (F31) — toggle com restart obrigatório
+    QGroupBox* m_grupo_idioma{nullptr};
+    QLabel*    m_lbl_idioma{nullptr};
+    QComboBox* m_combo_idioma{nullptr};
 
     // Regulação Standard (F37) — janela de marcas válidas calculada live
     QGroupBox* m_grupo_regulacao{nullptr};
