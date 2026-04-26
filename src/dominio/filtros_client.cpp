@@ -51,6 +51,16 @@ bool passaPokemon(const CartaPokemon& c, const CriteriosBusca& cr)
     return false;
 }
 
+bool passaTrainer(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    if (cr.subtipos_trainer.isEmpty()) return true;
+    // Pokémon e Energy não são Trainer — não passam quando chips Trainer ativos.
+    if (c.supertipo != QStringLiteral("Trainer")) return false;
+    for (const auto& alvo : cr.subtipos_trainer)
+        if (c.subtipos.contains(alvo, Qt::CaseInsensitive)) return true;
+    return false;
+}
+
 } // anon
 
 QVector<CartaPokemon> aplicar(
@@ -63,6 +73,7 @@ QVector<CartaPokemon> aplicar(
     out.reserve(cartas.size());
     for (const auto& c : cartas) {
         if (!passaPokemon(c, cr)) continue;
+        if (!passaTrainer(c, cr)) continue;
         out.append(c);
     }
     return out;

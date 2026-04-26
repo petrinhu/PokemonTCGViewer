@@ -18,6 +18,16 @@ dominio::CartaPokemon cartaPokemon(const QString& nome,
     return c;
 }
 
+dominio::CartaPokemon cartaTrainer(const QString& nome,
+                                   const QStringList& subtipos)
+{
+    dominio::CartaPokemon c;
+    c.nome = nome;
+    c.supertipo = "Trainer";
+    c.subtipos = subtipos;
+    return c;
+}
+
 } // anon
 
 class TestFiltrosClient : public QObject {
@@ -28,6 +38,9 @@ private slots:
     void subtipoMega_filtraPorPrefixoOuSubtipo();
     void subtipoV_filtraVeVMAXeVSTAR();
     void subtipoSinglePrize_excluiMultiPrize();
+    void subtipoTrainer_Item_filtra();
+    void subtipoTrainer_AceSpec_filtra();
+    void subtipoTrainer_naoCasaPokemon();
 };
 
 void TestFiltrosClient::vazio_naoFiltra()
@@ -91,6 +104,40 @@ void TestFiltrosClient::subtipoSinglePrize_excluiMultiPrize()
     auto res = dominio::filtros_client::aplicar(cs, c);
     QCOMPARE(res.size(), 1);
     QCOMPARE(res.first().nome, QString("Pikachu"));
+}
+
+void TestFiltrosClient::subtipoTrainer_Item_filtra()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaTrainer("Ultra Ball", {"Item"}),
+        cartaTrainer("Iono",       {"Supporter"}),
+    };
+    dominio::CriteriosBusca c;
+    c.subtipos_trainer = {"Item"};
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::subtipoTrainer_AceSpec_filtra()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaTrainer("Maximum Belt", {"Tool", "ACE SPEC"}),
+        cartaTrainer("Ultra Ball",   {"Item"}),
+    };
+    dominio::CriteriosBusca c;
+    c.subtipos_trainer = {"ACE SPEC"};
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::subtipoTrainer_naoCasaPokemon()
+{
+    // Quando chip Trainer ativo, Pokémon NÃO passa.
+    QVector<dominio::CartaPokemon> cs{
+        cartaPokemon("Pikachu"),
+        cartaTrainer("Ultra Ball", {"Item"}),
+    };
+    dominio::CriteriosBusca c;
+    c.subtipos_trainer = {"Item"};
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
 }
 
 QTEST_GUILESS_MAIN(TestFiltrosClient)
