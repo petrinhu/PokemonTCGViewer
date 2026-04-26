@@ -82,10 +82,9 @@ DialogoResultadoValidacao::DialogoResultadoValidacao(
 
     m_btn_editar = new QPushButton(tr("✏ Editar deck"), this);
     m_btn_editar->setObjectName("primary");
-    m_btn_editar->setEnabled(estado.valido);
     m_btn_editar->setToolTip(estado.valido
         ? tr("Abrir deck no Deckbuilder")
-        : tr("Disponível apenas para decks válidos"));
+        : tr("Abrir deck no Deckbuilder para corrigir os problemas"));
     connect(m_btn_editar, &QPushButton::clicked, this, [this]() {
         emit editarSolicitado(m_deck_id);
         accept();
