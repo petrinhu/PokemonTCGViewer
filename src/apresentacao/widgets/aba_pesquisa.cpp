@@ -96,11 +96,11 @@ QLayout* AbaPesquisa::criarChipsFiltro()
     // Linha 1 — mecânicas Pokémon
     auto* linhaPokemon = new QHBoxLayout();
     linhaPokemon->setSpacing(6);
-    m_filtro_ex     = criarChip("EX",           tr("Filtrar cartas com mecânica EX ou ex"));
-    m_filtro_mega   = criarChip("Mega",         tr("Filtrar cartas Mega"));
-    m_filtro_gx     = criarChip("GX",           tr("Filtrar cartas GX"));
-    m_filtro_v      = criarChip("V / VMAX",     tr("Filtrar cartas V, VMAX e VSTAR"));
-    m_filtro_single = criarChip("Single Prizer",
+    m_filtro_ex     = criarChip(tr("EX"),           tr("Filtrar cartas com mecânica EX ou ex"));
+    m_filtro_mega   = criarChip(tr("Mega"),         tr("Filtrar cartas Mega"));
+    m_filtro_gx     = criarChip(tr("GX"),           tr("Filtrar cartas GX"));
+    m_filtro_v      = criarChip(tr("V / VMAX"),     tr("Filtrar cartas V, VMAX e VSTAR"));
+    m_filtro_single = criarChip(tr("Single Prizer"),
         tr("Single Prize — cartas sem mecânica especial de múltiplos prêmios"));
     linhaPokemon->addWidget(m_filtro_ex);
     linhaPokemon->addWidget(m_filtro_mega);
@@ -116,7 +116,7 @@ QLayout* AbaPesquisa::criarChipsFiltro()
     m_filtro_apoiador    = criarChip(tr("Apoiador"),     tr("Filtrar cartas Apoiador (Supporter)"));
     m_filtro_estadio     = criarChip(tr("Estádio"),      tr("Filtrar cartas Estádio (Stadium)"));
     m_filtro_equipamento = criarChip(tr("Equipamento"),  tr("Filtrar cartas Equipamento (Tool)"));
-    m_filtro_acespec     = criarChip("ACE SPEC",         tr("Filtrar cartas com mecânica ACE SPEC"));
+    m_filtro_acespec     = criarChip(tr("ACE SPEC"),     tr("Filtrar cartas com mecânica ACE SPEC"));
     m_filtro_energia_basica   = criarChip(tr("E. Básica"),   tr("Filtrar Energia Básica"));
     m_filtro_energia_especial = criarChip(tr("E. Especial"), tr("Filtrar Energia Especial"));
     linhaOutros->addWidget(m_filtro_item);

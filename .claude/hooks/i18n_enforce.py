@@ -36,6 +36,15 @@ PADROES = [
     re.compile(r'(\bnew QPushButton\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
     re.compile(r'(\bnew QLabel\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
     re.compile(r'(\bnew QAction\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
+    # Helpers locais que constroem widgets (lambdas/funções que recebem
+    # uma string e internamente fazem `new QPushButton(label, ...)` ou
+    # análogos). Pega `criar...(` / `add...Chip(` / `criar...Botao(` etc.
+    # Heurística: começa com `criar`/`adicionar`/`add`/`make`, primeira
+    # arg é literal "...".  Cobre o gap detectado em F34.1 (criarChip).
+    re.compile(
+        r'(\b(?:criar|adicionar|add|make)\w*\(\s*)'
+        r'"([^"\\]*(?:\\.[^"\\]*)*)"'
+    ),
 ]
 
 BLACKLIST = {"", "  ", "...", "…", "—", "▶", "⟳", "−", "🔍", "×",
