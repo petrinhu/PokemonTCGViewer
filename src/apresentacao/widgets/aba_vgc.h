@@ -2,22 +2,35 @@
 
 #include <QWidget>
 
-class QTabWidget;
+class QStackedWidget;
 
 namespace apresentacao {
 
-// F35: aba placeholder para Pokémon VGC (Video Game Championships).
-// 5 sub-áreas em construção, cada uma com texto explicativo do recurso planejado.
-// Substituída por implementação real em futuras versões 2.0+.
+// F35: página placeholder para Pokémon VGC (Video Game Championships).
+// 5 sub-páginas em construção, navegáveis via slots públicos (chamados pelos
+// botões/menus VGC da JanelaPrincipal). Cada sub-página será substituída por
+// implementação real em versões 2.0+.
 class AbaVgc : public QWidget {
     Q_OBJECT
 public:
     explicit AbaVgc(QWidget* parent = nullptr);
 
-    QTabWidget* tabsParaTeste() { return m_tabs; }
+public slots:
+    void mostrarVisaoGeral();
+    void mostrarRegras();
+    void mostrarEquipe();
+    void mostrarEstrategias();
+    void mostrarRecursosApp();
+
+    QStackedWidget* stackParaTeste() { return m_stack; }
 
 private:
-    QTabWidget* m_tabs{nullptr};
+    QStackedWidget* m_stack{nullptr};
+    int m_idx_visao{0};
+    int m_idx_regras{0};
+    int m_idx_equipe{0};
+    int m_idx_estrategias{0};
+    int m_idx_recursos{0};
 };
 
 }  // namespace apresentacao

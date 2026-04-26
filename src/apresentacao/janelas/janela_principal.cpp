@@ -268,16 +268,6 @@ void JanelaPrincipal::configurarMenuBar()
     auto* menu_bar = menuBar();
 
     // QActions compartilhadas (membros) — usadas por menu bar e toolbar.
-    m_act_nova_aba = new QAction(tr("&Nova aba"), this);
-    m_act_nova_aba->setShortcut(QKeySequence::AddTab);  // Ctrl+T
-    m_act_nova_aba->setIcon(style()->standardIcon(QStyle::SP_FileDialogNewFolder));
-    connect(m_act_nova_aba, &QAction::triggered, this, &JanelaPrincipal::abrirNovaAbaInicial);
-
-    m_act_fechar_aba = new QAction(tr("&Fechar aba"), this);
-    m_act_fechar_aba->setShortcut(QKeySequence::Close);  // Ctrl+W
-    m_act_fechar_aba->setIcon(style()->standardIcon(QStyle::SP_DialogCloseButton));
-    connect(m_act_fechar_aba, &QAction::triggered, this, &JanelaPrincipal::fecharAbaAtiva);
-
     m_act_configuracoes = new QAction(tr("&Configurações…"), this);
     m_act_configuracoes->setShortcut(QKeySequence::Preferences);
     m_act_configuracoes->setIcon(style()->standardIcon(QStyle::SP_FileDialogDetailedView));
@@ -289,17 +279,54 @@ void JanelaPrincipal::configurarMenuBar()
     m_act_ajuda->setIcon(style()->standardIcon(QStyle::SP_DialogHelpButton));
     connect(m_act_ajuda, &QAction::triggered, this, &JanelaPrincipal::abrirAjuda);
 
-    m_act_pesquisar = new QAction(tr("Nova &Pesquisa"), this);
-    m_act_pesquisar->setShortcut(QKeySequence::Find);  // Ctrl+F
-    m_act_pesquisar->setIcon(style()->standardIcon(QStyle::SP_FileDialogContentsView));
-    connect(m_act_pesquisar, &QAction::triggered, this, [this]() {
-        abrirAbaPesquisa(QString());
-    });
+    // TCG actions
+    m_act_busca = new QAction(tr("&Busca"), this);
+    m_act_busca->setShortcut(QKeySequence::Find);  // Ctrl+F
+    m_act_busca->setIcon(style()->standardIcon(QStyle::SP_FileDialogContentsView));
+    m_act_busca->setToolTip(tr("Tela de busca de cartas (Pikachu)"));
+    connect(m_act_busca, &QAction::triggered, this, &JanelaPrincipal::mostrarTelaInicial);
 
-    m_act_decks = new QAction(tr("Ir para &Decks"), this);
+    m_act_decks = new QAction(tr("&Decks"), this);
     m_act_decks->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
     m_act_decks->setIcon(style()->standardIcon(QStyle::SP_DirIcon));
+    m_act_decks->setToolTip(tr("Lista dos seus decks"));
     connect(m_act_decks, &QAction::triggered, this, &JanelaPrincipal::mostrarDecks);
+
+    // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
+    m_act_vgc_visao = new QAction(tr("Visão &geral"), this);
+    m_act_vgc_visao->setIcon(style()->standardIcon(QStyle::SP_FileDialogInfoView));
+    connect(m_act_vgc_visao, &QAction::triggered, this, [this]() {
+        mostrarModoVgc();
+        if (m_aba_vgc) m_aba_vgc->mostrarVisaoGeral();
+    });
+
+    m_act_vgc_regras = new QAction(tr("&Regras de torneio"), this);
+    m_act_vgc_regras->setIcon(style()->standardIcon(QStyle::SP_DialogApplyButton));
+    connect(m_act_vgc_regras, &QAction::triggered, this, [this]() {
+        mostrarModoVgc();
+        if (m_aba_vgc) m_aba_vgc->mostrarRegras();
+    });
+
+    m_act_vgc_equipe = new QAction(tr("&Construção de equipe"), this);
+    m_act_vgc_equipe->setIcon(style()->standardIcon(QStyle::SP_DriveHDIcon));
+    connect(m_act_vgc_equipe, &QAction::triggered, this, [this]() {
+        mostrarModoVgc();
+        if (m_aba_vgc) m_aba_vgc->mostrarEquipe();
+    });
+
+    m_act_vgc_estrategias = new QAction(tr("&Estratégias e papéis"), this);
+    m_act_vgc_estrategias->setIcon(style()->standardIcon(QStyle::SP_MediaPlay));
+    connect(m_act_vgc_estrategias, &QAction::triggered, this, [this]() {
+        mostrarModoVgc();
+        if (m_aba_vgc) m_aba_vgc->mostrarEstrategias();
+    });
+
+    m_act_vgc_recursos = new QAction(tr("Recursos do &app para VGC"), this);
+    m_act_vgc_recursos->setIcon(style()->standardIcon(QStyle::SP_ComputerIcon));
+    connect(m_act_vgc_recursos, &QAction::triggered, this, [this]() {
+        mostrarModoVgc();
+        if (m_aba_vgc) m_aba_vgc->mostrarRecursosApp();
+    });
 
     m_act_tema_cicla = new QAction(tr("Alternar tema"), this);
     m_act_tema_cicla->setIcon(style()->standardIcon(QStyle::SP_DesktopIcon));
@@ -307,10 +334,6 @@ void JanelaPrincipal::configurarMenuBar()
 
     // Arquivo
     auto* m_arquivo = menu_bar->addMenu(tr("&Arquivo"));
-    m_arquivo->addAction(m_act_nova_aba);
-    m_arquivo->addAction(m_act_fechar_aba);
-    m_arquivo->addSeparator();
-    m_arquivo->addAction(m_act_pesquisar);
     m_arquivo->addAction(m_act_configuracoes);
     m_arquivo->addSeparator();
 
@@ -318,6 +341,19 @@ void JanelaPrincipal::configurarMenuBar()
     a_sair->setShortcut(QKeySequence::Quit);  // Ctrl+Q
     a_sair->setMenuRole(QAction::QuitRole);
     connect(a_sair, &QAction::triggered, this, &QWidget::close);
+
+    // TCG (substitui antigo "Modo > TCG")
+    auto* m_tcg = menu_bar->addMenu(tr("&TCG"));
+    m_tcg->addAction(m_act_busca);
+    m_tcg->addAction(m_act_decks);
+
+    // VGC (substitui antigo "Modo > VGC") — submenus para cada sub-página
+    auto* m_vgc = menu_bar->addMenu(tr("&VGC"));
+    m_vgc->addAction(m_act_vgc_visao);
+    m_vgc->addAction(m_act_vgc_regras);
+    m_vgc->addAction(m_act_vgc_equipe);
+    m_vgc->addAction(m_act_vgc_estrategias);
+    m_vgc->addAction(m_act_vgc_recursos);
 
     // Ver
     auto* m_ver = menu_bar->addMenu(tr("&Ver"));
@@ -353,25 +389,6 @@ void JanelaPrincipal::configurarMenuBar()
     connect(&tema::notificador(), &tema::Notificador::modoMudou,
             this, [sincronizarTemaActions](tema::ModoTema) { sincronizarTemaActions(); });
 
-    // Modo (TCG/VGC)
-    m_act_modo_tcg = new QAction(tr("Pokémon &TCG"), this);
-    m_act_modo_tcg->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_1));
-    m_act_modo_tcg->setCheckable(true);
-    m_act_modo_tcg->setChecked(true);
-    m_act_modo_vgc = new QAction(tr("Pokémon &VGC"), this);
-    m_act_modo_vgc->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_2));
-    m_act_modo_vgc->setCheckable(true);
-    auto* grupo_modo_action = new QActionGroup(this);
-    grupo_modo_action->addAction(m_act_modo_tcg);
-    grupo_modo_action->addAction(m_act_modo_vgc);
-    grupo_modo_action->setExclusive(true);
-    connect(m_act_modo_tcg, &QAction::triggered, this, &JanelaPrincipal::mostrarAbas);
-    connect(m_act_modo_vgc, &QAction::triggered, this, &JanelaPrincipal::mostrarModoVgc);
-
-    auto* m_modo = menu_bar->addMenu(tr("&Modo"));
-    m_modo->addAction(m_act_modo_tcg);
-    m_modo->addAction(m_act_modo_vgc);
-
     // Ajuda
     auto* m_ajuda = menu_bar->addMenu(tr("A&juda"));
     m_ajuda->addAction(m_act_ajuda);
@@ -384,20 +401,34 @@ void JanelaPrincipal::configurarToolBar()
     tb->setMovable(true);
     tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
 
-    tb->addAction(m_act_pesquisar);
+    auto adicionarLabelSecao = [tb](const QString& texto) {
+        auto* lbl = new QLabel(QStringLiteral("  %1  ").arg(texto), tb);
+        lbl->setStyleSheet(QStringLiteral(
+            "color: palette(mid); font-weight: bold; font-size: 10px; padding: 0 4px;"));
+        tb->addWidget(lbl);
+    };
+
+    // Seção TCG
+    adicionarLabelSecao(tr("TCG"));
+    tb->addAction(m_act_busca);
     tb->addAction(m_act_decks);
     tb->addSeparator();
-    tb->addAction(m_act_modo_tcg);
-    tb->addAction(m_act_modo_vgc);
-    tb->addSeparator();
-    tb->addAction(m_act_nova_aba);
-    tb->addAction(m_act_fechar_aba);
+
+    // Seção VGC
+    adicionarLabelSecao(tr("VGC"));
+    tb->addAction(m_act_vgc_visao);
+    tb->addAction(m_act_vgc_regras);
+    tb->addAction(m_act_vgc_equipe);
+    tb->addAction(m_act_vgc_estrategias);
+    tb->addAction(m_act_vgc_recursos);
     tb->addSeparator();
 
+    // Spacer empurra ações utilitárias para a direita
     auto* spacer = new QWidget(tb);
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     tb->addWidget(spacer);
 
+    // Seção utilitária (sem label — botões falam por si)
     tb->addAction(m_act_tema_cicla);
     tb->addAction(m_act_configuracoes);
     tb->addAction(m_act_ajuda);

@@ -1,8 +1,8 @@
 #include "aba_vgc.h"
 
 #include <QLabel>
+#include <QStackedWidget>
 #include <QString>
-#include <QTabWidget>
 #include <QTextBrowser>
 #include <QVBoxLayout>
 
@@ -42,51 +42,48 @@ AbaVgc::AbaVgc(QWidget* parent)
     topo->setAlignment(Qt::AlignCenter);
     root->addWidget(topo);
 
-    m_tabs = new QTabWidget(this);
-    m_tabs->setObjectName("vgcTabs");
+    m_stack = new QStackedWidget(this);
+    m_stack->setObjectName("vgcStack");
 
-    m_tabs->addTab(
-        criarPlaceholder(
-            tr("Visão geral"),
-            tr("Esta seção cobrirá os fundamentos do Pokémon VGC (Video Game Championships) — "
-               "o formato competitivo oficial de batalhas em videogame da Pokémon Company. "
-               "Diferente do TCG (que usa cartas físicas), o VGC é jogado nos jogos principais "
-               "(Scarlet/Violet, futuras gerações) em duplas 4×4 com regras específicas.")),
-        tr("Visão geral"));
+    m_idx_visao = m_stack->addWidget(criarPlaceholder(
+        tr("Visão geral"),
+        tr("Esta seção cobrirá os fundamentos do Pokémon VGC (Video Game Championships) — "
+           "o formato competitivo oficial de batalhas em videogame da Pokémon Company. "
+           "Diferente do TCG (que usa cartas físicas), o VGC é jogado nos jogos principais "
+           "(Scarlet/Violet, futuras gerações) em duplas 4×4 com regras específicas.")));
 
-    m_tabs->addTab(
-        criarPlaceholder(
-            tr("Regras de torneio"),
-            tr("Detalhes do formato vigente: duplas 4 vs 4 (Doubles), banimentos da Restricted/Banned List, "
-               "Terastal e Tera Type, Item Clause, Species Clause, mecânicas de Open Team Sheet, "
-               "tempo por turno, formato Best-of-3 das fases finais.")),
-        tr("Regras"));
+    m_idx_regras = m_stack->addWidget(criarPlaceholder(
+        tr("Regras de torneio"),
+        tr("Detalhes do formato vigente: duplas 4 vs 4 (Doubles), banimentos da Restricted/Banned List, "
+           "Terastal e Tera Type, Item Clause, Species Clause, mecânicas de Open Team Sheet, "
+           "tempo por turno, formato Best-of-3 das fases finais.")));
 
-    m_tabs->addTab(
-        criarPlaceholder(
-            tr("Construção de equipe"),
-            tr("Ferramentas para montar equipes competitivas: distribuição de EVs (Effort Values) "
-               "e IVs (Individual Values), escolha de Naturezas, Habilidades e Itens, "
-               "Movimentos e cobertura de tipos, validação contra a Restricted List atual.")),
-        tr("Equipe"));
+    m_idx_equipe = m_stack->addWidget(criarPlaceholder(
+        tr("Construção de equipe"),
+        tr("Ferramentas para montar equipes competitivas: distribuição de EVs (Effort Values) "
+           "e IVs (Individual Values), escolha de Naturezas, Habilidades e Itens, "
+           "Movimentos e cobertura de tipos, validação contra a Restricted List atual.")));
 
-    m_tabs->addTab(
-        criarPlaceholder(
-            tr("Estratégias e papéis"),
-            tr("Conceitos táticos: arquétipos (Trick Room, Sun, Rain, Tailwind, Hyper Offense), "
-               "papéis (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), "
-               "previsões e mind games, calculadora de dano integrada, replays comentados.")),
-        tr("Estratégias"));
+    m_idx_estrategias = m_stack->addWidget(criarPlaceholder(
+        tr("Estratégias e papéis"),
+        tr("Conceitos táticos: arquétipos (Trick Room, Sun, Rain, Tailwind, Hyper Offense), "
+           "papéis (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), "
+           "previsões e mind games, calculadora de dano integrada, replays comentados.")));
 
-    m_tabs->addTab(
-        criarPlaceholder(
-            tr("Recursos do app para VGC"),
-            tr("Funcionalidades planejadas: importação de equipes do PokéPaste/Pokémon Showdown, "
-               "exportação no formato oficial, biblioteca de equipes salvas, integração com "
-               "Smogon Damage Calculator, lista de torneios e resultados, ranking de meta.")),
-        tr("Recursos do app"));
+    m_idx_recursos = m_stack->addWidget(criarPlaceholder(
+        tr("Recursos do app para VGC"),
+        tr("Funcionalidades planejadas: importação de equipes do PokéPaste/Pokémon Showdown, "
+           "exportação no formato oficial, biblioteca de equipes salvas, integração com "
+           "Smogon Damage Calculator, lista de torneios e resultados, ranking de meta.")));
 
-    root->addWidget(m_tabs, 1);
+    root->addWidget(m_stack, 1);
+    m_stack->setCurrentIndex(m_idx_visao);
 }
+
+void AbaVgc::mostrarVisaoGeral()    { m_stack->setCurrentIndex(m_idx_visao); }
+void AbaVgc::mostrarRegras()        { m_stack->setCurrentIndex(m_idx_regras); }
+void AbaVgc::mostrarEquipe()        { m_stack->setCurrentIndex(m_idx_equipe); }
+void AbaVgc::mostrarEstrategias()   { m_stack->setCurrentIndex(m_idx_estrategias); }
+void AbaVgc::mostrarRecursosApp()   { m_stack->setCurrentIndex(m_idx_recursos); }
 
 }  // namespace apresentacao

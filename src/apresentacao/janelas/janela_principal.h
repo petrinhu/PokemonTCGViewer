@@ -113,16 +113,21 @@ private:
     QLabel*  m_status_rede{nullptr};
     QProgressBar* m_status_progresso{nullptr};
 
-    // F39 fase 3: QActions compartilhadas entre menu bar e toolbar
-    QAction* m_act_nova_aba{nullptr};
-    QAction* m_act_fechar_aba{nullptr};
+    // F39 fase 3 (revisão): QActions compartilhadas entre menu bar e toolbar.
+    // Sem abas → sem actions de aba. Toolbar dividida em seções TCG | VGC.
     QAction* m_act_configuracoes{nullptr};
     QAction* m_act_ajuda{nullptr};
+    QAction* m_act_busca{nullptr};       // TCG: TelaInicial (Pikachu + busca)
+    QAction* m_act_decks{nullptr};       // TCG: AbaDecks
+    QAction* m_act_vgc_visao{nullptr};   // VGC: visão geral
+    QAction* m_act_vgc_regras{nullptr};  // VGC: regras
+    QAction* m_act_vgc_equipe{nullptr};  // VGC: construção de equipe
+    QAction* m_act_vgc_estrategias{nullptr};
+    QAction* m_act_vgc_recursos{nullptr};
+    QAction* m_act_tema_cicla{nullptr};
+    // (Mantidos para compatibilidade, mas não conectados a nenhum menu/toolbar)
     QAction* m_act_modo_tcg{nullptr};
     QAction* m_act_modo_vgc{nullptr};
-    QAction* m_act_pesquisar{nullptr};
-    QAction* m_act_decks{nullptr};
-    QAction* m_act_tema_cicla{nullptr};
     QPointer<DialogoAjuda> m_dialogo_ajuda;
 };
 
