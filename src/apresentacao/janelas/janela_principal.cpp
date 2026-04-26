@@ -35,9 +35,12 @@
 #include <QMenuBar>
 #include <QNetworkInformation>
 #include <QProgressBar>
+#include <QDesktopServices>
 #include <QFont>
 #include <QMessageBox>
 #include <QPainter>
+#include <QTextBrowser>
+#include <QUrl>
 #include <QPixmap>
 #include <QShortcut>
 #include <QStatusBar>
@@ -457,40 +460,7 @@ void JanelaPrincipal::configurarMenuBar()
     m_ajuda->addSeparator();
     auto* a_sobre = m_ajuda->addAction(tr("&Sobre…"));
     a_sobre->setMenuRole(QAction::AboutRole);
-    connect(a_sobre, &QAction::triggered, this, [this]() {
-        QMessageBox::about(this, tr("Sobre o PokemonTCGViewer"),
-            tr("<h2>PokemonTCGViewer</h2>"
-               "<p><b>Versão:</b> %1</p>"
-               "<p>Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, "
-               "com Deckbuilder, importação/exportação, sinergia baseada em torneios "
-               "e validação de regras de construção.</p>"
-               "<p><b>Tecnologias:</b> C++23, Qt 6, SQLite, OpenSSL.</p>"
-               "<p><b>Regras:</b> oficiais de "
-               "<a href='https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/'>"
-               "pokemon.com</a>.</p>"
-               "<p><b>API:</b> com chave gratuita obtida do site "
-               "<a href='https://dev.pokemontcg.io'>dev.pokemontcg.io</a>.</p>"
-               "<h3>Equipe</h3>"
-               "<ul>"
-               "<li><b>Ideia, autoria, design principal, arquitetura, vibe coding básico, "
-               "stack, mid/back/fundação:</b> DragonDRV 🐉</li>"
-               "<li><b>UI/UX frontend principal, vibe coding avançado, tokens do Claude:</b> "
-               "Petrus (pai do DragonDRV ali...)</li>"
-               "</ul>"
-               "<h3>Recursos</h3>"
-               "<ul>"
-               "<li><b>Ícones:</b> nano banana, Noto Color Emoji, "
-               "<a href='https://www.remove.bg'>remove.bg</a></li>"
-               "</ul>"
-               "<p><b>Repositório:</b> "
-               "<a href='https://codeberg.org/petrinhu/PokemonTCGViewer'>"
-               "codeberg.org/petrinhu/PokemonTCGViewer</a></p>"
-               "<p><i>Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / "
-               "Game Freak / Creatures Inc.</i></p>")
-                .arg(QCoreApplication::applicationVersion().isEmpty()
-                     ? QStringLiteral("1.0.0")
-                     : QCoreApplication::applicationVersion()));
-    });
+    connect(a_sobre, &QAction::triggered, this, &JanelaPrincipal::abrirSobre);
 
     // Botão de tema no canto direito da menu bar (corner widget).
     auto* btn_tema_canto = new QToolButton(menu_bar);
@@ -771,6 +741,148 @@ void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
 void JanelaPrincipal::fecharAba(int /*index*/)
 {
     // F39 fase 4 (revisão): vestigial — sem QTabWidget, não há índice de aba.
+}
+
+void JanelaPrincipal::abrirSobre()
+{
+    auto* dlg = new QDialog(this);
+    dlg->setWindowTitle(tr("Sobre o PokemonTCGViewer"));
+    dlg->setMinimumSize(720, 600);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+
+    auto* root = new QVBoxLayout(dlg);
+    root->setContentsMargins(20, 20, 20, 14);
+    root->setSpacing(12);
+
+    auto* topo = new QHBoxLayout();
+    topo->setSpacing(20);
+
+    auto* logo = new QLabel(dlg);
+    logo->setPixmap(QPixmap(QStringLiteral(":/app/icon_256.png"))
+                        .scaled(140, 140, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    logo->setAlignment(Qt::AlignTop);
+    topo->addWidget(logo, 0, Qt::AlignTop);
+
+    auto* texto = new QTextBrowser(dlg);
+    texto->setOpenExternalLinks(true);
+    texto->setObjectName("sobreTexto");
+
+    using M = tema::ModoTema;
+    QString rotulo_tema;
+    switch (tema::modoAtual()) {
+        case M::Claro:  rotulo_tema = tr("Claro");  break;
+        case M::Escuro: rotulo_tema = tr("Escuro"); break;
+        case M::Auto:   rotulo_tema = tr("Automático"); break;
+    }
+    const QString janela_std =
+        apresentacao::rotacao::janelaAtualDoSettings().join(QStringLiteral(", "));
+    const QString versao = QCoreApplication::applicationVersion().isEmpty()
+        ? QStringLiteral("1.0.0") : QCoreApplication::applicationVersion();
+    const QString build_em = QStringLiteral(__DATE__ " " __TIME__);
+
+    texto->setHtml(tr(
+        "<h2>PokemonTCGViewer</h2>"
+        "<p><b>Versão:</b> %1 &nbsp;·&nbsp; <b>Build:</b> %2</p>"
+        "<p>Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, "
+        "com Deckbuilder, importação/exportação, sinergia baseada em torneios e validação "
+        "de regras de construção.</p>"
+
+        "<h3>Estado atual</h3>"
+        "<p><b>Tema:</b> %3 &nbsp;·&nbsp; <b>Idioma:</b> pt-br &nbsp;·&nbsp; "
+        "<b>Standard:</b> %4</p>"
+
+        "<h3>Tecnologias</h3>"
+        "<ul>"
+        "<li><b>Linguagem/Framework:</b> C++23, Qt 6 (LGPL-3)</li>"
+        "<li><b>Persistência:</b> SQLite (Domínio público)</li>"
+        "<li><b>Criptografia:</b> OpenSSL (Apache-2)</li>"
+        "<li><b>Tipografia:</b> Inter (SIL OFL)</li>"
+        "<li><b>Tema:</b> KDE Breeze Icons (LGPL-3)</li>"
+        "</ul>"
+
+        "<h3>Regras &amp; dados</h3>"
+        "<ul>"
+        "<li><b>Regras:</b> oficiais de "
+        "<a href='https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/'>"
+        "pokemon.com</a></li>"
+        "<li><b>API:</b> com chave gratuita obtida de "
+        "<a href='https://dev.pokemontcg.io'>dev.pokemontcg.io</a></li>"
+        "<li><b>Resultados de torneios:</b> "
+        "<a href='https://limitlesstcg.com'>Limitless TCG</a></li>"
+        "</ul>"
+
+        "<h3>Equipe</h3>"
+        "<ul>"
+        "<li><b>Ideia, autoria, design principal, arquitetura, vibe coding básico, "
+        "stack, mid/back/fundação:</b> "
+        "<a href='https://github.com/DragonDRV'>DragonDRV</a> 🐉</li>"
+        "<li><b>UI/UX frontend principal, vibe coding avançado, tokens do Claude Code:</b> "
+        "Petrus (pai do DragonDRV ali...)</li>"
+        "</ul>"
+
+        "<h3>Recursos visuais</h3>"
+        "<ul>"
+        "<li><b>Ícone do app:</b> "
+        "<a href='https://blog.google/products/gemini/updated-image-editing-model/'>"
+        "Nano Banana</a> (modelo de imagem do Google Gemini, "
+        "<i>gemini-2.5-flash-image</i>)</li>"
+        "<li><b>Ícones dos botões:</b> Noto Color Emoji</li>"
+        "<li><b>Pós-processamento:</b> "
+        "<a href='https://www.remove.bg'>remove.bg</a> (remoção de fundo)</li>"
+        "</ul>"
+
+        "<h3>Claude Code</h3>"
+        "<ul>"
+        "<li><b>Plugin:</b> superpowers</li>"
+        "<li><b>Skills:</b> brainstorming, writing-plans, executing-plans, "
+        "test-driven-development, finishing-a-development-branch, using-git-worktrees, "
+        "tab_pendencias, memo_persistente</li>"
+        "<li><b>Hooks:</b> security_reminder_hook</li>"
+        "<li><b>Agents:</b> code-architect, code-explorer, code-reviewer, "
+        "Explore, Plan, general-purpose</li>"
+        "</ul>"
+
+        "<h3>Repositório</h3>"
+        "<p><a href='https://codeberg.org/petrinhu/PokemonTCGViewer'>"
+        "codeberg.org/petrinhu/PokemonTCGViewer</a></p>"
+
+        "<p><i>Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / "
+        "Game Freak / Creatures Inc.</i></p>")
+        .arg(versao, build_em, rotulo_tema,
+             janela_std.isEmpty() ? QStringLiteral("—") : janela_std));
+
+    topo->addWidget(texto, 1);
+    root->addLayout(topo, 1);
+
+    auto* botoes = new QHBoxLayout();
+    botoes->setSpacing(8);
+
+    auto* btn_atualizar = new QPushButton(tr("🔄 Verificar atualizações"), dlg);
+    btn_atualizar->setToolTip(tr("Em construção, aguarde a versão 2.0"));
+    connect(btn_atualizar, &QPushButton::clicked, dlg, [this, dlg]() {
+        QMessageBox::information(dlg,
+            tr("Verificar atualizações"),
+            tr("Em construção, aguarde a versão 2.0."));
+    });
+
+    auto* btn_bug = new QPushButton(tr("🐛 Reportar bug"), dlg);
+    btn_bug->setToolTip(tr("Abre a página de issues do repositório"));
+    connect(btn_bug, &QPushButton::clicked, dlg, []() {
+        QDesktopServices::openUrl(QUrl(QStringLiteral(
+            "https://codeberg.org/petrinhu/PokemonTCGViewer/issues")));
+    });
+
+    auto* btn_fechar = new QPushButton(tr("Fechar"), dlg);
+    btn_fechar->setObjectName("primary");
+    connect(btn_fechar, &QPushButton::clicked, dlg, &QDialog::accept);
+
+    botoes->addWidget(btn_atualizar);
+    botoes->addWidget(btn_bug);
+    botoes->addStretch();
+    botoes->addWidget(btn_fechar);
+    root->addLayout(botoes);
+
+    dlg->open();
 }
 
 void JanelaPrincipal::abrirConfiguracoes()

@@ -50,6 +50,7 @@ private slots:
     void exportarDeckAtualOuEscolher();
     void abrirDeckbuilderEscolhendoSeNecessario();
     void validarDeckEscolhendoSeNecessario();
+    void abrirSobre();
 
 private:
     void configurarUI();
