@@ -61,6 +61,25 @@ bool passaTrainer(const CartaPokemon& c, const CriteriosBusca& cr)
     return false;
 }
 
+bool passaEnergia(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    if (cr.subtipos_energia.isEmpty()) return true;
+    if (c.supertipo != QStringLiteral("Energy")) return false;
+    for (const auto& alvo : cr.subtipos_energia)
+        if (c.subtipos.contains(alvo, Qt::CaseInsensitive)) return true;
+    return false;
+}
+
+bool passaHabilidade(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    switch (cr.tem_habilidade) {
+        case FiltroHabilidade::Qualquer: return true;
+        case FiltroHabilidade::Tem:      return !c.habilidades.isEmpty();
+        case FiltroHabilidade::NaoTem:   return  c.habilidades.isEmpty();
+    }
+    return true;
+}
+
 } // anon
 
 QVector<CartaPokemon> aplicar(
@@ -72,8 +91,10 @@ QVector<CartaPokemon> aplicar(
     QVector<CartaPokemon> out;
     out.reserve(cartas.size());
     for (const auto& c : cartas) {
-        if (!passaPokemon(c, cr)) continue;
-        if (!passaTrainer(c, cr)) continue;
+        if (!passaPokemon(c, cr))    continue;
+        if (!passaTrainer(c, cr))    continue;
+        if (!passaEnergia(c, cr))    continue;
+        if (!passaHabilidade(c, cr)) continue;
         out.append(c);
     }
     return out;

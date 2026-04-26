@@ -28,6 +28,16 @@ dominio::CartaPokemon cartaTrainer(const QString& nome,
     return c;
 }
 
+dominio::CartaPokemon cartaEnergia(const QString& nome,
+                                   const QStringList& subtipos)
+{
+    dominio::CartaPokemon c;
+    c.nome = nome;
+    c.supertipo = "Energy";
+    c.subtipos = subtipos;
+    return c;
+}
+
 } // anon
 
 class TestFiltrosClient : public QObject {
@@ -41,6 +51,10 @@ private slots:
     void subtipoTrainer_Item_filtra();
     void subtipoTrainer_AceSpec_filtra();
     void subtipoTrainer_naoCasaPokemon();
+    void subtipoEnergia_Basic_filtra();
+    void subtipoEnergia_Special_filtra();
+    void temHabilidade_Tem_filtraSoComHabilidade();
+    void temHabilidade_NaoTem_filtraSoSemHabilidade();
 };
 
 void TestFiltrosClient::vazio_naoFiltra()
@@ -138,6 +152,52 @@ void TestFiltrosClient::subtipoTrainer_naoCasaPokemon()
     dominio::CriteriosBusca c;
     c.subtipos_trainer = {"Item"};
     QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::subtipoEnergia_Basic_filtra()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaEnergia("Basic Fire Energy",     {"Basic"}),
+        cartaEnergia("Double Turbo Energy",   {"Special"}),
+    };
+    dominio::CriteriosBusca c;
+    c.subtipos_energia = {"Basic"};
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::subtipoEnergia_Special_filtra()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaEnergia("Basic Fire Energy",   {"Basic"}),
+        cartaEnergia("Double Turbo Energy", {"Special"}),
+    };
+    dominio::CriteriosBusca c;
+    c.subtipos_energia = {"Special"};
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::temHabilidade_Tem_filtraSoComHabilidade()
+{
+    auto comHab = cartaPokemon("Gardevoir ex");
+    comHab.habilidades.append({"Ability", "Psychic Embrace", "..."});
+
+    QVector<dominio::CartaPokemon> cs{ comHab, cartaPokemon("Pikachu") };
+    dominio::CriteriosBusca c;
+    c.tem_habilidade = dominio::FiltroHabilidade::Tem;
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::temHabilidade_NaoTem_filtraSoSemHabilidade()
+{
+    auto comHab = cartaPokemon("Gardevoir ex");
+    comHab.habilidades.append({"Ability", "Psychic Embrace", "..."});
+
+    QVector<dominio::CartaPokemon> cs{ comHab, cartaPokemon("Pikachu") };
+    dominio::CriteriosBusca c;
+    c.tem_habilidade = dominio::FiltroHabilidade::NaoTem;
+    auto res = dominio::filtros_client::aplicar(cs, c);
+    QCOMPARE(res.size(), 1);
+    QCOMPARE(res.first().nome, QString("Pikachu"));
 }
 
 QTEST_GUILESS_MAIN(TestFiltrosClient)
