@@ -522,6 +522,11 @@ void JanelaPrincipal::atualizarBotaoTema()
         case M::Claro:  info = { ":/tema/sun.png",     "Tema: Claro → Escuro" }; break;
         case M::Escuro: info = { ":/tema/moon.png",    "Tema: Escuro → Auto"  }; break;
     }
+    if (m_act_tema_cicla) {
+        m_act_tema_cicla->setIcon(QIcon(info.path));
+        m_act_tema_cicla->setToolTip(info.tip);
+    }
+    if (!m_btn_tema) return;  // F39: m_btn_tema removido com a custom title bar
     m_btn_tema->setIcon(QIcon(info.path));
     m_btn_tema->setText({});
     m_btn_tema->setToolTip(info.tip);
