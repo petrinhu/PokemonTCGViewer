@@ -488,7 +488,8 @@ void JanelaPrincipal::configurarToolBar()
     auto* relampago = new QLabel(QStringLiteral("⚡"), tb);
     relampago->setStyleSheet(QStringLiteral(
         "font-size: 22px; padding: 0 12px; color: palette(highlight);"));
-    relampago->setToolTip(tr("Não sou um botão! Sou apenas um separador, hehe 😄"));
+    relampago->setToolTip(QStringLiteral("<span style='font-size:10pt;'>%1</span>")
+        .arg(tr("Não sou um botão! Sou apenas um separador, hehe 😄")));
     tb->addWidget(relampago);
 
     // Seção VGC
