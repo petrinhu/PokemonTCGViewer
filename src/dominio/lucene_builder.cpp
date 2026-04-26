@@ -27,6 +27,25 @@ QString parteOR(const QString& campo, const QStringList& valores)
     return QStringLiteral("(%1)").arg(itens.join(" OR "));
 }
 
+QString parteRotacao(const CriteriosBusca& c)
+{
+    if (c.formato == FormatoRotacao::SemLimites) return {};
+    if (c.marcas_regulacao.isEmpty())            return {};
+    return parteOR("regulationMark", c.marcas_regulacao);
+}
+
+QString parteRaridades(const QStringList& valores)
+{
+    if (valores.isEmpty()) return {};
+    QStringList itens;
+    for (const auto& v : valores) {
+        if (v.contains(' ')) itens << QStringLiteral("rarity:\"%1\"").arg(v);
+        else                  itens << QStringLiteral("rarity:%1").arg(v);
+    }
+    if (itens.size() == 1) return itens.first();
+    return QStringLiteral("(%1)").arg(itens.join(" OR "));
+}
+
 } // anon
 
 QString montar(const CriteriosBusca& c)
@@ -35,6 +54,9 @@ QString montar(const CriteriosBusca& c)
     if (auto p = parteNome(c.nome);                        !p.isEmpty()) partes << p;
     if (auto p = parteOR("supertype", c.supertipos);       !p.isEmpty()) partes << p;
     if (auto p = parteOR("types",     c.tipos_elementais); !p.isEmpty()) partes << p;
+    if (auto p = parteOR("set.id",    c.sets);             !p.isEmpty()) partes << p;
+    if (auto p = parteRaridades(c.raridades);              !p.isEmpty()) partes << p;
+    if (auto p = parteRotacao(c);                          !p.isEmpty()) partes << p;
     return partes.join(" AND ");
 }
 

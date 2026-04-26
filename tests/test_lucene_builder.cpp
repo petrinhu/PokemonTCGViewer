@@ -16,6 +16,12 @@ private slots:
     void supertipoPokemon_geraSupertypeField();
     void tiposElementais_geraTypesAndOr();
     void combinacaoNomeSupertipoTipos_separadoPorAnd();
+    void formatoStandardAtual_usaJanelaInjetada();
+    void formatoExpandido_usaListaExpandida();
+    void formatoSemLimites_naoEmiteFiltro();
+    void formatoPersonalizado_usaMarcasInformadas();
+    void sets_geraSetIdOR();
+    void raridades_geraRarityComAspas();
 };
 
 void TestLuceneBuilder::vazio_retornaStringVazia()
@@ -55,6 +61,54 @@ void TestLuceneBuilder::combinacaoNomeSupertipoTipos_separadoPorAnd()
     c.tipos_elementais = {"Fire"};
     QCOMPARE(montar(c),
              QString("name:*Charizard* AND supertype:Pokémon AND types:Fire"));
+}
+
+void TestLuceneBuilder::formatoStandardAtual_usaJanelaInjetada()
+{
+    dominio::CriteriosBusca c;
+    c.formato = dominio::FormatoRotacao::StandardAtual;
+    c.marcas_regulacao = {"H","I","J"};
+    QCOMPARE(montar(c),
+             QString("(regulationMark:H OR regulationMark:I OR regulationMark:J)"));
+}
+
+void TestLuceneBuilder::formatoExpandido_usaListaExpandida()
+{
+    dominio::CriteriosBusca c;
+    c.formato = dominio::FormatoRotacao::Expandido;
+    c.marcas_regulacao = {"D","E","F","G","H","I","J"};
+    QCOMPARE(montar(c),
+             QString("(regulationMark:D OR regulationMark:E OR regulationMark:F "
+                     "OR regulationMark:G OR regulationMark:H OR regulationMark:I "
+                     "OR regulationMark:J)"));
+}
+
+void TestLuceneBuilder::formatoSemLimites_naoEmiteFiltro()
+{
+    dominio::CriteriosBusca c;
+    c.formato = dominio::FormatoRotacao::SemLimites;
+    c.marcas_regulacao = {"H","I","J"};  // ignorado
+    QCOMPARE(montar(c), QString());
+}
+
+void TestLuceneBuilder::formatoPersonalizado_usaMarcasInformadas()
+{
+    dominio::CriteriosBusca c;
+    c.formato = dominio::FormatoRotacao::Personalizado;
+    c.marcas_regulacao = {"F","G"};
+    QCOMPARE(montar(c), QString("(regulationMark:F OR regulationMark:G)"));
+}
+
+void TestLuceneBuilder::sets_geraSetIdOR()
+{
+    dominio::CriteriosBusca c; c.sets = {"sv2", "sv3"};
+    QCOMPARE(montar(c), QString("(set.id:sv2 OR set.id:sv3)"));
+}
+
+void TestLuceneBuilder::raridades_geraRarityComAspas()
+{
+    dominio::CriteriosBusca c; c.raridades = {"Rare Holo"};
+    QCOMPARE(montar(c), QString("rarity:\"Rare Holo\""));
 }
 
 QTEST_GUILESS_MAIN(TestLuceneBuilder)
