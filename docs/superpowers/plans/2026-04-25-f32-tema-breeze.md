@@ -93,11 +93,11 @@ Arquivo `src/apresentacao/configuracoes/chaves_settings.h`:
 #pragma once
 
 // Chaves centralizadas de QSettings.
-// Quando F31 (i18n) entrar, adicionar aqui kIdiomaLocale.
-// Quando outras prefs aparecerem, segui o mesmo padrão "Grupo/chave".
+// Quando F31 (i18n) entrar, adicionar aqui IDIOMA_LOCALE.
+// Convenção: ALL_CAPS_WITH_UNDERSCORES (CONTRACT.md §6.1).
 namespace cfg {
 
-inline constexpr auto kAparenciaModo = "Aparencia/modo";
+inline constexpr auto APARENCIA_MODO = "Aparencia/modo";
 
 } // namespace cfg
 ```
@@ -591,7 +591,7 @@ E corpos:
 
 void TestTema::limparSettings() {
     QSettings s;
-    s.remove(cfg::kAparenciaModo);
+    s.remove(cfg::APARENCIA_MODO);
     s.sync();
 }
 
@@ -603,7 +603,7 @@ void TestTema::definirModo_modoEscuro_persisteEmQSettings() {
     tema::definirModo(tema::ModoTema::Escuro);
 
     QSettings s;
-    QCOMPARE(s.value(cfg::kAparenciaModo).toString(), QStringLiteral("escuro"));
+    QCOMPARE(s.value(cfg::APARENCIA_MODO).toString(), QStringLiteral("escuro"));
 }
 
 void TestTema::aplicar_lendoQSettings_restauraModoSalvo() {
@@ -611,7 +611,7 @@ void TestTema::aplicar_lendoQSettings_restauraModoSalvo() {
     QCoreApplication::setApplicationName("PokemonTCGViewer-test");
     {
         QSettings s;
-        s.setValue(cfg::kAparenciaModo, QStringLiteral("claro"));
+        s.setValue(cfg::APARENCIA_MODO, QStringLiteral("claro"));
         s.sync();
     }
     tema::aplicar();
@@ -664,7 +664,7 @@ void definirModo(ModoTema modo)
 {
     if (modo == g_modo) return;
     g_modo = modo;
-    QSettings().setValue(cfg::kAparenciaModo, modoParaString(modo));
+    QSettings().setValue(cfg::APARENCIA_MODO, modoParaString(modo));
     QApplication::setPalette(gerarPaleta());
     qApp->setStyleSheet(gerarQss());
     emit Notificador::instancia().modoMudou(modo);
@@ -679,7 +679,7 @@ Substituir o início de `aplicar()` para ler do QSettings antes de aplicar estil
 void aplicar()
 {
     g_modo = modoDeString(
-        QSettings().value(cfg::kAparenciaModo, QStringLiteral("auto")).toString()
+        QSettings().value(cfg::APARENCIA_MODO, QStringLiteral("auto")).toString()
     );
 
     QApplication::setStyle(
@@ -706,7 +706,7 @@ git add src/apresentacao/tema/tema.cpp tests/test_tema.cpp
 git commit -m "$(cat <<'EOF'
 feat(tema): F32 — persistir escolha de modo em QSettings
 
-definirModo grava em Aparencia/modo via cfg::kAparenciaModo; aplicar lê no
+definirModo grava em Aparencia/modo via cfg::APARENCIA_MODO; aplicar lê no
 boot com fallback "auto". Última escolha do usuário sobrevive ao restart.
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
