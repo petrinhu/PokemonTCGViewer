@@ -23,7 +23,7 @@ struct NoAjuda {
 class ModeloAjuda {
 public:
     // Construção a partir do QResource (uso em produção).
-    explicit ModeloAjuda(QString idioma = QStringLiteral("pt-br"));
+    explicit ModeloAjuda(QString idioma);
 
     // Construção a partir de bytes JSON inline (uso em testes).
     static ModeloAjuda comJsonInline(const QByteArray& json,
