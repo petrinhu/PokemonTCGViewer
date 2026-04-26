@@ -1,5 +1,6 @@
 add_library(apresentacao STATIC
     tema/tema.cpp
+    tema/notificador.cpp
     janelas/janela_principal.cpp
     widgets/tela_inicial.cpp
     widgets/aba_pesquisa.cpp

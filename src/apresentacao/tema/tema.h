@@ -2,12 +2,19 @@
 
 #include <QString>
 #include <QColor>
+#include <QMetaType>
 
 // Paleta Breeze Light / Breeze Dark + fonte Inter + QSS global.
 // Light/dark: respeita configuração do SO (Auto) ou forçado via definirModo().
 namespace tema {
 
 enum class ModoTema { Auto, Claro, Escuro };
+
+} // tema (fechar para o macro funcionar)
+
+Q_DECLARE_METATYPE(tema::ModoTema)
+
+namespace tema {
 
 void     aplicar();
 void     definirModo(ModoTema modo);

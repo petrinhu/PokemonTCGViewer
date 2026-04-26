@@ -1,9 +1,11 @@
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/tema/notificador.h"
 
 #include <QTest>
 #include <QObject>
 #include <QString>
 #include <QColor>
+#include <QSignalSpy>
 
 class TestTema : public QObject {
     Q_OBJECT
@@ -17,6 +19,8 @@ private slots:
     void cor_acentoCor_igualAcentoStr();
     void cor_hoverCor_igualHoverStr();
     void cor_superficieCor_igualSuperficieStr();
+    void notificador_definirModo_emiteSinalUmaVez();
+    void notificador_setarMesmoModo_naoReemite();
 };
 
 namespace {
@@ -67,6 +71,21 @@ void TestTema::cor_hoverCor_igualHoverStr() {
 void TestTema::cor_superficieCor_igualSuperficieStr() {
     tema::definirModo(tema::ModoTema::Escuro);
     QCOMPARE(tema::superficieCor(), QColor(tema::superficie()));
+}
+
+void TestTema::notificador_definirModo_emiteSinalUmaVez() {
+    tema::definirModo(tema::ModoTema::Claro);  // estado inicial conhecido
+    QSignalSpy spy(&tema::notificador(), &tema::Notificador::modoMudou);
+    tema::definirModo(tema::ModoTema::Escuro);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.first().at(0).value<tema::ModoTema>(), tema::ModoTema::Escuro);
+}
+
+void TestTema::notificador_setarMesmoModo_naoReemite() {
+    tema::definirModo(tema::ModoTema::Claro);
+    QSignalSpy spy(&tema::notificador(), &tema::Notificador::modoMudou);
+    tema::definirModo(tema::ModoTema::Claro);  // idempotente
+    QCOMPARE(spy.count(), 0);
 }
 
 QTEST_MAIN(TestTema)

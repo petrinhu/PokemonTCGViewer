@@ -1,4 +1,5 @@
 #include "tema.h"
+#include "apresentacao/tema/notificador.h"
 
 #include <QApplication>
 #include <QFontDatabase>
@@ -305,9 +306,11 @@ public:
 // ── API pública ───────────────────────────────────────────────────────────────
 void definirModo(ModoTema modo)
 {
+    if (modo == g_modo) return;          // idempotência (B4 do design)
     g_modo = modo;
     QApplication::setPalette(gerarPaleta());
     qApp->setStyleSheet(gerarQss());
+    emit Notificador::instancia().modoMudou(modo);
 }
 
 void aplicar()
