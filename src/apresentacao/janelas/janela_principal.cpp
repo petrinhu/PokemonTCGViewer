@@ -108,25 +108,10 @@ void JanelaPrincipal::configurarServicos()
         *m_cliente_http, *m_repositorio_cartas);
 }
 
-QTabWidget* JanelaPrincipal::criarWidgetAbas(QStackedWidget* stack)
+QTabWidget* JanelaPrincipal::criarWidgetAbas(QStackedWidget*)
 {
-    auto* tab = new QTabWidget(stack);
-    tab->setTabsClosable(true);
-    tab->setMovable(true);
-    connect(tab, &QTabWidget::tabCloseRequested, this, &JanelaPrincipal::fecharAba);
-
-    m_btn_nova_aba = new QToolButton();
-    m_btn_nova_aba->setObjectName("novaAba");
-    m_btn_nova_aba->setText("+");
-    m_btn_nova_aba->setFixedSize(34, 34);
-    connect(m_btn_nova_aba, &QToolButton::clicked, this, &JanelaPrincipal::abrirNovaAbaInicial);
-
-    auto* cornerWrapper = new QWidget(tab);
-    auto* cornerLayout  = new QHBoxLayout(cornerWrapper);
-    cornerLayout->setContentsMargins(4, 0, 8, 0);
-    cornerLayout->addWidget(m_btn_nova_aba);
-    tab->setCornerWidget(cornerWrapper, Qt::TopRightCorner);
-    return tab;
+    // F39 fase 4 (revisão): navegação por páginas — função vestigial.
+    return nullptr;
 }
 
 void JanelaPrincipal::configurarUI()
@@ -134,71 +119,69 @@ void JanelaPrincipal::configurarUI()
     setWindowTitle("PokemonTCGViewer");
     resize(1300, 900);
 
-    // F39 fase 4: title bar nativa do SO + central widget é o QStackedWidget direto.
-    // Splash (TelaInicial) foi removida do fluxo — aba "Decks" é o ponto de entrada
-    // (permanente desde F25). Quem quer pesquisar usa o botão "Nova Pesquisa" da
-    // toolbar ou Ctrl+F, que abre uma aba AbaPesquisa.
+    // F39 fase 4 (revisão): navegação por páginas no QStackedWidget — sem QTabWidget.
+    // TelaInicial (Pikachu + busca + Deckbuilder) é o boot. AbaDecks e AbaVgc são
+    // páginas permanentes acessadas via toolbar. AbaPesquisa, AbaCarta e
+    // AbaDeckbuilder são páginas dinâmicas — recriadas conforme uso (substituem
+    // a anterior do mesmo tipo, sem múltiplas instâncias simultâneas).
     m_stack = new QStackedWidget(this);
 
-    m_tab_widget = criarWidgetAbas(m_stack);
-    m_stack->addWidget(m_tab_widget);            // index 0 (modo TCG)
+    auto* splash = new TelaInicial(m_stack);
+    m_tela_inicial = splash;
+    m_stack->addWidget(splash);
 
-    // Aba "Decks" permanente (F25 + F25.2)
     m_aba_decks = new apresentacao::AbaDecks(
         m_repo_decks, m_serializador_ptcgl, m_importador_limitless, this);
-    m_tab_widget->addTab(m_aba_decks, "Decks");
+    m_stack->addWidget(m_aba_decks);
 
-    // Modo "VGC" como pilar paralelo do app (F35) — página inteira no stack.
     m_aba_vgc = new apresentacao::AbaVgc(this);
-    m_stack->addWidget(m_aba_vgc);  // index 1 (modo VGC)
+    m_stack->addWidget(m_aba_vgc);
 
-    m_stack->setCurrentIndex(0);  // começa em modo TCG, aba Decks ativa
+    m_stack->setCurrentWidget(splash);
 
-    connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,
-            [this](const QString& deck_id) {
-        // Já existe aba aberta para este deck? foca em vez de duplicar
-        for (int i = 0; i < m_tab_widget->count(); ++i) {
-            if (auto* aba = qobject_cast<apresentacao::AbaDeckbuilder*>(m_tab_widget->widget(i));
-                aba && aba->deckId() == deck_id) {
-                m_tab_widget->setCurrentIndex(i);
-                mostrarAbas();
-                return;
-            }
-        }
-
-        auto* aba = new apresentacao::AbaDeckbuilder(
-            deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
-            m_serializador_ptcgl, m_servico_cartas, m_servico_sinergia,
-            *m_cliente_http, *m_cache);
-        const QString titulo_inicial = aba->nomeDeck().isEmpty()
-            ? QStringLiteral("Deck") : aba->nomeDeck();
-        const int idx = m_tab_widget->addTab(aba, titulo_inicial);
-        m_tab_widget->setTabsClosable(true);
-        m_tab_widget->setCurrentIndex(idx);
-        // Atualiza o label da aba quando o usuário renomeia o deck inline
-        connect(aba, &apresentacao::AbaDeckbuilder::nomeAlterado, this,
-                [this, aba](const QString& novo) {
-            const int i = m_tab_widget->indexOf(aba);
-            if (i >= 0) m_tab_widget->setTabText(i,
-                novo.isEmpty() ? QStringLiteral("Deck") : novo);
-        });
-        // Fecha a aba e atualiza a lista de decks após delete
-        connect(aba, &apresentacao::AbaDeckbuilder::deckDeletado, this,
-                [this, aba](const QString&) {
-            const int i = m_tab_widget->indexOf(aba);
-            if (i >= 0) {
-                m_tab_widget->removeTab(i);
-                aba->deleteLater();
-            }
-        });
-        mostrarAbas();
+    // Wiring de navegação:
+    connect(splash, &TelaInicial::pesquisarSolicitado,
+            this, &JanelaPrincipal::abrirAbaPesquisa);
+    connect(splash, &TelaInicial::abrirDeckbuilder, this, [this]() {
+        m_stack->setCurrentWidget(m_aba_decks);
     });
+    connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck,
+            this, &JanelaPrincipal::abrirDeckPorId);
 
     setCentralWidget(m_stack);
 
     configurarMenuBar();
     configurarToolBar();
     configurarStatusBar();
+}
+
+void JanelaPrincipal::abrirDeckPorId(const QString& deck_id)
+{
+    if (m_aba_deckbuilder) {
+        if (m_aba_deckbuilder->deckId() == deck_id) {
+            m_stack->setCurrentWidget(m_aba_deckbuilder);
+            return;
+        }
+        m_stack->removeWidget(m_aba_deckbuilder);
+        m_aba_deckbuilder->deleteLater();
+        m_aba_deckbuilder = nullptr;
+    }
+
+    m_aba_deckbuilder = new apresentacao::AbaDeckbuilder(
+        deck_id, m_repo_decks, m_servico_deckbuilder, m_repositorio_cartas,
+        m_serializador_ptcgl, m_servico_cartas, m_servico_sinergia,
+        *m_cliente_http, *m_cache);
+    m_stack->addWidget(m_aba_deckbuilder);
+    m_stack->setCurrentWidget(m_aba_deckbuilder);
+
+    connect(m_aba_deckbuilder, &apresentacao::AbaDeckbuilder::deckDeletado,
+            this, [this](const QString&) {
+        if (!m_aba_deckbuilder) return;
+        m_stack->removeWidget(m_aba_deckbuilder);
+        m_aba_deckbuilder->deleteLater();
+        m_aba_deckbuilder = nullptr;
+        m_stack->setCurrentWidget(m_aba_decks);
+    });
 }
 
 void JanelaPrincipal::configurarStatusBar()
@@ -316,12 +299,7 @@ void JanelaPrincipal::configurarMenuBar()
     m_act_decks = new QAction(tr("Ir para &Decks"), this);
     m_act_decks->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
     m_act_decks->setIcon(style()->standardIcon(QStyle::SP_DirIcon));
-    connect(m_act_decks, &QAction::triggered, this, [this]() {
-        if (m_aba_decks) {
-            mostrarAbas();
-            m_tab_widget->setCurrentWidget(m_aba_decks);
-        }
-    });
+    connect(m_act_decks, &QAction::triggered, this, &JanelaPrincipal::mostrarDecks);
 
     m_act_tema_cicla = new QAction(tr("Alternar tema"), this);
     m_act_tema_cicla->setIcon(style()->standardIcon(QStyle::SP_DesktopIcon));
@@ -427,11 +405,11 @@ void JanelaPrincipal::configurarToolBar()
 
 void JanelaPrincipal::fecharAbaAtiva()
 {
-    if (!m_tab_widget) return;
-    const int idx = m_tab_widget->currentIndex();
-    if (idx < 0) return;
-    if (m_tab_widget->widget(idx) == m_aba_decks) return;  // permanente
-    fecharAba(idx);
+    // F39 fase 4 (revisão): "fechar aba" agora significa voltar para TelaInicial
+    // a partir de qualquer página dinâmica (Pesquisa, Carta, Deckbuilder).
+    auto* atual = m_stack->currentWidget();
+    if (atual == m_tela_inicial || atual == m_aba_decks || atual == m_aba_vgc) return;
+    mostrarTelaInicial();
 }
 
 void JanelaPrincipal::alternarTelaCheia()
@@ -442,64 +420,47 @@ void JanelaPrincipal::alternarTelaCheia()
 
 void JanelaPrincipal::abrirNovaAbaInicial()
 {
-    auto* tela = new TelaInicial(m_tab_widget);
-    int idx = m_tab_widget->addTab(tela, "Nova aba");
-    m_tab_widget->setCurrentIndex(idx);
-    mostrarAbas();
-
-    connect(tela, &TelaInicial::abrirDeckbuilder, this, [this, tela]() {
-        const int i = m_tab_widget->indexOf(tela);
-        m_tab_widget->removeTab(i);
-        tela->deleteLater();
-        m_tab_widget->setCurrentWidget(m_aba_decks);
-    });
-    connect(tela, &TelaInicial::pesquisarSolicitado,
-            this, [this, tela](const QString& consulta) {
-        const int i = m_tab_widget->indexOf(tela);
-
-        auto* aba = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
-        connect(aba, &AbaPesquisa::cartaSelecionada,
-                this, &JanelaPrincipal::abrirAbaCarta);
-
-        m_tab_widget->insertTab(i, aba, consulta);
-        m_tab_widget->setCurrentIndex(i);
-        m_tab_widget->removeTab(m_tab_widget->indexOf(tela));
-        tela->deleteLater();
-
-        aba->pesquisarExterno(consulta);
-    });
+    // F39 fase 4 (revisão): "nova aba" → volta para TelaInicial (Pikachu + busca).
+    mostrarTelaInicial();
 }
 
 void JanelaPrincipal::abrirAbaPesquisa(const QString& consulta)
 {
-    auto* aba = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
-    connect(aba, &AbaPesquisa::cartaSelecionada,
+    if (m_aba_pesquisa) {
+        m_stack->removeWidget(m_aba_pesquisa);
+        m_aba_pesquisa->deleteLater();
+        m_aba_pesquisa = nullptr;
+    }
+    m_aba_pesquisa = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
+    connect(m_aba_pesquisa, &AbaPesquisa::cartaSelecionada,
             this, &JanelaPrincipal::abrirAbaCarta);
-    const QString titulo = consulta.isEmpty() ? "Pesquisa" : consulta;
-    m_tab_widget->addTab(aba, titulo);
-    m_tab_widget->setCurrentWidget(aba);
-    mostrarAbas();
+    m_stack->addWidget(m_aba_pesquisa);
+    m_stack->setCurrentWidget(m_aba_pesquisa);
 
-    if (!consulta.isEmpty())
-        aba->pesquisarExterno(consulta);
+    if (!consulta.isEmpty()) m_aba_pesquisa->pesquisarExterno(consulta);
 }
 
 void JanelaPrincipal::mostrarTelaInicial()
 {
-    // F39 fase 4: splash removida do fluxo. Mantido como alias de mostrarAbas
-    // para compatibilidade com call-sites históricos.
-    mostrarAbas();
+    if (m_tela_inicial) m_stack->setCurrentWidget(m_tela_inicial);
+    if (m_act_modo_tcg) m_act_modo_tcg->setChecked(true);
 }
 
 void JanelaPrincipal::mostrarAbas()
 {
-    m_stack->setCurrentIndex(0);  // modo TCG (tab_widget)
+    // F39 fase 4 (revisão): "modo TCG" volta para TelaInicial (página principal).
+    mostrarTelaInicial();
+}
+
+void JanelaPrincipal::mostrarDecks()
+{
+    if (m_aba_decks) m_stack->setCurrentWidget(m_aba_decks);
     if (m_act_modo_tcg) m_act_modo_tcg->setChecked(true);
 }
 
 void JanelaPrincipal::mostrarModoVgc()
 {
-    m_stack->setCurrentIndex(1);  // modo VGC
+    if (m_aba_vgc) m_stack->setCurrentWidget(m_aba_vgc);
     if (m_act_modo_vgc) m_act_modo_vgc->setChecked(true);
 }
 
@@ -537,38 +498,25 @@ void JanelaPrincipal::atualizarBotaoTema()
 
 void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)
 {
-    for (int i = 0; i < m_tab_widget->count(); ++i) {
-        if (auto* aba = qobject_cast<AbaCarta*>(m_tab_widget->widget(i))) {
-            if (aba->idCarta() == carta.id) {
-                m_tab_widget->setCurrentIndex(i);
-                return;
-            }
+    if (m_aba_carta) {
+        if (m_aba_carta->idCarta() == carta.id) {
+            m_stack->setCurrentWidget(m_aba_carta);
+            return;
         }
+        m_stack->removeWidget(m_aba_carta);
+        m_aba_carta->deleteLater();
+        m_aba_carta = nullptr;
     }
-
-    auto* aba = new AbaCarta(carta, m_servico_cartas, m_servico_resultados,
-                             *m_cliente_http, *m_cache,
-                             m_repo_decks, m_servico_deckbuilder, this);
-    const QString num    = carta.numero_impresso.isEmpty() ? carta.numero : carta.numero_impresso;
-    const QString total  = carta.total_colecao > 0 ? QString::number(carta.total_colecao) : "?";
-    const QString titulo = num.isEmpty()
-        ? carta.nome
-        : QString("%1 %2/%3").arg(carta.nome, num, total);
-
-    m_tab_widget->addTab(aba, titulo);
-    m_tab_widget->setCurrentWidget(aba);
+    m_aba_carta = new AbaCarta(carta, m_servico_cartas, m_servico_resultados,
+                               *m_cliente_http, *m_cache,
+                               m_repo_decks, m_servico_deckbuilder, this);
+    m_stack->addWidget(m_aba_carta);
+    m_stack->setCurrentWidget(m_aba_carta);
 }
 
-void JanelaPrincipal::fecharAba(int index)
+void JanelaPrincipal::fecharAba(int /*index*/)
 {
-    if (m_tab_widget->widget(index) == m_aba_decks) return;
-
-    QWidget* w = m_tab_widget->widget(index);
-    m_tab_widget->removeTab(index);
-    w->deleteLater();
-
-    if (m_tab_widget->count() == 0)
-        mostrarTelaInicial();
+    // F39 fase 4 (revisão): vestigial — sem QTabWidget, não há índice de aba.
 }
 
 void JanelaPrincipal::abrirConfiguracoes()

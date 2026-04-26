@@ -29,7 +29,7 @@ namespace infraestrutura {
 }
 namespace servico        { class ServicoConsultaCartas; class ServicoResultadosCompetitivos; }
 
-namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; class AbaVgc; class DialogoAjuda; }
+namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; class AbaPesquisa; class AbaCarta; class AbaVgc; class TelaInicial; class DialogoAjuda; }
 
 namespace apresentacao {
 
@@ -82,12 +82,17 @@ private:
     std::shared_ptr<dominio::IServicoSinergia>             m_servico_sinergia;
     apresentacao::AbaDecks*                                m_aba_decks{nullptr};
     apresentacao::AbaVgc*                                  m_aba_vgc{nullptr};
+    apresentacao::AbaPesquisa*                             m_aba_pesquisa{nullptr};
+    apresentacao::AbaCarta*                                m_aba_carta{nullptr};
+    apresentacao::AbaDeckbuilder*                          m_aba_deckbuilder{nullptr};
 
     void mostrarTelaInicial();
     void mostrarAbas();
     void mostrarModoVgc();
+    void mostrarDecks();
     void abrirAbaPesquisa(const QString& consulta);
     void abrirNovaAbaInicial();
+    void abrirDeckPorId(const QString& deck_id);
 
     // UI
     QWidget*        m_barra_titulo{nullptr};
