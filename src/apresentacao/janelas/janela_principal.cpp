@@ -310,6 +310,47 @@ void JanelaPrincipal::configurarMenuBar()
         }
     });
 
+    m_act_importar_deck = new QAction(tr("Importar deck…"), this);
+    m_act_importar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_I));
+    m_act_importar_deck->setIcon(iconeTema(QStringLiteral("document-import"), QStyle::SP_ArrowDown));
+    m_act_importar_deck->setToolTip(tr("Importar deck (PTCGL ou URL Limitless) — Ctrl+I"));
+    connect(m_act_importar_deck, &QAction::triggered, this, [this]() {
+        mostrarDecks();
+        if (m_aba_decks) m_aba_decks->solicitarImportacao();
+    });
+
+    m_act_exportar_deck = new QAction(tr("Exportar deck…"), this);
+    m_act_exportar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_E));
+    m_act_exportar_deck->setIcon(iconeTema(QStringLiteral("document-export"), QStyle::SP_ArrowUp));
+    m_act_exportar_deck->setToolTip(tr("Exportar deck atual (PTCGL ou PDF) — Ctrl+E"));
+    connect(m_act_exportar_deck, &QAction::triggered, this, [this]() {
+        if (!m_aba_deckbuilder) {
+            statusBar()->showMessage(
+                tr("Abra um deck no Deckbuilder antes de exportar."), 5000);
+            mostrarDecks();
+            return;
+        }
+        m_stack->setCurrentWidget(m_aba_deckbuilder);
+        m_aba_deckbuilder->abrirMenuExportar();
+    });
+
+    m_act_validar_deck = new QAction(tr("Validar deck atual"), this);
+    m_act_validar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_V));
+    m_act_validar_deck->setIcon(iconeTema(QStringLiteral("dialog-ok-apply"), QStyle::SP_DialogApplyButton));
+    m_act_validar_deck->setToolTip(tr("Validar deck atual — Ctrl+Shift+V (vê o cabeçalho colorido)"));
+    connect(m_act_validar_deck, &QAction::triggered, this, [this]() {
+        if (!m_aba_deckbuilder) {
+            statusBar()->showMessage(
+                tr("Nenhum deck aberto — abra um deck no Deckbuilder para validar."), 5000);
+            mostrarDecks();
+            return;
+        }
+        m_stack->setCurrentWidget(m_aba_deckbuilder);
+        statusBar()->showMessage(
+            tr("Validação automática: confira o cabeçalho colorido (verde=válido, amarelo=incompleto, vermelho=erro)."),
+            8000);
+    });
+
     // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
     m_act_vgc_visao = new QAction(tr("Visão geral"), this);
     m_act_vgc_visao->setIcon(iconeTema(QStringLiteral("applications-games"), QStyle::SP_FileDialogInfoView));
@@ -376,6 +417,10 @@ void JanelaPrincipal::configurarMenuBar()
     m_tcg->addAction(m_act_busca);
     m_tcg->addAction(m_act_decks);
     m_tcg->addAction(m_act_deckbuilder);
+    m_tcg->addSeparator();
+    m_tcg->addAction(m_act_importar_deck);
+    m_tcg->addAction(m_act_exportar_deck);
+    m_tcg->addAction(m_act_validar_deck);
 
     // VGC (substitui antigo "Modo > VGC") — submenus para cada sub-página
     auto* m_vgc = menu_bar->addMenu(tr("&VGC"));
@@ -460,6 +505,9 @@ void JanelaPrincipal::configurarToolBar()
     tb->addAction(m_act_busca);
     tb->addAction(m_act_decks);
     tb->addAction(m_act_deckbuilder);
+    tb->addAction(m_act_importar_deck);
+    tb->addAction(m_act_exportar_deck);
+    tb->addAction(m_act_validar_deck);
     tb->addSeparator();
 
     // Seção VGC

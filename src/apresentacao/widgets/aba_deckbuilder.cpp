@@ -563,4 +563,9 @@ void AbaDeckbuilder::salvarDeckEmPdf() {
         QStringLiteral("Decklist salvo em:\n%1").arg(caminho));
 }
 
+void AbaDeckbuilder::abrirMenuExportar()
+{
+    if (m_btn_exportar) m_btn_exportar->showMenu();
+}
+
 } // namespace apresentacao

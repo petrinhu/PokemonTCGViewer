@@ -120,6 +120,9 @@ private:
     QAction* m_act_busca{nullptr};         // TCG: TelaInicial (Pikachu + busca)
     QAction* m_act_decks{nullptr};         // TCG: AbaDecks (lista)
     QAction* m_act_deckbuilder{nullptr};   // TCG: AbaDeckbuilder (deck atual ou lista)
+    QAction* m_act_importar_deck{nullptr}; // TCG: importar PTCGL/Limitless
+    QAction* m_act_exportar_deck{nullptr}; // TCG: exportar PTCGL/PDF do deck atual
+    QAction* m_act_validar_deck{nullptr};  // TCG: validar deck atual (foca cabeçalho)
     QAction* m_act_vgc_visao{nullptr};   // VGC: visão geral
     QAction* m_act_vgc_regras{nullptr};  // VGC: regras
     QAction* m_act_vgc_equipe{nullptr};  // VGC: construção de equipe

@@ -57,6 +57,9 @@ signals:
 
 public:
 
+    // F39: chamável de fora (menu/toolbar TCG > Exportar deck) — abre o menu de exportação.
+    void abrirMenuExportar();
+
     // Pontos de teste expostos: simulam interação do usuário sem rede.
     // simularAdicionarCarta retorna o ResultadoAdicao do serviço para que
     // a UI possa exibir feedback quando o limite de 4 é violado.

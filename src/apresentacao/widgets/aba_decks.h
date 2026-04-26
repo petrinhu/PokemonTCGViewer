@@ -22,6 +22,9 @@ public:
         QWidget* parent = nullptr
     );
 
+    // F39: chamável de fora (menu/toolbar TCG > Importar deck)
+    void solicitarImportacao() { importarTexto(); }
+
     // Wrappers públicos para testes unitários (sem diálogos modais bloqueantes)
     void simularNovoDeck();
     void simularDuplicarDeck(const QString& deck_id) { duplicarDeck(deck_id); }
