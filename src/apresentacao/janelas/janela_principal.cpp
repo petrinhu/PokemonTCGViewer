@@ -373,7 +373,7 @@ void JanelaPrincipal::configurarMenuBar()
     });
 
     m_act_vgc_recursos = new QAction(tr("Recursos do app para VGC"), this);
-    m_act_vgc_recursos->setIcon(iconeEmoji(QStringLiteral("🛠")));
+    m_act_vgc_recursos->setIcon(iconeEmoji(QStringLiteral("🛠️")));
     m_act_vgc_recursos->setToolTip(tr("VGC — recursos do app (em construção)"));
     connect(m_act_vgc_recursos, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
@@ -385,7 +385,7 @@ void JanelaPrincipal::configurarMenuBar()
     connect(m_act_tema_cicla, &QAction::triggered, this, &JanelaPrincipal::ciclarTema);
 
     // Configurações e Ajuda — emojis coloridos consistentes com o restante.
-    m_act_configuracoes->setIcon(iconeEmoji(QStringLiteral("⚙")));
+    m_act_configuracoes->setIcon(iconeEmoji(QStringLiteral("⚙️")));
     m_act_ajuda->setIcon(iconeEmoji(QStringLiteral("❓")));
 
     // Arquivo
