@@ -1,5 +1,8 @@
 #include "painel_sinergia.h"
 
+#include "apresentacao/animacoes/animacao_hover.h"
+#include "apresentacao/animacoes/fade_widget.h"
+
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QComboBox>
@@ -43,6 +46,7 @@ PainelSinergia::PainelSinergia(
     m_btn_sugerir = new QPushButton(QStringLiteral("Sugerir cartas"), this);
     m_btn_sugerir->setObjectName("primary");
     m_btn_sugerir->setEnabled(false);
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_sugerir);
     root->addWidget(m_btn_sugerir);
 
     m_stack = new QStackedWidget(this);
@@ -89,9 +93,18 @@ void PainelSinergia::mostrarEstado(Estado e) {
     m_estado = e;
     switch (e) {
         case Estado::Vazio:      m_stack->setCurrentWidget(m_lbl_vazio);      break;
-        case Estado::Carregando: m_stack->setCurrentWidget(m_lbl_carregando); break;
-        case Estado::Erro:       m_stack->setCurrentWidget(m_lbl_erro);       break;
-        case Estado::Resultados: m_stack->setCurrentWidget(m_lista_sugestoes);break;
+        case Estado::Carregando:
+            m_stack->setCurrentWidget(m_lbl_carregando);
+            apresentacao::animacoes::reanimar(m_lbl_carregando, 200);
+            break;
+        case Estado::Erro:
+            m_stack->setCurrentWidget(m_lbl_erro);
+            apresentacao::animacoes::reanimar(m_lbl_erro, 200);
+            break;
+        case Estado::Resultados:
+            m_stack->setCurrentWidget(m_lista_sugestoes);
+            apresentacao::animacoes::reanimar(m_lista_sugestoes, 200);
+            break;
     }
 }
 

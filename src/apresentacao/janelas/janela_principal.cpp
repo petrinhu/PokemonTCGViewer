@@ -48,6 +48,8 @@
 #include <QToolBar>
 
 #include "apresentacao/rotacao/notificador.h"
+#include "apresentacao/animacoes/animacao_hover.h"
+#include "apresentacao/animacoes/fade_widget.h"
 #include <QKeySequence>
 #include <QStackedWidget>
 #include <QTabWidget>
@@ -530,6 +532,21 @@ void JanelaPrincipal::configurarToolBar()
     // Tema saiu daqui — agora é corner widget da menu bar.
     tb->addAction(m_act_configuracoes);
     tb->addAction(m_act_ajuda);
+
+    // F32.1: aplicar hover-anim opt-in nos QToolButtons que a toolbar
+    // criou para cada QAction. widgetForAction retorna nullptr para
+    // separadores e widgets adicionados via addWidget — só QActions têm botão.
+    const QList<QAction*> acoes_anim = {
+        m_act_busca, m_act_decks, m_act_deckbuilder,
+        m_act_importar_deck, m_act_exportar_deck, m_act_validar_deck,
+        m_act_vgc_visao, m_act_vgc_regras, m_act_vgc_equipe,
+        m_act_vgc_estrategias, m_act_vgc_recursos,
+        m_act_configuracoes, m_act_ajuda,
+    };
+    for (auto* a : acoes_anim) {
+        if (auto* w = tb->widgetForAction(a))
+            apresentacao::animacoes::aplicarHoverAnim(w);
+    }
 }
 
 void JanelaPrincipal::fecharAbaAtiva()
@@ -547,11 +564,32 @@ void JanelaPrincipal::alternarTelaCheia()
     else showFullScreen();
 }
 
+// F39: id do deck escolhido pelo usuário no contexto atual, sem abrir diálogo.
+// Prioridade: deck aberto no Deckbuilder (memória) → seleção visível na AbaDecks.
+// Retorna vazio se nada está disponível e o caller deve abrir DialogoEscolherDeck.
+static QString idDeckSelecionadoNoContexto(
+    apresentacao::AbaDeckbuilder* deckbuilder,
+    apresentacao::AbaDecks* aba_decks,
+    QStackedWidget* stack)
+{
+    if (deckbuilder) return deckbuilder->deckId();
+    if (aba_decks && stack && stack->currentWidget() == aba_decks)
+        return aba_decks->deckSelecionado();
+    return {};
+}
+
 void JanelaPrincipal::exportarDeckAtualOuEscolher()
 {
     if (m_aba_deckbuilder) {
         m_stack->setCurrentWidget(m_aba_deckbuilder);
         m_aba_deckbuilder->exportarPdf();
+        return;
+    }
+    const QString id_selecionado = idDeckSelecionadoNoContexto(
+        m_aba_deckbuilder, m_aba_decks, m_stack);
+    if (!id_selecionado.isEmpty()) {
+        abrirDeckPorId(id_selecionado);
+        if (m_aba_deckbuilder) m_aba_deckbuilder->exportarPdf();
         return;
     }
     // Sem deck aberto — abre diálogo modal não-bloqueante para escolher um.
@@ -572,6 +610,12 @@ void JanelaPrincipal::abrirDeckbuilderEscolhendoSeNecessario()
         m_stack->setCurrentWidget(m_aba_deckbuilder);
         statusBar()->showMessage(
             tr("Deckbuilder: %1").arg(m_aba_deckbuilder->nomeDeck()), 3000);
+        return;
+    }
+    const QString id_selecionado = idDeckSelecionadoNoContexto(
+        m_aba_deckbuilder, m_aba_decks, m_stack);
+    if (!id_selecionado.isEmpty()) {
+        abrirDeckPorId(id_selecionado);
         return;
     }
     auto* dlg = new DialogoEscolherDeck(m_repo_decks, this);
@@ -619,6 +663,13 @@ void JanelaPrincipal::validarDeckEscolhendoSeNecessario()
         return;
     }
 
+    const QString id_selecionado = idDeckSelecionadoNoContexto(
+        m_aba_deckbuilder, m_aba_decks, m_stack);
+    if (!id_selecionado.isEmpty()) {
+        const auto deck_opt = m_repo_decks->buscar(id_selecionado);
+        if (deck_opt) { abrir_resultado(*deck_opt); return; }
+    }
+
     auto* dlg = new DialogoEscolherDeck(m_repo_decks, this);
     dlg->setAttribute(Qt::WA_DeleteOnClose);
     connect(dlg, &QDialog::accepted, this, [this, dlg, abrir_resultado]() {
@@ -654,7 +705,12 @@ void JanelaPrincipal::abrirAbaPesquisa(const QString& consulta)
 
 void JanelaPrincipal::mostrarTelaInicial()
 {
-    if (m_tela_inicial) m_stack->setCurrentWidget(m_tela_inicial);
+    if (m_tela_inicial) {
+        m_stack->setCurrentWidget(m_tela_inicial);
+        // F32.1: fade-in 200ms ao entrar/voltar para a TelaInicial.
+        // reanimar() reseta opacity para 0 e cancela animação anterior se em curso.
+        apresentacao::animacoes::reanimar(m_tela_inicial, 200);
+    }
     if (m_act_modo_tcg) m_act_modo_tcg->setChecked(true);
 }
 
@@ -710,6 +766,10 @@ void JanelaPrincipal::atualizarBotaoTema()
         case M::Claro:  info = { ":/tema/sun.png",     "Tema: Claro → Escuro" }; break;
         case M::Escuro: info = { ":/tema/moon.png",    "Tema: Escuro → Auto"  }; break;
     }
+    // F32.1: cross-fade do ícone antigo sobre o novo (250ms).
+    QPixmap pix_antigo;
+    if (m_btn_tema) pix_antigo = m_btn_tema->icon().pixmap(m_btn_tema->iconSize());
+
     if (m_act_tema_cicla) {
         m_act_tema_cicla->setIcon(QIcon(info.path));
         m_act_tema_cicla->setToolTip(info.tip);
@@ -718,6 +778,17 @@ void JanelaPrincipal::atualizarBotaoTema()
     m_btn_tema->setIcon(QIcon(info.path));
     m_btn_tema->setText({});
     m_btn_tema->setToolTip(info.tip);
+
+    if (!pix_antigo.isNull()) {
+        auto* overlay = new QLabel(m_btn_tema);
+        overlay->setPixmap(pix_antigo);
+        overlay->setAlignment(Qt::AlignCenter);
+        overlay->setAttribute(Qt::WA_TransparentForMouseEvents);
+        overlay->setScaledContents(false);
+        overlay->resize(m_btn_tema->size());
+        overlay->show();
+        apresentacao::animacoes::fadeOutEDeletar(overlay, 250);
+    }
 }
 
 void JanelaPrincipal::abrirAbaCarta(const dominio::CartaPokemon& carta)

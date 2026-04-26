@@ -1,5 +1,7 @@
 #include "aba_decks.h"
 
+#include "apresentacao/animacoes/menu_animavel.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 #include "servico/servico_deckbuilder.h"
 
 #include <QVBoxLayout>
@@ -65,6 +67,7 @@ AbaDecks::AbaDecks(
     auto* topo = new QHBoxLayout();
     m_btn_novo = new QPushButton("+ Novo deck", this);
     m_btn_novo->setObjectName("primary");
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_novo);
     m_btn_importar = new QPushButton("Importar texto", this);
     m_btn_deletar  = new QPushButton("Deletar", this);
     m_btn_deletar->setEnabled(false);
@@ -106,6 +109,13 @@ void AbaDecks::recarregar() {
 
 int AbaDecks::tamanhoLista() const {
     return m_lista ? m_lista->count() : 0;
+}
+
+QString AbaDecks::deckSelecionado() const {
+    if (!m_lista) return {};
+    auto* item = m_lista->currentItem();
+    if (!item) return {};
+    return item->data(Qt::UserRole).toString();
 }
 
 void AbaDecks::simularSelecionar(const QString& deck_id) {
@@ -196,7 +206,7 @@ void AbaDecks::mostrarMenuContexto(const QPoint& pos) {
     const QString id = item->data(Qt::UserRole).toString();
     if (id.isEmpty()) return;
 
-    QMenu menu(this);
+    apresentacao::animacoes::MenuAnimavel menu(this);
     auto* aDuplicar = menu.addAction("Duplicar");
     auto* aExportar = menu.addAction("Exportar");
     menu.addSeparator();

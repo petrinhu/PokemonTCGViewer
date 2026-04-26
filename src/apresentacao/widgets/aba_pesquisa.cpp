@@ -1,6 +1,7 @@
 #include "aba_pesquisa.h"
 #include "grid_cartas.h"
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -40,6 +41,7 @@ QLayout* AbaPesquisa::criarBarraBusca()
     m_btn_buscar->setMinimumHeight(40);
     m_btn_buscar->setMinimumWidth(90);
     m_btn_buscar->setToolTip("Buscar cartas pelo nome digitado");
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_buscar);
     connect(m_btn_buscar, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
     m_btn_stop = new QPushButton("Stop", this);
@@ -48,6 +50,7 @@ QLayout* AbaPesquisa::criarBarraBusca()
     m_btn_stop->setMinimumWidth(70);
     m_btn_stop->setEnabled(false);
     m_btn_stop->setToolTip("Cancelar busca em andamento e exibir só o que já carregou");
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_stop);
     connect(m_btn_stop, &QPushButton::clicked, this, &AbaPesquisa::pararBusca);
 
     m_btn_reload = new QPushButton("⟳", this);
@@ -74,6 +77,7 @@ QLayout* AbaPesquisa::criarChipsFiltro()
         btn->setObjectName("chip");
         btn->setCheckable(true);
         btn->setFixedHeight(28);
+        apresentacao::animacoes::aplicarHoverAnim(btn);
         connect(btn, &QPushButton::toggled, this, &AbaPesquisa::aplicarFiltros);
         return btn;
     };

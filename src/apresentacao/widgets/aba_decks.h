@@ -25,6 +25,11 @@ public:
     // F39: chamável de fora (menu/toolbar TCG > Importar deck)
     void solicitarImportacao() { importarTexto(); }
 
+    // F39: id do deck atualmente destacado na lista (vazio se nenhum).
+    // Usado por handlers da JanelaPrincipal para evitar abrir
+    // DialogoEscolherDeck quando o usuário já tem uma seleção visível.
+    QString deckSelecionado() const;
+
     // Wrappers públicos para testes unitários (sem diálogos modais bloqueantes)
     void simularNovoDeck();
     void simularDuplicarDeck(const QString& deck_id) { duplicarDeck(deck_id); }

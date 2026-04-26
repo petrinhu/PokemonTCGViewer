@@ -23,6 +23,9 @@ add_library(apresentacao STATIC
     widgets/aba_vgc.cpp
     widgets/dialogo_resultado_validacao.cpp
     rotacao/notificador.cpp
+    animacoes/animacao_hover.cpp
+    animacoes/menu_animavel.cpp
+    animacoes/fade_widget.cpp
 )
 
 target_include_directories(apresentacao PUBLIC ${CMAKE_SOURCE_DIR}/src)

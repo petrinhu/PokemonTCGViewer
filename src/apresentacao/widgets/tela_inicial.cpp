@@ -1,5 +1,6 @@
 #include "tela_inicial.h"
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 
 #include <QHBoxLayout>
 #include <QPainter>
@@ -37,6 +38,7 @@ void TelaInicial::configurar()
     auto* btn = new QPushButton("Buscar", m_container_busca);
     btn->setObjectName("primary");
     btn->setFixedHeight(36);
+    apresentacao::animacoes::aplicarHoverAnim(btn);
     connect(btn, &QPushButton::clicked, this, &TelaInicial::aoSubmeter);
 
     layout->addWidget(icone);

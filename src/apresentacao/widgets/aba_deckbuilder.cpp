@@ -6,6 +6,8 @@
 #include "popover_carta.h"
 
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/animacoes/menu_animavel.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 
 #include "dominio/entidades/normalizador_nome_canonico.h"
 #include "dominio/entidades/normalizador_subtipo_trainer.h"
@@ -167,8 +169,9 @@ void AbaDeckbuilder::configurarLayout() {
     m_btn_exportar->setText("Exportar");
     m_btn_exportar->setPopupMode(QToolButton::InstantPopup);
     m_btn_exportar->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_exportar);
 
-    auto* menu_exportar = new QMenu(m_btn_exportar);
+    auto* menu_exportar = new apresentacao::animacoes::MenuAnimavel(m_btn_exportar);
 
     m_act_copiar_ptcgl = menu_exportar->addAction("Copiar PTCGL");
     connect(m_act_copiar_ptcgl, &QAction::triggered, this, [this]() {
@@ -188,6 +191,7 @@ void AbaDeckbuilder::configurarLayout() {
 
     m_btn_deletar = new QPushButton("Deletar deck", this);
     m_btn_deletar->setObjectName("danger");
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_deletar);
     connect(m_btn_deletar, &QPushButton::clicked, this, [this]() {
         const auto resp = QMessageBox::question(this, "Deletar deck",
             QString("Tem certeza que quer deletar o deck \"%1\"? "

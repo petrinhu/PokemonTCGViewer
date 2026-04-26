@@ -1,5 +1,6 @@
 #include "popover_carta.h"
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -39,6 +40,8 @@ PopoverCarta::PopoverCarta(dominio::IClienteHttp& cliente,
     m_btn_remover = new QPushButton("−", this);
     m_btn_remover->setObjectName("danger");
     m_btn_remover->setMaximumWidth(40);
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_adicionar);
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_remover);
     botoes->addWidget(m_btn_adicionar);
     botoes->addWidget(m_btn_remover);
     root->addLayout(botoes);

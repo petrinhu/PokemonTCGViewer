@@ -1,5 +1,6 @@
 #include "grid_cartas.h"
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/animacoes/fade_widget.h"
 
 #include <QVBoxLayout>
 #include <QStackedWidget>
@@ -107,6 +108,7 @@ void GridCartas::mostrarCarregando(const QString& mensagem)
     auto* stack = static_cast<QStackedWidget*>(
         m_overlay->property("stack_ptr").value<void*>());
     if (stack) stack->setCurrentIndex(1);
+    apresentacao::animacoes::reanimar(m_overlay, 200);  // F32.1: fade-in do overlay
 
     m_timer_spinner->start();
 }

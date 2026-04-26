@@ -1,6 +1,7 @@
 #include "aba_carta.h"
 #include "dialogo_escolher_deck.h"
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -57,6 +58,7 @@ void AbaCarta::configurarLayout()
 
     auto* btn_add = new QPushButton("+ Adicionar a deck", barra);
     btn_add->setObjectName("primary");
+    apresentacao::animacoes::aplicarHoverAnim(btn_add);
     connect(btn_add, &QPushButton::clicked, this, &AbaCarta::aoClicarAdicionarADeck);
     barra_layout->addWidget(btn_add);
 

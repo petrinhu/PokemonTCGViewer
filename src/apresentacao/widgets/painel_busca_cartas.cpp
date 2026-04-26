@@ -1,5 +1,6 @@
 #include "painel_busca_cartas.h"
 #include "grid_cartas.h"
+#include "apresentacao/animacoes/animacao_hover.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -30,6 +31,7 @@ PainelBuscaCartas::PainelBuscaCartas(
 
     m_btn = new QPushButton("Buscar", this);
     m_btn->setObjectName("primary");
+    apresentacao::animacoes::aplicarHoverAnim(m_btn);
     connect(m_btn, &QPushButton::clicked, this, &PainelBuscaCartas::buscar);
 
     barra->addWidget(m_campo, 1);
