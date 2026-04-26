@@ -2,6 +2,7 @@
 #include "grid_cartas.h"
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/animacoes/animacao_hover.h"
+#include "apresentacao/dialogos/dialogo_busca_avancada.h"
 #include "dominio/filtros_client.h"
 
 #include <QVBoxLayout>
@@ -69,10 +70,24 @@ QLayout* AbaPesquisa::criarBarraBusca()
     m_btn_reload->setToolTip(tr("Recarregar última busca"));
     connect(m_btn_reload, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
+    m_btn_avancada = new QPushButton(tr("Avançada…"), this);
+    m_btn_avancada->setObjectName("secondary");
+    m_btn_avancada->setMinimumHeight(40);
+    m_btn_avancada->setToolTip(tr("Abrir busca avançada com filtros estruturados"));
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_avancada);
+    connect(m_btn_avancada, &QPushButton::clicked, this, [this]() {
+        auto* dlg = new apresentacao::DialogoBuscaAvancada(this);
+        dlg->setAttribute(Qt::WA_DeleteOnClose);
+        connect(dlg, &apresentacao::DialogoBuscaAvancada::aplicar,
+                this, &AbaPesquisa::pesquisarComCriterios);
+        dlg->open();
+    });
+
     layout->addWidget(m_campo_pesquisa);
     layout->addWidget(m_btn_buscar);
     layout->addWidget(m_btn_stop);
     layout->addWidget(m_btn_reload);
+    layout->addWidget(m_btn_avancada);
     return layout;
 }
 
@@ -156,7 +171,8 @@ void AbaPesquisa::configurarLayout()
     QWidget::setTabOrder(m_campo_pesquisa, m_btn_buscar);
     QWidget::setTabOrder(m_btn_buscar,     m_btn_stop);
     QWidget::setTabOrder(m_btn_stop,       m_btn_reload);
-    QWidget::setTabOrder(m_btn_reload,     m_filtro_ex);
+    QWidget::setTabOrder(m_btn_reload,     m_btn_avancada);
+    QWidget::setTabOrder(m_btn_avancada,   m_filtro_ex);
     QWidget::setTabOrder(m_filtro_ex,      m_filtro_mega);
     QWidget::setTabOrder(m_filtro_mega,    m_filtro_gx);
     QWidget::setTabOrder(m_filtro_gx,      m_filtro_v);
@@ -265,6 +281,44 @@ void AbaPesquisa::pesquisar()
             }
 
             self->m_cartas_atuais = cartas;
+            self->aplicarFiltros();
+        });
+}
+
+void AbaPesquisa::pesquisarComCriterios(const dominio::CriteriosBusca& criterios)
+{
+    m_lbl_status->hide();
+    m_cartas_atuais.clear();
+    m_grid->limpar();
+    m_grid->mostrarCarregando(tr("Buscando..."));
+
+    m_btn_buscar  ->setEnabled(false);
+    m_btn_reload  ->setEnabled(false);
+    m_btn_avancada->setEnabled(false);
+    m_btn_stop    ->setEnabled(true);
+
+    m_servico->consultarCartasComCriterios(criterios,
+        [self = QPointer<AbaPesquisa>(this)]
+        (QVector<dominio::CartaPokemon> cartas, QString erro) {
+            if (!self) return;
+            self->m_btn_buscar  ->setEnabled(true);
+            self->m_btn_reload  ->setEnabled(true);
+            self->m_btn_avancada->setEnabled(true);
+            self->m_btn_stop    ->setEnabled(false);
+
+            if (!erro.isEmpty()) {
+                qWarning() << "AbaPesquisa: erro na busca avançada:" << erro;
+                self->m_grid->esconderCarregando();
+                self->mostrarStatus(tr("Erro: ") + erro, true);
+                return;
+            }
+            if (cartas.isEmpty()) {
+                self->m_grid->esconderCarregando();
+                self->mostrarStatus(tr("Nenhuma carta encontrada."), false);
+                return;
+            }
+            self->m_cartas_atuais = cartas;
+            // Chips F34.1 continuam refinando o resultado avançado.
             self->aplicarFiltros();
         });
 }

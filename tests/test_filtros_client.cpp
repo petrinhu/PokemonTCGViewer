@@ -38,6 +38,15 @@ dominio::CartaPokemon cartaEnergia(const QString& nome,
     return c;
 }
 
+dominio::CartaPokemon cartaComHp(const QString& nome, const QString& hp)
+{
+    dominio::CartaPokemon c;
+    c.nome = nome;
+    c.supertipo = "Pokémon";
+    c.hp = hp;
+    return c;
+}
+
 } // anon
 
 class TestFiltrosClient : public QObject {
@@ -55,6 +64,11 @@ private slots:
     void subtipoEnergia_Special_filtra();
     void temHabilidade_Tem_filtraSoComHabilidade();
     void temHabilidade_NaoTem_filtraSoSemHabilidade();
+    void hpValorZero_naoFiltra();
+    void hpMaiorOuIgual_filtraCorreto();
+    void hpMenorOuIgual_filtraCorreto();
+    void hpExatamenteIgual_filtraCorreto();
+    void hp_naoCasaCartaSemHp();
 };
 
 void TestFiltrosClient::vazio_naoFiltra()
@@ -198,6 +212,55 @@ void TestFiltrosClient::temHabilidade_NaoTem_filtraSoSemHabilidade()
     auto res = dominio::filtros_client::aplicar(cs, c);
     QCOMPARE(res.size(), 1);
     QCOMPARE(res.first().nome, QString("Pikachu"));
+}
+
+void TestFiltrosClient::hpValorZero_naoFiltra()
+{
+    QVector<dominio::CartaPokemon> cs{ cartaComHp("Pikachu", "60") };
+    dominio::CriteriosBusca c;  // hp_valor = 0 (default)
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::hpMaiorOuIgual_filtraCorreto()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaComHp("Pikachu", "60"),
+        cartaComHp("Charizard ex", "330"),
+    };
+    dominio::CriteriosBusca c;
+    c.hp_operador = dominio::OperadorHp::MaiorOuIgual; c.hp_valor = 200;
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::hpMenorOuIgual_filtraCorreto()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaComHp("Pikachu", "60"),
+        cartaComHp("Charizard ex", "330"),
+    };
+    dominio::CriteriosBusca c;
+    c.hp_operador = dominio::OperadorHp::MenorOuIgual; c.hp_valor = 100;
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::hpExatamenteIgual_filtraCorreto()
+{
+    QVector<dominio::CartaPokemon> cs{
+        cartaComHp("Pikachu", "60"),
+        cartaComHp("Pikachu V", "200"),
+    };
+    dominio::CriteriosBusca c;
+    c.hp_operador = dominio::OperadorHp::ExatamenteIgual; c.hp_valor = 200;
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 1);
+}
+
+void TestFiltrosClient::hp_naoCasaCartaSemHp()
+{
+    // Trainer não tem HP — quando filtro HP ativo, são excluídos.
+    QVector<dominio::CartaPokemon> cs{ cartaTrainer("Ultra Ball", {"Item"}) };
+    dominio::CriteriosBusca c;
+    c.hp_operador = dominio::OperadorHp::MaiorOuIgual; c.hp_valor = 1;
+    QCOMPARE(dominio::filtros_client::aplicar(cs, c).size(), 0);
 }
 
 QTEST_GUILESS_MAIN(TestFiltrosClient)

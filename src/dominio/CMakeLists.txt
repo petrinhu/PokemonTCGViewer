@@ -8,6 +8,7 @@ add_library(dominio STATIC
     regulacao.cpp
     criterios_busca.cpp
     filtros_client.cpp
+    lucene_builder.cpp
 )
 
 target_include_directories(dominio PUBLIC ${CMAKE_SOURCE_DIR}/src)

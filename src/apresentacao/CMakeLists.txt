@@ -18,6 +18,7 @@ add_library(apresentacao STATIC
     widgets/painel_sinergia.cpp
     configuracoes/idioma.cpp
     dialogos/dialogo_aviso_traducao.cpp
+    dialogos/dialogo_busca_avancada.cpp
     dialogos/dialogo_configuracoes.cpp
     dialogos/dialogo_restart_idioma.cpp
     widgets/dialogo_escolher_deck.cpp

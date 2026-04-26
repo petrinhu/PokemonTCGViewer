@@ -80,6 +80,20 @@ bool passaHabilidade(const CartaPokemon& c, const CriteriosBusca& cr)
     return true;
 }
 
+bool passaHp(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    if (cr.hp_valor == 0) return true;
+    bool ok = false;
+    const int hp = c.hp.toInt(&ok);
+    if (!ok) return false;  // Trainer/Energy/sem HP — exclui quando filtro ativo.
+    switch (cr.hp_operador) {
+        case OperadorHp::MaiorOuIgual:    return hp >= cr.hp_valor;
+        case OperadorHp::MenorOuIgual:    return hp <= cr.hp_valor;
+        case OperadorHp::ExatamenteIgual: return hp == cr.hp_valor;
+    }
+    return true;
+}
+
 } // anon
 
 QVector<CartaPokemon> aplicar(
@@ -95,6 +109,7 @@ QVector<CartaPokemon> aplicar(
         if (!passaTrainer(c, cr))    continue;
         if (!passaEnergia(c, cr))    continue;
         if (!passaHabilidade(c, cr)) continue;
+        if (!passaHp(c, cr))         continue;
         out.append(c);
     }
     return out;

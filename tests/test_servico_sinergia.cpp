@@ -46,6 +46,9 @@ public:
         if (por_id.contains(id)) cb(por_id.value(id), {});
         else cb({}, "nao encontrado");
     }
+
+    void consultarCartasComCriterios(const dominio::CriteriosBusca&,
+        std::function<void(QVector<dominio::CartaPokemon>, QString)>) override {}
 };
 
 dominio::CartaPokemon mkCarta(const QString& id, const QString& nome,

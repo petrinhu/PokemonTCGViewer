@@ -22,4 +22,9 @@ QStringList calcularJanela(QChar atual, int anteriores);
 // Versão de conveniência: aceita string (pega 1ª letra), faz uppercase.
 QStringList calcularJanela(const QString& atual, int anteriores);
 
+// F34.2 — Lista oficial de marcas válidas no formato Expandido.
+// Atualmente cobre D–J (era Sword&Shield em diante). Expansão futura
+// (ex.: K) é adicionada aqui sem mexer no resto do código.
+QStringList marcasExpandidas();
+
 }  // namespace dominio::regulacao

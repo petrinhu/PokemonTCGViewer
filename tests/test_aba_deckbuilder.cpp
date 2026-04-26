@@ -97,6 +97,8 @@ public:
         std::function<void(QVector<dominio::CartaPokemon>, QString)>) override {}
     void consultarCartaPorId(const QString&,
         std::function<void(dominio::CartaPokemon, QString)>) override {}
+    void consultarCartasComCriterios(const dominio::CriteriosBusca&,
+        std::function<void(QVector<dominio::CartaPokemon>, QString)>) override {}
 };
 
 class SerializadorFake : public dominio::ISerializadorPtcgl {
