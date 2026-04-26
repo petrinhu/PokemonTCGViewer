@@ -277,66 +277,82 @@ void JanelaPrincipal::configurarMenuBar()
     connect(m_act_ajuda, &QAction::triggered, this, &JanelaPrincipal::abrirAjuda);
 
     // TCG actions
-    m_act_busca = new QAction(tr("&Busca"), this);
+    auto iconeTema = [this](const QString& nome, QStyle::StandardPixmap fb) {
+        auto ic = QIcon::fromTheme(nome);
+        return ic.isNull() ? style()->standardIcon(fb) : ic;
+    };
+
+    m_act_busca = new QAction(tr("Busca"), this);
     m_act_busca->setShortcut(QKeySequence::Find);  // Ctrl+F
-    m_act_busca->setIcon(style()->standardIcon(QStyle::SP_FileDialogContentsView));
-    m_act_busca->setToolTip(tr("Tela de busca de cartas (Pikachu)"));
+    m_act_busca->setIcon(iconeTema(QStringLiteral("edit-find"), QStyle::SP_FileDialogContentsView));
+    m_act_busca->setToolTip(tr("Busca de cartas (Pikachu) — Ctrl+F"));
     connect(m_act_busca, &QAction::triggered, this, &JanelaPrincipal::mostrarTelaInicial);
 
-    m_act_decks = new QAction(tr("&Decks"), this);
+    m_act_decks = new QAction(tr("Decks"), this);
     m_act_decks->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
-    m_act_decks->setIcon(style()->standardIcon(QStyle::SP_DirIcon));
-    m_act_decks->setToolTip(tr("Lista dos seus decks"));
+    m_act_decks->setIcon(iconeTema(QStringLiteral("folder"), QStyle::SP_DirIcon));
+    m_act_decks->setToolTip(tr("Lista dos seus decks — Ctrl+D"));
     connect(m_act_decks, &QAction::triggered, this, &JanelaPrincipal::mostrarDecks);
 
-    m_act_deckbuilder = new QAction(tr("&Deckbuilder"), this);
+    m_act_deckbuilder = new QAction(tr("Deckbuilder"), this);
     m_act_deckbuilder->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
-    m_act_deckbuilder->setIcon(style()->standardIcon(QStyle::SP_FileDialogNewFolder));
-    m_act_deckbuilder->setToolTip(tr("Abrir o Deckbuilder do deck atual (ou Decks se nenhum aberto)"));
+    m_act_deckbuilder->setIcon(iconeTema(QStringLiteral("document-edit"), QStyle::SP_FileDialogNewFolder));
+    m_act_deckbuilder->setToolTip(tr("Editor do deck atual (ou abre lista de decks) — Ctrl+B"));
     connect(m_act_deckbuilder, &QAction::triggered, this, [this]() {
         if (m_aba_deckbuilder) m_stack->setCurrentWidget(m_aba_deckbuilder);
         else mostrarDecks();
     });
 
     // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
-    m_act_vgc_visao = new QAction(tr("Visão &geral"), this);
-    m_act_vgc_visao->setIcon(style()->standardIcon(QStyle::SP_FileDialogInfoView));
+    m_act_vgc_visao = new QAction(tr("Visão geral"), this);
+    m_act_vgc_visao->setIcon(iconeTema(QStringLiteral("applications-games"), QStyle::SP_FileDialogInfoView));
+    m_act_vgc_visao->setToolTip(tr("VGC — visão geral"));
     connect(m_act_vgc_visao, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
         if (m_aba_vgc) m_aba_vgc->mostrarVisaoGeral();
     });
 
-    m_act_vgc_regras = new QAction(tr("&Regras de torneio"), this);
-    m_act_vgc_regras->setIcon(style()->standardIcon(QStyle::SP_DialogApplyButton));
+    m_act_vgc_regras = new QAction(tr("Regras de torneio"), this);
+    m_act_vgc_regras->setIcon(iconeTema(QStringLiteral("view-list-text"), QStyle::SP_DialogApplyButton));
+    m_act_vgc_regras->setToolTip(tr("VGC — regras de torneio (4 vs 4 doubles)"));
     connect(m_act_vgc_regras, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
         if (m_aba_vgc) m_aba_vgc->mostrarRegras();
     });
 
-    m_act_vgc_equipe = new QAction(tr("&Construção de equipe"), this);
-    m_act_vgc_equipe->setIcon(style()->standardIcon(QStyle::SP_DriveHDIcon));
+    m_act_vgc_equipe = new QAction(tr("Construção de equipe"), this);
+    m_act_vgc_equipe->setIcon(iconeTema(QStringLiteral("system-users"), QStyle::SP_DriveHDIcon));
+    m_act_vgc_equipe->setToolTip(tr("VGC — construção de equipe (EVs / IVs / Naturezas)"));
     connect(m_act_vgc_equipe, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
         if (m_aba_vgc) m_aba_vgc->mostrarEquipe();
     });
 
-    m_act_vgc_estrategias = new QAction(tr("&Estratégias e papéis"), this);
-    m_act_vgc_estrategias->setIcon(style()->standardIcon(QStyle::SP_MediaPlay));
+    m_act_vgc_estrategias = new QAction(tr("Estratégias e papéis"), this);
+    m_act_vgc_estrategias->setIcon(iconeTema(QStringLiteral("view-statistics"), QStyle::SP_MediaPlay));
+    m_act_vgc_estrategias->setToolTip(tr("VGC — estratégias e papéis"));
     connect(m_act_vgc_estrategias, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
         if (m_aba_vgc) m_aba_vgc->mostrarEstrategias();
     });
 
-    m_act_vgc_recursos = new QAction(tr("Recursos do &app para VGC"), this);
-    m_act_vgc_recursos->setIcon(style()->standardIcon(QStyle::SP_ComputerIcon));
+    m_act_vgc_recursos = new QAction(tr("Recursos do app para VGC"), this);
+    m_act_vgc_recursos->setIcon(iconeTema(QStringLiteral("applications-system"), QStyle::SP_ComputerIcon));
+    m_act_vgc_recursos->setToolTip(tr("VGC — recursos do app (em construção)"));
     connect(m_act_vgc_recursos, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
         if (m_aba_vgc) m_aba_vgc->mostrarRecursosApp();
     });
 
     m_act_tema_cicla = new QAction(tr("Alternar tema"), this);
-    m_act_tema_cicla->setIcon(style()->standardIcon(QStyle::SP_DesktopIcon));
+    // Ícone real é definido em atualizarBotaoTema (sun/moon/os_dois) com base no modo atual.
     connect(m_act_tema_cicla, &QAction::triggered, this, &JanelaPrincipal::ciclarTema);
+
+    // Configurações e Ajuda — também precisam de ícones temáticos para a toolbar.
+    m_act_configuracoes->setIcon(iconeTema(QStringLiteral("configure"),
+                                           QStyle::SP_FileDialogDetailedView));
+    m_act_ajuda->setIcon(iconeTema(QStringLiteral("help-contents"),
+                                   QStyle::SP_DialogHelpButton));
 
     // Arquivo
     auto* m_arquivo = menu_bar->addMenu(tr("&Arquivo"));
@@ -399,6 +415,21 @@ void JanelaPrincipal::configurarMenuBar()
     // Ajuda
     auto* m_ajuda = menu_bar->addMenu(tr("A&juda"));
     m_ajuda->addAction(m_act_ajuda);
+
+    // Botão de tema no canto direito da menu bar (corner widget).
+    auto* btn_tema_canto = new QToolButton(menu_bar);
+    btn_tema_canto->setObjectName("themeBtn");
+    btn_tema_canto->setDefaultAction(m_act_tema_cicla);
+    btn_tema_canto->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    btn_tema_canto->setAutoRaise(true);
+    btn_tema_canto->setIconSize(QSize(20, 20));
+    menu_bar->setCornerWidget(btn_tema_canto, Qt::TopRightCorner);
+    m_btn_tema = btn_tema_canto;  // reaproveitado pelo atualizarBotaoTema legacy
+    atualizarBotaoTema();
+
+    // Atualiza o ícone do botão quando o tema muda em qualquer lugar.
+    connect(&tema::notificador(), &tema::Notificador::modoMudou,
+            this, [this](tema::ModoTema) { atualizarBotaoTema(); });
 }
 
 void JanelaPrincipal::configurarToolBar()
@@ -406,7 +437,9 @@ void JanelaPrincipal::configurarToolBar()
     auto* tb = addToolBar(tr("Principal"));
     tb->setObjectName("toolbarPrincipal");
     tb->setMovable(true);
-    tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    // F39 fase 5: apenas ícones — labels viram tooltips no hover.
+    tb->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    tb->setIconSize(QSize(22, 22));
 
     auto adicionarLabelSecao = [tb](const QString& texto) {
         auto* lbl = new QLabel(QStringLiteral("  %1  ").arg(texto), tb);
@@ -436,8 +469,8 @@ void JanelaPrincipal::configurarToolBar()
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     tb->addWidget(spacer);
 
-    // Seção utilitária (sem label — botões falam por si)
-    tb->addAction(m_act_tema_cicla);
+    // Seção utilitária (sem label — botões falam por si).
+    // Tema saiu daqui — agora é corner widget da menu bar.
     tb->addAction(m_act_configuracoes);
     tb->addAction(m_act_ajuda);
 }
