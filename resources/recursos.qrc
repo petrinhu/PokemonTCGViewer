@@ -24,8 +24,17 @@
         <file alias="moon.png">images/moon.png</file>
         <file alias="os_dois.png">images/os_dois.png</file>
     </qresource>
-    <qresource prefix="/help/pt-br">
-        <file alias="conteudo.json">help/pt-br/conteudo.json</file>
+    <qresource prefix="/help">
+        <file alias="conteudo.master.json">help/conteudo.master.json</file>
+        <file alias="imagens/charizard_ex_1.png">help/imagens/charizard_ex_1.png</file>
+        <file alias="imagens/charizard_ex_2.png">help/imagens/charizard_ex_2.png</file>
+        <file alias="imagens/charizard_ex_3.png">help/imagens/charizard_ex_3.png</file>
+        <file alias="imagens/charizard_ex_4.png">help/imagens/charizard_ex_4.png</file>
+        <file alias="imagens/charizard_ex_5.png">help/imagens/charizard_ex_5.png</file>
+        <file alias="imagens/charizard_base.png">help/imagens/charizard_base.png</file>
+        <file alias="imagens/charizard_v.png">help/imagens/charizard_v.png</file>
+        <file alias="imagens/charizard_vmax.png">help/imagens/charizard_vmax.png</file>
+        <file alias="imagens/charizard_vstar.png">help/imagens/charizard_vstar.png</file>
     </qresource>
     <qresource prefix="/app">
         <file alias="icon_16.png">icones/app_16.png</file>

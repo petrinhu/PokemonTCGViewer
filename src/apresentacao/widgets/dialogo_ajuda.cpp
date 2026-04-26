@@ -20,7 +20,7 @@ namespace apresentacao {
 
 DialogoAjuda::DialogoAjuda(QWidget* parent)
     : QDialog(parent),
-      m_modelo(QStringLiteral("pt-br"))
+      m_modelo()  // F31: master.json + tr() em runtime
 {
     setWindowTitle(tr("Ajuda — Pokémon TCG Viewer"));
     setModal(false);

@@ -1,5 +1,6 @@
 #include "modelo_ajuda.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -9,6 +10,17 @@
 #include <QtDebug>
 
 #include <algorithm>
+
+namespace {
+// F31: lookup helper. Tradução vai pelo contexto "help" — alimentado
+// por src/apresentacao/widgets/help_strings_gerado.cpp (gerado pelo
+// script tools/i18n/help_to_strings.py a partir do conteudo.master.json).
+inline QString trHelp(const QString& texto_pt_br)
+{
+    if (texto_pt_br.isEmpty()) return texto_pt_br;
+    return QCoreApplication::translate("help", texto_pt_br.toUtf8().constData());
+}
+}  // namespace
 
 namespace apresentacao {
 
@@ -32,10 +44,10 @@ QString htmlFallbackInfantil()
 
 }  // namespace
 
-ModeloAjuda::ModeloAjuda(QString idioma)
-    : m_idioma(std::move(idioma))
+ModeloAjuda::ModeloAjuda()
 {
-    const QString caminho = QStringLiteral(":/help/%1/conteudo.json").arg(m_idioma);
+    m_idioma = QStringLiteral("master");  // metadado: master.json é a fonte
+    const QString caminho = QStringLiteral(":/help/conteudo.master.json");
     QFile arq(caminho);
     if (!arq.open(QIODevice::ReadOnly)) {
         m_ok = false;
@@ -76,7 +88,9 @@ void ModeloAjuda::parsear(const QByteArray& bytes)
         const auto obj = v_no.toObject();
         NoAjuda no;
         no.id = obj.value(QStringLiteral("id")).toString();
-        no.titulo = obj.value(QStringLiteral("titulo")).toString();
+        // F31: titulo, infantil, adulto passam por trHelp() — locale
+        // efetivo definido pelo QTranslator instalado em main.cpp.
+        no.titulo = trHelp(obj.value(QStringLiteral("titulo")).toString());
         no.icone = obj.value(QStringLiteral("icone")).toString();
         no.pai = obj.value(QStringLiteral("pai")).toString();
         no.adulto_only = obj.value(QStringLiteral("adulto_only")).toBool(false);
@@ -92,8 +106,8 @@ void ModeloAjuda::parsear(const QByteArray& bytes)
         ids_vistos.insert(no.id);
         m_nos.push_back(no);
         m_html.insert(no.id,
-                      {obj.value(QStringLiteral("infantil")).toString(),
-                       obj.value(QStringLiteral("adulto")).toString()});
+                      {trHelp(obj.value(QStringLiteral("infantil")).toString()),
+                       trHelp(obj.value(QStringLiteral("adulto")).toString())});
     }
     // Descarta nós cujo pai não existe (segunda passada).
     QSet<QString> ids_validos;

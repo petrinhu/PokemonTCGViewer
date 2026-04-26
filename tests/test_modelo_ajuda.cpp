@@ -115,7 +115,10 @@ void TestModeloAjuda::paiInexistente_descartaNo()
 
 void TestModeloAjuda::jsonAusente_marcaErro()
 {
-    const ModeloAjuda m(QStringLiteral("idioma_inexistente"));
+    // F31: master.json é fixo no resource — não há mais variação por
+    // idioma na pasta. Este caso vira: bytes inválidos via comJsonInline
+    // marcam erro corretamente.
+    const auto m = ModeloAjuda::comJsonInline(QByteArray(""));
     QVERIFY(!m.carregadoOk());
     QVERIFY(!m.erro().isEmpty());
 }

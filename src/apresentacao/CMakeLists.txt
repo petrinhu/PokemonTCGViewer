@@ -23,6 +23,7 @@ add_library(apresentacao STATIC
     widgets/dialogo_escolher_deck.cpp
     widgets/dialogo_ajuda.cpp
     widgets/modelo_ajuda.cpp
+    widgets/help_strings_gerado.cpp
     widgets/aba_vgc.cpp
     widgets/dialogo_resultado_validacao.cpp
     rotacao/notificador.cpp

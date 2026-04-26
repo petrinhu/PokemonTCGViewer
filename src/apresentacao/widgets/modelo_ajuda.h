@@ -22,10 +22,16 @@ struct NoAjuda {
 
 class ModeloAjuda {
 public:
-    // Construção a partir do QResource (uso em produção).
-    explicit ModeloAjuda(QString idioma);
+    // F31: construção a partir de :/help/conteudo.master.json. Os
+    // textos (titulo/infantil/adulto) passam por
+    // QCoreApplication::translate("help", ...) em runtime — locale
+    // efetivo é definido pelo QTranslator instalado em main.cpp.
+    explicit ModeloAjuda();
 
     // Construção a partir de bytes JSON inline (uso em testes).
+    // O parâmetro idioma é só metadado; tradução continua usando
+    // o QTranslator global. Tests sem translator instalado verão
+    // strings pt-br (fallback Qt nativo).
     static ModeloAjuda comJsonInline(const QByteArray& json,
                                      QString idioma = QStringLiteral("pt-br"));
 
@@ -36,7 +42,6 @@ public:
     [[nodiscard]] QString idioma() const { return m_idioma; }
 
 private:
-    ModeloAjuda() = default;
     void parsear(const QByteArray& bytes);
 
     QString m_idioma;
