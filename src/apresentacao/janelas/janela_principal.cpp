@@ -488,7 +488,7 @@ void JanelaPrincipal::configurarToolBar()
     auto* relampago = new QLabel(QStringLiteral("⚡"), tb);
     relampago->setStyleSheet(QStringLiteral(
         "font-size: 22px; padding: 0 12px; color: palette(highlight);"));
-    relampago->setToolTip(tr("Pokémon TCG  |  Pokémon VGC"));
+    relampago->setToolTip(tr("Não sou um botão! Sou apenas um separador, hehe 😄"));
     tb->addWidget(relampago);
 
     // Seção VGC
