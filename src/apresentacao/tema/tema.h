@@ -23,6 +23,9 @@ QString subTexto();
 QString borda();
 QString aviso();    // amarelo (validação parcial / não-bloqueante)
 QString branco();   // #ffffff — texto sobre fundos coloridos ou escuros fixos
+QString hover();      // tom intermediário entre fundo e superficie para :hover
+QString alternada();  // alternate-background-color de tabelas
+QString focusHalo();  // cor da borda 2px ao redor de inputs com foco
 
 // Exposto para testes — retorna o QSS completo aplicado em `aplicar()`.
 QString gerarQss();

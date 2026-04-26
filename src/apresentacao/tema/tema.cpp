@@ -39,6 +39,13 @@ namespace Cor {
     const QString NegativoEscuro   = QStringLiteral("#DA4453");
     const QString AvisoClaro       = QStringLiteral("#F39C12");
     const QString AvisoEscuro      = QStringLiteral("#F39C12");
+    const QString HoverClaro       = QStringLiteral("#D0E9F6");
+    const QString HoverEscuro      = QStringLiteral("#3B4045");
+    const QString AlternadaClaro   = QStringLiteral("#F5F5F5");
+    const QString AlternadaEscuro  = QStringLiteral("#232629");
+    // FocusHalo é o mesmo acento — separado para que F32.1 possa interpolar com alpha
+    const QString FocusHaloClaro   = QStringLiteral("#3DAEE9");
+    const QString FocusHaloEscuro  = QStringLiteral("#3DAEE9");
 }
 
 // ── Estado do modo ────────────────────────────────────────────────────────────
@@ -68,6 +75,9 @@ QString subTexto()  { return eEscuro() ? Cor::SubTextoEscuro   : Cor::SubTextoCl
 QString borda()     { return eEscuro() ? Cor::BordaEscuro      : Cor::BordaClaro;      }
 QString aviso()     { return eEscuro() ? Cor::AvisoEscuro      : Cor::AvisoClaro;      }
 QString branco()    { return QStringLiteral("#ffffff"); }
+QString hover()     { return eEscuro() ? Cor::HoverEscuro     : Cor::HoverClaro;     }
+QString alternada() { return eEscuro() ? Cor::AlternadaEscuro : Cor::AlternadaClaro; }
+QString focusHalo() { return eEscuro() ? Cor::FocusHaloEscuro : Cor::FocusHaloClaro; }
 
 // ── Geração do QSS ───────────────────────────────────────────────────────────
 // Cada helper recebe a paleta inteira mas chama `arg()` apenas com os campos

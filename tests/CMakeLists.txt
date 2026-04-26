@@ -55,3 +55,4 @@ adicionar_teste(test_repositorio_cartas_scrydex test_repositorio_cartas_scrydex.
 adicionar_teste(test_servico_sinergia test_servico_sinergia.cpp)
 adicionar_teste_widget(test_painel_sinergia test_painel_sinergia.cpp)
 adicionar_teste(test_exportador_pdf_decklist test_exportador_pdf_decklist.cpp)
+adicionar_teste_widget(test_tema test_tema.cpp)
