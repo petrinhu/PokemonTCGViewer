@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dominio/criterios_busca.h"
 #include "dominio/entidades/carta_pokemon.h"
 #include "dominio/interfaces/i_cliente_http.h"
 #include "dominio/interfaces/i_gerenciador_cache.h"
@@ -66,6 +67,10 @@ private:
 
     // Resultados brutos da última busca
     QVector<dominio::CartaPokemon> m_cartas_atuais;
+
+    // Critérios derivados dos chips toggleáveis (F34.1) — usado por
+    // aplicarFiltros() para delegar ao filtros_client do domínio puro.
+    dominio::CriteriosBusca m_criterios;
 };
 
 } // namespace apresentacao

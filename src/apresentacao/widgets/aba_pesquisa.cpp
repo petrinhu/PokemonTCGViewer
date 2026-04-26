@@ -2,6 +2,7 @@
 #include "grid_cartas.h"
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/animacoes/animacao_hover.h"
+#include "dominio/filtros_client.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -135,68 +136,22 @@ void AbaPesquisa::aplicarFiltros()
 {
     if (m_cartas_atuais.isEmpty()) return;
 
-    const bool filtEx     = m_filtro_ex->isChecked();
-    const bool filtMega   = m_filtro_mega->isChecked();
-    const bool filtGx     = m_filtro_gx->isChecked();
-    const bool filtV      = m_filtro_v->isChecked();
-    const bool filtSingle = m_filtro_single->isChecked();
-    const bool algumAtivo = filtEx || filtMega || filtGx || filtV || filtSingle;
+    m_criterios.subtipos_pokemon.clear();
+    if (m_filtro_ex    ->isChecked()) m_criterios.subtipos_pokemon << "EX";
+    if (m_filtro_mega  ->isChecked()) m_criterios.subtipos_pokemon << "Mega";
+    if (m_filtro_gx    ->isChecked()) m_criterios.subtipos_pokemon << "GX";
+    if (m_filtro_v     ->isChecked()) m_criterios.subtipos_pokemon << "V";
+    if (m_filtro_single->isChecked()) m_criterios.subtipos_pokemon << "SinglePrize";
 
-    if (!algumAtivo) {
-        m_grid->exibirCartas(m_cartas_atuais);
+    const auto filtradas = dominio::filtros_client::aplicar(m_cartas_atuais, m_criterios);
+    m_grid->exibirCartas(filtradas);
+    if (m_criterios.vazio()) {
         mostrarStatus(
             QString("%1 carta(s) encontrada(s)").arg(m_cartas_atuais.size()), false);
-        return;
+    } else {
+        mostrarStatus(
+            QString("%1 carta(s) filtrada(s)").arg(filtradas.size()), false);
     }
-
-    QVector<dominio::CartaPokemon> filtradas;
-    for (const auto& c : m_cartas_atuais) {
-        const QString& n = c.nome;
-        const QString subs = c.subtipos.join(" ");
-
-        // Os chips filtram MECÂNICAS DE POKÉMON (ex/Mega/GX/V/Single Prize).
-        // Cartas Trainer e Energy não têm essas mecânicas — passam direto.
-        if (c.supertipo != QStringLiteral("Pokémon")) {
-            filtradas.append(c); continue;
-        }
-
-        // "ex" minúsculo (Scarlet/Violet): "Pikachu ex"
-        // "EX" maiúsculo (era EX/XY):     "Charizard-EX", "Charizard EX"
-        if (filtEx && (n.contains("-ex", Qt::CaseInsensitive)
-                    || n.contains(" ex", Qt::CaseInsensitive)
-                    || subs.contains("ex", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtMega && (n.startsWith("M ", Qt::CaseSensitive)
-                      || subs.contains("Mega", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtGx && (n.contains("-GX", Qt::CaseInsensitive)
-                    || subs.contains("GX", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtV && (n.endsWith(" V",     Qt::CaseSensitive)
-                   || n.contains(" VMAX",  Qt::CaseInsensitive)
-                   || n.contains(" VSTAR", Qt::CaseInsensitive)
-                   || subs.contains("VMAX", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtSingle) {
-            const bool multiPrize =
-                n.contains("-ex",   Qt::CaseInsensitive) ||
-                n.contains(" ex",   Qt::CaseInsensitive) ||
-                n.contains("-GX",   Qt::CaseInsensitive) ||
-                n.endsWith(" V",    Qt::CaseSensitive)   ||
-                n.contains(" VMAX", Qt::CaseInsensitive) ||
-                n.contains(" VSTAR",Qt::CaseInsensitive) ||
-                n.startsWith("M ",  Qt::CaseSensitive);
-            if (!multiPrize) { filtradas.append(c); continue; }
-        }
-    }
-
-    m_grid->exibirCartas(filtradas);
-    mostrarStatus(
-        QString("%1 carta(s) filtrada(s)").arg(filtradas.size()), false);
 }
 
 void AbaPesquisa::mostrarStatus(const QString& mensagem, bool erro)
