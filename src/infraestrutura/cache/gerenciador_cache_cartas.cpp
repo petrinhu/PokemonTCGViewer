@@ -97,6 +97,28 @@ std::optional<QByteArray> GerenciadorCacheCartas::recuperarImagem(const QString&
     return dados;
 }
 
+QStringList GerenciadorCacheCartas::listarNomesConhecidos() const
+{
+    // O nome da carta fica serializado dentro de json_dados (sem coluna
+    // dedicada). Usamos json_extract — disponível no SQLite >= 3.38.
+    QStringList nomes;
+    QSqlQuery q(m_banco);
+    q.prepare(
+        "SELECT DISTINCT json_extract(json_dados, '$.nome') AS nome "
+        "FROM cache_cartas "
+        "WHERE nome IS NOT NULL AND nome <> '' "
+        "ORDER BY nome ASC"
+    );
+    const bool ok = q.exec();
+    if (!ok) {
+        qWarning() << "GerenciadorCacheCartas::listarNomesConhecidos:"
+                   << q.lastError().text();
+        return {};
+    }
+    while (q.next()) nomes << q.value(0).toString();
+    return nomes;
+}
+
 QString GerenciadorCacheCartas::cartaParaJson(const dominio::CartaPokemon& c)
 {
     QJsonObject obj;

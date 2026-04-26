@@ -3,6 +3,7 @@
 #include "dominio/entidades/carta_pokemon.h"
 
 #include <QString>
+#include <QStringList>
 #include <QByteArray>
 #include <optional>
 
@@ -23,6 +24,11 @@ public:
     // suportam (fakes de teste podem não precisar sobrescrever).
     virtual std::optional<CartaPokemon> recuperarCartaPorSetNum(
         const QString& /*colecao_ptcgo*/, const QString& /*numero*/) const { return std::nullopt; }
+
+    // Lista de nomes únicos no cache, ordenados ASC. Usado pelo QCompleter
+    // de busca simples (F34.1). Default: vazio para fakes/testes que não
+    // precisam sobrescrever.
+    virtual QStringList listarNomesConhecidos() const { return {}; }
 };
 
 } // namespace dominio
