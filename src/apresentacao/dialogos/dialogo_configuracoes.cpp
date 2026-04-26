@@ -1,16 +1,22 @@
 #include "dialogo_configuracoes.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
+#include "apresentacao/rotacao/notificador.h"
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/tema/notificador.h"
+#include "dominio/regulacao.h"
 
-#include <QVBoxLayout>
-#include <QHBoxLayout>
+#include <QApplication>
+#include <QDialogButtonBox>
+#include <QEvent>
 #include <QFormLayout>
 #include <QGroupBox>
-#include <QPushButton>
-#include <QDialogButtonBox>
+#include <QHBoxLayout>
 #include <QMessageBox>
-#include <QApplication>
-#include <QEvent>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QRegularExpressionValidator>
+#include <QSettings>
+#include <QVBoxLayout>
 
 namespace apresentacao {
 
@@ -125,6 +131,69 @@ void DialogoConfiguracoes::configurarLayout()
 
     layoutPrincipal->addWidget(m_grupo_aparencia);
 
+    // --- Grupo: Regulação Standard (F37) ---
+    m_grupo_regulacao = new QGroupBox(this);
+    auto* layoutRegulacao = new QFormLayout(m_grupo_regulacao);
+    layoutRegulacao->setSpacing(8);
+
+    m_lbl_regulacao_atual = new QLabel(this);
+    m_campo_regulacao_atual = new QLineEdit(this);
+    m_campo_regulacao_atual->setObjectName("regulacaoAtual");
+    m_campo_regulacao_atual->setMaxLength(1);
+    m_campo_regulacao_atual->setMaximumWidth(50);
+    auto* validador = new QRegularExpressionValidator(
+        QRegularExpression(QStringLiteral("^[A-Za-z]?$")), m_campo_regulacao_atual);
+    m_campo_regulacao_atual->setValidator(validador);
+
+    m_lbl_regulacao_anteriores = new QLabel(this);
+    m_spin_regulacao_anteriores = new QSpinBox(this);
+    m_spin_regulacao_anteriores->setObjectName("regulacaoAnteriores");
+    m_spin_regulacao_anteriores->setRange(0, 25);
+    m_spin_regulacao_anteriores->setMaximumWidth(80);
+
+    m_lbl_regulacao_janela = new QLabel(this);
+    m_campo_regulacao_janela = new QLineEdit(this);
+    m_campo_regulacao_janela->setObjectName("regulacaoJanela");
+    m_campo_regulacao_janela->setReadOnly(true);
+    m_campo_regulacao_janela->setStyleSheet(
+        QString("color: %1; background: transparent;").arg(tema::positivo()));
+
+    layoutRegulacao->addRow(m_lbl_regulacao_atual, m_campo_regulacao_atual);
+    layoutRegulacao->addRow(m_lbl_regulacao_anteriores, m_spin_regulacao_anteriores);
+    layoutRegulacao->addRow(m_lbl_regulacao_janela, m_campo_regulacao_janela);
+
+    {
+        QSettings s;
+        m_campo_regulacao_atual->setText(
+            s.value(cfg::ROTACAO_ATUAL, QStringLiteral("J")).toString().toUpper());
+        m_spin_regulacao_anteriores->setValue(s.value(cfg::ROTACAO_ANTERIORES, 2).toInt());
+    }
+
+    auto recalcular_e_persistir = [this]() {
+        const QString atual = m_campo_regulacao_atual->text().toUpper();
+        if (atual != m_campo_regulacao_atual->text()) {
+            QSignalBlocker bloq(m_campo_regulacao_atual);
+            m_campo_regulacao_atual->setText(atual);
+        }
+        const int anteriores = m_spin_regulacao_anteriores->value();
+        const auto janela = dominio::regulacao::calcularJanela(atual, anteriores);
+        m_campo_regulacao_janela->setText(janela.join(QStringLiteral(", ")));
+
+        QSettings s;
+        s.setValue(cfg::ROTACAO_ATUAL, atual);
+        s.setValue(cfg::ROTACAO_ANTERIORES, anteriores);
+        rotacao::Notificador::instancia().emitirJanelaMudou(janela);
+    };
+
+    connect(m_campo_regulacao_atual, &QLineEdit::textChanged,
+            this, [recalcular_e_persistir](const QString&) { recalcular_e_persistir(); });
+    connect(m_spin_regulacao_anteriores, &QSpinBox::valueChanged,
+            this, [recalcular_e_persistir](int) { recalcular_e_persistir(); });
+
+    recalcular_e_persistir();  // estado inicial do readonly
+
+    layoutPrincipal->addWidget(m_grupo_regulacao);
+
     // --- Botões ---
     m_btn_salvar = new QPushButton(this);
     m_btn_salvar->setObjectName("primary");
@@ -165,6 +234,17 @@ void DialogoConfiguracoes::retranslateUi()
     m_radio_claro->setText( tr("Claro",      "tema: forçar Light"));
     m_radio_escuro->setText(tr("Escuro",     "tema: forçar Dark"));
     m_radio_auto->setText(  tr("Automático", "tema: seguir SO"));
+
+    m_grupo_regulacao->setTitle(tr("Regulação Standard"));
+    m_lbl_regulacao_atual->setText(tr("Marca atual:"));
+    m_campo_regulacao_atual->setToolTip(
+        tr("Letra A–Z da marca de regulação mais recente do Standard. Padrão atual: J."));
+    m_lbl_regulacao_anteriores->setText(tr("Marcas anteriores válidas:"));
+    m_spin_regulacao_anteriores->setToolTip(
+        tr("Quantas marcas antes da atual também valem no Standard. Padrão: 2."));
+    m_lbl_regulacao_janela->setText(tr("Janela calculada:"));
+    m_campo_regulacao_janela->setToolTip(
+        tr("Lista de marcas válidas no Standard atual (calculado automaticamente)."));
 
     m_btn_salvar->setText(  tr("Salvar configurações"));
     m_btn_cancelar->setText(tr("Cancelar"));

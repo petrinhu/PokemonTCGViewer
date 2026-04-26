@@ -9,6 +9,7 @@
 #include <QRadioButton>
 #include <QButtonGroup>
 #include <QPushButton>
+#include <QSpinBox>
 
 namespace apresentacao {
 
@@ -49,6 +50,15 @@ private:
     QRadioButton* m_radio_escuro{nullptr};
     QRadioButton* m_radio_auto{nullptr};
     QButtonGroup* m_grupo_radio_aparencia{nullptr};
+
+    // Regulação Standard (F37) — janela de marcas válidas calculada live
+    QGroupBox* m_grupo_regulacao{nullptr};
+    QLabel*    m_lbl_regulacao_atual{nullptr};
+    QLineEdit* m_campo_regulacao_atual{nullptr};
+    QLabel*    m_lbl_regulacao_anteriores{nullptr};
+    QSpinBox*  m_spin_regulacao_anteriores{nullptr};
+    QLabel*    m_lbl_regulacao_janela{nullptr};
+    QLineEdit* m_campo_regulacao_janela{nullptr};
 
     // Labels que mudam com idioma — referenciados em retranslateUi (A2)
     QGroupBox* m_grupo_info{nullptr};

@@ -5,6 +5,7 @@ add_library(dominio STATIC
     entidades/resistencia.cpp
     entidades/resultado_competitivo.cpp
     entidades/regulamentos.cpp
+    regulacao.cpp
 )
 
 target_include_directories(dominio PUBLIC ${CMAKE_SOURCE_DIR}/src)
