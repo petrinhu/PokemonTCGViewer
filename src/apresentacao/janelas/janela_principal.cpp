@@ -53,11 +53,13 @@
 #include "apresentacao/animacoes/menu_animavel.h"
 #include "apresentacao/configuracoes/idioma.h"
 #include "apresentacao/configuracoes/chaves_settings.h"
+#include "apresentacao/dialogos/dialogo_aviso_traducao.h"
 #include "apresentacao/dialogos/dialogo_restart_idioma.h"
 
 #include <QCursor>
 #include <QProcess>
 #include <QSettings>
+#include <QTimer>
 #include <QKeySequence>
 #include <QStackedWidget>
 #include <QTabWidget>
@@ -79,6 +81,26 @@ JanelaPrincipal::JanelaPrincipal(QWidget* parent)
     configurarServicos();
     configurarUI();
     configurarBarraTitulo();
+
+    // F31 (warning γ — 1-shot): no 1º boot do app em locale ≠ pt-br,
+    // mostrar dialog explicando que tradução é automática + canais
+    // de contato. Marcado como "visto" por locale em QSettings.
+    {
+        const QString locale = apresentacao::idioma::resolvidoDoSettings();
+        if (locale != QStringLiteral("pt_BR")) {
+            const QString flag =
+                QStringLiteral("Aviso/traducao_visto_") + locale;
+            QSettings s;
+            if (!s.value(flag, false).toBool()) {
+                QTimer::singleShot(0, this, [this, locale, flag]() {
+                    DialogoAvisoTraducao dlg(
+                        apresentacao::idioma::nomeAmigavel(locale), this);
+                    dlg.exec();
+                    QSettings().setValue(flag, true);
+                });
+            }
+        }
+    }
 }
 
 JanelaPrincipal::~JanelaPrincipal() = default;
@@ -245,6 +267,23 @@ void JanelaPrincipal::configurarStatusBar()
     m_status_progresso->setValue(0);
     m_status_progresso->hide();
     sb->addPermanentWidget(m_status_progresso);
+
+    // F31 (warning γ): badge persistente quando locale ≠ pt_BR.
+    // Some quando o .ts do locale tem <extra-human-reviewed>true</extra>.
+    // (Por enquanto, sem revisão humana prevista — sempre aparece em
+    //  qualquer locale ≠ pt_BR.)
+    {
+        const QString locale = apresentacao::idioma::resolvidoDoSettings();
+        if (locale != QStringLiteral("pt_BR")) {
+            auto* badge = new QLabel(QStringLiteral("⚠ ") + tr("Tradução automática"), this);
+            badge->setObjectName("statusTraducaoAutomatica");
+            badge->setStyleSheet(QStringLiteral("color: %1; padding: 0 6px;")
+                                     .arg(tema::aviso()));
+            badge->setToolTip(tr(
+                "Esta tradução foi gerada por IA. Reporte erros via Sobre…"));
+            sb->addPermanentWidget(badge);
+        }
+    }
 
     atualizarStatusTema();
     atualizarStatusRotacao();
@@ -1012,6 +1051,15 @@ void JanelaPrincipal::abrirSobre()
         "<a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>"
         "PolyForm Noncommercial License 1.0.0</a> — uso pessoal e educacional "
         "permitido, uso comercial proibido.</p>"
+
+        "<h3>Contato &amp; reportes (F31 i18n)</h3>"
+        "<p>📧 <a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'>"
+        "petrinhu@yahoo.com.br</a><br>"
+        "🐉 <a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'>"
+        "Codeberg Issues (label i18n)</a></p>"
+        "<p><i>Reportes de tradução: por favor escreva em "
+        "<b>português</b> ou <b>inglês internacional</b> — são os "
+        "idiomas que o mantenedor lê com fluência.</i></p>"
 
         "<p><i>Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / "
         "Game Freak / Creatures Inc.</i></p>"

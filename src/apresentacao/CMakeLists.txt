@@ -17,6 +17,7 @@ add_library(apresentacao STATIC
     widgets/aba_decks.cpp
     widgets/painel_sinergia.cpp
     configuracoes/idioma.cpp
+    dialogos/dialogo_aviso_traducao.cpp
     dialogos/dialogo_configuracoes.cpp
     dialogos/dialogo_restart_idioma.cpp
     widgets/dialogo_escolher_deck.cpp
