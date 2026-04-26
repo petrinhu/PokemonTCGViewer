@@ -35,6 +35,9 @@ public:
     // Chamado pela JanelaPrincipal quando a busca vem da tela inicial
     void pesquisarExterno(const QString& consulta);
 
+    // F34.2 — disparada pelo DialogoBuscaAvancada via signal aplicar.
+    void pesquisarComCriterios(const dominio::CriteriosBusca& criterios);
+
 signals:
     void cartaSelecionada(const dominio::CartaPokemon& carta);
 
@@ -59,6 +62,7 @@ private:
     QPushButton* m_btn_buscar{nullptr};
     QPushButton* m_btn_stop{nullptr};
     QPushButton* m_btn_reload{nullptr};
+    QPushButton* m_btn_avancada{nullptr};
     QLabel*      m_lbl_status{nullptr};
     GridCartas*  m_grid{nullptr};
 
