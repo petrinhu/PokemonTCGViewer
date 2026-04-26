@@ -214,6 +214,135 @@ Novo arquivo `tests/apresentacao/teste_dialogo_configuracoes.cpp` (ou extensão 
 - **Funções ≤40 linhas (C3)**: `aplicar()` deve ficar abaixo do limite mesmo com a nova lógica de QSettings + carregamento de template (operações curtas). `substituirTokens()` é ~20 linhas (uma chamada `replace()` por token).
 - **`setStyleSheet` apenas via `tema::*` central**: mantido — o único `qApp->setStyleSheet` continua dentro de `tema.cpp`.
 
+## Affordances para F31 (i18n) e F32.1 (animações)
+
+Mudanças deliberadas no código do F32 que tornam barato implementar F31 e F32.1 depois — sem antecipar nenhum dos dois e sem complicar o F32 atual.
+
+### Para F31 (i18n)
+
+**A1. Toda string de UI nova já em `tr()` com contexto explícito.**
+Os labels novos no `DialogoConfiguracoes` ("Aparência", "Claro", "Escuro", "Auto", e quaisquer tooltips) entram via:
+
+```cpp
+auto* lblTitulo = new QLabel(tr("Aparência"), this);
+auto* radioClaro = new QRadioButton(tr("Claro", "tema: forçar Light"), this);
+auto* radioEscuro = new QRadioButton(tr("Escuro", "tema: forçar Dark"), this);
+auto* radioAuto  = new QRadioButton(tr("Automático", "tema: seguir SO"), this);
+```
+
+O 2º argumento de `tr()` é contexto para o tradutor — explica qual "Claro" é esse (cor? brilho? timbre?). Custo zero hoje, evita ambiguidade no `.ts` quando F31 entrar.
+
+**A2. `retranslateUi()` separado do `configurarLayout()`.**
+Hoje `DialogoConfiguracoes::configurarLayout()` mistura criação de widgets com texto. Separar em duas funções:
+
+```cpp
+void DialogoConfiguracoes::configurarLayout() {
+    // cria widgets, layouts, conexões — sem texto visível
+    m_lbl_aparencia = new QLabel(this);
+    m_radio_claro = new QRadioButton(this);
+    // ...
+    retranslateUi();
+}
+
+void DialogoConfiguracoes::retranslateUi() {
+    m_lbl_aparencia->setText(tr("Aparência"));
+    m_radio_claro->setText(tr("Claro", "tema: forçar Light"));
+    // ...
+    setWindowTitle(tr("Configurações"));
+}
+```
+
+E sobrescrever `changeEvent()`:
+
+```cpp
+void DialogoConfiguracoes::changeEvent(QEvent* e) {
+    if (e->type() == QEvent::LanguageChange) retranslateUi();
+    QDialog::changeEvent(e);
+}
+```
+
+Quando F31 chamar `QApplication::installTranslator(...)`, o diálogo já se atualiza sem reabrir. **Aplicar esse padrão apenas no diálogo modificado pelo F32** — não refatorar os outros widgets agora (escopo de F31).
+
+**A3. Não ter texto hardcoded em `tema.cpp`.**
+`qWarning`/`qFatal` ficam em inglês fixo (são logs, não traduzíveis). Nenhuma `QMessageBox` ou label será criado dentro de `tema.cpp` — toda string visível continua em widgets de `apresentacao/`.
+
+**A4. Constantes de chave `QSettings` em um header dedicado.**
+Quando F31 entrar, ele vai precisar de uma chave própria (`Idioma/locale`). Já criar `src/apresentacao/configuracoes/chaves_settings.h`:
+
+```cpp
+namespace cfg {
+    inline constexpr auto kAparenciaModo = "Aparencia/modo";
+    // F31 adicionará: inline constexpr auto kIdiomaLocale = "Idioma/locale";
+}
+```
+
+Centraliza chaves de QSettings em um lugar — F31 acrescenta uma linha.
+
+### Para F32.1 (animações)
+
+**B1. `objectName` consistente em todos widgets animáveis.**
+Hoje já existe em `#primary`, `#danger`, `#chip`, `#reload`, `#themeBtn`, `#novaAba`. Padronizar nos widgets novos do F32:
+
+```cpp
+m_radio_claro->setObjectName("aparenciaRadio");
+m_radio_escuro->setObjectName("aparenciaRadio");
+m_radio_auto->setObjectName("aparenciaRadio");
+```
+
+`QPropertyAnimation` em F32.1 pode varrer `findChildren<QWidget*>("aparenciaRadio")` e aplicar o efeito sem refatoração.
+
+**B2. Getters de cor disponíveis também como `QColor`.**
+`QPropertyAnimation` interpola `QColor`, não `QString`. Adicionar overload em `tema.h`:
+
+```cpp
+// Getters atuais permanecem (string para QSS):
+QString acento();
+// Novos overloads (objeto para animação):
+QColor acentoCor();
+QColor hoverCor();
+QColor superficieCor();
+// ... um por token que F32.1 vai animar
+```
+
+Custo no F32: ~10 linhas de wrappers `return QColor(acento());`. Evita F32.1 ter que parsear strings hex em runtime.
+
+**B3. Reservar `src/apresentacao/animacoes/` (vazio).**
+Criar o diretório com um `.gitkeep` e um `CMakeLists.txt` vazio (ou já listado no parent CMake como subdir comentado). F32.1 popula com `animacao_hover.h/cpp` sem precisar mexer em estrutura de build.
+
+**B4. Não usar `setStyleSheet` por widget para hover/pressed.**
+Manter rigorosamente a regra: estados visuais (`:hover`, `:pressed`, `:focus`, `:checked`) só no QSS global do template. Widgets que sobrescrevem stylesheet local impedem `QPropertyAnimation` de interpolar (`setStyleSheet` em runtime invalida o cache do QStyleSheetStyle a cada chamada — anima travado).
+
+Auditar no F32: se aparecer algum `widget->setStyleSheet("...")` chamado em código de UI durante a refatoração, marcar como bug e mover para o template/QSS global.
+
+**B5. Documentar widgets com `QGraphicsEffect` proibido.**
+Alguns widgets Qt têm interação ruim com `QGraphicsEffect` (`QTableWidget` com viewport custom, `QScrollArea` com viewport rolando, qualquer widget com `QOpenGLWidget` filho). F32.1 vai querer saber de antemão. Adicionar comentário no topo de `tema.cpp`:
+
+```cpp
+// Widgets evitar para QPropertyAnimation/QGraphicsEffect (F32.1):
+//   - QTableWidget e suas células (viewport custom)
+//   - QScrollArea durante scroll ativo
+//   - QPlainTextEdit/QTextEdit (re-layout caro)
+```
+
+### Resumo do delta de custo no F32
+
+| Affordance | Linhas extras | Tempo extra estimado |
+|---|---|---|
+| A1 (tr+contexto)         | ~8           | 1 min  |
+| A2 (retranslateUi)       | ~30          | 5 min  |
+| A3 (sem texto em tema)   | 0 (rule-only)| 0      |
+| A4 (chaves_settings.h)   | ~10          | 2 min  |
+| B1 (objectName)          | ~3           | 1 min  |
+| B2 (getters QColor)      | ~25          | 5 min  |
+| B3 (dir reservado)       | ~3 + .gitkeep| 1 min  |
+| B4 (regra QSS global)    | 0 (rule-only)| auditoria implícita no PR |
+| B5 (comentário evitar)   | ~5           | 1 min  |
+| **Total**                | **~85 linhas**| **~15 min** |
+
+Em troca, **F31 economiza ~2h** (não precisa refatorar `DialogoConfiguracoes` para retranslateUi, não precisa varrer strings sem contexto) e **F32.1 economiza ~3h** (não precisa parsear cores, não precisa caçar setStyleSheet locais, estrutura pronta).
+
+ROI ≈ 20× — vale.
+
 ## Riscos e mitigações
 
 | Risco | Mitigação |
