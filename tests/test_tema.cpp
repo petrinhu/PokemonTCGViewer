@@ -1,11 +1,14 @@
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/tema/notificador.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
 
 #include <QTest>
 #include <QObject>
 #include <QString>
 #include <QColor>
 #include <QSignalSpy>
+#include <QSettings>
+#include <QCoreApplication>
 
 class TestTema : public QObject {
     Q_OBJECT
@@ -21,6 +24,11 @@ private slots:
     void cor_superficieCor_igualSuperficieStr();
     void notificador_definirModo_emiteSinalUmaVez();
     void notificador_setarMesmoModo_naoReemite();
+    void definirModo_modoEscuro_persisteEmQSettings();
+    void aplicar_lendoQSettings_restauraModoSalvo();
+
+private:
+    void limparSettings();
 };
 
 namespace {
@@ -86,6 +94,36 @@ void TestTema::notificador_setarMesmoModo_naoReemite() {
     QSignalSpy spy(&tema::notificador(), &tema::Notificador::modoMudou);
     tema::definirModo(tema::ModoTema::Claro);  // idempotente
     QCOMPARE(spy.count(), 0);
+}
+
+void TestTema::limparSettings() {
+    QSettings s;
+    s.remove(cfg::APARENCIA_MODO);
+    s.sync();
+}
+
+void TestTema::definirModo_modoEscuro_persisteEmQSettings() {
+    QCoreApplication::setOrganizationName("ptcgviewer");
+    QCoreApplication::setApplicationName("PokemonTCGViewer-test");
+    limparSettings();
+
+    tema::definirModo(tema::ModoTema::Escuro);
+
+    QSettings s;
+    QCOMPARE(s.value(cfg::APARENCIA_MODO).toString(), QStringLiteral("escuro"));
+}
+
+void TestTema::aplicar_lendoQSettings_restauraModoSalvo() {
+    QCoreApplication::setOrganizationName("ptcgviewer");
+    QCoreApplication::setApplicationName("PokemonTCGViewer-test");
+    {
+        QSettings s;
+        s.setValue(cfg::APARENCIA_MODO, QStringLiteral("claro"));
+        s.sync();
+    }
+    tema::aplicar();
+    QCOMPARE(tema::modoAtual(), tema::ModoTema::Claro);
+    limparSettings();
 }
 
 QTEST_MAIN(TestTema)

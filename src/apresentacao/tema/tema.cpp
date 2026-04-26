@@ -1,10 +1,12 @@
 #include "tema.h"
 #include "apresentacao/tema/notificador.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
 
 #include <QApplication>
 #include <QFontDatabase>
 #include <QPainter>
 #include <QProxyStyle>
+#include <QSettings>
 #include <QStyleFactory>
 #include <QStyleHints>
 #include <QPalette>
@@ -303,11 +305,30 @@ public:
     }
 };
 
+// ── Helpers de serialização do modo ──────────────────────────────────────────
+namespace {
+QString modoParaString(ModoTema m) {
+    switch (m) {
+        case ModoTema::Claro:  return QStringLiteral("claro");
+        case ModoTema::Escuro: return QStringLiteral("escuro");
+        case ModoTema::Auto:
+        default:               return QStringLiteral("auto");
+    }
+}
+
+ModoTema modoDeString(const QString& s) {
+    if (s == QStringLiteral("claro"))  return ModoTema::Claro;
+    if (s == QStringLiteral("escuro")) return ModoTema::Escuro;
+    return ModoTema::Auto;
+}
+} // anon
+
 // ── API pública ───────────────────────────────────────────────────────────────
 void definirModo(ModoTema modo)
 {
     if (modo == g_modo) return;          // idempotência (B4 do design)
     g_modo = modo;
+    QSettings().setValue(cfg::APARENCIA_MODO, modoParaString(modo));
     QApplication::setPalette(gerarPaleta());
     qApp->setStyleSheet(gerarQss());
     emit Notificador::instancia().modoMudou(modo);
@@ -315,6 +336,10 @@ void definirModo(ModoTema modo)
 
 void aplicar()
 {
+    g_modo = modoDeString(
+        QSettings().value(cfg::APARENCIA_MODO, QStringLiteral("auto")).toString()
+    );
+
     QApplication::setStyle(
         new SemFocusStyle(QStyleFactory::create(QStringLiteral("Fusion"))));
 
