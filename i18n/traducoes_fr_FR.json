@@ -350,5 +350,21 @@
     "Tem": "A",
     "Não tem": "N'a pas",
     "Limpar tudo": "Effacer tout",
-    "Aplicar": "Appliquer"
+    "Aplicar": "Appliquer",
+    "Planta": "Plante",
+    "Fogo": "Feu",
+    "Água": "Eau",
+    "Elétrico": "Électrique",
+    "Psíquico": "Psy",
+    "Lutador": "Combat",
+    "Sombrio": "Obscurité",
+    "Metálico": "Métal",
+    "Fada": "Fée",
+    "Dragão": "Dragon",
+    "Incolor": "Incolore",
+    "Combinar com:": "Combiner avec :",
+    "OU (qualquer)": "OU (au moins un)",
+    "E (todos)": "ET (tous)",
+    "Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla": "La carte passe si elle CORRESPOND À AU MOINS UN des filtres cochés — recherche large",
+    "Card precisa MATCHAR TODOS os chips marcados — busca restritiva": "La carte doit CORRESPONDRE À TOUS les filtres cochés — recherche restrictive"
 }

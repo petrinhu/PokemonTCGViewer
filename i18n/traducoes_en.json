@@ -349,5 +349,21 @@
     "Tem": "Has",
     "Não tem": "Doesn't have",
     "Limpar tudo": "Clear all",
-    "Aplicar": "Apply"
+    "Aplicar": "Apply",
+    "Planta": "Grass",
+    "Fogo": "Fire",
+    "Água": "Water",
+    "Elétrico": "Lightning",
+    "Psíquico": "Psychic",
+    "Lutador": "Fighting",
+    "Sombrio": "Darkness",
+    "Metálico": "Metal",
+    "Fada": "Fairy",
+    "Dragão": "Dragon",
+    "Incolor": "Colorless",
+    "Combinar com:": "Match with:",
+    "OU (qualquer)": "OR (any)",
+    "E (todos)": "AND (all)",
+    "Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla": "Card passes if it MATCHES ANY of the selected chips — broad search",
+    "Card precisa MATCHAR TODOS os chips marcados — busca restritiva": "Card must MATCH ALL selected chips — restrictive search"
 }

@@ -349,5 +349,21 @@
     "Tem": "Hat",
     "Não tem": "Hat nicht",
     "Limpar tudo": "Alles löschen",
-    "Aplicar": "Anwenden"
+    "Aplicar": "Anwenden",
+    "Planta": "Pflanze",
+    "Fogo": "Feuer",
+    "Água": "Wasser",
+    "Elétrico": "Elektro",
+    "Psíquico": "Psycho",
+    "Lutador": "Kampf",
+    "Sombrio": "Finsternis",
+    "Metálico": "Metall",
+    "Fada": "Fee",
+    "Dragão": "Drache",
+    "Incolor": "Farblos",
+    "Combinar com:": "Kombinieren mit:",
+    "OU (qualquer)": "ODER (beliebig)",
+    "E (todos)": "UND (alle)",
+    "Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla": "Karte passt, wenn sie IRGENDEINEN der markierten Chips MATCHT — breite Suche",
+    "Card precisa MATCHAR TODOS os chips marcados — busca restritiva": "Karte muss ALLE markierten Chips MATCHEN — eingeschränkte Suche"
 }

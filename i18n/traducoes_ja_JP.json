@@ -349,5 +349,21 @@
     "Tem": "あり",
     "Não tem": "なし",
     "Limpar tudo": "すべてクリア",
-    "Aplicar": "適用"
+    "Aplicar": "適用",
+    "Planta": "くさ",
+    "Fogo": "ほのお",
+    "Água": "みず",
+    "Elétrico": "でんき",
+    "Psíquico": "エスパー",
+    "Lutador": "かくとう",
+    "Sombrio": "あく",
+    "Metálico": "はがね",
+    "Fada": "フェアリー",
+    "Dragão": "ドラゴン",
+    "Incolor": "むしょく",
+    "Combinar com:": "組み合わせ:",
+    "OU (qualquer)": "OR(いずれか)",
+    "E (todos)": "AND(すべて)",
+    "Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla": "選択したチップのいずれかに一致すればカードが該当します — 広範な検索",
+    "Card precisa MATCHAR TODOS os chips marcados — busca restritiva": "選択したチップのすべてに一致する必要があります — 限定的な検索"
 }

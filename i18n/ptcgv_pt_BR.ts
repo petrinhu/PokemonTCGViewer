@@ -15,6 +15,50 @@
         <source>🎮 Pokémon VGC — Em construção, aguarde a versão 2.0</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Planta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fogo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Água</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Elétrico</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Psíquico</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lutador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sombrio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Metálico</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dragão</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Incolor</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>apresentacao::AbaCarta</name>
@@ -320,6 +364,26 @@
     </message>
     <message>
         <source>Subtipo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Combinar com:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OU (qualquer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>E (todos)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Card precisa MATCHAR TODOS os chips marcados — busca restritiva</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1087,6 +1151,14 @@ imagem</source>
     </message>
     <message>
         <source>Buscar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Avançada…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir busca avançada com filtros estruturados</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
