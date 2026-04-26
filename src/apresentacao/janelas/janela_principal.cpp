@@ -22,6 +22,7 @@
 #include "servico/servico_sinergia.h"
 #include "apresentacao/widgets/aba_decks.h"
 #include "apresentacao/widgets/aba_deckbuilder.h"
+#include "apresentacao/widgets/aba_vgc.h"
 #include "apresentacao/widgets/dialogo_ajuda.h"
 
 #include <QApplication>
@@ -154,6 +155,10 @@ void JanelaPrincipal::configurarUI()
     m_aba_decks = new apresentacao::AbaDecks(
         m_repo_decks, m_serializador_ptcgl, m_importador_limitless, this);
     m_tab_widget->addTab(m_aba_decks, "Decks");
+
+    // Aba "VGC" placeholder permanente (F35) — recursos chegam na versão 2.0
+    m_aba_vgc = new apresentacao::AbaVgc(this);
+    m_tab_widget->addTab(m_aba_vgc, QStringLiteral("Pokémon VGC"));
 
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,
             [this](const QString& deck_id) {

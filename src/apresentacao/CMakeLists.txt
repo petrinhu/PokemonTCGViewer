@@ -20,6 +20,7 @@ add_library(apresentacao STATIC
     widgets/dialogo_escolher_deck.cpp
     widgets/dialogo_ajuda.cpp
     widgets/modelo_ajuda.cpp
+    widgets/aba_vgc.cpp
 )
 
 target_include_directories(apresentacao PUBLIC ${CMAKE_SOURCE_DIR}/src)

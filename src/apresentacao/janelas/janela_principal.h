@@ -26,7 +26,7 @@ namespace infraestrutura {
 }
 namespace servico        { class ServicoConsultaCartas; class ServicoResultadosCompetitivos; }
 
-namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; class DialogoAjuda; }
+namespace apresentacao   { class AbaDecks; class AbaDeckbuilder; class AbaVgc; class DialogoAjuda; }
 
 namespace apresentacao {
 
@@ -71,6 +71,7 @@ private:
     std::shared_ptr<dominio::IImportadorLimitless>         m_importador_limitless;
     std::shared_ptr<dominio::IServicoSinergia>             m_servico_sinergia;
     apresentacao::AbaDecks*                                m_aba_decks{nullptr};
+    apresentacao::AbaVgc*                                  m_aba_vgc{nullptr};
 
     void mostrarTelaInicial();
     void mostrarAbas();
