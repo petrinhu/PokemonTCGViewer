@@ -483,7 +483,13 @@ void JanelaPrincipal::configurarToolBar()
     tb->addAction(m_act_importar_deck);
     tb->addAction(m_act_exportar_deck);
     tb->addAction(m_act_validar_deck);
-    tb->addSeparator();
+
+    // Separador entre seções TCG e VGC: relâmpago decorativo.
+    auto* relampago = new QLabel(QStringLiteral("⚡"), tb);
+    relampago->setStyleSheet(QStringLiteral(
+        "font-size: 22px; padding: 0 12px; color: palette(highlight);"));
+    relampago->setToolTip(tr("Pokémon TCG  |  Pokémon VGC"));
+    tb->addWidget(relampago);
 
     // Seção VGC
     adicionarLabelSecao(tr("VGC"));
