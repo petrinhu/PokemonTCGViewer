@@ -1715,7 +1715,22 @@ momento. Não há penalidade.&lt;/p&gt;
 &lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — só cartas com PV entre 100 e 200&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Quando uma busca está em andamento, o botão &lt;b&gt;Stop&lt;/b&gt; fica disponível para interrompê-la (útil em redes lentas).&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Search cards&lt;/h2&gt;
+&lt;p&gt;The search area is where you look for cards to see details or add to a deck. The canonical name (without accent, in English) is the most reliable way to find the right card.&lt;/p&gt;
+
+&lt;h3&gt;How it works&lt;/h3&gt;
+&lt;p&gt;The top bar accepts free text — type the name of a Pokémon, Trainer, Item or Energy and press &lt;b&gt;Enter&lt;/b&gt; or click &lt;b&gt;Search&lt;/b&gt;. The app queries an official card database via the internet and shows the results in a visual grid.&lt;/p&gt;
+&lt;p&gt;Next to the search are &lt;b&gt;filter chips&lt;/b&gt; (small buttons): EX, Mega, GX, V, VMAX, Single Prizer. Click one to show only cards of that type. You can combine several at the same time.&lt;/p&gt;
+
+&lt;h3&gt;Advanced operators&lt;/h3&gt;
+&lt;p&gt;The search bar accepts a special syntax to refine results. See the "Advanced search" section for full details.&lt;/p&gt;
+&lt;p&gt;Quick examples:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;name:Pikachu&lt;/code&gt; — only cards with name containing "Pikachu"&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;set.id:sv1&lt;/code&gt; — only cards from "Scarlet &amp;amp; Violet base" set&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — only cards with HP between 100 and 200&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;When a search is in progress, the &lt;b&gt;Stop&lt;/b&gt; button is available to interrupt it (useful on slow networks).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Busca avançada&lt;/h2&gt;
@@ -1757,7 +1772,18 @@ momento. Não há penalidade.&lt;/p&gt;
 &lt;h3&gt;Cache local&lt;/h3&gt;
 &lt;p&gt;As cartas que você visualiza ficam guardadas no seu computador (cache local) por 7 dias. Isso significa que se você abrir a mesma carta de novo, ela carrega instantaneamente sem usar internet. O cache é limpo automaticamente quando expira.&lt;/p&gt;
 &lt;p&gt;Você pode forçar limpeza do cache em &lt;b&gt;Configurações&lt;/b&gt; se precisar economizar espaço ou se uma carta foi atualizada e o app está mostrando dados antigos.&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Card Tab (details)&lt;/h2&gt;
+&lt;p&gt;When clicking a card in the search grid, a dedicated tab opens with all the details of that card: high-resolution image, name, set, number, rarity, HP, type, attacks, abilities, weakness, resistance, retreat cost and regulation mark.&lt;/p&gt;
+
+&lt;h3&gt;Available functions&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;+ Add to deck&lt;/b&gt;: opens a selector to choose which deck to add the card to. If you have no deck created, offers to create a new one.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Tournament results&lt;/b&gt;: if the card was used in decks that won or placed well in recent tournaments (Limitless TCG), a list with direct link appears.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Local cache&lt;/h3&gt;
+&lt;p&gt;The cards you view are kept on your computer (local cache) for 7 days. This means if you open the same card again, it loads instantly without using the internet. The cache is cleaned automatically when it expires.&lt;/p&gt;
+&lt;p&gt;You can force cache cleanup in &lt;b&gt;Settings&lt;/b&gt; if you need to save space or if a card was updated and the app is showing old data.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks — montagem e gerenciamento&lt;/h2&gt;
@@ -1787,7 +1813,33 @@ aplicativo. Sem necessidade de "Salvar" manual. A persistência é
 imediata após cada modificação.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Lista de decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Montador de decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Regras de Jogo (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Decks — building and management&lt;/h2&gt;
+
+&lt;h3&gt;Definition&lt;/h3&gt;
+&lt;p&gt;A deck is an ordered set of cards the player uses in a
+match. Official Pokémon TCG requires exactly 60 cards. This
+section of the app covers all deck-related flows.&lt;/p&gt;
+
+&lt;h3&gt;Structure of this section&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;b&gt;Deck list&lt;/b&gt; — overview of saved decks.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Deck builder&lt;/b&gt; — main editing interface.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Construction rules&lt;/b&gt; — official restrictions validated
+automatically.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Custom target size&lt;/b&gt; — non-official formats
+(40, 30 cards).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Synergy&lt;/b&gt; — automated suggestions based on
+competitive statistics.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Import&lt;/b&gt; — bring decks from PTCGL or Limitless TCG.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Export&lt;/b&gt; — send to PTCGL (text) or registration PDF.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Persistence&lt;/h3&gt;
+&lt;p&gt;Decks are saved automatically in the app's local database.
+No manual "Save" needed. Persistence is immediate after every
+modification.&lt;/p&gt;
+
+&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Deck list&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Deck builder&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Game Rules (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Lista de decks&lt;/h2&gt;
@@ -1851,7 +1903,29 @@ imediata após cada modificação.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;p&gt;Tudo é salvo automaticamente no seu computador a cada mudança — não precisa apertar "Salvar".&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Deck builder&lt;/h2&gt;
+&lt;p&gt;This is the main deck editing screen. It has three areas:&lt;/p&gt;
+
+&lt;h3&gt;Left — List of cards in the deck&lt;/h3&gt;
+&lt;p&gt;Shows each card in the deck with the number of copies. + and − buttons to adjust the count.&lt;/p&gt;
+&lt;p&gt;There are also two checkbox columns on each row: the first marks the card as a "pivot" for Synergy analysis (see Synergy section). The second, when added (under construction), will mark for batch deletion.&lt;/p&gt;
+
+&lt;h3&gt;Center — Quick search panel&lt;/h3&gt;
+&lt;p&gt;A smaller search bar to find cards and add them directly to the deck without leaving the screen. Same syntax as the main search.&lt;/p&gt;
+
+&lt;h3&gt;Right — Synergy panel&lt;/h3&gt;
+&lt;p&gt;Card suggestions that combine with your deck appear here. See the dedicated section for more details.&lt;/p&gt;
+
+&lt;h3&gt;Deck header&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Name&lt;/b&gt;: editable (click and type)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Player&lt;/b&gt;: optional, appears on the export PDF&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Validity&lt;/b&gt;: colored indicator — green when the deck is valid, red when it violates a rule&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Export&lt;/b&gt;: menu with PTCGL (text) and PDF&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Delete deck&lt;/b&gt;: removes the entire deck (asks for confirmation)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Everything is saved automatically on your computer with every change — no need to press "Save".&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Tamanho-alvo personalizado&lt;/h2&gt;
@@ -1869,7 +1943,21 @@ imediata após cada modificação.&lt;/p&gt;
 &lt;h3&gt;Validação&lt;/h3&gt;
 &lt;p&gt;Todas as outras regras continuam valendo (máximo 4 cópias por nome, 1 ACE SPEC, marcas de regulação). Apenas a contagem total de cartas é ajustada para o seu valor.&lt;/p&gt;
 &lt;p&gt;O tamanho-alvo é por deck — você pode ter um deck de 60 cartas (oficial) e outro de 40 cartas (treino) coexistindo na sua lista.&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Custom target size&lt;/h2&gt;
+&lt;p&gt;The official Pokémon TCG uses decks of exactly 60 cards. The app respects this standard, but lets you customize the deck target size for other formats:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;40 cards&lt;/b&gt; — child/beginner format (introductory rule)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;30 cards&lt;/b&gt; — casual format among friends&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;60 cards&lt;/b&gt; — official standard (default)&lt;/li&gt;
+&lt;li&gt;Other values — any number &amp;gt; 0&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;How to change&lt;/h3&gt;
+&lt;p&gt;In the Deck Builder, edit the "Target size" field in the header. If you set a value different from 60, the app shows a message asking: "Official decks always have 60 cards. Confirm using N cards as the target for this deck?". Confirm if intentional.&lt;/p&gt;
+
+&lt;h3&gt;Validation&lt;/h3&gt;
+&lt;p&gt;All other rules remain valid (maximum 4 copies per name, 1 ACE SPEC, regulation marks). Only the total card count is adjusted to your value.&lt;/p&gt;
+&lt;p&gt;Target size is per deck — you can have a 60-card deck (official) and a 40-card deck (training) coexisting in your list.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Sinergia (sugestões de cartas)&lt;/h2&gt;
@@ -1955,7 +2043,35 @@ Pokémon: 12
 
 &lt;h3&gt;Quando exportar fica desabilitado&lt;/h3&gt;
 &lt;p&gt;O botão Exportar PDF fica cinza se o deck estiver vazio ou inválido. Corrija as violações primeiro (use a tela de Validação para identificar).&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Export deck (PTCGL or PDF)&lt;/h2&gt;
+&lt;p&gt;When your deck is ready, you can export it in two formats:&lt;/p&gt;
+
+&lt;h3&gt;1. PTCGL (text to clipboard)&lt;/h3&gt;
+&lt;p&gt;Copies the deck in the same format the official Pokémon TCG Live uses. Useful for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Importing into PTCGL to play online&lt;/li&gt;
+&lt;li&gt;Sharing in forums or Discord&lt;/li&gt;
+&lt;li&gt;Posting on social media&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;After copying, open any editor and paste — the text is in the format:&lt;/p&gt;
+&lt;pre style="background:#1B1E20;color:#EFF0F1;padding:8px;font-size:11px;"&gt;
+Pokémon: 12
+4 Charizard ex OBF 125
+...
+&lt;/pre&gt;
+
+&lt;h3&gt;2. PDF (registration sheet)&lt;/h3&gt;
+&lt;p&gt;Generates a PDF file with layout formatted for printing. Includes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Deck name&lt;/li&gt;
+&lt;li&gt;Player name&lt;/li&gt;
+&lt;li&gt;Complete list of cards separated by category (Pokémon, Trainer, Energy)&lt;/li&gt;
+&lt;li&gt;Total per category and grand total&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This is the registration sheet used at official tournaments. Print it and bring it with your physical deck.&lt;/p&gt;
+
+&lt;h3&gt;When export is disabled&lt;/h3&gt;
+&lt;p&gt;The Export PDF button turns grey if the deck is empty or invalid. Fix violations first (use the Validation screen to identify).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Créditos e licenças&lt;/h2&gt;
@@ -2777,7 +2893,42 @@ suficiente).&lt;/li&gt;
 &lt;li&gt;Se acabarem as cartas do seu deck na hora de comprar, você &lt;b&gt;perde&lt;/b&gt;! 📭&lt;/li&gt;
 &lt;li&gt;Só joga &lt;b&gt;1 Apoiador por turno&lt;/b&gt;. 1, não 2!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Turn phases ⏱&lt;/h2&gt;
+
+&lt;h3&gt;What happens each turn?&lt;/h3&gt;
+&lt;p&gt;On each turn you do things in order:&lt;/p&gt;
+
+&lt;ol&gt;
+&lt;li&gt;🌅 &lt;b&gt;Turn starts&lt;/b&gt; — special effects happen.&lt;/li&gt;
+&lt;li&gt;📥 &lt;b&gt;Draw 1 card&lt;/b&gt; from the top of the deck. (Required!)&lt;/li&gt;
+&lt;li&gt;🎮 &lt;b&gt;Your turn to play:&lt;/b&gt;
+  &lt;ul&gt;
+  &lt;li&gt;Place Basic Pokémon on the Bench&lt;/li&gt;
+  &lt;li&gt;Evolve your Pokémon&lt;/li&gt;
+  &lt;li&gt;Attach &lt;b&gt;1 Energy&lt;/b&gt; to a Pokémon&lt;/li&gt;
+  &lt;li&gt;Play &lt;b&gt;Item&lt;/b&gt; cards (as many as you want!)&lt;/li&gt;
+  &lt;li&gt;Play &lt;b&gt;1 Supporter&lt;/b&gt; (only 1 per turn)&lt;/li&gt;
+  &lt;li&gt;Play &lt;b&gt;1 Stadium&lt;/b&gt; if you want&lt;/li&gt;
+  &lt;li&gt;Attach &lt;b&gt;Tools&lt;/b&gt; to Pokémon&lt;/li&gt;
+  &lt;li&gt;Retreat the Active if you want to switch&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;⚔ &lt;b&gt;Attack!&lt;/b&gt; The Active Pokémon makes 1 attack (if it has
+enough Energy).&lt;/li&gt;
+&lt;li&gt;🌙 &lt;b&gt;Turn ends&lt;/b&gt; — opponent's turn.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;⚠ First turn rules&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Whoever plays first &lt;b&gt;CANNOT attack&lt;/b&gt; on the first turn.&lt;/li&gt;
+&lt;li&gt;Whoever plays first &lt;b&gt;CANNOT use Supporter&lt;/b&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;💡 Watch out!&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;If your deck runs out of cards when drawing, you &lt;b&gt;lose&lt;/b&gt;! 📭&lt;/li&gt;
+&lt;li&gt;Only play &lt;b&gt;1 Supporter per turn&lt;/b&gt;. 1, not 2!&lt;/li&gt;
+&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Atacar e fazer dano! ⚔💥&lt;/h2&gt;
@@ -2815,7 +2966,41 @@ de certo tipo.&lt;/li&gt;
 &lt;h3&gt;💡 Dica&lt;/h3&gt;
 &lt;p&gt;Olhe sempre a fraqueza do oponente — atacar com o tipo certo faz
 muito mais dano! 🎯&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Attack and deal damage! ⚔💥&lt;/h2&gt;
+
+&lt;h3&gt;How to attack&lt;/h3&gt;
+&lt;p&gt;Each Pokémon has attacks on the card. To use an attack you need
+to have Energies attached to the Pokémon. 🔋&lt;/p&gt;
+
+&lt;ol&gt;
+&lt;li&gt;👀 Look at the attack on the card — how many Energies does it need?&lt;/li&gt;
+&lt;li&gt;✅ If you have those Energies attached, you can attack!&lt;/li&gt;
+&lt;li&gt;💥 The attack deals damage to the opponent's Active Pokémon.&lt;/li&gt;
+&lt;li&gt;📍 Place damage counters on the Pokémon that took the hit.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Weakness and resistance&lt;/h3&gt;
+&lt;p&gt;Each Pokémon has a type (Fire, Water, Grass, etc). Some types
+deal more damage to others, some deal less:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;🔥 &lt;b&gt;Fire&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Grass&lt;/b&gt; (weakness)&lt;/li&gt;
+&lt;li&gt;💧 &lt;b&gt;Water&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Fire&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;⚡ &lt;b&gt;Lightning&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Water&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;🛡 Some Pokémon have &lt;b&gt;resistance&lt;/b&gt; — they take &lt;b&gt;less&lt;/b&gt; damage
+from certain types.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;When the Pokémon "dies" (KO)&lt;/h3&gt;
+&lt;p&gt;When damage equals or exceeds the Pokémon's HP, it is knocked out:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;🪦 Goes to the discard pile with everything (Energies, Tools).&lt;/li&gt;
+&lt;li&gt;🏆 Whoever knocked it out takes &lt;b&gt;1 Prize Card&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;💎 If it was a special Pokémon (ex, V, VMAX, VSTAR), takes &lt;b&gt;2 Cards&lt;/b&gt;!&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;💡 Tip&lt;/h3&gt;
+&lt;p&gt;Always look at the opponent's weakness — attacking with the right type deals
+much more damage! 🎯&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Ataque, dano, fraqueza e resistência&lt;/h2&gt;
@@ -2974,7 +3159,24 @@ tipos diferentes:&lt;/p&gt;
 
 &lt;h3&gt;💡 Truque&lt;/h3&gt;
 &lt;p&gt;Recuar e evoluir &lt;b&gt;curam todas as condições&lt;/b&gt;. Lembre disso! 🩹&lt;/p&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Special conditions 🤕&lt;/h2&gt;
+
+&lt;h3&gt;What are they?&lt;/h3&gt;
+&lt;p&gt;Special conditions are "illnesses" that affect the Pokémon. There are 5
+different types:&lt;/p&gt;
+
+&lt;h3&gt;The 5 conditions&lt;/h3&gt;
+&lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;th&gt;How to heal&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;💤 Asleep&lt;/td&gt;&lt;td&gt;The Pokémon cannot attack or retreat (it is sleeping!).&lt;/td&gt;&lt;td&gt;Flip a coin at the start of your turn. Heads → wakes up! 🌅&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;❓ Confused&lt;/td&gt;&lt;td&gt;When attacking, flip a coin. Tails → the attack fails and the Pokémon hurts itself!&lt;/td&gt;&lt;td&gt;Retreat or evolve. 🔄&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;⚡ Paralyzed&lt;/td&gt;&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;&lt;td&gt;Goes away by itself on the opponent's next turn.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;☠ Poisoned&lt;/td&gt;&lt;td&gt;The Pokémon takes 10 damage between turns.&lt;/td&gt;&lt;td&gt;Retreat or evolve.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🔥 Burned&lt;/td&gt;&lt;td&gt;Flip a coin between turns. Tails → 20 damage. Heads → heals!&lt;/td&gt;&lt;td&gt;Retreat or evolve, or flip heads.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;💡 Trick&lt;/h3&gt;
+&lt;p&gt;Retreating and evolving &lt;b&gt;heal all conditions&lt;/b&gt;. Remember that! 🩹&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Cartas de Treinador</source>
@@ -3007,7 +3209,32 @@ tipos diferentes:&lt;/p&gt;
 &lt;li&gt;Só &lt;b&gt;1 ACE SPEC no deck inteiro&lt;/b&gt;!&lt;/li&gt;
 &lt;li&gt;Quem joga primeiro não usa Apoiador no primeiro turno.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Trainer Cards 🎓&lt;/h2&gt;
+
+&lt;h3&gt;5 different types&lt;/h3&gt;
+&lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;📦 &lt;b&gt;Item&lt;/b&gt;&lt;/td&gt;&lt;td&gt;You can play as many as you want per turn!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;👤 &lt;b&gt;Supporter&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Only &lt;b&gt;1 per turn&lt;/b&gt;. Usually has a very strong effect.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🏟 &lt;b&gt;Stadium&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stays on the table and affects both players. Only 1 at a time.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🧰 &lt;b&gt;Tool&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attached to a Pokémon. 1 Tool per Pokémon.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;⭐ &lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Special card. You can only have &lt;b&gt;1&lt;/b&gt; in the whole deck!&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Take the card from your hand.&lt;/li&gt;
+&lt;li&gt;Show it to the opponent and say what it does.&lt;/li&gt;
+&lt;li&gt;Resolve the effect.&lt;/li&gt;
+&lt;li&gt;Goes to the discard pile (Stadium and Tool stay on the table).&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;⚠ Watch out!&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Only &lt;b&gt;1 Supporter per turn&lt;/b&gt;! Do not forget.&lt;/li&gt;
+&lt;li&gt;Only &lt;b&gt;1 ACE SPEC in the whole deck&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;Whoever plays first does not use Supporter on the first turn.&lt;/li&gt;
+&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Energia 🔋&lt;/h2&gt;
@@ -3444,7 +3671,43 @@ não é vendido. 💝&lt;/p&gt;
 &lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
 &lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation type="unfinished" />
+        <translation>&lt;h2&gt;Credits and licenses ©&lt;/h2&gt;
+
+&lt;h3&gt;Who made it?&lt;/h3&gt;
+&lt;p&gt;This app was made by &lt;b&gt;DragonDRV&lt;/b&gt; with the help of
+&lt;b&gt;Claude Code&lt;/b&gt; (an artificial intelligence)! 🤖&lt;/p&gt;
+
+&lt;h3&gt;Technologies used&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — to make the interface pretty&lt;/li&gt;
+&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — to keep your keys safe&lt;/li&gt;
+&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — to save your decks on the computer&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Where do the cards come from?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — public site with over 18,000 cards!&lt;/li&gt;
+&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — official tournament site&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Pokémon ❤&lt;/h3&gt;
+&lt;p&gt;All Pokémon, attack names and card images belong
+to &lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;This app is made by fans &lt;b&gt;for fans&lt;/b&gt;! It is not official and
+is not sold. 💝&lt;/p&gt;
+
+&lt;h3&gt;Can I use it?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;✅ Can use at home, for free!&lt;/li&gt;
+&lt;li&gt;✅ Can use for study/learning!&lt;/li&gt;
+&lt;li&gt;❌ Cannot sell!&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Want to talk to the creator?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
+&lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
+&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Glossário</source>
