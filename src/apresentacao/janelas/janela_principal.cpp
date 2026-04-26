@@ -35,6 +35,8 @@
 #include <QProgressBar>
 #include <QShortcut>
 #include <QStatusBar>
+#include <QStyle>
+#include <QToolBar>
 
 #include "apresentacao/rotacao/notificador.h"
 #include <QKeySequence>
@@ -217,6 +219,7 @@ void JanelaPrincipal::configurarUI()
     setCentralWidget(centralWidget);
 
     configurarMenuBar();
+    configurarToolBar();
     configurarStatusBar();
 }
 
@@ -303,22 +306,56 @@ void JanelaPrincipal::configurarMenuBar()
 {
     auto* menu_bar = menuBar();
 
+    // QActions compartilhadas (membros) — usadas por menu bar e toolbar.
+    m_act_nova_aba = new QAction(tr("&Nova aba"), this);
+    m_act_nova_aba->setShortcut(QKeySequence::AddTab);  // Ctrl+T
+    m_act_nova_aba->setIcon(style()->standardIcon(QStyle::SP_FileDialogNewFolder));
+    connect(m_act_nova_aba, &QAction::triggered, this, &JanelaPrincipal::abrirNovaAbaInicial);
+
+    m_act_fechar_aba = new QAction(tr("&Fechar aba"), this);
+    m_act_fechar_aba->setShortcut(QKeySequence::Close);  // Ctrl+W
+    m_act_fechar_aba->setIcon(style()->standardIcon(QStyle::SP_DialogCloseButton));
+    connect(m_act_fechar_aba, &QAction::triggered, this, &JanelaPrincipal::fecharAbaAtiva);
+
+    m_act_configuracoes = new QAction(tr("&Configurações…"), this);
+    m_act_configuracoes->setShortcut(QKeySequence::Preferences);
+    m_act_configuracoes->setIcon(style()->standardIcon(QStyle::SP_FileDialogDetailedView));
+    m_act_configuracoes->setMenuRole(QAction::PreferencesRole);
+    connect(m_act_configuracoes, &QAction::triggered, this, &JanelaPrincipal::abrirConfiguracoes);
+
+    m_act_ajuda = new QAction(tr("&Conteúdo (Ajuda)"), this);
+    m_act_ajuda->setShortcut(QKeySequence::HelpContents);  // F1
+    m_act_ajuda->setIcon(style()->standardIcon(QStyle::SP_DialogHelpButton));
+    connect(m_act_ajuda, &QAction::triggered, this, &JanelaPrincipal::abrirAjuda);
+
+    m_act_pesquisar = new QAction(tr("Nova &Pesquisa"), this);
+    m_act_pesquisar->setShortcut(QKeySequence::Find);  // Ctrl+F
+    m_act_pesquisar->setIcon(style()->standardIcon(QStyle::SP_FileDialogContentsView));
+    connect(m_act_pesquisar, &QAction::triggered, this, [this]() {
+        abrirAbaPesquisa(QString());
+    });
+
+    m_act_decks = new QAction(tr("Ir para &Decks"), this);
+    m_act_decks->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
+    m_act_decks->setIcon(style()->standardIcon(QStyle::SP_DirIcon));
+    connect(m_act_decks, &QAction::triggered, this, [this]() {
+        if (m_aba_decks) {
+            mostrarAbas();
+            m_tab_widget->setCurrentWidget(m_aba_decks);
+        }
+    });
+
+    m_act_tema_cicla = new QAction(tr("Alternar tema"), this);
+    m_act_tema_cicla->setIcon(style()->standardIcon(QStyle::SP_DesktopIcon));
+    connect(m_act_tema_cicla, &QAction::triggered, this, &JanelaPrincipal::ciclarTema);
+
     // Arquivo
     auto* m_arquivo = menu_bar->addMenu(tr("&Arquivo"));
-    auto* a_nova_aba = m_arquivo->addAction(tr("&Nova aba"));
-    a_nova_aba->setShortcut(QKeySequence::AddTab);  // Ctrl+T
-    connect(a_nova_aba, &QAction::triggered, this, &JanelaPrincipal::abrirNovaAbaInicial);
-
-    auto* a_fechar_aba = m_arquivo->addAction(tr("&Fechar aba"));
-    a_fechar_aba->setShortcut(QKeySequence::Close);  // Ctrl+W
-    connect(a_fechar_aba, &QAction::triggered, this, &JanelaPrincipal::fecharAbaAtiva);
-
+    m_arquivo->addAction(m_act_nova_aba);
+    m_arquivo->addAction(m_act_fechar_aba);
     m_arquivo->addSeparator();
-
-    auto* a_configuracoes = m_arquivo->addAction(tr("&Configurações…"));
-    a_configuracoes->setShortcut(QKeySequence::Preferences);  // Ctrl+, no Mac, Ctrl+Shift+, no Linux
-    connect(a_configuracoes, &QAction::triggered, this, &JanelaPrincipal::abrirConfiguracoes);
-
+    m_arquivo->addAction(m_act_pesquisar);
+    m_arquivo->addAction(m_act_configuracoes);
     m_arquivo->addSeparator();
 
     auto* a_sair = m_arquivo->addAction(tr("Sai&r"));
@@ -361,29 +398,56 @@ void JanelaPrincipal::configurarMenuBar()
             this, [sincronizarTemaActions](tema::ModoTema) { sincronizarTemaActions(); });
 
     // Modo (TCG/VGC)
-    auto* m_modo = menu_bar->addMenu(tr("&Modo"));
-    auto* a_modo_tcg = m_modo->addAction(tr("Pokémon &TCG"));
-    auto* a_modo_vgc = m_modo->addAction(tr("Pokémon &VGC"));
-    a_modo_tcg->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_1));
-    a_modo_vgc->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_2));
-    a_modo_tcg->setCheckable(true);
-    a_modo_vgc->setCheckable(true);
-    a_modo_tcg->setChecked(true);
+    m_act_modo_tcg = new QAction(tr("Pokémon &TCG"), this);
+    m_act_modo_tcg->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_1));
+    m_act_modo_tcg->setCheckable(true);
+    m_act_modo_tcg->setChecked(true);
+    m_act_modo_vgc = new QAction(tr("Pokémon &VGC"), this);
+    m_act_modo_vgc->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_2));
+    m_act_modo_vgc->setCheckable(true);
     auto* grupo_modo_action = new QActionGroup(this);
-    grupo_modo_action->addAction(a_modo_tcg);
-    grupo_modo_action->addAction(a_modo_vgc);
+    grupo_modo_action->addAction(m_act_modo_tcg);
+    grupo_modo_action->addAction(m_act_modo_vgc);
     grupo_modo_action->setExclusive(true);
-    connect(a_modo_tcg, &QAction::triggered, this, [this]() {
+    connect(m_act_modo_tcg, &QAction::triggered, this, [this]() {
         m_stack->setCurrentIndex(m_ultimo_idx_tcg);
         if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
     });
-    connect(a_modo_vgc, &QAction::triggered, this, &JanelaPrincipal::mostrarModoVgc);
+    connect(m_act_modo_vgc, &QAction::triggered, this, &JanelaPrincipal::mostrarModoVgc);
+
+    auto* m_modo = menu_bar->addMenu(tr("&Modo"));
+    m_modo->addAction(m_act_modo_tcg);
+    m_modo->addAction(m_act_modo_vgc);
 
     // Ajuda
     auto* m_ajuda = menu_bar->addMenu(tr("A&juda"));
-    auto* a_ajuda = m_ajuda->addAction(tr("&Conteúdo"));
-    a_ajuda->setShortcut(QKeySequence::HelpContents);  // F1
-    connect(a_ajuda, &QAction::triggered, this, &JanelaPrincipal::abrirAjuda);
+    m_ajuda->addAction(m_act_ajuda);
+}
+
+void JanelaPrincipal::configurarToolBar()
+{
+    auto* tb = addToolBar(tr("Principal"));
+    tb->setObjectName("toolbarPrincipal");
+    tb->setMovable(true);
+    tb->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+
+    tb->addAction(m_act_pesquisar);
+    tb->addAction(m_act_decks);
+    tb->addSeparator();
+    tb->addAction(m_act_modo_tcg);
+    tb->addAction(m_act_modo_vgc);
+    tb->addSeparator();
+    tb->addAction(m_act_nova_aba);
+    tb->addAction(m_act_fechar_aba);
+    tb->addSeparator();
+
+    auto* spacer = new QWidget(tb);
+    spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    tb->addWidget(spacer);
+
+    tb->addAction(m_act_tema_cicla);
+    tb->addAction(m_act_configuracoes);
+    tb->addAction(m_act_ajuda);
 }
 
 void JanelaPrincipal::fecharAbaAtiva()

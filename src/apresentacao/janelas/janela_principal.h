@@ -18,6 +18,7 @@ class QPushButton;
 class QToolButton;
 class QLabel;
 class QProgressBar;
+class QAction;
 
 namespace dominio        { struct CartaPokemon; }
 namespace infraestrutura {
@@ -52,6 +53,7 @@ private:
     void configurarServicos();
     void configurarBarraTitulo();
     void configurarMenuBar();
+    void configurarToolBar();
     void configurarStatusBar();
     void atualizarStatusTema();
     void atualizarStatusRotacao();
@@ -105,6 +107,17 @@ private:
     QLabel*  m_status_rotacao{nullptr};
     QLabel*  m_status_rede{nullptr};
     QProgressBar* m_status_progresso{nullptr};
+
+    // F39 fase 3: QActions compartilhadas entre menu bar e toolbar
+    QAction* m_act_nova_aba{nullptr};
+    QAction* m_act_fechar_aba{nullptr};
+    QAction* m_act_configuracoes{nullptr};
+    QAction* m_act_ajuda{nullptr};
+    QAction* m_act_modo_tcg{nullptr};
+    QAction* m_act_modo_vgc{nullptr};
+    QAction* m_act_pesquisar{nullptr};
+    QAction* m_act_decks{nullptr};
+    QAction* m_act_tema_cicla{nullptr};
     QPointer<DialogoAjuda> m_dialogo_ajuda;
 };
 
