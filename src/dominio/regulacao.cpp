@@ -26,4 +26,11 @@ QStringList calcularJanela(const QString& atual, int anteriores)
     return calcularJanela(atual.at(0), anteriores);
 }
 
+QStringList marcasExpandidas()
+{
+    return {QStringLiteral("D"), QStringLiteral("E"), QStringLiteral("F"),
+            QStringLiteral("G"), QStringLiteral("H"), QStringLiteral("I"),
+            QStringLiteral("J")};
+}
+
 }  // namespace dominio::regulacao

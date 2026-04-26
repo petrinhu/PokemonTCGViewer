@@ -64,6 +64,7 @@ adicionar_teste(test_criterios_busca test_criterios_busca.cpp)
 adicionar_teste(test_filtros_client test_filtros_client.cpp)
 adicionar_teste(test_lucene_builder test_lucene_builder.cpp)
 adicionar_teste(test_servico_consulta_criterios test_servico_consulta_criterios.cpp)
+adicionar_teste_widget(test_dialogo_busca_avancada test_dialogo_busca_avancada.cpp)
 adicionar_teste_widget(test_aba_pesquisa_completer test_aba_pesquisa_completer.cpp)
 adicionar_teste_widget(test_smoke_layout_alemao test_smoke_layout_alemao.cpp)
 # F31: o qt_add_translations do binário principal embute os .qm em
