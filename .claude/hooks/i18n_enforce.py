@@ -47,11 +47,25 @@ PADROES = [
     ),
 ]
 
-BLACKLIST = {"", "  ", "...", "…", "—", "▶", "⟳", "−", "🔍", "×",
-             "%1", "%2", "%n", "  %1  ", "OK", "primary", "danger",
-             "chip", "reload", "splashSearch",
-             "PokemonTCGViewer", "Limitless TCG", "TCG", "VGC",
-             "TCGdex", "Scrydex", "pokemontcg.io"}
+BLACKLIST = {
+    # Marcadores e símbolos puros
+    "", "  ", "...", "…", "—", "▶", "⟳", "−", "🔍", "×",
+    "%1", "%2", "%n", "  %1  ",
+    # Identificadores QSS (objectName) — não user-facing
+    "OK", "primary", "danger", "chip", "reload", "splashSearch",
+    "secondary", "themeBtn",
+    # Nomes próprios e marcas (TPCi mantém idênticos em todos locales)
+    "PokemonTCGViewer", "Limitless TCG", "TCG", "VGC",
+    "TCGdex", "Scrydex", "pokemontcg.io",
+    # Mecânicas TCG oficiais — TPCi mantém idênticas em todos os locales,
+    # logo aparições isoladas (label de chip, badge de subtipo) NÃO precisam
+    # de tr(). Se aparecerem dentro de uma frase maior, o regex captura o
+    # bloco completo (frase) e ele NÃO está nesta lista — aí o warning vale.
+    "EX", "ex", "Mega", "GX", "V", "VMAX", "VSTAR",
+    "V/VMAX", "V / VMAX", "VSTAR/VMAX", "Single Prize", "Single Prizer",
+    "ACE SPEC", "ACE-SPEC", "Tera", "Tera Type",
+    "Pokémon ex", "Pokémon V", "Pokémon VMAX", "Pokémon VSTAR",
+}
 
 
 def vale_a_pena(s: str) -> bool:
