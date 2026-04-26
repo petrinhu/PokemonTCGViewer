@@ -15,14 +15,16 @@ QTextBrowser* criarPlaceholder(const QString& titulo, const QString& corpo)
     auto* w = new QTextBrowser();
     w->setObjectName("vgcPlaceholder");
     w->setOpenExternalLinks(true);
-    const QString html = QStringLiteral(
-        "<div style='padding:24px;'>"
+    const QString html = QStringLiteral("<div style='padding:24px;'>"
         "<h1>🚧 %1</h1>"
-        "<h2>Em construção, aguarde a versão 2.0</h2>"
-        "<p>%2</p>"
-        "<p><i>Fique de olho no changelog para acompanhar quando esta área ficar disponível.</i></p>"
+        "<h2>%2</h2>"
+        "<p>%3</p>"
+        "<p><i>%4</i></p>"
         "</div>")
-        .arg(titulo, corpo);
+        .arg(titulo,
+             QObject::tr("Em construção, aguarde a versão 2.0"),
+             corpo,
+             QObject::tr("Fique de olho no changelog para acompanhar quando esta área ficar disponível."));
     w->setHtml(html);
     return w;
 }

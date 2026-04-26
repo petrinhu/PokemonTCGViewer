@@ -89,7 +89,7 @@ void PainelDetalheCarta::configurarLayout()
 
 void PainelDetalheCarta::exibirCarregando()
 {
-    m_titulo->setText("Carregando...");
+    m_titulo->setText(tr("Carregando..."));
     m_dados->setText(
         QString("<span style='color:%1'>Buscando dados completos da carta...</span>")
             .arg(tema::subTexto()));
@@ -100,7 +100,7 @@ void PainelDetalheCarta::exibirCarregando()
 void PainelDetalheCarta::exibirErro(const QString& mensagem)
 {
     qWarning() << "PainelDetalheCarta: erro —" << mensagem;
-    m_titulo->setText("Erro");
+    m_titulo->setText(tr("Erro"));
     m_dados->setText(
         QString("<span style='color:%1'>%2</span>").arg(tema::negativo(), mensagem));
 }
@@ -288,7 +288,7 @@ void PainelDetalheCarta::carregarImagem(const QString& url)
 {
     if (url.isEmpty()) {
         qWarning() << "PainelDetalheCarta: URL vazia — sem imagem";
-        m_imagem->setText("Sem imagem");
+        m_imagem->setText(tr("Sem imagem"));
         return;
     }
 
@@ -305,7 +305,7 @@ void PainelDetalheCarta::carregarImagem(const QString& url)
         qWarning() << "PainelDetalheCarta: dados corrompidos no cache para" << url;
     }
 
-    m_imagem->setText("Carregando...");
+    m_imagem->setText(tr("Carregando..."));
     tentarFormatos(urlsComFallback(url));
 }
 
@@ -313,7 +313,7 @@ void PainelDetalheCarta::tentarFormatos(const QStringList& urls)
 {
     if (urls.isEmpty()) {
         qWarning() << "PainelDetalheCarta: todos os formatos falharam";
-        m_imagem->setText("Erro ao carregar\nimagem");
+        m_imagem->setText(tr("Erro ao carregar\nimagem"));
         return;
     }
 
@@ -380,7 +380,7 @@ void PainelDetalheCarta::mostrarZoom()
         Qt::Dialog | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
     dlg->setAttribute(Qt::WA_DeleteOnClose);
     dlg->setCursor(Qt::PointingHandCursor);
-    dlg->setToolTip("Clique para fechar");
+    dlg->setToolTip(tr("Clique para fechar"));
 
     auto* lbl = new QLabel(dlg);
     lbl->setPixmap(px);

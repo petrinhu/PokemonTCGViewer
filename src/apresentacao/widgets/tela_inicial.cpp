@@ -30,12 +30,12 @@ void TelaInicial::configurar()
     icone->setStyleSheet("font-size: 16px; background: transparent;");
 
     m_campo = new QLineEdit(m_container_busca);
-    m_campo->setPlaceholderText("Pesquisar carta por nome...");
+    m_campo->setPlaceholderText(tr("Pesquisar carta por nome..."));
     m_campo->setFrame(false);
     m_campo->setStyleSheet("background: transparent; font-size: 15px;");
     connect(m_campo, &QLineEdit::returnPressed, this, &TelaInicial::aoSubmeter);
 
-    auto* btn = new QPushButton("Buscar", m_container_busca);
+    auto* btn = new QPushButton(tr("Buscar"), m_container_busca);
     btn->setObjectName("primary");
     btn->setFixedHeight(36);
     apresentacao::animacoes::aplicarHoverAnim(btn);
@@ -49,10 +49,11 @@ void TelaInicial::configurar()
     m_texto_bv = new QLabel(this);
     const QString branco = tema::branco();
     m_texto_bv->setText(
-        QString("<span style='font-size:28px;font-weight:700;color:%1;'>Bem-vindo ao</span><br>"
-                "<span style='font-size:28px;font-weight:700;color:%1;'>Pokemon TCG</span><br>"
-                "<span style='font-size:28px;font-weight:700;color:%1;'>Viewer</span>")
-            .arg(branco));
+        tr("<span style='font-size:28px;font-weight:700;color:%1;'>Bem-vindo ao</span><br>"
+           "<span style='font-size:28px;font-weight:700;color:%1;'>Pokemon TCG</span><br>"
+           "<span style='font-size:28px;font-weight:700;color:%1;'>Viewer</span>",
+           "splash inicial — texto de boas-vindas em 3 linhas")
+        .arg(branco));
     m_texto_bv->setTextFormat(Qt::RichText);
     m_texto_bv->setWordWrap(false);
     m_texto_bv->setAttribute(Qt::WA_TranslucentBackground);

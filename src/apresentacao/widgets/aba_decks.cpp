@@ -65,11 +65,11 @@ AbaDecks::AbaDecks(
     root->setContentsMargins(8, 8, 8, 8);
 
     auto* topo = new QHBoxLayout();
-    m_btn_novo = new QPushButton("+ Novo deck", this);
+    m_btn_novo = new QPushButton(tr("+ Novo deck"), this);
     m_btn_novo->setObjectName("primary");
     apresentacao::animacoes::aplicarHoverAnim(m_btn_novo);
-    m_btn_importar = new QPushButton("Importar texto", this);
-    m_btn_deletar  = new QPushButton("Deletar", this);
+    m_btn_importar = new QPushButton(tr("Importar texto"), this);
+    m_btn_deletar  = new QPushButton(tr("Deletar"), this);
     m_btn_deletar->setEnabled(false);
     topo->addWidget(m_btn_novo);
     topo->addWidget(m_btn_importar);
@@ -101,7 +101,9 @@ void AbaDecks::recarregar() {
     for (const auto& d : m_repo->listar()) {
         int total = 0;
         for (const auto& it : d.itens) total += it.quantidade;
-        auto* item = new QListWidgetItem(QString("%1   (%2 cartas)").arg(d.nome).arg(total));
+        auto* item = new QListWidgetItem(
+            tr("%1   (%2 cards)", "lista de decks: nome + total")
+                .arg(d.nome).arg(total));
         item->setData(Qt::UserRole, d.id);
         m_lista->addItem(item);
     }
@@ -207,10 +209,10 @@ void AbaDecks::mostrarMenuContexto(const QPoint& pos) {
     if (id.isEmpty()) return;
 
     apresentacao::animacoes::MenuAnimavel menu(this);
-    auto* aDuplicar = menu.addAction("Duplicar");
-    auto* aExportar = menu.addAction("Exportar");
+    auto* aDuplicar = menu.addAction(tr("Duplicar"));
+    auto* aExportar = menu.addAction(tr("Exportar"));
     menu.addSeparator();
-    auto* aDeletar  = menu.addAction("Deletar");
+    auto* aDeletar  = menu.addAction(tr("Deletar"));
 
     connect(aDuplicar, &QAction::triggered, this, [this, id]() { duplicarDeck(id); });
     connect(aExportar, &QAction::triggered, this, [this, id]() { exportarDeck(id); });

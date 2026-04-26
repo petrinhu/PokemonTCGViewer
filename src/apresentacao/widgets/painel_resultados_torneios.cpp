@@ -20,7 +20,7 @@ void PainelResultadosTorneios::configurarLayout()
     layout->setContentsMargins(16, 8, 16, 8);
     layout->setSpacing(8);
 
-    auto* lblTitulo = new QLabel("Resultados em Torneios  (Limitless TCG):", this);
+    auto* lblTitulo = new QLabel(tr("Resultados em Torneios  (Limitless TCG):"), this);
     lblTitulo->setStyleSheet("font-weight: 600;");
     layout->addWidget(lblTitulo);
 

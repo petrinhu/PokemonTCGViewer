@@ -4,8 +4,133 @@
 <context>
     <name>QObject</name>
     <message>
+        <source>Em construção, aguarde a versão 2.0</source>
+        <translation type="unfinished">EM CONSTRUÇÃO, AGXXXXXXXXXXXXXXUARDE A VERSÃO 2.0</translation>
+    </message>
+    <message>
+        <source>Fique de olho no changelog para acompanhar quando esta área ficar disponível.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>🎮 Pokémon VGC — Em construção, aguarde a versão 2.0</source>
         <translation>🎮 POKÉMON VGC — EM CONSTRXXXXXXXXXXXXXXXXXXXXUÇÃO, AGUARDE A VERSÃO 2.0</translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::AbaCarta</name>
+    <message>
+        <source>Carregando dados da carta...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+ Adicionar a deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::AbaDeckbuilder</name>
+    <message>
+        <source>Jogador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exportar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copiar PTCGL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Salvar PDF…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deletar deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tamanho-alvo do deck (padrão oficial: 60)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sinergia ▶</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::AbaDecks</name>
+    <message>
+        <source>+ Novo deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Importar texto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deletar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1   (%2 cards)</source>
+        <comment>lista de decks: nome + total</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duplicar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exportar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::AbaPesquisa</name>
+    <message>
+        <source>Pesquisar carta por nome (mín. 3 caracteres)...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buscar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buscar cartas pelo nome digitado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancelar busca em andamento e exibir só o que já carregou</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recarregar última busca</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas com mecânica EX ou ex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Mega</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas GX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas V, VMAX e VSTAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -253,6 +378,29 @@ COM CHAVE APROVADA: LIMITE ELEVADO + ENDPOINT /DECKS DISPONÍVEL.</translation>
     <message>
         <source>Chave removida com sucesso.</source>
         <translation>CHAVE REMOVIDXXXXXXXXXXA COM SUCESSO.</translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::DialogoEscolherDeck</name>
+    <message>
+        <source>Escolher deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+ Novo deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ou selecione um deck existente:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation type="unfinished">CANCXXXELAR</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -594,6 +742,18 @@ ESTA AÇÃO NÃO PODE SER DESFEITA.</translation>
         <translation>DECK DEXXXXXLETADO.</translation>
     </message>
     <message>
+        <source>Tema: Auto → Claro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tema: Claro → Escuro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tema: Escuro → Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Idioma salvo. Sem mudança visual (mesmo locale).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -648,6 +808,87 @@ ESTA AÇÃO NÃO PODE SER DESFEITA.</translation>
     <message>
         <source>Fechar</source>
         <translation>FECXXHAR</translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::PainelBuscaCartas</name>
+    <message>
+        <source>Buscar carta por nome...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buscar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::PainelDetalheCarta</name>
+    <message>
+        <source>Carregando...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation type="unfinished">ERXRO</translation>
+    </message>
+    <message>
+        <source>Sem imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Erro ao carregar
+imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clique para fechar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::PainelResultadosTorneios</name>
+    <message>
+        <source>Resultados em Torneios  (Limitless TCG):</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::PopoverCarta</name>
+    <message>
+        <source>+ Adicionar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>× máx (4/4)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sem imagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Carregando…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Erro</source>
+        <translation type="unfinished">ERXRO</translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::TelaInicial</name>
+    <message>
+        <source>Pesquisar carta por nome...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buscar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;font-size:28px;font-weight:700;color:%1;&apos;&gt;Bem-vindo ao&lt;/span&gt;&lt;br&gt;&lt;span style=&apos;font-size:28px;font-weight:700;color:%1;&apos;&gt;Pokemon TCG&lt;/span&gt;&lt;br&gt;&lt;span style=&apos;font-size:28px;font-weight:700;color:%1;&apos;&gt;Viewer&lt;/span&gt;</source>
+        <comment>splash inicial — texto de boas-vindas em 3 linhas</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -53,10 +53,10 @@ void AbaCarta::configurarLayout()
     m_lbl_status = new QLabel(barra);
     m_lbl_status->setContentsMargins(0, 0, 0, 0);
     m_lbl_status->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
-    m_lbl_status->setText("Carregando dados da carta...");
+    m_lbl_status->setText(tr("Carregando dados da carta..."));
     barra_layout->addWidget(m_lbl_status, 1);
 
-    auto* btn_add = new QPushButton("+ Adicionar a deck", barra);
+    auto* btn_add = new QPushButton(tr("+ Adicionar a deck"), barra);
     btn_add->setObjectName("primary");
     apresentacao::animacoes::aplicarHoverAnim(btn_add);
     connect(btn_add, &QPushButton::clicked, this, &AbaCarta::aoClicarAdicionarADeck);

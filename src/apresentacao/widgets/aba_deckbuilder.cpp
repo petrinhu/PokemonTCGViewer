@@ -156,7 +156,7 @@ void AbaDeckbuilder::configurarLayout() {
     });
     m_campo_jogador = new QLineEdit(m_deck.jogador, this);
     m_campo_jogador->setObjectName("campoJogadorDeck");
-    m_campo_jogador->setPlaceholderText("Jogador");
+    m_campo_jogador->setPlaceholderText(tr("Jogador"));
     m_campo_jogador->setMaximumWidth(160);
     connect(m_campo_jogador, &QLineEdit::textChanged, this, [this](const QString& t) {
         m_deck.jogador = t;
@@ -166,14 +166,14 @@ void AbaDeckbuilder::configurarLayout() {
     m_lbl_validade->setObjectName("labelValidade");
     m_btn_exportar = new QToolButton(this);
     m_btn_exportar->setObjectName("primary");
-    m_btn_exportar->setText("Exportar");
+    m_btn_exportar->setText(tr("Exportar"));
     m_btn_exportar->setPopupMode(QToolButton::InstantPopup);
     m_btn_exportar->setToolButtonStyle(Qt::ToolButtonTextOnly);
     apresentacao::animacoes::aplicarHoverAnim(m_btn_exportar);
 
     auto* menu_exportar = new apresentacao::animacoes::MenuAnimavel(m_btn_exportar);
 
-    m_act_copiar_ptcgl = menu_exportar->addAction("Copiar PTCGL");
+    m_act_copiar_ptcgl = menu_exportar->addAction(tr("Copiar PTCGL"));
     connect(m_act_copiar_ptcgl, &QAction::triggered, this, [this]() {
         const QString texto = m_serializador->emitir(m_deck);
         QGuiApplication::clipboard()->setText(texto);
@@ -181,7 +181,7 @@ void AbaDeckbuilder::configurarLayout() {
             "Lista do deck copiada para a área de transferência.");
     });
 
-    m_act_salvar_pdf = menu_exportar->addAction("Salvar PDF…");
+    m_act_salvar_pdf = menu_exportar->addAction(tr("Salvar PDF…"));
     connect(m_act_salvar_pdf, &QAction::triggered, this, [this]() {
         salvarDeckEmPdf();
     });
@@ -189,7 +189,7 @@ void AbaDeckbuilder::configurarLayout() {
     m_btn_exportar->setMenu(menu_exportar);
     m_act_salvar_pdf->setEnabled(!m_deck.itens.isEmpty());
 
-    m_btn_deletar = new QPushButton("Deletar deck", this);
+    m_btn_deletar = new QPushButton(tr("Deletar deck"), this);
     m_btn_deletar->setObjectName("danger");
     apresentacao::animacoes::aplicarHoverAnim(m_btn_deletar);
     connect(m_btn_deletar, &QPushButton::clicked, this, [this]() {
@@ -205,7 +205,7 @@ void AbaDeckbuilder::configurarLayout() {
     m_spin_tamanho->setObjectName("spinTamanhoAlvo");
     m_spin_tamanho->setRange(1, 250);
     m_spin_tamanho->setValue(m_deck.tamanho_alvo);
-    m_spin_tamanho->setToolTip("Tamanho-alvo do deck (padrão oficial: 60)");
+    m_spin_tamanho->setToolTip(tr("Tamanho-alvo do deck (padrão oficial: 60)"));
     connect(m_spin_tamanho, &QSpinBox::valueChanged, this, [this](int novo_valor) {
         if (novo_valor == m_deck.tamanho_alvo) return;
         if (novo_valor != 60) {
@@ -227,7 +227,7 @@ void AbaDeckbuilder::configurarLayout() {
         rerenderizar();
     });
 
-    m_btn_toggle_sinergia = new QPushButton("Sinergia ▶", this);
+    m_btn_toggle_sinergia = new QPushButton(tr("Sinergia ▶"), this);
     connect(m_btn_toggle_sinergia, &QPushButton::clicked, this, [this]() {
         const bool visivel = !m_painel_sinergia->isVisible();
         m_painel_sinergia->setVisible(visivel);

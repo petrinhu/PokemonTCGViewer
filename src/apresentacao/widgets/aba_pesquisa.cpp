@@ -29,34 +29,34 @@ QLayout* AbaPesquisa::criarBarraBusca()
     layout->setSpacing(6);
 
     m_campo_pesquisa = new QLineEdit(this);
-    m_campo_pesquisa->setPlaceholderText("Pesquisar carta por nome (mín. 3 caracteres)...");
+    m_campo_pesquisa->setPlaceholderText(tr("Pesquisar carta por nome (mín. 3 caracteres)..."));
     m_campo_pesquisa->setMinimumHeight(40);
     m_campo_pesquisa->setToolTip(
         "Digite ao menos 3 caracteres do nome (busca por substring) e "
         "pressione Enter ou clique em Buscar");
     connect(m_campo_pesquisa, &QLineEdit::returnPressed, this, &AbaPesquisa::pesquisar);
 
-    m_btn_buscar = new QPushButton("Buscar", this);
+    m_btn_buscar = new QPushButton(tr("Buscar"), this);
     m_btn_buscar->setObjectName("primary");
     m_btn_buscar->setMinimumHeight(40);
     m_btn_buscar->setMinimumWidth(90);
-    m_btn_buscar->setToolTip("Buscar cartas pelo nome digitado");
+    m_btn_buscar->setToolTip(tr("Buscar cartas pelo nome digitado"));
     apresentacao::animacoes::aplicarHoverAnim(m_btn_buscar);
     connect(m_btn_buscar, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
-    m_btn_stop = new QPushButton("Stop", this);
+    m_btn_stop = new QPushButton(tr("Stop"), this);
     m_btn_stop->setObjectName("danger");
     m_btn_stop->setMinimumHeight(40);
     m_btn_stop->setMinimumWidth(70);
     m_btn_stop->setEnabled(false);
-    m_btn_stop->setToolTip("Cancelar busca em andamento e exibir só o que já carregou");
+    m_btn_stop->setToolTip(tr("Cancelar busca em andamento e exibir só o que já carregou"));
     apresentacao::animacoes::aplicarHoverAnim(m_btn_stop);
     connect(m_btn_stop, &QPushButton::clicked, this, &AbaPesquisa::pararBusca);
 
     m_btn_reload = new QPushButton("⟳", this);
     m_btn_reload->setObjectName("reload");
     m_btn_reload->setFixedSize(40, 40);
-    m_btn_reload->setToolTip("Recarregar última busca");
+    m_btn_reload->setToolTip(tr("Recarregar última busca"));
     connect(m_btn_reload, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
     layout->addWidget(m_campo_pesquisa);
@@ -88,11 +88,11 @@ QLayout* AbaPesquisa::criarChipsFiltro()
     m_filtro_v      = criarChip("V / VMAX");
     m_filtro_single = criarChip("Single Prizer");
 
-    m_filtro_ex    ->setToolTip("Filtrar cartas com mecânica EX ou ex");
-    m_filtro_mega  ->setToolTip("Filtrar cartas Mega");
-    m_filtro_gx    ->setToolTip("Filtrar cartas GX");
-    m_filtro_v     ->setToolTip("Filtrar cartas V, VMAX e VSTAR");
-    m_filtro_single->setToolTip("Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios");
+    m_filtro_ex    ->setToolTip(tr("Filtrar cartas com mecânica EX ou ex"));
+    m_filtro_mega  ->setToolTip(tr("Filtrar cartas Mega"));
+    m_filtro_gx    ->setToolTip(tr("Filtrar cartas GX"));
+    m_filtro_v     ->setToolTip(tr("Filtrar cartas V, VMAX e VSTAR"));
+    m_filtro_single->setToolTip(tr("Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios"));
 
     layout->addWidget(m_filtro_ex);
     layout->addWidget(m_filtro_mega);

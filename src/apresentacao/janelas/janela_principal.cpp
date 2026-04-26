@@ -830,11 +830,11 @@ void JanelaPrincipal::ciclarTema()
 void JanelaPrincipal::atualizarBotaoTema()
 {
     using M = tema::ModoTema;
-    struct { const char* path; const char* tip; } info;
+    struct { const char* path; QString tip; } info;
     switch (tema::modoAtual()) {
-        case M::Auto:   info = { ":/tema/os_dois.png", "Tema: Auto → Claro"   }; break;
-        case M::Claro:  info = { ":/tema/sun.png",     "Tema: Claro → Escuro" }; break;
-        case M::Escuro: info = { ":/tema/moon.png",    "Tema: Escuro → Auto"  }; break;
+        case M::Auto:   info = { ":/tema/os_dois.png", tr("Tema: Auto → Claro")   }; break;
+        case M::Claro:  info = { ":/tema/sun.png",     tr("Tema: Claro → Escuro") }; break;
+        case M::Escuro: info = { ":/tema/moon.png",    tr("Tema: Escuro → Auto")  }; break;
     }
     // F32.1: cross-fade do ícone antigo sobre o novo (250ms).
     QPixmap pix_antigo;

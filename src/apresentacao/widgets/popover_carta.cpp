@@ -35,7 +35,7 @@ PopoverCarta::PopoverCarta(dominio::IClienteHttp& cliente,
     root->addWidget(m_stats);
 
     auto* botoes = new QHBoxLayout();
-    m_btn_adicionar = new QPushButton("+ Adicionar", this);
+    m_btn_adicionar = new QPushButton(tr("+ Adicionar"), this);
     m_btn_adicionar->setObjectName("primary");
     m_btn_remover = new QPushButton("−", this);
     m_btn_remover->setObjectName("danger");
@@ -66,7 +66,7 @@ void PopoverCarta::definirCarta(const dominio::CartaPokemon& carta,
         m_btn_adicionar->setText(QString("+ Adicionar (%1×)").arg(quantidade_no_deck));
     } else if (quantidade_no_deck >= 4) {
         m_btn_adicionar->setEnabled(false);
-        m_btn_adicionar->setText("× máx (4/4)");
+        m_btn_adicionar->setText(tr("× máx (4/4)"));
     } else {
         m_btn_adicionar->setEnabled(true);
         m_btn_adicionar->setText(QString("+ Adicionar (%1/4)").arg(quantidade_no_deck));
@@ -75,7 +75,7 @@ void PopoverCarta::definirCarta(const dominio::CartaPokemon& carta,
 
     const QString url = carta.url_imagem_grande.isEmpty()
         ? carta.url_imagem_pequena : carta.url_imagem_grande;
-    if (url.isEmpty()) { m_imagem->setText("Sem imagem"); return; }
+    if (url.isEmpty()) { m_imagem->setText(tr("Sem imagem")); return; }
 
     if (auto dados = m_cache.recuperarImagem(url); dados.has_value()) {
         QPixmap px;
@@ -86,18 +86,18 @@ void PopoverCarta::definirCarta(const dominio::CartaPokemon& carta,
         }
     }
 
-    m_imagem->setText("Carregando…");
+    m_imagem->setText(tr("Carregando…"));
     QPointer<PopoverCarta> self(this);
     m_cliente.get(url, {}, [self, url](QByteArray dados, QString erro) {
         if (!self) return;
         if (!erro.isEmpty() || dados.isEmpty()) {
-            self->m_imagem->setText("Erro");
+            self->m_imagem->setText(tr("Erro"));
             return;
         }
         self->m_cache.salvarImagem(url, dados);
         QPixmap px;
         if (!px.loadFromData(dados)) {
-            self->m_imagem->setText("Erro");
+            self->m_imagem->setText(tr("Erro"));
             return;
         }
         self->m_imagem->setPixmap(px.scaled(200, 280, Qt::KeepAspectRatio,

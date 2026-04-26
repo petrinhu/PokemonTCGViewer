@@ -20,7 +20,7 @@ DialogoEscolherDeck::DialogoEscolherDeck(
     : QDialog(parent)
     , m_repo(std::move(repo))
 {
-    setWindowTitle("Escolher deck");
+    setWindowTitle(tr("Escolher deck"));
     setMinimumWidth(380);
 
     auto* layout = new QVBoxLayout(this);
@@ -28,13 +28,13 @@ DialogoEscolherDeck::DialogoEscolherDeck(
     layout->setContentsMargins(12, 12, 12, 12);
 
     // Botão "+ Novo deck" no topo
-    auto* btn_novo = new QPushButton("+ Novo deck", this);
+    auto* btn_novo = new QPushButton(tr("+ Novo deck"), this);
     btn_novo->setObjectName("primary");
     connect(btn_novo, &QPushButton::clicked, this, &DialogoEscolherDeck::aoClicarNovoDeck);
     layout->addWidget(btn_novo);
 
     // Label de instrução
-    auto* lbl = new QLabel("Ou selecione um deck existente:", this);
+    auto* lbl = new QLabel(tr("Ou selecione um deck existente:"), this);
     lbl->setStyleSheet("font-size: 12px;");
     layout->addWidget(lbl);
 
@@ -43,12 +43,19 @@ DialogoEscolherDeck::DialogoEscolherDeck(
     m_lista->setAlternatingRowColors(true);
     layout->addWidget(m_lista, 1);
 
-    // Botões OK / Cancelar
-    auto* botoes = new QDialogButtonBox(
-        QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
-    connect(botoes, &QDialogButtonBox::accepted, this, &DialogoEscolherDeck::aoConfirmar);
-    connect(botoes, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    layout->addWidget(botoes);
+    // Botões OK / Cancelar — custom (em vez de QDialogButtonBox que usa
+    // textos do tradutor nativo Qt, nem sempre disponível no sistema).
+    auto* linha_botoes = new QHBoxLayout();
+    linha_botoes->addStretch();
+    auto* btn_cancelar = new QPushButton(tr("Cancelar"), this);
+    auto* btn_ok = new QPushButton(tr("OK"), this);
+    btn_ok->setObjectName("primary");
+    btn_ok->setDefault(true);
+    linha_botoes->addWidget(btn_cancelar);
+    linha_botoes->addWidget(btn_ok);
+    layout->addLayout(linha_botoes);
+    connect(btn_ok, &QPushButton::clicked, this, &DialogoEscolherDeck::aoConfirmar);
+    connect(btn_cancelar, &QPushButton::clicked, this, &QDialog::reject);
 
     recarregarLista();
 }

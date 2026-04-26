@@ -26,10 +26,10 @@ PainelBuscaCartas::PainelBuscaCartas(
     barra->setSpacing(6);
 
     m_campo = new QLineEdit(this);
-    m_campo->setPlaceholderText("Buscar carta por nome...");
+    m_campo->setPlaceholderText(tr("Buscar carta por nome..."));
     connect(m_campo, &QLineEdit::returnPressed, this, &PainelBuscaCartas::buscar);
 
-    m_btn = new QPushButton("Buscar", this);
+    m_btn = new QPushButton(tr("Buscar"), this);
     m_btn->setObjectName("primary");
     apresentacao::animacoes::aplicarHoverAnim(m_btn);
     connect(m_btn, &QPushButton::clicked, this, &PainelBuscaCartas::buscar);
