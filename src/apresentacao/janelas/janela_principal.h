@@ -117,8 +117,9 @@ private:
     // Sem abas → sem actions de aba. Toolbar dividida em seções TCG | VGC.
     QAction* m_act_configuracoes{nullptr};
     QAction* m_act_ajuda{nullptr};
-    QAction* m_act_busca{nullptr};       // TCG: TelaInicial (Pikachu + busca)
-    QAction* m_act_decks{nullptr};       // TCG: AbaDecks
+    QAction* m_act_busca{nullptr};         // TCG: TelaInicial (Pikachu + busca)
+    QAction* m_act_decks{nullptr};         // TCG: AbaDecks (lista)
+    QAction* m_act_deckbuilder{nullptr};   // TCG: AbaDeckbuilder (deck atual ou lista)
     QAction* m_act_vgc_visao{nullptr};   // VGC: visão geral
     QAction* m_act_vgc_regras{nullptr};  // VGC: regras
     QAction* m_act_vgc_equipe{nullptr};  // VGC: construção de equipe

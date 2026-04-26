@@ -142,9 +142,6 @@ void JanelaPrincipal::configurarUI()
     // Wiring de navegação:
     connect(splash, &TelaInicial::pesquisarSolicitado,
             this, &JanelaPrincipal::abrirAbaPesquisa);
-    connect(splash, &TelaInicial::abrirDeckbuilder, this, [this]() {
-        m_stack->setCurrentWidget(m_aba_decks);
-    });
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck,
             this, &JanelaPrincipal::abrirDeckPorId);
 
@@ -292,6 +289,15 @@ void JanelaPrincipal::configurarMenuBar()
     m_act_decks->setToolTip(tr("Lista dos seus decks"));
     connect(m_act_decks, &QAction::triggered, this, &JanelaPrincipal::mostrarDecks);
 
+    m_act_deckbuilder = new QAction(tr("&Deckbuilder"), this);
+    m_act_deckbuilder->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
+    m_act_deckbuilder->setIcon(style()->standardIcon(QStyle::SP_FileDialogNewFolder));
+    m_act_deckbuilder->setToolTip(tr("Abrir o Deckbuilder do deck atual (ou Decks se nenhum aberto)"));
+    connect(m_act_deckbuilder, &QAction::triggered, this, [this]() {
+        if (m_aba_deckbuilder) m_stack->setCurrentWidget(m_aba_deckbuilder);
+        else mostrarDecks();
+    });
+
     // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
     m_act_vgc_visao = new QAction(tr("Visão &geral"), this);
     m_act_vgc_visao->setIcon(style()->standardIcon(QStyle::SP_FileDialogInfoView));
@@ -346,6 +352,7 @@ void JanelaPrincipal::configurarMenuBar()
     auto* m_tcg = menu_bar->addMenu(tr("&TCG"));
     m_tcg->addAction(m_act_busca);
     m_tcg->addAction(m_act_decks);
+    m_tcg->addAction(m_act_deckbuilder);
 
     // VGC (substitui antigo "Modo > VGC") — submenus para cada sub-página
     auto* m_vgc = menu_bar->addMenu(tr("&VGC"));
@@ -412,6 +419,7 @@ void JanelaPrincipal::configurarToolBar()
     adicionarLabelSecao(tr("TCG"));
     tb->addAction(m_act_busca);
     tb->addAction(m_act_decks);
+    tb->addAction(m_act_deckbuilder);
     tb->addSeparator();
 
     // Seção VGC

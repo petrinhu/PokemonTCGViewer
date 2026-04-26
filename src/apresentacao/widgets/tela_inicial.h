@@ -15,7 +15,6 @@ public:
 
 signals:
     void pesquisarSolicitado(const QString& consulta);
-    void abrirDeckbuilder();
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -30,7 +29,6 @@ private:
     QLineEdit*   m_campo{nullptr};
     QLabel*      m_texto_bv{nullptr};
     QPixmap      m_splash;
-    QPushButton* m_btn_deckbuilder{nullptr};
 };
 
 } // namespace apresentacao
