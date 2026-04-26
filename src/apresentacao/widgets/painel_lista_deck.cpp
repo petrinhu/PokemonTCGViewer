@@ -32,7 +32,20 @@ void PainelListaDeck::atualizar(const dominio::Deck& deck,
 
     // Limpar checkboxes antes de destruir os itens
     m_checkboxes.clear();
+    m_checkboxes_selecao.clear();
     m_lista->clear();
+
+    // F38: filtra a seleção mantendo apenas ids ainda presentes no deck
+    // (após delete em lote, ids removidos não devem permanecer na lista).
+    {
+        QStringList filtrada;
+        for (const auto& it : deck.itens)
+            if (m_selecao.contains(it.carta_id_api)) filtrada << it.carta_id_api;
+        if (filtrada != m_selecao) {
+            m_selecao = filtrada;
+            emit selecaoAlterada(m_selecao);
+        }
+    }
 
     auto adicionarSecao = [this](const QString& rotulo, int total) {
         auto* h = new QListWidgetItem(QString("%1: %2").arg(rotulo).arg(total));
@@ -58,44 +71,61 @@ void PainelListaDeck::atualizar(const dominio::Deck& deck,
             item->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
             m_lista->addItem(item);
 
+            // F38: container com 2 colunas de checkbox para TODOS os itens
+            // (inclusive energia básica). Coluna 1 = pivot Sinergia (apenas
+            // não-básicas). Coluna 2 = seleção em massa para deletar (todos).
+            auto* container = new QWidget(m_lista);
+            auto* rowLayout = new QHBoxLayout(container);
+            rowLayout->setContentsMargins(2, 1, 2, 1);
+            rowLayout->setSpacing(4);
+
+            // Coluna 1: pivot (placeholder em básicas para alinhar a coluna).
+            QCheckBox* cb_pivot = nullptr;
             if (!basica) {
-                // Container com checkbox + label
-                auto* container = new QWidget(m_lista);
-                auto* rowLayout = new QHBoxLayout(container);
-                rowLayout->setContentsMargins(2, 1, 2, 1);
-                rowLayout->setSpacing(4);
-
-                auto* cb = new QCheckBox(container);
-                cb->setChecked(m_pivots.contains(it.carta_id_api));
-                cb->setEnabled(m_pivots.contains(it.carta_id_api)
-                               || m_pivots.size() < LIMITE_PIVOTS);
-
-                const QString linha = QString("%1 %2 %3 %4")
-                    .arg(it.quantidade).arg(it.nome, it.set_ptcgo, it.numero);
-                auto* lbl = new QLabel(linha, container);
-
-                rowLayout->addWidget(cb);
-                rowLayout->addWidget(lbl);
-                rowLayout->addStretch();
-
-                m_lista->setItemWidget(item, container);
-                m_checkboxes.insert(it.carta_id_api, cb);
-
-                connect(cb, &QCheckBox::toggled, this,
+                cb_pivot = new QCheckBox(container);
+                cb_pivot->setObjectName(QStringLiteral("cbPivot"));
+                cb_pivot->setToolTip(tr("Marcar como pivô para Sinergia"));
+                cb_pivot->setChecked(m_pivots.contains(it.carta_id_api));
+                cb_pivot->setEnabled(m_pivots.contains(it.carta_id_api)
+                                     || m_pivots.size() < LIMITE_PIVOTS);
+                rowLayout->addWidget(cb_pivot);
+                m_checkboxes.insert(it.carta_id_api, cb_pivot);
+                connect(cb_pivot, &QCheckBox::toggled, this,
                     [this, id = it.carta_id_api](bool marcado) {
                         simularAlternarPivot(id, marcado);
                     });
             } else {
-                const QString linha = QString("%1 %2 %3 %4")
-                    .arg(it.quantidade).arg(it.nome, it.set_ptcgo, it.numero);
-                item->setText(linha);
+                // Spacer com largura aproximada de uma checkbox para alinhar.
+                auto* spacer = new QWidget(container);
+                spacer->setFixedWidth(18);
+                rowLayout->addWidget(spacer);
             }
+
+            // Coluna 2: seleção em massa (todos os itens, inclusive básicas).
+            auto* cb_sel = new QCheckBox(container);
+            cb_sel->setObjectName(QStringLiteral("cbSelecionar"));
+            cb_sel->setToolTip(tr("Selecionar para deletar"));
+            cb_sel->setChecked(m_selecao.contains(it.carta_id_api));
+            rowLayout->addWidget(cb_sel);
+            m_checkboxes_selecao.insert(it.carta_id_api, cb_sel);
+            connect(cb_sel, &QCheckBox::toggled, this,
+                [this, id = it.carta_id_api](bool marcado) {
+                    simularAlternarSelecao(id, marcado);
+                });
+
+            const QString linha = QString("%1 %2 %3 %4")
+                .arg(it.quantidade).arg(it.nome, it.set_ptcgo, it.numero);
+            auto* lbl = new QLabel(linha, container);
+            rowLayout->addWidget(lbl);
+            rowLayout->addStretch();
+
+            m_lista->setItemWidget(item, container);
         }
     };
 
-    if (!p.isEmpty()) { adicionarSecao("Pokémon", totP); despejar(p); }
-    if (!t.isEmpty()) { adicionarSecao("Trainer", totT); despejar(t); }
-    if (!e.isEmpty()) { adicionarSecao("Energy",  totE); despejar(e); }
+    if (!p.isEmpty()) { adicionarSecao(tr("Pokémon"), totP); despejar(p); }
+    if (!t.isEmpty()) { adicionarSecao(tr("Trainer"), totT); despejar(t); }
+    if (!e.isEmpty()) { adicionarSecao(tr("Energy"),  totE); despejar(e); }
 }
 
 void PainelListaDeck::setPivots(const QStringList& ids) {
@@ -127,6 +157,38 @@ void PainelListaDeck::simularAlternarPivot(const QString& id, bool marcar) {
         const QSignalBlocker blocker(it.value());
         it.value()->setChecked(marcado);
     }
+}
+
+void PainelListaDeck::setSelecao(const QStringList& ids) {
+    m_selecao = ids;
+    for (auto it = m_checkboxes_selecao.begin(); it != m_checkboxes_selecao.end(); ++it) {
+        const QSignalBlocker blocker(it.value());
+        it.value()->setChecked(m_selecao.contains(it.key()));
+    }
+    emit selecaoAlterada(m_selecao);
+}
+
+void PainelListaDeck::simularAlternarSelecao(const QString& id, bool marcar) {
+    if (marcar) {
+        if (!m_selecao.contains(id)) m_selecao.append(id);
+    } else {
+        m_selecao.removeAll(id);
+    }
+    if (auto* cb = m_checkboxes_selecao.value(id, nullptr)) {
+        const QSignalBlocker blocker(cb);
+        cb->setChecked(marcar);
+    }
+    emit selecaoAlterada(m_selecao);
+}
+
+void PainelListaDeck::limparSelecao() {
+    if (m_selecao.isEmpty()) return;
+    m_selecao.clear();
+    for (auto it = m_checkboxes_selecao.begin(); it != m_checkboxes_selecao.end(); ++it) {
+        const QSignalBlocker blocker(it.value());
+        it.value()->setChecked(false);
+    }
+    emit selecaoAlterada(m_selecao);
 }
 
 } // namespace apresentacao

@@ -305,6 +305,16 @@ DialogoBuscaAvancada::DialogoBuscaAvancada(QWidget* parent)
     auto* btn_cancelar = new QPushButton(tr("Cancelar"),    this);
     auto* btn_aplicar  = new QPushButton(tr("Aplicar"),     this);
     btn_aplicar->setObjectName("primary");
+    // F42 D1: Enter dispara Aplicar (ação afirmativa); Esc → Cancelar
+    // (QDialog já chama reject() automaticamente via Esc, mas o autoDefault
+    // do botão garante que Enter dispare especificamente o Aplicar).
+    btn_aplicar->setDefault(true);
+    btn_aplicar->setAutoDefault(true);
+    btn_cancelar->setAutoDefault(false);
+    btn_limpar->setAutoDefault(false);
+    // F42 D2: Ctrl+L para limpar todos os filtros do dialog.
+    btn_limpar->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_L));
+    btn_limpar->setToolTip(tr("Limpar todos os filtros — Ctrl+L"));
     rodape->addWidget(btn_limpar);
     rodape->addStretch();
     rodape->addWidget(btn_cancelar);

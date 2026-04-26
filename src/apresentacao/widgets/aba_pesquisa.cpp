@@ -60,20 +60,26 @@ QLayout* AbaPesquisa::criarBarraBusca()
     m_btn_stop->setMinimumHeight(40);
     m_btn_stop->setMinimumWidth(70);
     m_btn_stop->setEnabled(false);
-    m_btn_stop->setToolTip(tr("Cancelar busca em andamento e exibir só o que já carregou"));
+    // F42 B4: Esc cancela a busca em andamento (semântica universal de "parar").
+    m_btn_stop->setShortcut(QKeySequence(Qt::Key_Escape));
+    m_btn_stop->setToolTip(tr("Cancelar busca em andamento e exibir só o que já carregou — Esc"));
     apresentacao::animacoes::aplicarHoverAnim(m_btn_stop);
     connect(m_btn_stop, &QPushButton::clicked, this, &AbaPesquisa::pararBusca);
 
     m_btn_reload = new QPushButton("⟳", this);
     m_btn_reload->setObjectName("reload");
     m_btn_reload->setFixedSize(40, 40);
-    m_btn_reload->setToolTip(tr("Recarregar última busca"));
+    // F42 B6: F5 canônico para refresh.
+    m_btn_reload->setShortcut(QKeySequence::Refresh);
+    m_btn_reload->setToolTip(tr("Recarregar última busca — F5"));
     connect(m_btn_reload, &QPushButton::clicked, this, &AbaPesquisa::pesquisar);
 
     m_btn_avancada = new QPushButton(tr("Avançada…"), this);
     m_btn_avancada->setObjectName("secondary");
     m_btn_avancada->setMinimumHeight(40);
-    m_btn_avancada->setToolTip(tr("Abrir busca avançada com filtros estruturados"));
+    // F42 B5: variante de Find — busca estruturada por filtros.
+    m_btn_avancada->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_F));
+    m_btn_avancada->setToolTip(tr("Abrir busca avançada com filtros estruturados — Ctrl+Shift+F"));
     apresentacao::animacoes::aplicarHoverAnim(m_btn_avancada);
     connect(m_btn_avancada, &QPushButton::clicked, this, [this]() {
         auto* dlg = new apresentacao::DialogoBuscaAvancada(this);

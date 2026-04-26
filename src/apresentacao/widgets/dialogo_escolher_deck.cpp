@@ -30,6 +30,10 @@ DialogoEscolherDeck::DialogoEscolherDeck(
     // Botão "+ Novo deck" no topo
     auto* btn_novo = new QPushButton(tr("+ Novo deck"), this);
     btn_novo->setObjectName("primary");
+    // F42 D4: Ctrl+N contextual dentro do diálogo (mesmo canônico do AbaDecks).
+    btn_novo->setShortcut(QKeySequence::New);
+    btn_novo->setAutoDefault(false);  // não deve disparar com Enter (Enter = OK)
+    btn_novo->setToolTip(tr("Criar novo deck — Ctrl+N"));
     connect(btn_novo, &QPushButton::clicked, this, &DialogoEscolherDeck::aoClicarNovoDeck);
     layout->addWidget(btn_novo);
 
@@ -51,6 +55,8 @@ DialogoEscolherDeck::DialogoEscolherDeck(
     auto* btn_ok = new QPushButton(tr("OK"), this);
     btn_ok->setObjectName("primary");
     btn_ok->setDefault(true);
+    btn_ok->setAutoDefault(true);
+    btn_cancelar->setAutoDefault(false);
     linha_botoes->addWidget(btn_cancelar);
     linha_botoes->addWidget(btn_ok);
     layout->addLayout(linha_botoes);

@@ -201,6 +201,41 @@ void AbaDeckbuilder::configurarLayout() {
         simularClicarBotaoDeletar();
     });
 
+    // F38: botão [Deletar selecionadas] — remove em lote os itens marcados
+    // na 2ª coluna de checkbox da lista lateral. Inicia desabilitado e
+    // habilita sob demanda quando há >=1 seleção.
+    m_btn_deletar_selecionadas = new QPushButton(tr("Deletar selecionadas"), this);
+    m_btn_deletar_selecionadas->setObjectName("deletarSelecionadas");
+    m_btn_deletar_selecionadas->setEnabled(false);
+    // F42 B2: Ctrl+Del para acelerar a deleção em lote (Del puro fica
+    // reservado para gestos contextuais futuros).
+    m_btn_deletar_selecionadas->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Delete));
+    m_btn_deletar_selecionadas->setToolTip(
+        tr("Remove em lote as cartas marcadas na coluna de seleção — Ctrl+Del"));
+    apresentacao::animacoes::aplicarHoverAnim(m_btn_deletar_selecionadas);
+    connect(m_btn_deletar_selecionadas, &QPushButton::clicked, this, [this]() {
+        const QStringList ids = m_painel_lista->selecao();
+        if (ids.isEmpty()) return;
+
+        // Constrói a lista de cartas alvo para mostrar na confirmação.
+        QStringList linhas;
+        int total = 0;
+        for (const auto& it : m_deck.itens) {
+            if (!ids.contains(it.carta_id_api)) continue;
+            linhas << QString("• %1× %2").arg(it.quantidade).arg(it.nome);
+            total += it.quantidade;
+        }
+        const auto resp = QMessageBox::question(this,
+            tr("Deletar cartas selecionadas"),
+            tr("Remover %n carta(s) total das %1 linhas marcadas?\n\n%2",
+               nullptr, total)
+                .arg(ids.size()).arg(linhas.join(QStringLiteral("\n"))),
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+        if (resp != QMessageBox::Yes) return;
+
+        simularConfirmarDeletarSelecionadas(true);
+    });
+
     m_spin_tamanho = new QSpinBox(this);
     m_spin_tamanho->setObjectName("spinTamanhoAlvo");
     m_spin_tamanho->setRange(1, 250);
@@ -240,6 +275,7 @@ void AbaDeckbuilder::configurarLayout() {
     header->addStretch();
     header->addWidget(m_spin_tamanho);
     header->addWidget(m_btn_exportar);
+    header->addWidget(m_btn_deletar_selecionadas);
     header->addWidget(m_btn_deletar);
     header->addWidget(m_btn_toggle_sinergia);
     root->addLayout(header);
@@ -387,6 +423,12 @@ void AbaDeckbuilder::configurarLayout() {
         m_painel_sinergia->setPivots(ids);
     });
 
+    // F38: seleção alterada → habilita/desabilita o botão [Deletar selecionadas].
+    connect(m_painel_lista, &PainelListaDeck::selecaoAlterada, this,
+            [this](const QStringList& ids) {
+        m_btn_deletar_selecionadas->setEnabled(!ids.isEmpty());
+    });
+
     // Sinergia: carta selecionada para popover
     connect(m_painel_sinergia, &PainelSinergia::cartaSelecionadaParaPopover, this,
             [this](const dominio::CartaPokemon& carta) {
@@ -483,6 +525,20 @@ void AbaDeckbuilder::salvar() {
 
 void AbaDeckbuilder::simularAlternarPivot(const QString& id, bool marcar) {
     m_painel_lista->simularAlternarPivot(id, marcar);
+}
+
+void AbaDeckbuilder::simularAlternarSelecao(const QString& id, bool marcar) {
+    m_painel_lista->simularAlternarSelecao(id, marcar);
+}
+
+void AbaDeckbuilder::simularConfirmarDeletarSelecionadas(bool confirmar) {
+    if (!confirmar) return;
+    const QStringList ids = m_painel_lista->selecao();
+    if (ids.isEmpty()) return;
+    m_servico->removerEmLote(m_deck, ids);
+    m_painel_lista->limparSelecao();   // estado de seleção zerado pós-delete
+    rerenderizar();
+    agendarSave();
 }
 
 void AbaDeckbuilder::simularClicarSugerir() {

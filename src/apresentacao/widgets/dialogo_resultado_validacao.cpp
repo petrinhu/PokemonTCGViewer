@@ -97,6 +97,13 @@ DialogoResultadoValidacao::DialogoResultadoValidacao(
             &DialogoResultadoValidacao::confirmarDelete);
 
     m_btn_fechar = new QPushButton(tr("Fechar"), this);
+    // F42: Esc fecha (default QDialog::reject) e Enter ativa o default.
+    // Editar é a ação afirmativa primária (corrige problemas) — tem default.
+    m_btn_editar->setDefault(true);
+    m_btn_editar->setAutoDefault(true);
+    m_btn_exportar->setAutoDefault(false);
+    m_btn_deletar->setAutoDefault(false);
+    m_btn_fechar->setAutoDefault(false);
     connect(m_btn_fechar, &QPushButton::clicked, this, &QDialog::reject);
 
     layout_botoes->addWidget(m_btn_exportar);

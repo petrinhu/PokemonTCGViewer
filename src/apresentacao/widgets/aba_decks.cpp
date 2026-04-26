@@ -67,6 +67,9 @@ AbaDecks::AbaDecks(
     auto* topo = new QHBoxLayout();
     m_btn_novo = new QPushButton(tr("+ Novo deck"), this);
     m_btn_novo->setObjectName("primary");
+    // F42 B1: Ctrl+N canônico para criar novo deck.
+    m_btn_novo->setShortcut(QKeySequence::New);
+    m_btn_novo->setToolTip(tr("Criar novo deck — Ctrl+N"));
     apresentacao::animacoes::aplicarHoverAnim(m_btn_novo);
     m_btn_importar = new QPushButton(tr("Importar texto"), this);
     m_btn_deletar  = new QPushButton(tr("Deletar"), this);

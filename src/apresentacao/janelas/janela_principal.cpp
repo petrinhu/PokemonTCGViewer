@@ -436,17 +436,20 @@ void JanelaPrincipal::configurarMenuBar()
     });
 
     m_act_tema_cicla = new QAction(tr("Alternar tema"), this);
+    m_act_tema_cicla->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_T));  // F42 A3
+    m_act_tema_cicla->setToolTip(tr("Alternar tema (Claro / Escuro / Auto) — Ctrl+Shift+T"));
     // Ícone real é definido em atualizarBotaoTema (sun/moon/os_dois) com base no modo atual.
     connect(m_act_tema_cicla, &QAction::triggered, this, &JanelaPrincipal::ciclarTema);
 
     // F31: idioma (botão de toolbar com QMenu de seleção rápida).
     m_act_idioma = new QAction(this);
     m_act_idioma->setIcon(iconeEmoji(QStringLiteral("🌐")));
+    m_act_idioma->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_L));  // F42 A4
     {
         const QString resolvido = apresentacao::idioma::resolvidoDoSettings();
         m_act_idioma->setText(tr("Idioma da interface"));
         m_act_idioma->setToolTip(
-            tr("Idioma: %1 (clique para alterar)")
+            tr("Idioma: %1 — clique ou Ctrl+Shift+L")
                 .arg(apresentacao::idioma::nomeAmigavel(resolvido)));
     }
     connect(m_act_idioma, &QAction::triggered, this, &JanelaPrincipal::abrirMenuIdioma);
@@ -458,6 +461,14 @@ void JanelaPrincipal::configurarMenuBar()
     // Arquivo
     auto* m_arquivo = menu_bar->addMenu(tr("&Arquivo"));
     m_arquivo->addAction(m_act_configuracoes);
+    m_arquivo->addSeparator();
+
+    // F42 A1: fechar aba/voltar à TelaInicial — Ctrl+W canônico universal.
+    auto* a_fechar_aba = m_arquivo->addAction(tr("&Fechar aba"));
+    a_fechar_aba->setShortcut(QKeySequence::Close);  // Ctrl+W
+    a_fechar_aba->setToolTip(tr("Voltar à tela inicial — Ctrl+W"));
+    connect(a_fechar_aba, &QAction::triggered, this, &JanelaPrincipal::fecharAbaAtiva);
+
     m_arquivo->addSeparator();
 
     auto* a_sair = m_arquivo->addAction(tr("Sai&r"));
@@ -522,7 +533,9 @@ void JanelaPrincipal::configurarMenuBar()
     m_ajuda->addAction(m_act_ajuda);
     m_ajuda->addSeparator();
     auto* a_sobre = m_ajuda->addAction(tr("&Sobre…"));
+    a_sobre->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_A));  // F42 A2
     a_sobre->setMenuRole(QAction::AboutRole);
+    a_sobre->setToolTip(tr("Sobre o aplicativo — Ctrl+Shift+A"));
     connect(a_sobre, &QAction::triggered, this, &JanelaPrincipal::abrirSobre);
 
     // Botão de tema no canto direito da menu bar (corner widget).

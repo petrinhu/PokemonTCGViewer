@@ -8,6 +8,8 @@
 #include <QLabel>
 #include <QUrl>
 #include <QLineEdit>
+#include <QShortcut>
+#include <QKeySequence>
 #include <QRadioButton>
 #include <QSettings>
 #include <QSizePolicy>
@@ -42,11 +44,18 @@ DialogoAjuda::DialogoAjuda(QWidget* parent)
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     tb->addWidget(spacer);
     m_busca = new QLineEdit(this);
-    m_busca->setPlaceholderText(tr("Buscar tópicos…"));
+    m_busca->setPlaceholderText(tr("Buscar tópicos… (Ctrl+F)"));
     m_busca->setClearButtonEnabled(true);
     m_busca->setMaximumWidth(260);
     tb->addWidget(m_busca);
     root->addWidget(tb);
+
+    // F42 D5: Ctrl+F contextual para focar o campo de busca dentro do help.
+    auto* sc_focar_busca = new QShortcut(QKeySequence::Find, this);
+    connect(sc_focar_busca, &QShortcut::activated, this, [this]() {
+        m_busca->setFocus();
+        m_busca->selectAll();
+    });
 
     auto* splitter = new QSplitter(Qt::Horizontal, this);
     m_arvore = new QTreeWidget(splitter);

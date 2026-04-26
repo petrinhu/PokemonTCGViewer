@@ -70,6 +70,12 @@ public:
     void simularAlternarPivot(const QString& carta_id_api, bool marcar);
     void simularClicarSugerir();
 
+    // F38: hooks para teste do fluxo "Deletar selecionadas".
+    // simularConfirmarDeletarSelecionadas bypassa o QMessageBox e simula a
+    // resposta do usuário direto (true = Yes, false = No).
+    void simularAlternarSelecao(const QString& carta_id_api, bool marcar);
+    void simularConfirmarDeletarSelecionadas(bool confirmar);
+
 private:
     void configurarLayout();
     void rerenderizar();
@@ -104,6 +110,7 @@ private:
     QAction*             m_act_copiar_ptcgl{nullptr};
     QAction*             m_act_salvar_pdf{nullptr};
     QPushButton*         m_btn_deletar{nullptr};
+    QPushButton*         m_btn_deletar_selecionadas{nullptr};
     QPushButton*         m_btn_toggle_sinergia{nullptr};
     PainelBuscaCartas*   m_painel_busca{nullptr};
     PainelListaDeck*     m_painel_lista{nullptr};

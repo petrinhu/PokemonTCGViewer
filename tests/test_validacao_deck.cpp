@@ -46,6 +46,12 @@ private slots:
     // F26 — snapshot de subtipo_trainer e regulation_mark
     void tentarAdicionarTrainerSupporter_populaSubtipoTrainer();
     void tentarAdicionarComRegulationMark_populaSnapshot();
+
+    // F38 — remoção em lote
+    void removerEmLote_removeItensInteirosNaoDecrementaQuantidade();
+    void removerEmLote_idsInexistentesIgnoradosSemErro();
+    void removerEmLote_listaVazia_naoMudaDeck();
+    void removerEmLote_limpaPivotsCorrespondentes();
 };
 
 void TestValidacaoDeck::deckVazio_validar_retornaIncompleto() {
@@ -276,6 +282,48 @@ void TestValidacaoDeck::tentarAdicionarComRegulationMark_populaSnapshot() {
 
     s.tentarAdicionar(d, zard);
     QCOMPARE(d.itens[0].regulation_mark, QStringLiteral("H"));
+}
+
+// F38 — removerEmLote: comportamento "apaga linha inteira" (não decrementa)
+void TestValidacaoDeck::removerEmLote_removeItensInteirosNaoDecrementaQuantidade() {
+    servico::ServicoDeckbuilder s;
+    auto d = deckCom({
+        item("a", "Pikachu",   4),
+        item("b", "Charizard", 2),
+        item("c", "Bulbasaur", 1),
+    });
+    s.removerEmLote(d, { "a", "c" });
+
+    QCOMPARE(d.itens.size(), 1);
+    QCOMPARE(d.itens[0].carta_id_api, QStringLiteral("b"));
+    QCOMPARE(d.itens[0].quantidade,   2);
+}
+
+void TestValidacaoDeck::removerEmLote_idsInexistentesIgnoradosSemErro() {
+    servico::ServicoDeckbuilder s;
+    auto d = deckCom({ item("a", "Pikachu", 1) });
+    s.removerEmLote(d, { "fantasma-1", "fantasma-2" });
+    QCOMPARE(d.itens.size(), 1);
+    QCOMPARE(d.itens[0].carta_id_api, QStringLiteral("a"));
+}
+
+void TestValidacaoDeck::removerEmLote_listaVazia_naoMudaDeck() {
+    servico::ServicoDeckbuilder s;
+    auto d = deckCom({ item("a", "Pikachu", 3) });
+    s.removerEmLote(d, {});
+    QCOMPARE(d.itens.size(), 1);
+    QCOMPARE(d.itens[0].quantidade, 3);
+}
+
+void TestValidacaoDeck::removerEmLote_limpaPivotsCorrespondentes() {
+    servico::ServicoDeckbuilder s;
+    auto d = deckCom({
+        item("a", "Dragapult ex", 4),
+        item("b", "Charizard ex", 4),
+    });
+    d.pivots = QStringList{ "a", "b" };
+    s.removerEmLote(d, { "a" });
+    QCOMPARE(d.pivots, QStringList{ "b" });
 }
 
 QTEST_APPLESS_MAIN(TestValidacaoDeck)

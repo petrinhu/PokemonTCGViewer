@@ -40,6 +40,8 @@ public:
 class ServicoFake : public dominio::IServicoDeckbuilder {
 public:
     int qtdTentarAdicionar = 0;
+    int qtdRemoverEmLote = 0;
+    QStringList ultimosIdsRemovidos;
     QString ultimaCartaAdicionada;
     bool forcarItemAcimaLimite = false; // força items_acima_limite preenchido em validar()
     dominio::ResultadoAdicao tentarAdicionar(dominio::Deck& d, const dominio::CartaPokemon& c) override {
@@ -52,6 +54,16 @@ public:
         return dominio::ResultadoAdicao::Ok;
     }
     void remover(dominio::Deck&, const QString&) override {}
+    void removerEmLote(dominio::Deck& d, const QStringList& ids) override {
+        ++qtdRemoverEmLote;
+        ultimosIdsRemovidos = ids;
+        d.itens.erase(
+            std::remove_if(d.itens.begin(), d.itens.end(),
+                [&ids](const dominio::DeckItem& it) {
+                    return ids.contains(it.carta_id_api);
+                }),
+            d.itens.end());
+    }
     dominio::EstadoValidacao validar(const dominio::Deck& d) const override {
         dominio::EstadoValidacao e;
         for (const auto& it : d.itens) e.total += it.quantidade;
@@ -138,6 +150,13 @@ private slots:
     void marcar4oPivotDesabilitaOutrosNaoMarcados();
     void checkboxPivotPersisteNoDeck();
     void botaoSugerirChamaServicoComPivotsCorretos();
+
+    // F38 — deletar selecionadas (UI)
+    void deletarSelecionadas_botaoExisteEDisabledQuandoVazio();
+    void deletarSelecionadas_marcarSelecaoHabilitaBotao();
+    void deletarSelecionadas_confirmarRemoveDoServicoEReRenderiza();
+    void deletarSelecionadas_cancelarNaoRemove();
+    void deletarSelecionadas_selecaoIndependenteDePivots();
 };
 
 void TestAbaDeckbuilder::carregaDeckPorId() {
@@ -406,6 +425,134 @@ void TestAbaDeckbuilder::botaoSugerirChamaServicoComPivotsCorretos() {
 
     QCOMPARE(sin->chamadas, 1);
     QCOMPARE(sin->capturado.carta_ids_pivots, QStringList{ "pal-191" });
+}
+
+// F38 — botão [Deletar selecionadas] presente no header e desabilitado quando
+// nenhuma carta está marcada na coluna de seleção.
+void TestAbaDeckbuilder::deletarSelecionadas_botaoExisteEDisabledQuandoVazio() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
+    ClienteFake cli; CacheFake cache;
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
+
+    auto* btn = aba.findChild<QPushButton*>("deletarSelecionadas");
+    QVERIFY2(btn, "botão [Deletar selecionadas] (objectName='deletarSelecionadas') não encontrado");
+    QVERIFY2(!btn->isEnabled(), "botão deve começar desabilitado quando nada está selecionado");
+}
+
+// F38 — marcar uma carta na coluna de seleção habilita o botão.
+void TestAbaDeckbuilder::deletarSelecionadas_marcarSelecaoHabilitaBotao() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
+    ClienteFake cli; CacheFake cache;
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
+
+    dominio::CartaPokemon c; c.id = "pal-191"; c.nome = "Dragapult ex"; c.supertipo = "Pokémon";
+    aba.simularAdicionarCarta(c);
+
+    aba.simularAlternarSelecao("pal-191", true);
+
+    auto* btn = aba.findChild<QPushButton*>("deletarSelecionadas");
+    QVERIFY(btn);
+    QVERIFY2(btn->isEnabled(), "botão deve habilitar após marcar pelo menos 1 seleção");
+
+    aba.simularAlternarSelecao("pal-191", false);
+    QVERIFY2(!btn->isEnabled(), "botão deve voltar a desabilitado quando volta a 0 seleção");
+}
+
+// F38 — confirmar a deleção remove via servico->removerEmLote e re-renderiza.
+void TestAbaDeckbuilder::deletarSelecionadas_confirmarRemoveDoServicoEReRenderiza() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
+    ClienteFake cli; CacheFake cache;
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
+
+    dominio::CartaPokemon a; a.id = "a"; a.nome = "Pikachu";   a.supertipo = "Pokémon";
+    dominio::CartaPokemon b; b.id = "b"; b.nome = "Charizard"; b.supertipo = "Pokémon";
+    dominio::CartaPokemon c; c.id = "c"; c.nome = "Bulbasaur"; c.supertipo = "Pokémon";
+    aba.simularAdicionarCarta(a);
+    aba.simularAdicionarCarta(b);
+    aba.simularAdicionarCarta(c);
+
+    aba.simularAlternarSelecao("a", true);
+    aba.simularAlternarSelecao("c", true);
+
+    aba.simularConfirmarDeletarSelecionadas(/*confirmar=*/true);
+
+    QCOMPARE(serv->qtdRemoverEmLote, 1);
+    // Os ids podem vir em qualquer ordem — comparar como conjunto.
+    auto ids = serv->ultimosIdsRemovidos;
+    ids.sort();
+    QCOMPARE(ids, (QStringList{ "a", "c" }));
+
+    // Após deletar, a seleção esvazia e o botão volta a desabilitado.
+    auto* btn = aba.findChild<QPushButton*>("deletarSelecionadas");
+    QVERIFY(btn);
+    QVERIFY(!btn->isEnabled());
+}
+
+// F38 — cancelar não remove nada (servico não é chamado).
+void TestAbaDeckbuilder::deletarSelecionadas_cancelarNaoRemove() {
+    auto repo  = std::make_shared<RepositorioDecksFake>();
+    auto serv  = std::make_shared<ServicoFake>();
+    auto repC  = std::make_shared<RepositorioCartasFake>();
+    auto serial = std::make_shared<SerializadorFake>();
+    auto servC = std::make_shared<ServicoConsultaFake>();
+    auto sin   = std::make_shared<ServicoSinergiaFake>();
+    ClienteFake cli; CacheFake cache;
+    apresentacao::AbaDeckbuilder aba("d1", repo, serv, repC, serial, servC, sin, cli, cache);
+
+    dominio::CartaPokemon a; a.id = "a"; a.nome = "Pikachu"; a.supertipo = "Pokémon";
+    aba.simularAdicionarCarta(a);
+    aba.simularAlternarSelecao("a", true);
+
+    aba.simularConfirmarDeletarSelecionadas(/*confirmar=*/false);
+
+    QCOMPARE(serv->qtdRemoverEmLote, 0);
+    auto* btn = aba.findChild<QPushButton*>("deletarSelecionadas");
+    QVERIFY(btn);
+    QVERIFY2(btn->isEnabled(),
+             "ao cancelar, a seleção continua marcada e o botão segue habilitado");
+}
+
+// F38 — coluna de seleção é independente dos pivôs Sinergia: marcar/desmarcar
+// uma não afeta a outra.
+void TestAbaDeckbuilder::deletarSelecionadas_selecaoIndependenteDePivots() {
+    apresentacao::PainelListaDeck p;
+    dominio::Deck d;
+    dominio::DeckItem it;
+    it.carta_id_api  = "pal-191";
+    it.nome          = "Dragapult ex";
+    it.supertipo     = "Pokémon";
+    it.subtipo_basic = false;
+    it.quantidade    = 4;
+    d.itens.append(it);
+    dominio::EstadoValidacao v;
+    p.atualizar(d, v);
+
+    QSignalSpy spy_pivot(&p, &apresentacao::PainelListaDeck::pivotsAlterados);
+    QSignalSpy spy_selec(&p, &apresentacao::PainelListaDeck::selecaoAlterada);
+
+    p.simularAlternarSelecao("pal-191", true);
+
+    QCOMPARE(spy_pivot.count(), 0);  // pivot intacto
+    QCOMPARE(spy_selec.count(), 1);
+    auto recebido = spy_selec.takeFirst().at(0).toStringList();
+    QCOMPARE(recebido, QStringList{ "pal-191" });
+    QVERIFY(p.pivots().isEmpty());
+    QCOMPARE(p.selecao(), QStringList{ "pal-191" });
 }
 
 QTEST_MAIN(TestAbaDeckbuilder)

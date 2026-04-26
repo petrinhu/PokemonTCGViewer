@@ -6,6 +6,8 @@
 #include <QHash>
 #include <QStringList>
 
+#include <algorithm>
+
 namespace servico {
 
 namespace {
@@ -77,6 +79,22 @@ void ServicoDeckbuilder::remover(dominio::Deck& deck, const QString& carta_id_ap
             return;
         }
     }
+}
+
+void ServicoDeckbuilder::removerEmLote(dominio::Deck& deck,
+                                        const QStringList& carta_ids_api)
+{
+    if (carta_ids_api.isEmpty()) return;
+    // Remove o item INTEIRO (não decrementa) para cada id presente. Itens cujo
+    // pivot estava marcado também são limpos da lista de pivots do deck para
+    // não deixar referência fantasma.
+    deck.itens.erase(
+        std::remove_if(deck.itens.begin(), deck.itens.end(),
+            [&carta_ids_api](const dominio::DeckItem& it) {
+                return carta_ids_api.contains(it.carta_id_api);
+            }),
+        deck.itens.end());
+    for (const auto& id : carta_ids_api) deck.pivots.removeAll(id);
 }
 
 dominio::EstadoValidacao ServicoDeckbuilder::validar(const dominio::Deck& deck) const
