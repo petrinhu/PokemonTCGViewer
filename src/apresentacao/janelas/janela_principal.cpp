@@ -842,12 +842,19 @@ void JanelaPrincipal::abrirSobre()
         "Explore, Plan, general-purpose</li>"
         "</ul>"
 
-        "<h3>Repositório</h3>"
-        "<p><a href='https://codeberg.org/petrinhu/PokemonTCGViewer'>"
+        "<h3>Repositório &amp; licença</h3>"
+        "<p><b>Repositório:</b> "
+        "<a href='https://codeberg.org/petrinhu/PokemonTCGViewer'>"
         "codeberg.org/petrinhu/PokemonTCGViewer</a></p>"
+        "<p><b>Licença:</b> "
+        "<a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>"
+        "PolyForm Noncommercial License 1.0.0</a> — uso pessoal e educacional "
+        "permitido, uso comercial proibido.</p>"
 
         "<p><i>Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / "
-        "Game Freak / Creatures Inc.</i></p>")
+        "Game Freak / Creatures Inc.</i></p>"
+        "<p><i>Por favor não me processem, não tenho dinheiro e não ganho nada com isso, "
+        "só gastei uns 7 milhões de tokens da Anthropic, hehe… 😭💸</i></p>")
         .arg(versao, build_em, rotulo_tema,
              janela_std.isEmpty() ? QStringLiteral("—") : janela_std));
 
