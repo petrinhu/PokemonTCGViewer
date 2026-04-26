@@ -460,7 +460,8 @@ void JanelaPrincipal::configurarMenuBar()
     btn_tema_canto->setDefaultAction(m_act_tema_cicla);
     btn_tema_canto->setToolButtonStyle(Qt::ToolButtonIconOnly);
     btn_tema_canto->setAutoRaise(true);
-    btn_tema_canto->setIconSize(QSize(20, 20));
+    btn_tema_canto->setIconSize(QSize(28, 28));
+    btn_tema_canto->setFixedSize(36, 36);
     menu_bar->setCornerWidget(btn_tema_canto, Qt::TopRightCorner);
     m_btn_tema = btn_tema_canto;  // reaproveitado pelo atualizarBotaoTema legacy
     atualizarBotaoTema();
