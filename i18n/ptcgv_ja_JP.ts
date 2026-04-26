@@ -112,6 +112,14 @@
         <translation>最後の検索を再読み込み</translation>
     </message>
     <message>
+        <source>Avançada…</source>
+        <translation>詳細検索…</translation>
+    </message>
+    <message>
+        <source>Abrir busca avançada com filtros estruturados</source>
+        <translation>構造化フィルターで詳細検索を開く</translation>
+    </message>
+    <message>
         <source>Filtrar cartas com mecânica EX ou ex</source>
         <translation>EXまたはex機構のカードを絞り込み</translation>
     </message>
@@ -128,8 +136,72 @@
         <translation>V、VMAX、VSTARカードを絞り込み</translation>
     </message>
     <message>
-        <source>Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
-        <translation>シングルプライズを絞り込み — 複数サイドの特殊機構を持たないカード</translation>
+        <source>Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
+        <translation>シングルプライズ — 複数のサイドを取る特殊メカニクスがないカード</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>グッズ</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Item</source>
+        <translation>グッズカードでフィルター</translation>
+    </message>
+    <message>
+        <source>Apoiador</source>
+        <translation>サポート</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Apoiador (Supporter)</source>
+        <translation>サポートカードでフィルター</translation>
+    </message>
+    <message>
+        <source>Estádio</source>
+        <translation>スタジアム</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Estádio (Stadium)</source>
+        <translation>スタジアムカードでフィルター</translation>
+    </message>
+    <message>
+        <source>Equipamento</source>
+        <translation>ポケモンのどうぐ</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Equipamento (Tool)</source>
+        <translation>ポケモンのどうぐカードでフィルター</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas com mecânica ACE SPEC</source>
+        <translation>ACE SPECカードでフィルター</translation>
+    </message>
+    <message>
+        <source>E. Básica</source>
+        <translation>基本エ.</translation>
+    </message>
+    <message>
+        <source>Filtrar Energia Básica</source>
+        <translation>基本エネルギーでフィルター</translation>
+    </message>
+    <message>
+        <source>E. Especial</source>
+        <translation>特殊エ.</translation>
+    </message>
+    <message>
+        <source>Filtrar Energia Especial</source>
+        <translation>特殊エネルギーでフィルター</translation>
+    </message>
+    <message>
+        <source>Buscando...</source>
+        <translation>検索中…</translation>
+    </message>
+    <message>
+        <source>Erro: </source>
+        <translation>エラー: </translation>
+    </message>
+    <message>
+        <source>Nenhuma carta encontrada.</source>
+        <translation>カードが見つかりません。</translation>
     </message>
 </context>
 <context>
@@ -225,6 +297,141 @@
     <message>
         <source>Entendi</source>
         <translation>了解</translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::DialogoBuscaAvancada</name>
+    <message>
+        <source>Busca avançada</source>
+        <translation>詳細検索</translation>
+    </message>
+    <message>
+        <source>Tipo de carta</source>
+        <translation>カードの種類</translation>
+    </message>
+    <message>
+        <source>Treinador</source>
+        <translation>トレーナー</translation>
+    </message>
+    <message>
+        <source>Energia</source>
+        <translation>エネルギー</translation>
+    </message>
+    <message>
+        <source>Subtipo</source>
+        <translation>サブタイプ</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>グッズ</translation>
+    </message>
+    <message>
+        <source>Apoiador</source>
+        <translation>サポート</translation>
+    </message>
+    <message>
+        <source>Estádio</source>
+        <translation>スタジアム</translation>
+    </message>
+    <message>
+        <source>Equipamento</source>
+        <translation>ポケモンのどうぐ</translation>
+    </message>
+    <message>
+        <source>Básica</source>
+        <translation>基本</translation>
+    </message>
+    <message>
+        <source>Especial</source>
+        <translation>特殊</translation>
+    </message>
+    <message>
+        <source>Tipo elemental do Pokémon</source>
+        <translation>ポケモンのタイプ</translation>
+    </message>
+    <message>
+        <source>Rotação</source>
+        <translation>レギュレーション</translation>
+    </message>
+    <message>
+        <source>Standard atual</source>
+        <translation>現在のスタンダード</translation>
+    </message>
+    <message>
+        <source>Expandido</source>
+        <translation>エクストラ</translation>
+    </message>
+    <message>
+        <source>Sem limites</source>
+        <translation>制限なし</translation>
+    </message>
+    <message>
+        <source>Personalizado</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Janela atual: </source>
+        <translation>現在のウィンドウ: </translation>
+    </message>
+    <message>
+        <source>Filtro de HP</source>
+        <translation>HPフィルター</translation>
+    </message>
+    <message>
+        <source>Maior ou igual</source>
+        <translation>以上</translation>
+    </message>
+    <message>
+        <source>Menor ou igual</source>
+        <translation>以下</translation>
+    </message>
+    <message>
+        <source>Exatamente igual</source>
+        <translation>ちょうど</translation>
+    </message>
+    <message>
+        <source>(qualquer)</source>
+        <translation>(指定なし)</translation>
+    </message>
+    <message>
+        <source>Outros filtros</source>
+        <translation>その他のフィルター</translation>
+    </message>
+    <message>
+        <source>Coleção:</source>
+        <translation>セット:</translation>
+    </message>
+    <message>
+        <source>Raridade:</source>
+        <translation>レアリティ:</translation>
+    </message>
+    <message>
+        <source>Tem habilidade:</source>
+        <translation>特性あり:</translation>
+    </message>
+    <message>
+        <source>Qualquer</source>
+        <translation>指定なし</translation>
+    </message>
+    <message>
+        <source>Tem</source>
+        <translation>あり</translation>
+    </message>
+    <message>
+        <source>Não tem</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>Limpar tudo</source>
+        <translation>すべてクリア</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>適用</translation>
     </message>
 </context>
 <context>

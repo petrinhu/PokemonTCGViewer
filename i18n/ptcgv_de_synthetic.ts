@@ -113,6 +113,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Avançada…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir busca avançada com filtros estruturados</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Filtrar cartas com mecânica EX ou ex</source>
         <translation type="unfinished"></translation>
     </message>
@@ -129,7 +137,71 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
+        <source>Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apoiador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Apoiador (Supporter)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estádio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Estádio (Stadium)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Equipamento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Equipamento (Tool)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar cartas com mecânica ACE SPEC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>E. Básica</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar Energia Básica</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>E. Especial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtrar Energia Especial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buscando...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Erro: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nenhuma carta encontrada.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -225,6 +297,141 @@
     </message>
     <message>
         <source>Entendi</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::DialogoBuscaAvancada</name>
+    <message>
+        <source>Busca avançada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tipo de carta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Treinador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Energia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subtipo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apoiador</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estádio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Equipamento</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Básica</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Especial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tipo elemental do Pokémon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rotação</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard atual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expandido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sem limites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Personalizado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Janela atual: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filtro de HP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Maior ou igual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Menor ou igual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exatamente igual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(qualquer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outros filtros</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coleção:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Raridade:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tem habilidade:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Qualquer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Não tem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limpar tudo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation type="unfinished">CANCXXXELAR</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

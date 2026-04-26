@@ -112,6 +112,14 @@
         <translation>Recharger la dernière recherche</translation>
     </message>
     <message>
+        <source>Avançada…</source>
+        <translation>Avancée…</translation>
+    </message>
+    <message>
+        <source>Abrir busca avançada com filtros estruturados</source>
+        <translation>Ouvrir la recherche avancée avec des filtres structurés</translation>
+    </message>
+    <message>
         <source>Filtrar cartas com mecânica EX ou ex</source>
         <translation>Filtrer les cartes avec mécanique EX ou ex</translation>
     </message>
@@ -128,8 +136,72 @@
         <translation>Filtrer les cartes V, VMAX et VSTAR</translation>
     </message>
     <message>
-        <source>Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
-        <translation>Filtrer Single Prize — cartes sans mécanique spéciale de récompenses multiples</translation>
+        <source>Single Prize — cartas sem mecânica especial de múltiplos prêmios</source>
+        <translation>Single Prize — cartes sans mécanique spéciale de récompenses multiples</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>Objet</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Item</source>
+        <translation>Filtrer les cartes Objet</translation>
+    </message>
+    <message>
+        <source>Apoiador</source>
+        <translation>Supporter</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Apoiador (Supporter)</source>
+        <translation>Filtrer les cartes Supporter</translation>
+    </message>
+    <message>
+        <source>Estádio</source>
+        <translation>Stade</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Estádio (Stadium)</source>
+        <translation>Filtrer les cartes Stade</translation>
+    </message>
+    <message>
+        <source>Equipamento</source>
+        <translation>Outil Pokémon</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas Equipamento (Tool)</source>
+        <translation>Filtrer les cartes Outil Pokémon</translation>
+    </message>
+    <message>
+        <source>Filtrar cartas com mecânica ACE SPEC</source>
+        <translation>Filtrer les cartes ACE SPEC</translation>
+    </message>
+    <message>
+        <source>E. Básica</source>
+        <translation>É. de Base</translation>
+    </message>
+    <message>
+        <source>Filtrar Energia Básica</source>
+        <translation>Filtrer l'Énergie de Base</translation>
+    </message>
+    <message>
+        <source>E. Especial</source>
+        <translation>É. Spéciale</translation>
+    </message>
+    <message>
+        <source>Filtrar Energia Especial</source>
+        <translation>Filtrer l'Énergie Spéciale</translation>
+    </message>
+    <message>
+        <source>Buscando...</source>
+        <translation>Recherche en cours…</translation>
+    </message>
+    <message>
+        <source>Erro: </source>
+        <translation>Erreur : </translation>
+    </message>
+    <message>
+        <source>Nenhuma carta encontrada.</source>
+        <translation>Aucune carte trouvée.</translation>
     </message>
 </context>
 <context>
@@ -225,6 +297,141 @@
     <message>
         <source>Entendi</source>
         <translation>Compris</translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::DialogoBuscaAvancada</name>
+    <message>
+        <source>Busca avançada</source>
+        <translation>Recherche avancée</translation>
+    </message>
+    <message>
+        <source>Tipo de carta</source>
+        <translation>Type de carte</translation>
+    </message>
+    <message>
+        <source>Treinador</source>
+        <translation>Dresseur</translation>
+    </message>
+    <message>
+        <source>Energia</source>
+        <translation>Énergie</translation>
+    </message>
+    <message>
+        <source>Subtipo</source>
+        <translation>Sous-type</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>Objet</translation>
+    </message>
+    <message>
+        <source>Apoiador</source>
+        <translation>Supporter</translation>
+    </message>
+    <message>
+        <source>Estádio</source>
+        <translation>Stade</translation>
+    </message>
+    <message>
+        <source>Equipamento</source>
+        <translation>Outil Pokémon</translation>
+    </message>
+    <message>
+        <source>Básica</source>
+        <translation>De Base</translation>
+    </message>
+    <message>
+        <source>Especial</source>
+        <translation>Spéciale</translation>
+    </message>
+    <message>
+        <source>Tipo elemental do Pokémon</source>
+        <translation>Type élémentaire du Pokémon</translation>
+    </message>
+    <message>
+        <source>Rotação</source>
+        <translation>Rotation</translation>
+    </message>
+    <message>
+        <source>Standard atual</source>
+        <translation>Standard actuel</translation>
+    </message>
+    <message>
+        <source>Expandido</source>
+        <translation>Étendu</translation>
+    </message>
+    <message>
+        <source>Sem limites</source>
+        <translation>Sans limite</translation>
+    </message>
+    <message>
+        <source>Personalizado</source>
+        <translation>Personnalisé</translation>
+    </message>
+    <message>
+        <source>Janela atual: </source>
+        <translation>Fenêtre actuelle : </translation>
+    </message>
+    <message>
+        <source>Filtro de HP</source>
+        <translation>Filtre PV</translation>
+    </message>
+    <message>
+        <source>Maior ou igual</source>
+        <translation>Supérieur ou égal</translation>
+    </message>
+    <message>
+        <source>Menor ou igual</source>
+        <translation>Inférieur ou égal</translation>
+    </message>
+    <message>
+        <source>Exatamente igual</source>
+        <translation>Exactement égal</translation>
+    </message>
+    <message>
+        <source>(qualquer)</source>
+        <translation>(tout)</translation>
+    </message>
+    <message>
+        <source>Outros filtros</source>
+        <translation>Autres filtres</translation>
+    </message>
+    <message>
+        <source>Coleção:</source>
+        <translation>Collection :</translation>
+    </message>
+    <message>
+        <source>Raridade:</source>
+        <translation>Rareté :</translation>
+    </message>
+    <message>
+        <source>Tem habilidade:</source>
+        <translation>A Talent :</translation>
+    </message>
+    <message>
+        <source>Qualquer</source>
+        <translation>Tout</translation>
+    </message>
+    <message>
+        <source>Tem</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Não tem</source>
+        <translation>N'a pas</translation>
+    </message>
+    <message>
+        <source>Limpar tudo</source>
+        <translation>Effacer tout</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Aplicar</source>
+        <translation>Appliquer</translation>
     </message>
 </context>
 <context>
