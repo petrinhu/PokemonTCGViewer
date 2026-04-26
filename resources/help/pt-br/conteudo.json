@@ -1,0 +1,27 @@
+{
+    "versao": 1,
+    "idioma": "pt-br",
+    "nos": [
+        {
+            "id": "boas_vindas",
+            "titulo": "Boas-vindas",
+            "icone": "🏠",
+            "infantil": "<p>Olá! Aqui você aprende a usar o app de cartas Pokémon.</p>",
+            "adulto": "<p>Bem-vindo ao PokemonTCGViewer. Use a árvore à esquerda para navegar entre os tópicos.</p>"
+        },
+        {
+            "id": "creditos",
+            "titulo": "Créditos e licenças",
+            "icone": "ℹ",
+            "infantil": "<p>Este aplicativo usa o tema Breeze do KDE.</p>",
+            "adulto": "<p>Pokémon TCG é marca registrada da The Pokémon Company. O app usa dados da pokemontcg.io e do Limitless TCG.</p>"
+        },
+        {
+            "id": "atalhos",
+            "titulo": "Atalhos de teclado",
+            "icone": "⌨",
+            "infantil": "<p>Aperte F1 para abrir esta janela de ajuda.</p>",
+            "adulto": "<p><b>F1</b> — Abrir ajuda<br><b>Ctrl+F</b> — Foco na busca de cartas (na aba de pesquisa)</p>"
+        }
+    ]
+}
