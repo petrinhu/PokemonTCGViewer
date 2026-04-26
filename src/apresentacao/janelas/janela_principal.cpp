@@ -26,6 +26,7 @@
 #include "apresentacao/widgets/dialogo_ajuda.h"
 
 #include <QApplication>
+#include <QButtonGroup>
 #include <QShortcut>
 #include <QKeySequence>
 #include <QStackedWidget>
@@ -265,6 +266,10 @@ void JanelaPrincipal::mostrarAbas()
 
 void JanelaPrincipal::mostrarModoVgc()
 {
+    // F35: memoriza onde o usuário estava no TCG (splash idx=0 ou abas idx=1)
+    // para que ao voltar de VGC ele recupere a mesma vista.
+    const int idx_atual = m_stack->currentIndex();
+    if (idx_atual != 2) m_ultimo_idx_tcg = idx_atual;
     m_stack->setCurrentIndex(2);
     if (m_btn_modo_vgc) m_btn_modo_vgc->setChecked(true);
 }
@@ -295,8 +300,8 @@ void JanelaPrincipal::configurarBarraTitulo()
     m_btn_modo_tcg->setChecked(true);
     m_btn_modo_tcg->setToolTip(QStringLiteral("Modo TCG — cartas físicas (Pesquisa, Decks, etc.)"));
     connect(m_btn_modo_tcg, &QToolButton::clicked, this, [this]() {
-        if (m_stack->currentIndex() == 0) mostrarAbas();
-        else m_stack->setCurrentIndex(1);
+        // F35: volta para o último idx TCG (splash ou abas) — preserva o que o usuário estava vendo.
+        m_stack->setCurrentIndex(m_ultimo_idx_tcg);
         m_btn_modo_tcg->setChecked(true);
     });
 
@@ -306,6 +311,11 @@ void JanelaPrincipal::configurarBarraTitulo()
     m_btn_modo_vgc->setCheckable(true);
     m_btn_modo_vgc->setToolTip(QStringLiteral("Modo VGC — videogame competitivo (em construção)"));
     connect(m_btn_modo_vgc, &QToolButton::clicked, this, &JanelaPrincipal::mostrarModoVgc);
+
+    auto* grupo_modo = new QButtonGroup(this);
+    grupo_modo->setExclusive(true);
+    grupo_modo->addButton(m_btn_modo_tcg);
+    grupo_modo->addButton(m_btn_modo_vgc);
 
     m_btn_tema = new QToolButton(this);
     m_btn_tema->setObjectName("themeBtn");

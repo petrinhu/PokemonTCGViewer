@@ -90,6 +90,7 @@ private:
     QToolButton*    m_btn_tema{nullptr};
     QToolButton*    m_btn_modo_tcg{nullptr};
     QToolButton*    m_btn_modo_vgc{nullptr};
+    int             m_ultimo_idx_tcg{0};  // F35: idx do stack antes de ir para VGC (0=splash, 1=abas)
     QPointer<DialogoAjuda> m_dialogo_ajuda;
 };
 
