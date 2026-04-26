@@ -453,6 +453,28 @@ void JanelaPrincipal::configurarMenuBar()
     // Ajuda
     auto* m_ajuda = menu_bar->addMenu(tr("A&juda"));
     m_ajuda->addAction(m_act_ajuda);
+    m_ajuda->addSeparator();
+    auto* a_sobre = m_ajuda->addAction(tr("&Sobre…"));
+    a_sobre->setMenuRole(QAction::AboutRole);
+    connect(a_sobre, &QAction::triggered, this, [this]() {
+        QMessageBox::about(this, tr("Sobre o PokemonTCGViewer"),
+            tr("<h2>PokemonTCGViewer</h2>"
+               "<p><b>Versão:</b> %1</p>"
+               "<p>Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, "
+               "com Deckbuilder, importação/exportação, sinergia baseada em torneios "
+               "e validação de regras de construção.</p>"
+               "<p><b>Tecnologias:</b> C++23, Qt 6, SQLite, OpenSSL.</p>"
+               "<p><b>Dados:</b> pokemontcg.io, Limitless TCG.</p>"
+               "<p><b>Autor:</b> DragonDRV</p>"
+               "<p><b>Repositório:</b> "
+               "<a href='https://codeberg.org/petrinhu/PokemonTCGViewer'>"
+               "codeberg.org/petrinhu/PokemonTCGViewer</a></p>"
+               "<p><i>Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / "
+               "Game Freak / Creatures Inc.</i></p>")
+                .arg(QCoreApplication::applicationVersion().isEmpty()
+                     ? QStringLiteral("1.0.0")
+                     : QCoreApplication::applicationVersion()));
+    });
 
     // Botão de tema no canto direito da menu bar (corner widget).
     auto* btn_tema_canto = new QToolButton(menu_bar);
