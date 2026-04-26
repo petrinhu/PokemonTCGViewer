@@ -10,6 +10,8 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QLabel>
+#include <QCompleter>
+#include <QStringListModel>
 #include <QVector>
 #include <QPointer>
 #include <memory>
@@ -51,7 +53,9 @@ private:
     dominio::IClienteHttp&                           m_cliente;
     dominio::IGerenciadorCache&                      m_cache;
 
-    QLineEdit*   m_campo_pesquisa{nullptr};
+    QLineEdit*        m_campo_pesquisa{nullptr};
+    QCompleter*       m_completer{nullptr};
+    QStringListModel* m_modelo_completer{nullptr};
     QPushButton* m_btn_buscar{nullptr};
     QPushButton* m_btn_stop{nullptr};
     QPushButton* m_btn_reload{nullptr};

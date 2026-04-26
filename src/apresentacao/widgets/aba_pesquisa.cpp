@@ -37,6 +37,15 @@ QLayout* AbaPesquisa::criarBarraBusca()
         "pressione Enter ou clique em Buscar");
     connect(m_campo_pesquisa, &QLineEdit::returnPressed, this, &AbaPesquisa::pesquisar);
 
+    // F34.1 — autocomplete via QCompleter populado do cache local.
+    // QCompleter filtra in-process sobre QStringListModel, sem ida à rede.
+    m_modelo_completer = new QStringListModel(this);
+    m_modelo_completer->setStringList(m_cache.listarNomesConhecidos());
+    m_completer = new QCompleter(m_modelo_completer, this);
+    m_completer->setCaseSensitivity(Qt::CaseInsensitive);
+    m_completer->setFilterMode(Qt::MatchContains);
+    m_campo_pesquisa->setCompleter(m_completer);
+
     m_btn_buscar = new QPushButton(tr("Buscar"), this);
     m_btn_buscar->setObjectName("primary");
     m_btn_buscar->setMinimumHeight(40);
