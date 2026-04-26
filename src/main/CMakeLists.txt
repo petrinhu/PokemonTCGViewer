@@ -1,6 +1,5 @@
 qt_add_executable(PokemonTCGViewer
     main.cpp
-    ${CMAKE_SOURCE_DIR}/resources/recursos.qrc
 )
 
 target_link_libraries(PokemonTCGViewer PRIVATE

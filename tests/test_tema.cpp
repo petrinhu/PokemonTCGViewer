@@ -9,6 +9,7 @@
 #include <QSignalSpy>
 #include <QSettings>
 #include <QCoreApplication>
+#include <QRegularExpression>
 
 class TestTema : public QObject {
     Q_OBJECT
@@ -26,6 +27,9 @@ private slots:
     void notificador_setarMesmoModo_naoReemite();
     void definirModo_modoEscuro_persisteEmQSettings();
     void aplicar_lendoQSettings_restauraModoSalvo();
+    void carregarTemplate_resourceExiste_retornaConteudoNaoVazio();
+    void substituirTokens_modoClaro_naoSobraNenhumToken();
+    void substituirTokens_modoEscuro_naoSobraNenhumToken();
 
 private:
     void limparSettings();
@@ -124,6 +128,31 @@ void TestTema::aplicar_lendoQSettings_restauraModoSalvo() {
     tema::aplicar();
     QCOMPARE(tema::modoAtual(), tema::ModoTema::Claro);
     limparSettings();
+}
+
+void TestTema::carregarTemplate_resourceExiste_retornaConteudoNaoVazio() {
+    const QString tpl = tema::carregarTemplate();
+    QVERIFY(!tpl.isEmpty());
+    QVERIFY(tpl.contains("@ACENTO@"));   // sanidade do template
+    QVERIFY(tpl.contains("@FUNDO@"));
+}
+
+void TestTema::substituirTokens_modoClaro_naoSobraNenhumToken() {
+    tema::definirModo(tema::ModoTema::Claro);
+    const QString resultado = tema::substituirTokens(tema::carregarTemplate());
+    static const QRegularExpression token(QStringLiteral("@[A-Z_]+@"));
+    QVERIFY2(!token.match(resultado).hasMatch(),
+        qPrintable("token não substituído em modoClaro: "
+                   + token.match(resultado).captured()));
+}
+
+void TestTema::substituirTokens_modoEscuro_naoSobraNenhumToken() {
+    tema::definirModo(tema::ModoTema::Escuro);
+    const QString resultado = tema::substituirTokens(tema::carregarTemplate());
+    static const QRegularExpression token(QStringLiteral("@[A-Z_]+@"));
+    QVERIFY2(!token.match(resultado).hasMatch(),
+        qPrintable("token não substituído em modoEscuro: "
+                   + token.match(resultado).captured()));
 }
 
 QTEST_MAIN(TestTema)

@@ -3,6 +3,7 @@
 #include "apresentacao/configuracoes/chaves_settings.h"
 
 #include <QApplication>
+#include <QFile>
 #include <QFontDatabase>
 #include <QPainter>
 #include <QProxyStyle>
@@ -10,6 +11,13 @@
 #include <QStyleFactory>
 #include <QStyleHints>
 #include <QPalette>
+
+// Q_INIT_RESOURCE deve ser chamado fora de qualquer namespace.
+// Garante que o QRC seja inicializado quando a lib é linkada estaticamente.
+static void inicializarRecursos()
+{
+    Q_INIT_RESOURCE(recursos);
+}
 
 namespace tema {
 
@@ -236,6 +244,40 @@ static QString qssExtras(const PaletaQss& p)
             padding:0 6px; color:%2; font-size:11px; font-weight:600; }
         QDialogButtonBox QPushButton { min-width:80px; }
     )").arg(p.bg, p.sub, p.brd);
+}
+
+QString carregarTemplate()
+{
+    inicializarRecursos();
+    QFile f(QStringLiteral(":/temas/breeze.qss.in"));
+    if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        qFatal("F32: nao foi possivel abrir :/temas/breeze.qss.in — "
+               "recurso ausente ou .qrc nao registrado.");
+    }
+    return QString::fromUtf8(f.readAll());
+}
+
+QString substituirTokens(const QString& template_qss)
+{
+    QString r = template_qss;
+    r.replace(QStringLiteral("@TEXTO@"),            texto());
+    r.replace(QStringLiteral("@SUBTEXTO@"),         subTexto());
+    r.replace(QStringLiteral("@FUNDO@"),            fundo());
+    r.replace(QStringLiteral("@SUPERFICIE@"),       superficie());
+    r.replace(QStringLiteral("@ALTERNADA@"),        alternada());
+    r.replace(QStringLiteral("@BORDA@"),            borda());
+    r.replace(QStringLiteral("@ACENTO_HOVER@"),     Cor::AcentoHover);
+    r.replace(QStringLiteral("@ACENTO_PRESSED@"),   Cor::AcentoPressed);
+    r.replace(QStringLiteral("@ACENTO@"),           acento());
+    r.replace(QStringLiteral("@HOVER@"),            hover());
+    r.replace(QStringLiteral("@POSITIVO@"),         positivo());
+    r.replace(QStringLiteral("@NEGATIVO_HOVER@"),   Cor::NegativoHover);
+    r.replace(QStringLiteral("@NEGATIVO_PRESSED@"), Cor::NegativoPressed);
+    r.replace(QStringLiteral("@NEGATIVO@"),         negativo());
+    r.replace(QStringLiteral("@AVISO@"),            aviso());
+    r.replace(QStringLiteral("@BRANCO@"),           branco());
+    r.replace(QStringLiteral("@FOCUS_HALO@"),       focusHalo());
+    return r;
 }
 
 QString gerarQss()

@@ -1,4 +1,5 @@
 add_library(apresentacao STATIC
+    ${CMAKE_SOURCE_DIR}/resources/recursos.qrc
     tema/tema.cpp
     tema/notificador.cpp
     janelas/janela_principal.cpp

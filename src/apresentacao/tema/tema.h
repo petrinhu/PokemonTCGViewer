@@ -47,4 +47,10 @@ QColor negativoCor();
 // Exposto para testes — retorna o QSS completo aplicado em `aplicar()`.
 QString gerarQss();
 
+// Carrega o template :/temas/breeze.qss.in (qFatal se ausente).
+QString carregarTemplate();
+
+// Substitui @TOKEN@ pelos valores correntes dos getters de tema.
+QString substituirTokens(const QString& template_qss);
+
 } // namespace tema
