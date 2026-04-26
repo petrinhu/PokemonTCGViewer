@@ -75,6 +75,7 @@ private:
 
     void mostrarTelaInicial();
     void mostrarAbas();
+    void mostrarModoVgc();
     void abrirAbaPesquisa(const QString& consulta);
     void abrirNovaAbaInicial();
 
@@ -87,6 +88,8 @@ private:
     QPushButton*    m_btn_configuracoes{nullptr};
     QPushButton*    m_btn_ajuda{nullptr};
     QToolButton*    m_btn_tema{nullptr};
+    QToolButton*    m_btn_modo_tcg{nullptr};
+    QToolButton*    m_btn_modo_vgc{nullptr};
     QPointer<DialogoAjuda> m_dialogo_ajuda;
 };
 

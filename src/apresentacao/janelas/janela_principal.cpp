@@ -156,9 +156,10 @@ void JanelaPrincipal::configurarUI()
         m_repo_decks, m_serializador_ptcgl, m_importador_limitless, this);
     m_tab_widget->addTab(m_aba_decks, "Decks");
 
-    // Aba "VGC" placeholder permanente (F35) — recursos chegam na versão 2.0
+    // Modo "VGC" como pilar paralelo do app (F35) — não é aba, é uma página inteira
+    // do QStackedWidget acessada via toggle "🃏 TCG / 🎮 VGC" no header.
     m_aba_vgc = new apresentacao::AbaVgc(this);
-    m_tab_widget->addTab(m_aba_vgc, QStringLiteral("Pokémon VGC"));
+    m_stack->addWidget(m_aba_vgc);  // index 2
 
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,
             [this](const QString& deck_id) {
@@ -253,11 +254,19 @@ void JanelaPrincipal::abrirAbaPesquisa(const QString& consulta)
 void JanelaPrincipal::mostrarTelaInicial()
 {
     m_stack->setCurrentIndex(0);
+    if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
 }
 
 void JanelaPrincipal::mostrarAbas()
 {
     m_stack->setCurrentIndex(1);
+    if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
+}
+
+void JanelaPrincipal::mostrarModoVgc()
+{
+    m_stack->setCurrentIndex(2);
+    if (m_btn_modo_vgc) m_btn_modo_vgc->setChecked(true);
 }
 
 void JanelaPrincipal::configurarBarraTitulo()
@@ -276,6 +285,27 @@ void JanelaPrincipal::configurarBarraTitulo()
     lblIcone->setText("P");
 
     auto* lblTitulo = new QLabel("PokemonTCGViewer", this);
+
+    // F35: toggle de modo do app — TCG (cartas físicas) vs VGC (videogame).
+    // Funcionam como pilares paralelos; o usuário alterna entre dois "mundos".
+    m_btn_modo_tcg = new QToolButton(this);
+    m_btn_modo_tcg->setObjectName("modoApp");
+    m_btn_modo_tcg->setText(QStringLiteral("🃏 Pokémon TCG"));
+    m_btn_modo_tcg->setCheckable(true);
+    m_btn_modo_tcg->setChecked(true);
+    m_btn_modo_tcg->setToolTip(QStringLiteral("Modo TCG — cartas físicas (Pesquisa, Decks, etc.)"));
+    connect(m_btn_modo_tcg, &QToolButton::clicked, this, [this]() {
+        if (m_stack->currentIndex() == 0) mostrarAbas();
+        else m_stack->setCurrentIndex(1);
+        m_btn_modo_tcg->setChecked(true);
+    });
+
+    m_btn_modo_vgc = new QToolButton(this);
+    m_btn_modo_vgc->setObjectName("modoApp");
+    m_btn_modo_vgc->setText(QStringLiteral("🎮 Pokémon VGC"));
+    m_btn_modo_vgc->setCheckable(true);
+    m_btn_modo_vgc->setToolTip(QStringLiteral("Modo VGC — videogame competitivo (em construção)"));
+    connect(m_btn_modo_vgc, &QToolButton::clicked, this, &JanelaPrincipal::mostrarModoVgc);
 
     m_btn_tema = new QToolButton(this);
     m_btn_tema->setObjectName("themeBtn");
@@ -301,6 +331,9 @@ void JanelaPrincipal::configurarBarraTitulo()
 
     layout->addWidget(lblIcone);
     layout->addWidget(lblTitulo);
+    layout->addSpacing(20);
+    layout->addWidget(m_btn_modo_tcg);
+    layout->addWidget(m_btn_modo_vgc);
     layout->addStretch();
     layout->addWidget(m_btn_tema);
     layout->addWidget(m_btn_ajuda);
