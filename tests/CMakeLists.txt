@@ -60,3 +60,11 @@ adicionar_teste_widget(test_dialogo_configuracoes_aparencia test_dialogo_configu
 adicionar_teste_widget(test_modelo_ajuda test_modelo_ajuda.cpp)
 adicionar_teste_widget(test_dialogo_ajuda_v2 test_dialogo_ajuda_v2.cpp)
 adicionar_teste(test_regulacao test_regulacao.cpp)
+adicionar_teste_widget(test_smoke_layout_alemao test_smoke_layout_alemao.cpp)
+# F31: o qt_add_translations do binário principal embute os .qm em
+# PokemonTCGViewer; o test target precisa do seu próprio para carregar
+# o de_synthetic.qm via :/i18n/ no QTranslator::load.
+qt_add_translations(test_smoke_layout_alemao
+    TS_FILES ${CMAKE_SOURCE_DIR}/i18n/ptcgv_de_synthetic.ts
+    LUPDATE_OPTIONS -no-obsolete -locations none
+)

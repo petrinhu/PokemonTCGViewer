@@ -53,6 +53,10 @@ set(F31_TS_FILES
     ${CMAKE_SOURCE_DIR}/i18n/ptcgv_fr_FR.ts
     ${CMAKE_SOURCE_DIR}/i18n/ptcgv_es_419.ts
     ${CMAKE_SOURCE_DIR}/i18n/ptcgv_es_ES.ts
+    # F31 Task 2: locale sintético usado APENAS pelo
+    # test_smoke_layout_alemao (UPPERCASE × 1.4). Embutido em produção
+    # mas não exposto no seletor de UI do DialogoConfiguracoes.
+    ${CMAKE_SOURCE_DIR}/i18n/ptcgv_de_synthetic.ts
 )
 qt_add_translations(PokemonTCGViewer
     TS_FILES ${F31_TS_FILES}
