@@ -77,7 +77,7 @@
             "pai": "regras",
             "titulo": "Energia básica vs especial",
             "infantil": "<h2>Energias</h2><p>Para atacar, você precisa anexar Energias. ⚡🔥💧🌿</p><ul><li><b>Básica</b> (de cor): grátis, ilimitadas no deck.</li><li><b>Especial</b>: efeito a mais, mas máximo 4 cópias por deck.</li></ul>",
-            "adulto": "<h2>Energia: básica vs especial</h2><ul><li><b>Básica</b> (Erva, Fogo, Água, Elétrica, Psíquica, Lutador, Sombria, Metálica, Fada, Dragão): cópias <b>ilimitadas</b> no deck (única exceção à regra de 4).</li><li><b>Especial</b> (ex.: Energia Turbo Dupla, Energia Sortuda, Energia Aurora): contam <b>até 4 cópias</b> por nome canônico; podem dar contagem dupla, vir com efeitos colaterais.</li></ul><p>Anexação: 1 Energia por turno. Cartas de Treinador como Troca de Energia, Bede e Ordens do Chefe aceleram a movimentação.</p>"
+            "adulto": "<h2>Energia: básica vs especial</h2><ul><li><b>Básica</b> (Planta, Fogo, Água, Elétrica, Psíquica, Lutador, Sombria, Metálica, Fada, Dragão): cópias <b>ilimitadas</b> no deck (única exceção à regra de 4).</li><li><b>Especial</b> (ex.: Energia Turbo Dupla, Energia Sortuda, Energia Aurora): contam <b>até 4 cópias</b> por nome canônico; podem dar contagem dupla, vir com efeitos colaterais.</li></ul><p>Anexação: 1 Energia por turno. Cartas de Treinador como Troca de Energia, Bede e Ordens do Chefe aceleram a movimentação.</p>"
         },
         {
             "id": "regras.vencer",
