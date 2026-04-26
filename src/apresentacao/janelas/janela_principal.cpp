@@ -36,6 +36,7 @@
 #include <QNetworkInformation>
 #include <QProgressBar>
 #include <QFont>
+#include <QMessageBox>
 #include <QPainter>
 #include <QPixmap>
 #include <QShortcut>
