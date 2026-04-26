@@ -856,7 +856,8 @@ void JanelaPrincipal::abrirSobre()
         "<p><i>Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / "
         "Game Freak / Creatures Inc.</i></p>"
         "<p><i>Por favor não me processem, não tenho dinheiro e não ganho nada com isso, "
-        "só gastei uns 7 milhões de tokens da Anthropic, hehe… 😭💸</i></p>")
+        "só gastei uns 15 milhões de tokens (isso não é brincadeira!) da Anthropic, "
+        "hehe… 😭💸</i></p>")
         .arg(versao, build_em, rotulo_tema,
              janela_std.isEmpty() ? QStringLiteral("—") : janela_std));
 
