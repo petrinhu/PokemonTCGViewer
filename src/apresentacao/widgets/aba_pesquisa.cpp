@@ -2,6 +2,7 @@
 #include "grid_cartas.h"
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/animacoes/animacao_hover.h"
+#include "dominio/filtros_client.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -36,6 +37,15 @@ QLayout* AbaPesquisa::criarBarraBusca()
         "pressione Enter ou clique em Buscar");
     connect(m_campo_pesquisa, &QLineEdit::returnPressed, this, &AbaPesquisa::pesquisar);
 
+    // F34.1 — autocomplete via QCompleter populado do cache local.
+    // QCompleter filtra in-process sobre QStringListModel, sem ida à rede.
+    m_modelo_completer = new QStringListModel(this);
+    m_modelo_completer->setStringList(m_cache.listarNomesConhecidos());
+    m_completer = new QCompleter(m_modelo_completer, this);
+    m_completer->setCaseSensitivity(Qt::CaseInsensitive);
+    m_completer->setFilterMode(Qt::MatchContains);
+    m_campo_pesquisa->setCompleter(m_completer);
+
     m_btn_buscar = new QPushButton(tr("Buscar"), this);
     m_btn_buscar->setObjectName("primary");
     m_btn_buscar->setMinimumHeight(40);
@@ -68,39 +78,61 @@ QLayout* AbaPesquisa::criarBarraBusca()
 
 QLayout* AbaPesquisa::criarChipsFiltro()
 {
-    auto* layout = new QHBoxLayout();
-    layout->setSpacing(6);
-    layout->setContentsMargins(0, 0, 0, 0);
+    auto* outer = new QVBoxLayout();
+    outer->setSpacing(4);
+    outer->setContentsMargins(0, 0, 0, 0);
 
-    auto criarChip = [&](const QString& label) -> QPushButton* {
+    auto criarChip = [&](const QString& label, const QString& tip) -> QPushButton* {
         auto* btn = new QPushButton(label, this);
         btn->setObjectName("chip");
         btn->setCheckable(true);
         btn->setFixedHeight(28);
+        btn->setToolTip(tip);
         apresentacao::animacoes::aplicarHoverAnim(btn);
         connect(btn, &QPushButton::toggled, this, &AbaPesquisa::aplicarFiltros);
         return btn;
     };
 
-    m_filtro_ex     = criarChip("EX");
-    m_filtro_mega   = criarChip("Mega");
-    m_filtro_gx     = criarChip("GX");
-    m_filtro_v      = criarChip("V / VMAX");
-    m_filtro_single = criarChip("Single Prizer");
+    // Linha 1 — mecânicas Pokémon
+    auto* linhaPokemon = new QHBoxLayout();
+    linhaPokemon->setSpacing(6);
+    // Mecânicas TCG oficiais — TPCi mantém idênticas em todos os locales,
+    // logo ficam fora de tr() (também blacklisted no hook i18n_enforce).
+    m_filtro_ex     = criarChip("EX",            tr("Filtrar cartas com mecânica EX ou ex"));
+    m_filtro_mega   = criarChip("Mega",          tr("Filtrar cartas Mega"));
+    m_filtro_gx     = criarChip("GX",            tr("Filtrar cartas GX"));
+    m_filtro_v      = criarChip("V / VMAX",      tr("Filtrar cartas V, VMAX e VSTAR"));
+    m_filtro_single = criarChip("Single Prizer",
+        tr("Single Prize — cartas sem mecânica especial de múltiplos prêmios"));
+    linhaPokemon->addWidget(m_filtro_ex);
+    linhaPokemon->addWidget(m_filtro_mega);
+    linhaPokemon->addWidget(m_filtro_gx);
+    linhaPokemon->addWidget(m_filtro_v);
+    linhaPokemon->addWidget(m_filtro_single);
+    linhaPokemon->addStretch();
 
-    m_filtro_ex    ->setToolTip(tr("Filtrar cartas com mecânica EX ou ex"));
-    m_filtro_mega  ->setToolTip(tr("Filtrar cartas Mega"));
-    m_filtro_gx    ->setToolTip(tr("Filtrar cartas GX"));
-    m_filtro_v     ->setToolTip(tr("Filtrar cartas V, VMAX e VSTAR"));
-    m_filtro_single->setToolTip(tr("Filtrar Single Prize — cartas sem mecânica especial de múltiplos prêmios"));
+    // Linha 2 — Trainer + Energia
+    auto* linhaOutros = new QHBoxLayout();
+    linhaOutros->setSpacing(6);
+    m_filtro_item        = criarChip(tr("Item"),         tr("Filtrar cartas Item"));
+    m_filtro_apoiador    = criarChip(tr("Apoiador"),     tr("Filtrar cartas Apoiador (Supporter)"));
+    m_filtro_estadio     = criarChip(tr("Estádio"),      tr("Filtrar cartas Estádio (Stadium)"));
+    m_filtro_equipamento = criarChip(tr("Equipamento"),  tr("Filtrar cartas Equipamento (Tool)"));
+    m_filtro_acespec     = criarChip("ACE SPEC",         tr("Filtrar cartas com mecânica ACE SPEC"));
+    m_filtro_energia_basica   = criarChip(tr("E. Básica"),   tr("Filtrar Energia Básica"));
+    m_filtro_energia_especial = criarChip(tr("E. Especial"), tr("Filtrar Energia Especial"));
+    linhaOutros->addWidget(m_filtro_item);
+    linhaOutros->addWidget(m_filtro_apoiador);
+    linhaOutros->addWidget(m_filtro_estadio);
+    linhaOutros->addWidget(m_filtro_equipamento);
+    linhaOutros->addWidget(m_filtro_acespec);
+    linhaOutros->addWidget(m_filtro_energia_basica);
+    linhaOutros->addWidget(m_filtro_energia_especial);
+    linhaOutros->addStretch();
 
-    layout->addWidget(m_filtro_ex);
-    layout->addWidget(m_filtro_mega);
-    layout->addWidget(m_filtro_gx);
-    layout->addWidget(m_filtro_v);
-    layout->addWidget(m_filtro_single);
-    layout->addStretch();
-    return layout;
+    outer->addLayout(linhaPokemon);
+    outer->addLayout(linhaOutros);
+    return outer;
 }
 
 void AbaPesquisa::configurarLayout()
@@ -128,75 +160,47 @@ void AbaPesquisa::configurarLayout()
     QWidget::setTabOrder(m_filtro_ex,      m_filtro_mega);
     QWidget::setTabOrder(m_filtro_mega,    m_filtro_gx);
     QWidget::setTabOrder(m_filtro_gx,      m_filtro_v);
-    QWidget::setTabOrder(m_filtro_v,       m_filtro_single);
+    QWidget::setTabOrder(m_filtro_v,              m_filtro_single);
+    QWidget::setTabOrder(m_filtro_single,         m_filtro_item);
+    QWidget::setTabOrder(m_filtro_item,           m_filtro_apoiador);
+    QWidget::setTabOrder(m_filtro_apoiador,       m_filtro_estadio);
+    QWidget::setTabOrder(m_filtro_estadio,        m_filtro_equipamento);
+    QWidget::setTabOrder(m_filtro_equipamento,    m_filtro_acespec);
+    QWidget::setTabOrder(m_filtro_acespec,        m_filtro_energia_basica);
+    QWidget::setTabOrder(m_filtro_energia_basica, m_filtro_energia_especial);
 }
 
 void AbaPesquisa::aplicarFiltros()
 {
     if (m_cartas_atuais.isEmpty()) return;
 
-    const bool filtEx     = m_filtro_ex->isChecked();
-    const bool filtMega   = m_filtro_mega->isChecked();
-    const bool filtGx     = m_filtro_gx->isChecked();
-    const bool filtV      = m_filtro_v->isChecked();
-    const bool filtSingle = m_filtro_single->isChecked();
-    const bool algumAtivo = filtEx || filtMega || filtGx || filtV || filtSingle;
+    m_criterios.subtipos_pokemon.clear();
+    if (m_filtro_ex    ->isChecked()) m_criterios.subtipos_pokemon << "EX";
+    if (m_filtro_mega  ->isChecked()) m_criterios.subtipos_pokemon << "Mega";
+    if (m_filtro_gx    ->isChecked()) m_criterios.subtipos_pokemon << "GX";
+    if (m_filtro_v     ->isChecked()) m_criterios.subtipos_pokemon << "V";
+    if (m_filtro_single->isChecked()) m_criterios.subtipos_pokemon << "SinglePrize";
 
-    if (!algumAtivo) {
-        m_grid->exibirCartas(m_cartas_atuais);
+    m_criterios.subtipos_trainer.clear();
+    if (m_filtro_item       ->isChecked()) m_criterios.subtipos_trainer << "Item";
+    if (m_filtro_apoiador   ->isChecked()) m_criterios.subtipos_trainer << "Supporter";
+    if (m_filtro_estadio    ->isChecked()) m_criterios.subtipos_trainer << "Stadium";
+    if (m_filtro_equipamento->isChecked()) m_criterios.subtipos_trainer << "Tool";
+    if (m_filtro_acespec    ->isChecked()) m_criterios.subtipos_trainer << "ACE SPEC";
+
+    m_criterios.subtipos_energia.clear();
+    if (m_filtro_energia_basica  ->isChecked()) m_criterios.subtipos_energia << "Basic";
+    if (m_filtro_energia_especial->isChecked()) m_criterios.subtipos_energia << "Special";
+
+    const auto filtradas = dominio::filtros_client::aplicar(m_cartas_atuais, m_criterios);
+    m_grid->exibirCartas(filtradas);
+    if (m_criterios.vazio()) {
         mostrarStatus(
             QString("%1 carta(s) encontrada(s)").arg(m_cartas_atuais.size()), false);
-        return;
+    } else {
+        mostrarStatus(
+            QString("%1 carta(s) filtrada(s)").arg(filtradas.size()), false);
     }
-
-    QVector<dominio::CartaPokemon> filtradas;
-    for (const auto& c : m_cartas_atuais) {
-        const QString& n = c.nome;
-        const QString subs = c.subtipos.join(" ");
-
-        // Os chips filtram MECÂNICAS DE POKÉMON (ex/Mega/GX/V/Single Prize).
-        // Cartas Trainer e Energy não têm essas mecânicas — passam direto.
-        if (c.supertipo != QStringLiteral("Pokémon")) {
-            filtradas.append(c); continue;
-        }
-
-        // "ex" minúsculo (Scarlet/Violet): "Pikachu ex"
-        // "EX" maiúsculo (era EX/XY):     "Charizard-EX", "Charizard EX"
-        if (filtEx && (n.contains("-ex", Qt::CaseInsensitive)
-                    || n.contains(" ex", Qt::CaseInsensitive)
-                    || subs.contains("ex", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtMega && (n.startsWith("M ", Qt::CaseSensitive)
-                      || subs.contains("Mega", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtGx && (n.contains("-GX", Qt::CaseInsensitive)
-                    || subs.contains("GX", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtV && (n.endsWith(" V",     Qt::CaseSensitive)
-                   || n.contains(" VMAX",  Qt::CaseInsensitive)
-                   || n.contains(" VSTAR", Qt::CaseInsensitive)
-                   || subs.contains("VMAX", Qt::CaseInsensitive))) {
-            filtradas.append(c); continue;
-        }
-        if (filtSingle) {
-            const bool multiPrize =
-                n.contains("-ex",   Qt::CaseInsensitive) ||
-                n.contains(" ex",   Qt::CaseInsensitive) ||
-                n.contains("-GX",   Qt::CaseInsensitive) ||
-                n.endsWith(" V",    Qt::CaseSensitive)   ||
-                n.contains(" VMAX", Qt::CaseInsensitive) ||
-                n.contains(" VSTAR",Qt::CaseInsensitive) ||
-                n.startsWith("M ",  Qt::CaseSensitive);
-            if (!multiPrize) { filtradas.append(c); continue; }
-        }
-    }
-
-    m_grid->exibirCartas(filtradas);
-    mostrarStatus(
-        QString("%1 carta(s) filtrada(s)").arg(filtradas.size()), false);
 }
 
 void AbaPesquisa::mostrarStatus(const QString& mensagem, bool erro)

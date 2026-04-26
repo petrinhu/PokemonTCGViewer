@@ -60,6 +60,9 @@ adicionar_teste_widget(test_dialogo_configuracoes_aparencia test_dialogo_configu
 adicionar_teste_widget(test_modelo_ajuda test_modelo_ajuda.cpp)
 adicionar_teste_widget(test_dialogo_ajuda_v2 test_dialogo_ajuda_v2.cpp)
 adicionar_teste(test_regulacao test_regulacao.cpp)
+adicionar_teste(test_criterios_busca test_criterios_busca.cpp)
+adicionar_teste(test_filtros_client test_filtros_client.cpp)
+adicionar_teste_widget(test_aba_pesquisa_completer test_aba_pesquisa_completer.cpp)
 adicionar_teste_widget(test_smoke_layout_alemao test_smoke_layout_alemao.cpp)
 # F31: o qt_add_translations do binário principal embute os .qm em
 # PokemonTCGViewer; o test target precisa do seu próprio para carregar

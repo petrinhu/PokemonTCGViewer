@@ -28,6 +28,9 @@ public:
     bool salvarImagem(const QString& url, const QByteArray& dados) override;
     std::optional<QByteArray> recuperarImagem(const QString& url) const override;
 
+    // Autocomplete (F34.1) — distintos ordenados ASC.
+    QStringList listarNomesConhecidos() const override;
+
 private:
     QSqlDatabase& m_banco;
 

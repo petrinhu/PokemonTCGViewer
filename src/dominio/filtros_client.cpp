@@ -1,0 +1,103 @@
+#include "dominio/filtros_client.h"
+#include "dominio/criterios_busca.h"
+
+namespace dominio::filtros_client {
+
+namespace {
+
+bool casaSubtipoPokemon(const CartaPokemon& c, const QString& alvo)
+{
+    if (c.supertipo != QStringLiteral("Pokémon")) return false;
+    const QString& n = c.nome;
+    const QString subs = c.subtipos.join(" ");
+
+    if (alvo == "EX")
+        return n.contains("-ex", Qt::CaseInsensitive)
+            || n.contains(" ex", Qt::CaseInsensitive)
+            || subs.contains("ex", Qt::CaseInsensitive);
+    if (alvo == "Mega")
+        return n.startsWith("M ", Qt::CaseSensitive)
+            || subs.contains("Mega", Qt::CaseInsensitive);
+    if (alvo == "GX")
+        return n.contains("-GX", Qt::CaseInsensitive)
+            || subs.contains("GX", Qt::CaseInsensitive);
+    if (alvo == "V")
+        return n.endsWith(" V", Qt::CaseSensitive)
+            || n.contains(" VMAX",  Qt::CaseInsensitive)
+            || n.contains(" VSTAR", Qt::CaseInsensitive)
+            || subs.contains("VMAX", Qt::CaseInsensitive);
+    if (alvo == "SinglePrize") {
+        const bool multi =
+            n.contains("-ex",   Qt::CaseInsensitive) ||
+            n.contains(" ex",   Qt::CaseInsensitive) ||
+            n.contains("-GX",   Qt::CaseInsensitive) ||
+            n.endsWith(" V",    Qt::CaseSensitive)   ||
+            n.contains(" VMAX", Qt::CaseInsensitive) ||
+            n.contains(" VSTAR",Qt::CaseInsensitive) ||
+            n.startsWith("M ",  Qt::CaseSensitive);
+        return !multi;
+    }
+    return false;
+}
+
+bool passaPokemon(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    if (cr.subtipos_pokemon.isEmpty()) return true;
+    // Trainer/Energy não têm mecânica de Pokémon — passam direto quando há
+    // chips Pokémon ativos (mesmo comportamento atual de AbaPesquisa).
+    if (c.supertipo != QStringLiteral("Pokémon")) return true;
+    for (const auto& alvo : cr.subtipos_pokemon)
+        if (casaSubtipoPokemon(c, alvo)) return true;
+    return false;
+}
+
+bool passaTrainer(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    if (cr.subtipos_trainer.isEmpty()) return true;
+    // Pokémon e Energy não são Trainer — não passam quando chips Trainer ativos.
+    if (c.supertipo != QStringLiteral("Trainer")) return false;
+    for (const auto& alvo : cr.subtipos_trainer)
+        if (c.subtipos.contains(alvo, Qt::CaseInsensitive)) return true;
+    return false;
+}
+
+bool passaEnergia(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    if (cr.subtipos_energia.isEmpty()) return true;
+    if (c.supertipo != QStringLiteral("Energy")) return false;
+    for (const auto& alvo : cr.subtipos_energia)
+        if (c.subtipos.contains(alvo, Qt::CaseInsensitive)) return true;
+    return false;
+}
+
+bool passaHabilidade(const CartaPokemon& c, const CriteriosBusca& cr)
+{
+    switch (cr.tem_habilidade) {
+        case FiltroHabilidade::Qualquer: return true;
+        case FiltroHabilidade::Tem:      return !c.habilidades.isEmpty();
+        case FiltroHabilidade::NaoTem:   return  c.habilidades.isEmpty();
+    }
+    return true;
+}
+
+} // anon
+
+QVector<CartaPokemon> aplicar(
+    const QVector<CartaPokemon>& cartas,
+    const CriteriosBusca& cr)
+{
+    if (cr.vazio()) return cartas;
+
+    QVector<CartaPokemon> out;
+    out.reserve(cartas.size());
+    for (const auto& c : cartas) {
+        if (!passaPokemon(c, cr))    continue;
+        if (!passaTrainer(c, cr))    continue;
+        if (!passaEnergia(c, cr))    continue;
+        if (!passaHabilidade(c, cr)) continue;
+        out.append(c);
+    }
+    return out;
+}
+
+} // namespace dominio::filtros_client

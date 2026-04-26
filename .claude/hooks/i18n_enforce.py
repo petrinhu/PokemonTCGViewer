@@ -36,13 +36,36 @@ PADROES = [
     re.compile(r'(\bnew QPushButton\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
     re.compile(r'(\bnew QLabel\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
     re.compile(r'(\bnew QAction\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
+    # Helpers locais que constroem widgets (lambdas/funções que recebem
+    # uma string e internamente fazem `new QPushButton(label, ...)` ou
+    # análogos). Pega `criar...(` / `add...Chip(` / `criar...Botao(` etc.
+    # Heurística: começa com `criar`/`adicionar`/`add`/`make`, primeira
+    # arg é literal "...".  Cobre o gap detectado em F34.1 (criarChip).
+    re.compile(
+        r'(\b(?:criar|adicionar|add|make)\w*\(\s*)'
+        r'"([^"\\]*(?:\\.[^"\\]*)*)"'
+    ),
 ]
 
-BLACKLIST = {"", "  ", "...", "…", "—", "▶", "⟳", "−", "🔍", "×",
-             "%1", "%2", "%n", "  %1  ", "OK", "primary", "danger",
-             "chip", "reload", "splashSearch",
-             "PokemonTCGViewer", "Limitless TCG", "TCG", "VGC",
-             "TCGdex", "Scrydex", "pokemontcg.io"}
+BLACKLIST = {
+    # Marcadores e símbolos puros
+    "", "  ", "...", "…", "—", "▶", "⟳", "−", "🔍", "×",
+    "%1", "%2", "%n", "  %1  ",
+    # Identificadores QSS (objectName) — não user-facing
+    "OK", "primary", "danger", "chip", "reload", "splashSearch",
+    "secondary", "themeBtn",
+    # Nomes próprios e marcas (TPCi mantém idênticos em todos locales)
+    "PokemonTCGViewer", "Limitless TCG", "TCG", "VGC",
+    "TCGdex", "Scrydex", "pokemontcg.io",
+    # Mecânicas TCG oficiais — TPCi mantém idênticas em todos os locales,
+    # logo aparições isoladas (label de chip, badge de subtipo) NÃO precisam
+    # de tr(). Se aparecerem dentro de uma frase maior, o regex captura o
+    # bloco completo (frase) e ele NÃO está nesta lista — aí o warning vale.
+    "EX", "ex", "Mega", "GX", "V", "VMAX", "VSTAR",
+    "V/VMAX", "V / VMAX", "VSTAR/VMAX", "Single Prize", "Single Prizer",
+    "ACE SPEC", "ACE-SPEC", "Tera", "Tera Type",
+    "Pokémon ex", "Pokémon V", "Pokémon VMAX", "Pokémon VSTAR",
+}
 
 
 def vale_a_pena(s: str) -> bool:

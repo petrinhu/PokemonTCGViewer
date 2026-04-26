@@ -53,6 +53,7 @@ private slots:
     void recuperarPorSetNum_hit();
     void recuperarPorSetNum_numInexistente_retornaNullopt();
     void recuperarPorSetNum_setInexistente_retornaNullopt();
+    void listarNomesConhecidos_retornaDistintosOrdenados();
 private:
     QSqlDatabase m_db;
 };
@@ -113,6 +114,21 @@ void TestGerenciadorCacheCartas::recuperarPorSetNum_setInexistente_retornaNullop
 
     const auto rec = cache.recuperarCartaPorSetNum("XYZ", "191");
     QVERIFY(!rec.has_value());
+}
+
+void TestGerenciadorCacheCartas::listarNomesConhecidos_retornaDistintosOrdenados()
+{
+    infraestrutura::GerenciadorCacheCartas cache(m_db);
+
+    dominio::CartaPokemon c1; c1.id = "a"; c1.nome = "Pikachu";   c1.fonte_api = "tcgdex";
+    dominio::CartaPokemon c2; c2.id = "b"; c2.nome = "Charizard"; c2.fonte_api = "tcgdex";
+    dominio::CartaPokemon c3; c3.id = "c"; c3.nome = "Pikachu";   c3.fonte_api = "tcgdex";
+    QVERIFY(cache.salvarCarta(c1));
+    QVERIFY(cache.salvarCarta(c2));
+    QVERIFY(cache.salvarCarta(c3));
+
+    QCOMPARE(cache.listarNomesConhecidos(),
+             QStringList({"Charizard", "Pikachu"}));
 }
 
 QTEST_MAIN(TestGerenciadorCacheCartas)
