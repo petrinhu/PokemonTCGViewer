@@ -28,4 +28,7 @@
         <file alias="regras_jogo.html">help/regras_jogo.html</file>
         <file alias="montar_deck.html">help/montar_deck.html</file>
     </qresource>
+    <qresource prefix="/temas">
+        <file alias="breeze.qss.in">temas/breeze.qss.in</file>
+    </qresource>
 </RCC>
