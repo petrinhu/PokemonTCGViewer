@@ -4,18 +4,21 @@ src/apresentacao/**/*.{cpp,h}.
 
 Comportamento:
 - Detecta strings hardcoded em padrões conhecidos sem `tr()`.
-- NÃO bloqueia. Emite system reminder informativo.
-- Adiciona pendência detalhada à TODO.md (linha PEND-i18n-N) com:
-    * caminho relativo do arquivo
-    * número da linha
-    * texto da string (truncado a 60 chars se longo)
-    * locale alvo (todos os 6: en, ja_JP, de_DE, fr_FR, es_419, es_ES)
+- AUTO-WRAP em padrões claros (alta confiança): reescreve
+  `setText("...")` -> `setText(tr("..."))` etc. quando a string não
+  está na BLACKLIST e não tem caracteres ambíguos.
+- WARNING (não-mutativo) para padrões ambíguos: helper com arg
+  variável, concatenação de strings, ternário, ou string que parece
+  identificador técnico (snake_case / sem espaço). Loga pendência
+  na TODO.md.
+- O `i18n_translate_on_commit.py` complementa fechando o ciclo de
+  tradução nos 6 locales no momento do commit.
 
 Lê input JSON via stdin (PostToolUse hook contract):
     { "tool_name": str, "tool_input": {...}, "tool_response": {...} }
 
 Exit codes:
-    0 = sem warning (ou warning emitido)
+    0 = sem warning (ou warning emitido / auto-wrap aplicado)
     Não há código de bloqueio (auto mode prefere ação)."""
 import json
 import os
@@ -27,7 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TODO = ROOT / "TODO.md"
 
-PADROES = [
+# Padrões de ALTA CONFIANÇA: nome de função canônico, primeiro arg
+# literal, escopo claro de que a string vai para o usuário. Sujeitos
+# a auto-wrap automático.
+PADROES_ALTA_CONFIANCA = [
     re.compile(r'(\bsetText\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"(\s*\))'),
     re.compile(r'(\bsetPlaceholderText\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"(\s*\))'),
     re.compile(r'(\bsetToolTip\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"(\s*\))'),
@@ -36,16 +42,20 @@ PADROES = [
     re.compile(r'(\bnew QPushButton\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
     re.compile(r'(\bnew QLabel\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
     re.compile(r'(\bnew QAction\(\s*)"([^"\\]*(?:\\.[^"\\]*)*)"'),
-    # Helpers locais que constroem widgets (lambdas/funções que recebem
-    # uma string e internamente fazem `new QPushButton(label, ...)` ou
-    # análogos). Pega `criar...(` / `add...Chip(` / `criar...Botao(` etc.
-    # Heurística: começa com `criar`/`adicionar`/`add`/`make`, primeira
-    # arg é literal "...".  Cobre o gap detectado em F34.1 (criarChip).
+]
+
+# Padrões de MÉDIA CONFIANÇA: helpers locais cujo nome sugere construção
+# de widget. Só warning + pendência (não auto-wrap, pois o helper pode
+# fazer coisa diferente).
+PADROES_MEDIA_CONFIANCA = [
     re.compile(
         r'(\b(?:criar|adicionar|add|make)\w*\(\s*)'
         r'"([^"\\]*(?:\\.[^"\\]*)*)"'
     ),
 ]
+
+# União usada para detecção + decisão de wrap.
+PADROES = PADROES_ALTA_CONFIANCA + PADROES_MEDIA_CONFIANCA
 
 BLACKLIST = {
     # Marcadores e símbolos puros
@@ -83,19 +93,20 @@ def vale_a_pena(s: str) -> bool:
 
 
 def detectar_em_arquivo(rel_path: str, conteudo: str) -> list[dict]:
-    """Retorna lista de violations: {arquivo, linha, texto, snippet}."""
+    """Retorna lista de violations: {arquivo, linha, texto, snippet,
+    confianca}. confianca ∈ {"alta", "media"}."""
     violations = []
     for n_linha, linha in enumerate(conteudo.split("\n"), 1):
         # Pula linhas de comentário óbvias
         if linha.lstrip().startswith("//"):
             continue
         for pat in PADROES:
+            confianca = "alta" if pat in PADROES_ALTA_CONFIANCA else "media"
             for m in pat.finditer(linha):
                 texto = m.group(2)
                 if not vale_a_pena(texto):
                     continue
                 # Pula se já dentro de tr( visivelmente
-                # Heurística: se "tr(" aparece imediatamente antes do match no contexto
                 start = m.start()
                 contexto_antes = linha[max(0, start - 20):start]
                 if "tr(" in contexto_antes:
@@ -105,8 +116,51 @@ def detectar_em_arquivo(rel_path: str, conteudo: str) -> list[dict]:
                     "linha": n_linha,
                     "texto": texto,
                     "snippet": linha.strip()[:120],
+                    "confianca": confianca,
                 })
     return violations
+
+
+def auto_wrap_em_arquivo(abs_path: Path) -> int:
+    """Para padrões de ALTA confiança em strings que valem a pena, edita
+    o arquivo in-place envolvendo em tr(). Retorna número de wraps
+    aplicados. Ignora se a linha for comentário ou já tiver tr() antes."""
+    conteudo = abs_path.read_text(encoding="utf-8", errors="ignore")
+    linhas = conteudo.split("\n")
+    aplicados = 0
+
+    for i, linha in enumerate(linhas):
+        if linha.lstrip().startswith("//"):
+            continue
+        nova = linha
+        for pat in PADROES_ALTA_CONFIANCA:
+            # Substitui da direita para a esquerda para não invalidar offsets.
+            for m in reversed(list(pat.finditer(nova))):
+                texto = m.group(2)
+                if not vale_a_pena(texto):
+                    continue
+                start = m.start()
+                contexto_antes = nova[max(0, start - 20):start]
+                if "tr(" in contexto_antes:
+                    continue
+                # `m.group(1)` = prefixo (ex: 'setText( '), `m.group(2)` =
+                # conteúdo string. Reescreve para `prefixo tr("...")`.
+                # Preserva o trecho final pós-string (ex: ', this)' em
+                # `new QPushButton("X", this)`).
+                pre   = m.group(1)
+                str_l = m.group(0)[len(pre): m.end() - m.start()]
+                # Mas mais simples e seguro: usa o índice exato.
+                inicio_str = m.start() + len(pre)
+                fim_str    = inicio_str + 1 + len(texto) + 1  # "..."
+                literal_full = nova[inicio_str:fim_str]  # inclui aspas
+                wrapped = f'tr({literal_full})'
+                nova = nova[:inicio_str] + wrapped + nova[fim_str:]
+                aplicados += 1
+        linhas[i] = nova
+
+    if aplicados > 0:
+        abs_path.write_text("\n".join(linhas), encoding="utf-8")
+    return aplicados
 
 
 def adicionar_ao_todo(violations: list[dict]):
@@ -181,19 +235,41 @@ def main() -> int:
     if not violations:
         return 0
 
+    # Auto-wrap: padrões de alta confiança são reescritos in-place.
+    n_wrap = auto_wrap_em_arquivo(abs_path)
+
+    # Re-detecta após o wrap — alta confiança já foi resolvido.
+    if n_wrap > 0:
+        conteudo = abs_path.read_text(encoding="utf-8", errors="ignore")
+        violations = detectar_em_arquivo(rel_str, conteudo)
+
     n_adicionadas = adicionar_ao_todo(violations)
 
+    if n_wrap == 0 and not violations:
+        return 0
+
     # Emite system reminder (stdout JSON conforme contrato Claude Code hooks)
-    msg = (
-        f"⚠ F31 i18n: {len(violations)} string(s) hardcoded sem tr() em "
-        f"`{rel_str}` (linhas: "
-        f"{', '.join(str(v['linha']) for v in violations[:5])}"
-        f"{'…' if len(violations) > 5 else ''}). "
-        f"{n_adicionadas} pendência(s) nova(s) registrada(s) na TODO.md "
-        f"como PEND-i18n-*. Regra do projeto: nunca deixar string hardcoded — "
-        f"envolver em tr() + traduzir nos 6 locales imediatamente. "
-        f"Veja memória `feedback_i18n_enforce.md` para fluxo completo."
-    )
+    partes = []
+    if n_wrap > 0:
+        partes.append(
+            f"✏ Auto-wrap aplicado em {n_wrap} string(s) de alta confiança."
+        )
+    if violations:
+        partes.append(
+            f"⚠ {len(violations)} string(s) restantes (média/baixa confiança) "
+            f"em `{rel_str}` linhas "
+            f"{', '.join(str(v['linha']) for v in violations[:5])}"
+            f"{'…' if len(violations) > 5 else ''}. "
+            f"{n_adicionadas} pendência(s) nova(s) na TODO.md como PEND-i18n-*. "
+            f"REVISÃO MANUAL: o helper pode não ser user-facing — verifique "
+            f"caso a caso se vale `tr()`."
+        )
+    if n_wrap > 0:
+        partes.append(
+            "Próximo passo automático: tradução LLM nos 6 locales será "
+            "disparada no `git commit` via hook i18n_translate_on_commit."
+        )
+    msg = " ".join(partes)
     response = {
         "hookSpecificOutput": {
             "hookEventName": "PostToolUse",

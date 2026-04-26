@@ -9,6 +9,15 @@
             "command": "python3 .claude/hooks/i18n_enforce.py"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/i18n_translate_on_commit.py"
+          }
+        ]
       }
     ]
   }
