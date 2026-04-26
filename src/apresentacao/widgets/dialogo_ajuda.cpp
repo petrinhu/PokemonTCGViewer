@@ -81,6 +81,7 @@ DialogoAjuda::DialogoAjuda(QWidget* parent)
         }
         ++it;
     }
+    carregarHtmlAtual();
 
     connect(m_arvore, &QTreeWidget::currentItemChanged,
             this, &DialogoAjuda::aoSelecionarNo);
