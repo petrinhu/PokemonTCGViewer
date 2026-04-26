@@ -16,6 +16,8 @@ class QStackedWidget;
 class QTabWidget;
 class QPushButton;
 class QToolButton;
+class QLabel;
+class QProgressBar;
 
 namespace dominio        { struct CartaPokemon; }
 namespace infraestrutura {
@@ -50,6 +52,9 @@ private:
     void configurarServicos();
     void configurarBarraTitulo();
     void configurarMenuBar();
+    void configurarStatusBar();
+    void atualizarStatusTema();
+    void atualizarStatusRotacao();
     QTabWidget* criarWidgetAbas(QStackedWidget* stack);
     void ciclarTema();
     void atualizarBotaoTema();
@@ -94,6 +99,12 @@ private:
     QToolButton*    m_btn_modo_tcg{nullptr};
     QToolButton*    m_btn_modo_vgc{nullptr};
     int             m_ultimo_idx_tcg{0};  // F35: idx do stack antes de ir para VGC (0=splash, 1=abas)
+
+    // F39 fase 2: status bar com 5 fatias permanentes
+    QLabel*  m_status_tema{nullptr};
+    QLabel*  m_status_rotacao{nullptr};
+    QLabel*  m_status_rede{nullptr};
+    QProgressBar* m_status_progresso{nullptr};
     QPointer<DialogoAjuda> m_dialogo_ajuda;
 };
 

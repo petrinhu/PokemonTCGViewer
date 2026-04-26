@@ -31,7 +31,12 @@
 #include <QButtonGroup>
 #include <QMenu>
 #include <QMenuBar>
+#include <QNetworkInformation>
+#include <QProgressBar>
 #include <QShortcut>
+#include <QStatusBar>
+
+#include "apresentacao/rotacao/notificador.h"
 #include <QKeySequence>
 #include <QStackedWidget>
 #include <QTabWidget>
@@ -212,6 +217,86 @@ void JanelaPrincipal::configurarUI()
     setCentralWidget(centralWidget);
 
     configurarMenuBar();
+    configurarStatusBar();
+}
+
+void JanelaPrincipal::configurarStatusBar()
+{
+    auto* sb = statusBar();
+    sb->setSizeGripEnabled(true);
+
+    // Fatia 1: mensagem transiente (à esquerda — usa showMessage())
+    sb->showMessage(tr("Pronto."), 3000);
+
+    // Fatia 2: tema atual
+    m_status_tema = new QLabel(this);
+    m_status_tema->setObjectName("statusTema");
+    sb->addPermanentWidget(m_status_tema);
+
+    // Fatia 3: janela Standard (rotação) — F37
+    m_status_rotacao = new QLabel(this);
+    m_status_rotacao->setObjectName("statusRotacao");
+    sb->addPermanentWidget(m_status_rotacao);
+
+    // Fatia 4: status de rede (online/offline via QNetworkInformation)
+    m_status_rede = new QLabel(this);
+    m_status_rede->setObjectName("statusRede");
+    if (QNetworkInformation::loadBackendByFeatures(QNetworkInformation::Feature::Reachability)) {
+        auto* info = QNetworkInformation::instance();
+        auto atualizarRede = [this, info]() {
+            const bool online = info->reachability() == QNetworkInformation::Reachability::Online;
+            m_status_rede->setText(online ? tr("🌐 Online") : tr("⚠ Offline"));
+            m_status_rede->setStyleSheet(QString("color: %1;")
+                .arg(online ? tema::positivo() : tema::negativo()));
+        };
+        atualizarRede();
+        connect(info, &QNetworkInformation::reachabilityChanged, this, atualizarRede);
+    } else {
+        m_status_rede->setText(tr("🌐 —"));
+    }
+    sb->addPermanentWidget(m_status_rede);
+
+    // Fatia 5: barra de progresso (oculta por default — visível durante operações)
+    m_status_progresso = new QProgressBar(this);
+    m_status_progresso->setMaximumWidth(140);
+    m_status_progresso->setMaximumHeight(14);
+    m_status_progresso->setTextVisible(false);
+    m_status_progresso->setRange(0, 100);
+    m_status_progresso->setValue(0);
+    m_status_progresso->hide();
+    sb->addPermanentWidget(m_status_progresso);
+
+    atualizarStatusTema();
+    atualizarStatusRotacao();
+
+    // Sincronização viva
+    connect(&tema::notificador(), &tema::Notificador::modoMudou,
+            this, [this](tema::ModoTema) { atualizarStatusTema(); });
+    connect(&apresentacao::rotacao::Notificador::instancia(),
+            &apresentacao::rotacao::Notificador::janelaMudou,
+            this, [this](const QStringList&) { atualizarStatusRotacao(); });
+}
+
+void JanelaPrincipal::atualizarStatusTema()
+{
+    using M = tema::ModoTema;
+    QString rotulo;
+    switch (tema::modoAtual()) {
+        case M::Claro:  rotulo = tr("☀ Claro");  break;
+        case M::Escuro: rotulo = tr("🌙 Escuro"); break;
+        case M::Auto:   rotulo = tr("🌓 Auto");   break;
+    }
+    m_status_tema->setText(tr("Tema: %1").arg(rotulo));
+}
+
+void JanelaPrincipal::atualizarStatusRotacao()
+{
+    const auto janela = apresentacao::rotacao::janelaAtualDoSettings();
+    if (janela.isEmpty()) {
+        m_status_rotacao->setText(tr("Standard: —"));
+    } else {
+        m_status_rotacao->setText(tr("Standard: %1").arg(janela.join(QStringLiteral(", "))));
+    }
 }
 
 void JanelaPrincipal::configurarMenuBar()
