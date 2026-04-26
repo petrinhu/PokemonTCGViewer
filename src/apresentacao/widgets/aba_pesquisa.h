@@ -58,12 +58,23 @@ private:
     QLabel*      m_lbl_status{nullptr};
     GridCartas*  m_grid{nullptr};
 
-    // Chips de filtro (toggleáveis)
+    // Chips de filtro (toggleáveis) — Pokémon
     QPushButton* m_filtro_ex{nullptr};
     QPushButton* m_filtro_mega{nullptr};
     QPushButton* m_filtro_gx{nullptr};
     QPushButton* m_filtro_v{nullptr};
     QPushButton* m_filtro_single{nullptr};
+
+    // Chips Trainer
+    QPushButton* m_filtro_item{nullptr};
+    QPushButton* m_filtro_apoiador{nullptr};
+    QPushButton* m_filtro_estadio{nullptr};
+    QPushButton* m_filtro_equipamento{nullptr};
+    QPushButton* m_filtro_acespec{nullptr};
+
+    // Chips Energia
+    QPushButton* m_filtro_energia_basica{nullptr};
+    QPushButton* m_filtro_energia_especial{nullptr};
 
     // Resultados brutos da última busca
     QVector<dominio::CartaPokemon> m_cartas_atuais;
