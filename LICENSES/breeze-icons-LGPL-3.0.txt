@@ -1,0 +1,16 @@
+PokemonTCGViewer inclui SVGs de indicators (radio, check, arrow, close) sob a
+licença LGPL-3.0 do projeto KDE breeze-icons.
+
+Origem: https://invent.kde.org/frameworks/breeze-icons
+Autor: KDE Visual Design Group
+Licença: GNU Lesser General Public License v3.0
+
+Texto da LGPL-3.0 disponível em: https://www.gnu.org/licenses/lgpl-3.0.html
+
+Os SVGs em resources/temas/svgs/ deste projeto são inspirados no estilo Breeze
+e funcionalmente equivalentes aos indicators do conjunto KDE breeze-icons.
+Cores fixas (#3DAEE9 para acento, #7F8C8D para neutro) seguem a paleta Breeze.
+
+Modificações realizadas: redesenho geométrico simplificado dos primitivos
+(círculos, retângulos arredondados, paths de seta) mantendo a linguagem visual
+Breeze.

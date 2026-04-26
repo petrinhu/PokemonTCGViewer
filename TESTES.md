@@ -530,6 +530,38 @@ EOF
 
 ---
 
+## T13 — Smoke test do tema Breeze (F32)
+
+Roteiro:
+
+1. Abrir o app em distro Linux **não-KDE** (Fedora GNOME / Ubuntu padrão):
+   conferir que o QSS Breeze está aplicado e a identidade visual mudou
+   claramente em relação ao Fusion puro.
+2. Trocar para modo **Escuro** pelo `#themeBtn` do header → abrir
+   `Configurações` → o radio "Escuro" no grupo Aparência deve estar marcado.
+3. Trocar para **Claro** pelo radio do diálogo → fechar diálogo → o ícone do
+   `#themeBtn` no header deve estar com o sol.
+4. Setar **Automático**, mudar o tema do SO (alternar light/dark nas settings
+   do desktop) → as cores do app acompanham sem precisar reabrir.
+5. Fechar app, reabrir → último modo escolhido persiste (validação do
+   `QSettings`).
+6. Conferir todos os widgets críticos com indicators novos:
+   - Chips de filtro na `AbaPesquisa` (EX/Mega/GX/V/Single)
+   - Radios em popovers de quantidade no `AbaDeckbuilder`
+   - Scrollbars em `GridCartas` e `AbaDecks`
+   - Tabela e cabeçalho do `AbaDecks` (alternate-row e ::section)
+   - Dropdowns do Deckbuilder (Combobox de tamanho-alvo)
+   - Splash de busca (preserva look semi-transparente)
+   - Menu "Exportar ▾" do PDF do deck
+7. Validar contraste mínimo WCAG AA nos pares texto/fundo nos modos Claro e
+   Escuro com extensão "Color Contrast Analyzer" sobre screenshots.
+
+Aprovado se: todos os passos visualmente corretos, sem warnings em stderr,
+QSettings `~/.config/ptcgviewer/PokemonTCGViewer.conf` contém
+`[Aparencia] modo=auto|claro|escuro`.
+
+---
+
 ## A1 — Discovery and Modeling
 
 **Goal:** build a complete mental map of the project before any analysis.

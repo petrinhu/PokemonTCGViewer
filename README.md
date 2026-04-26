@@ -66,6 +66,13 @@ Todos os documentos são autossuficientes; este README é o hub.
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Como contribuir |
 
+### Créditos
+
+- Indicators visuais (`resources/temas/svgs/*.svg`) inspirados no projeto KDE
+  [breeze-icons](https://invent.kde.org/frameworks/breeze-icons) — LGPL-3.0
+  (ver `LICENSES/breeze-icons-LGPL-3.0.txt`).
+- Fonte tipográfica: [Inter](https://rsms.me/inter/) — SIL Open Font License 1.1.
+
 ### Licença
 
 [PolyForm Noncommercial 1.0.0](LICENSE) — uso pessoal e não-comercial apenas.
@@ -135,6 +142,13 @@ All documents are self-contained; this README is the hub.
 | [TODO.md](TODO.md) | Consolidated planning table |
 | [CHANGELOG.md](CHANGELOG.md) | Change history |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guide |
+
+### Credits
+
+- Visual indicators (`resources/temas/svgs/*.svg`) inspired by the KDE
+  [breeze-icons](https://invent.kde.org/frameworks/breeze-icons) project — LGPL-3.0
+  (see `LICENSES/breeze-icons-LGPL-3.0.txt`).
+- Typography: [Inter](https://rsms.me/inter/) — SIL Open Font License 1.1.
 
 ### License
 

@@ -19,6 +19,15 @@ static void inicializarRecursos()
     Q_INIT_RESOURCE(recursos);
 }
 
+// =============================================================================
+// Widgets a EVITAR para QPropertyAnimation/QGraphicsEffect (F32.1):
+//   - QTableWidget e suas células — viewport custom; opacity efeitos quebram
+//     pintura de selection/alternada
+//   - QScrollArea durante scroll ativo — efeitos causam re-pintura ineficiente
+//   - QPlainTextEdit/QTextEdit — re-layout caro em mudança de opacity
+// Animáveis seguros: QPushButton, QToolButton, QLabel, QFrame, QMenu.
+// =============================================================================
+
 namespace tema {
 
 // ── Paleta: Breeze Light / Breeze Dark ───────────────────────────────────────
