@@ -134,44 +134,25 @@ void JanelaPrincipal::configurarUI()
     setWindowTitle("PokemonTCGViewer");
     resize(1300, 900);
 
-    auto* centralWidget = new QWidget(this);
-    auto* layoutCentral = new QVBoxLayout(centralWidget);
-    layoutCentral->setContentsMargins(0, 0, 0, 0);
-    layoutCentral->setSpacing(0);
-
-    m_barra_titulo = new QWidget(centralWidget);
-    m_barra_titulo->setFixedHeight(48);
-
-    auto* separador = new QFrame(centralWidget);
-    separador->setObjectName("separador");
-    separador->setFixedHeight(1);
-    separador->setFrameShape(QFrame::NoFrame);
-
-    m_stack = new QStackedWidget(centralWidget);
-
-    auto* splash = new TelaInicial(m_stack);
-    m_tela_inicial = splash;
-    connect(splash, &TelaInicial::pesquisarSolicitado,
-            this, &JanelaPrincipal::abrirAbaPesquisa);
-    connect(splash, &TelaInicial::abrirDeckbuilder, this, [this]() {
-        mostrarAbas();
-        m_tab_widget->setCurrentWidget(m_aba_decks);
-    });
-    m_stack->addWidget(splash);                  // index 0
+    // F39 fase 4: title bar nativa do SO + central widget é o QStackedWidget direto.
+    // Splash (TelaInicial) foi removida do fluxo — aba "Decks" é o ponto de entrada
+    // (permanente desde F25). Quem quer pesquisar usa o botão "Nova Pesquisa" da
+    // toolbar ou Ctrl+F, que abre uma aba AbaPesquisa.
+    m_stack = new QStackedWidget(this);
 
     m_tab_widget = criarWidgetAbas(m_stack);
-    m_stack->addWidget(m_tab_widget);            // index 1
-    m_stack->setCurrentIndex(0);
+    m_stack->addWidget(m_tab_widget);            // index 0 (modo TCG)
 
     // Aba "Decks" permanente (F25 + F25.2)
     m_aba_decks = new apresentacao::AbaDecks(
         m_repo_decks, m_serializador_ptcgl, m_importador_limitless, this);
     m_tab_widget->addTab(m_aba_decks, "Decks");
 
-    // Modo "VGC" como pilar paralelo do app (F35) — não é aba, é uma página inteira
-    // do QStackedWidget acessada via toggle "🃏 TCG / 🎮 VGC" no header.
+    // Modo "VGC" como pilar paralelo do app (F35) — página inteira no stack.
     m_aba_vgc = new apresentacao::AbaVgc(this);
-    m_stack->addWidget(m_aba_vgc);  // index 2
+    m_stack->addWidget(m_aba_vgc);  // index 1 (modo VGC)
+
+    m_stack->setCurrentIndex(0);  // começa em modo TCG, aba Decks ativa
 
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck, this,
             [this](const QString& deck_id) {
@@ -213,10 +194,7 @@ void JanelaPrincipal::configurarUI()
         mostrarAbas();
     });
 
-    layoutCentral->addWidget(m_barra_titulo);
-    layoutCentral->addWidget(separador);
-    layoutCentral->addWidget(m_stack, 1);
-    setCentralWidget(centralWidget);
+    setCentralWidget(m_stack);
 
     configurarMenuBar();
     configurarToolBar();
@@ -409,10 +387,7 @@ void JanelaPrincipal::configurarMenuBar()
     grupo_modo_action->addAction(m_act_modo_tcg);
     grupo_modo_action->addAction(m_act_modo_vgc);
     grupo_modo_action->setExclusive(true);
-    connect(m_act_modo_tcg, &QAction::triggered, this, [this]() {
-        m_stack->setCurrentIndex(m_ultimo_idx_tcg);
-        if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
-    });
+    connect(m_act_modo_tcg, &QAction::triggered, this, &JanelaPrincipal::mostrarAbas);
     connect(m_act_modo_vgc, &QAction::triggered, this, &JanelaPrincipal::mostrarModoVgc);
 
     auto* m_modo = menu_bar->addMenu(tr("&Modo"));
@@ -511,100 +486,28 @@ void JanelaPrincipal::abrirAbaPesquisa(const QString& consulta)
 
 void JanelaPrincipal::mostrarTelaInicial()
 {
-    m_stack->setCurrentIndex(0);
-    if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
+    // F39 fase 4: splash removida do fluxo. Mantido como alias de mostrarAbas
+    // para compatibilidade com call-sites históricos.
+    mostrarAbas();
 }
 
 void JanelaPrincipal::mostrarAbas()
 {
-    m_stack->setCurrentIndex(1);
-    if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
+    m_stack->setCurrentIndex(0);  // modo TCG (tab_widget)
+    if (m_act_modo_tcg) m_act_modo_tcg->setChecked(true);
 }
 
 void JanelaPrincipal::mostrarModoVgc()
 {
-    // F35: memoriza onde o usuário estava no TCG (splash idx=0 ou abas idx=1)
-    // para que ao voltar de VGC ele recupere a mesma vista.
-    const int idx_atual = m_stack->currentIndex();
-    if (idx_atual != 2) m_ultimo_idx_tcg = idx_atual;
-    m_stack->setCurrentIndex(2);
-    if (m_btn_modo_vgc) m_btn_modo_vgc->setChecked(true);
+    m_stack->setCurrentIndex(1);  // modo VGC
+    if (m_act_modo_vgc) m_act_modo_vgc->setChecked(true);
 }
 
 void JanelaPrincipal::configurarBarraTitulo()
 {
-    auto* layout = new QHBoxLayout(m_barra_titulo);
-    layout->setContentsMargins(12, 0, 12, 0);
-    layout->setSpacing(8);
-
-    // Ícone placeholder (cor de branding — não muda com o tema)
-    auto* lblIcone = new QLabel(this);
-    lblIcone->setFixedSize(28, 28);
-    lblIcone->setStyleSheet(
-        QString("background: %1; border-radius: 4px; color: %2; font-weight: bold;")
-            .arg(tema::negativo(), tema::branco()));
-    lblIcone->setAlignment(Qt::AlignCenter);
-    lblIcone->setText("P");
-
-    auto* lblTitulo = new QLabel("PokemonTCGViewer", this);
-
-    // F35: toggle de modo do app — TCG (cartas físicas) vs VGC (videogame).
-    // Funcionam como pilares paralelos; o usuário alterna entre dois "mundos".
-    m_btn_modo_tcg = new QToolButton(this);
-    m_btn_modo_tcg->setObjectName("modoApp");
-    m_btn_modo_tcg->setText(QStringLiteral("🃏 Pokémon TCG"));
-    m_btn_modo_tcg->setCheckable(true);
-    m_btn_modo_tcg->setChecked(true);
-    m_btn_modo_tcg->setToolTip(QStringLiteral("Modo TCG — cartas físicas (Pesquisa, Decks, etc.)"));
-    connect(m_btn_modo_tcg, &QToolButton::clicked, this, [this]() {
-        // F35: volta para o último idx TCG (splash ou abas) — preserva o que o usuário estava vendo.
-        m_stack->setCurrentIndex(m_ultimo_idx_tcg);
-        m_btn_modo_tcg->setChecked(true);
-    });
-
-    m_btn_modo_vgc = new QToolButton(this);
-    m_btn_modo_vgc->setObjectName("modoApp");
-    m_btn_modo_vgc->setText(QStringLiteral("🎮 Pokémon VGC"));
-    m_btn_modo_vgc->setCheckable(true);
-    m_btn_modo_vgc->setToolTip(QStringLiteral("Modo VGC — videogame competitivo (em construção)"));
-    connect(m_btn_modo_vgc, &QToolButton::clicked, this, &JanelaPrincipal::mostrarModoVgc);
-
-    auto* grupo_modo = new QButtonGroup(this);
-    grupo_modo->setExclusive(true);
-    grupo_modo->addButton(m_btn_modo_tcg);
-    grupo_modo->addButton(m_btn_modo_vgc);
-
-    m_btn_tema = new QToolButton(this);
-    m_btn_tema->setObjectName("themeBtn");
-    m_btn_tema->setIconSize(QSize(24, 24));
-    m_btn_tema->setFixedSize(36, 36);
-    atualizarBotaoTema();
-    connect(m_btn_tema, &QToolButton::clicked, this, &JanelaPrincipal::ciclarTema);
-    // F32: ouvir mudanças vindas do DialogoConfiguracoes para manter o ícone sincronizado.
-    connect(&tema::notificador(), &tema::Notificador::modoMudou,
-            this, [this](tema::ModoTema) { atualizarBotaoTema(); });
-
-    m_btn_configuracoes = new QPushButton("Configurações", this);
-    connect(m_btn_configuracoes, &QPushButton::clicked,
-            this, &JanelaPrincipal::abrirConfiguracoes);
-
-    m_btn_ajuda = new QPushButton(QStringLiteral("Ajuda"), this);
-    m_btn_ajuda->setToolTip(QStringLiteral("Ajuda — atalho F1"));
-    connect(m_btn_ajuda, &QPushButton::clicked, this, &JanelaPrincipal::abrirAjuda);
-
-    auto* atalho_f1 = new QShortcut(QKeySequence(Qt::Key_F1), this);
-    atalho_f1->setContext(Qt::ApplicationShortcut);
-    connect(atalho_f1, &QShortcut::activated, this, &JanelaPrincipal::abrirAjuda);
-
-    layout->addWidget(lblIcone);
-    layout->addWidget(lblTitulo);
-    layout->addSpacing(20);
-    layout->addWidget(m_btn_modo_tcg);
-    layout->addWidget(m_btn_modo_vgc);
-    layout->addStretch();
-    layout->addWidget(m_btn_tema);
-    layout->addWidget(m_btn_ajuda);
-    layout->addWidget(m_btn_configuracoes);
+    // F39 fase 4: title bar custom removida. Barra de título agora vem do SO.
+    // Ações antes nesta barra (modo TCG/VGC, tema, ajuda, configurações) viraram
+    // QActions compartilhadas pelo menu bar e toolbar (ver configurarMenuBar/configurarToolBar).
 }
 
 void JanelaPrincipal::ciclarTema()
