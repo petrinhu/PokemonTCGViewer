@@ -94,6 +94,24 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Deletar selecionadas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove em lote as cartas marcadas na coluna de seleção — Ctrl+Del</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deletar cartas selecionadas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remover %1 carta(s) total das %2 linhas marcadas?
+
+%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Tamanho-alvo do deck (padrão oficial: 60)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -106,6 +124,10 @@
     <name>apresentacao::AbaDecks</name>
     <message>
         <source>+ Novo deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Criar novo deck — Ctrl+N</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -149,19 +171,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Cancelar busca em andamento e exibir só o que já carregou</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recarregar última busca</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Avançada…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Abrir busca avançada com filtros estruturados</source>
+        <source>Cancelar busca em andamento e exibir só o que já carregou — Esc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recarregar última busca — F5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir busca avançada com filtros estruturados — Ctrl+Shift+F</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -313,7 +335,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Buscar tópicos…</source>
+        <source>Buscar tópicos… (Ctrl+F)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -498,6 +520,10 @@
         <source>Aplicar</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Limpar todos os filtros — Ctrl+L</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>apresentacao::DialogoConfiguracoes</name>
@@ -658,6 +684,10 @@ Com chave aprovada: limite elevado + endpoint /decks disponível.</source>
     </message>
     <message>
         <source>+ Novo deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Criar novo deck — Ctrl+N</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -926,15 +956,27 @@ Esta ação NÃO pode ser desfeita.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Alternar tema (Claro / Escuro / Auto) — Ctrl+Shift+T</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Idioma da interface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Idioma: %1 (clique para alterar)</source>
+        <source>Idioma: %1 — clique ou Ctrl+Shift+L</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>&amp;Arquivo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Fechar aba</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Voltar à tela inicial — Ctrl+W</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -979,6 +1021,10 @@ Esta ação NÃO pode ser desfeita.</source>
     </message>
     <message>
         <source>&amp;Sobre…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sobre o aplicativo — Ctrl+Shift+A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1110,6 +1156,29 @@ imagem</source>
     </message>
     <message>
         <source>Clique para fechar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>apresentacao::PainelListaDeck</name>
+    <message>
+        <source>Marcar como pivô para Sinergia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selecionar para deletar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pokémon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Energy</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2212,6 +2281,97 @@ Pokémon: 12
 
 &lt;h3&gt;Quando exportar fica desabilitado&lt;/h3&gt;
 &lt;p&gt;O botão Exportar PDF fica cinza se o deck estiver vazio ou inválido. Corrija as violações primeiro (use a tela de Validação para identificar).&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;h2&gt;Atalhos de teclado ⌨&lt;/h2&gt;
+
+&lt;h3&gt;Para quê servem?&lt;/h3&gt;
+&lt;p&gt;Atalhos são teclas que fazem coisas rápido, sem precisar clicar
+com o mouse! 🖱➡⌨&lt;/p&gt;
+
+&lt;h3&gt;Atalhos que você pode usar&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;F1&lt;/b&gt; — Abrir esta ajuda 📖&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;F5&lt;/b&gt; — Recarregar a busca 🔄&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;F11&lt;/b&gt; — Tela cheia 🖥&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+N&lt;/b&gt; — Criar deck novo ✨&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+F&lt;/b&gt; — Buscar carta 🔍&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+D&lt;/b&gt; — Lista dos seus decks 🗂&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+B&lt;/b&gt; — Abrir Deckbuilder ✏️&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+I&lt;/b&gt; — Importar deck 📥&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+E&lt;/b&gt; — Salvar deck em PDF 📄&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+W&lt;/b&gt; — Voltar pra tela inicial ❌&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ctrl+Q&lt;/b&gt; — Sair do aplicativo 🚪&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Esc&lt;/b&gt; — Cancelar uma busca ou fechar uma janelinha 🪟&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Enter&lt;/b&gt; — Confirmar (apertar OK) ✅&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;💡 Dica&lt;/h3&gt;
+&lt;p&gt;Passe o mouse em cima dos botões — o aplicativo mostra qual
+tecla é o atalho daquele botão! 🎯&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;h2&gt;Atalhos de teclado&lt;/h2&gt;
+
+&lt;h3&gt;Resumo&lt;/h3&gt;
+&lt;p&gt;O aplicativo expõe um conjunto consolidado de atalhos de teclado
+para acelerar fluxos comuns. A auditoria F42 cobriu todas as áreas
+da UI; a tabela abaixo é a lista completa.&lt;/p&gt;
+
+&lt;h3&gt;Convenções universais&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Esc&lt;/b&gt; — cancelar a ação corrente: para uma busca em andamento,
+fecha um diálogo modal, dispara o botão &lt;i&gt;Cancelar&lt;/i&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Enter&lt;/b&gt; — confirmar a ação afirmativa primária do contexto:
+&lt;i&gt;OK&lt;/i&gt; / &lt;i&gt;Aplicar&lt;/i&gt; em diálogos, &lt;i&gt;Buscar&lt;/i&gt; em campos de
+entrada, ação default destacada nos diálogos custom.&lt;/li&gt;
+&lt;li&gt;Tooltips dos botões exibem o atalho entre parênteses ou após travessão.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Atalhos globais (janela principal)&lt;/h3&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+&lt;tr style=&quot;background:#eff0f1;&quot;&gt;&lt;th&gt;Combinação&lt;/th&gt;&lt;th&gt;Ação&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;F1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir esta janela de Ajuda.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;F11&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alternar tela cheia.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Q&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sair do aplicativo.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+W&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fechar aba dinâmica e voltar à TelaInicial.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+,&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir Configurações.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+A&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Diálogo Sobre.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+T&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Ciclar tema (Claro → Escuro → Auto).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+L&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir menu de seleção de idioma.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;TCG — Cartas e Decks&lt;/h3&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+&lt;tr style=&quot;background:#eff0f1;&quot;&gt;&lt;th&gt;Combinação&lt;/th&gt;&lt;th&gt;Ação&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir busca de cartas (TelaInicial).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Busca avançada (filtros estruturados).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;F5&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Recarregar última busca.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stop — cancelar busca em andamento.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+D&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir lista de decks.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+N&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Criar novo deck (na lista de decks ou no diálogo de escolha).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+B&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir Deckbuilder.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Del&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Deletar cartas selecionadas no Deckbuilder.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+I&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Importar deck (PTCGL ou URL Limitless).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+E&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Exportar deck em PDF.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+V&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Validar deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;Atalhos contextuais (dentro de diálogos)&lt;/h3&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+&lt;tr style=&quot;background:#eff0f1;&quot;&gt;&lt;th&gt;Diálogo&lt;/th&gt;&lt;th&gt;Combinação&lt;/th&gt;&lt;th&gt;Ação&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Busca avançada&lt;/td&gt;&lt;td&gt;Ctrl+L&lt;/td&gt;&lt;td&gt;Limpar todos os filtros.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Busca avançada&lt;/td&gt;&lt;td&gt;Enter&lt;/td&gt;&lt;td&gt;Aplicar filtros.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ajuda&lt;/td&gt;&lt;td&gt;Ctrl+F&lt;/td&gt;&lt;td&gt;Focar campo de busca de tópicos.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ajuda&lt;/td&gt;&lt;td&gt;Setas ↑↓&lt;/td&gt;&lt;td&gt;Navegar árvore de tópicos.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Escolher deck&lt;/td&gt;&lt;td&gt;Ctrl+N&lt;/td&gt;&lt;td&gt;Criar novo deck inline.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Qualquer modal&lt;/td&gt;&lt;td&gt;Esc&lt;/td&gt;&lt;td&gt;Cancelar / fechar.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Qualquer modal&lt;/td&gt;&lt;td&gt;Enter&lt;/td&gt;&lt;td&gt;Disparar ação default (OK / Aplicar / Editar).&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;ajuda://configuracoes&quot;&gt;Configurações&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;ajuda://boas_vindas&quot;&gt;Boas-vindas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3458,29 +3618,6 @@ configurações! 🔒&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;h2&gt;Atalhos de teclado ⌨&lt;/h2&gt;
-
-&lt;h3&gt;Para quê servem?&lt;/h3&gt;
-&lt;p&gt;Atalhos são teclas que fazem coisas rápido, sem precisar clicar
-com o mouse! 🖱➡⌨&lt;/p&gt;
-
-&lt;h3&gt;Atalhos que você pode usar&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;b&gt;F1&lt;/b&gt; — Abrir esta ajuda 📖&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;F11&lt;/b&gt; — Tela cheia 🖥&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Ctrl+Q&lt;/b&gt; — Sair do aplicativo 🚪&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Ctrl+W&lt;/b&gt; — Fechar aba atual ❌&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Esc&lt;/b&gt; — Fechar uma janelinha que abriu 🪟&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h3&gt;💡 Dica&lt;/h3&gt;
-&lt;p&gt;Passe o mouse em cima dos botões da barra de cima — o aplicativo
-mostra qual tecla é o atalho daquele botão! 🎯&lt;/p&gt;
-
-&lt;p&gt;Em breve: muitos novos atalhos para ficar ainda mais rápido! 🚀&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>&lt;h2&gt;Créditos e licenças ©&lt;/h2&gt;
 
 &lt;h3&gt;Quem fez?&lt;/h3&gt;
@@ -3973,45 +4110,6 @@ Ao reinstalar o aplicativo, as preferências precisam ser reconfiguradas.&lt;/p&
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;ajuda://atalhos&quot;&gt;Atalhos de teclado&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;ajuda://creditos&quot;&gt;Créditos e licenças&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;h2&gt;Atalhos de teclado&lt;/h2&gt;
-
-&lt;h3&gt;Resumo&lt;/h3&gt;
-&lt;p&gt;O aplicativo expõe atalhos de teclado para acelerar fluxos comuns.
-A lista a seguir cobre os atalhos disponíveis na versão atual. Uma
-auditoria completa e expansão estão programadas em F42.&lt;/p&gt;
-
-&lt;h3&gt;Atalhos globais&lt;/h3&gt;
-&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
-&lt;tr style=&quot;background:#eff0f1;&quot;&gt;&lt;th&gt;Combinação&lt;/th&gt;&lt;th&gt;Ação&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;F1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Abrir esta janela de Ajuda.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;F11&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Alternar tela cheia.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Q&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sair do aplicativo.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+W&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fechar a aba/tela atual e voltar à TelaInicial.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;Esc&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Fechar diálogo modal aberto.&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;
-
-&lt;h3&gt;Convenções de tooltips&lt;/h3&gt;
-&lt;p&gt;Botões da barra de ferramentas exibem o atalho associado entre
-parênteses no tooltip ao passar o cursor. Exemplo:
-&lt;i&gt;&quot;Abrir Ajuda (F1)&quot;&lt;/i&gt;.&lt;/p&gt;
-
-&lt;h3&gt;Atalhos contextuais (dentro de diálogos)&lt;/h3&gt;
-&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
-&lt;tr style=&quot;background:#eff0f1;&quot;&gt;&lt;th&gt;Diálogo&lt;/th&gt;&lt;th&gt;Combinação&lt;/th&gt;&lt;th&gt;Ação&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pesquisa&lt;/td&gt;&lt;td&gt;Enter&lt;/td&gt;&lt;td&gt;Submeter busca.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Configurações&lt;/td&gt;&lt;td&gt;Enter&lt;/td&gt;&lt;td&gt;Salvar e fechar.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ajuda&lt;/td&gt;&lt;td&gt;Setas ↑↓&lt;/td&gt;&lt;td&gt;Navegar árvore.&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;
-
-&lt;p&gt;&lt;b&gt;Expansão programada (F42):&lt;/b&gt; Ctrl+B (busca), Ctrl+D (Deckbuilder),
-Ctrl+L (lista de decks), Ctrl+I (importar), Ctrl+E (exportar),
-Ctrl+, (Configurações), Ctrl+R (recarregar). Cada novo atalho passará
-por aprovação prévia antes de implementação.&lt;/p&gt;
-
-&lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;ajuda://configuracoes&quot;&gt;Configurações&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;ajuda://boas_vindas&quot;&gt;Boas-vindas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

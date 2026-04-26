@@ -227,9 +227,9 @@ void AbaDeckbuilder::configurarLayout() {
         }
         const auto resp = QMessageBox::question(this,
             tr("Deletar cartas selecionadas"),
-            tr("Remover %n carta(s) total das %1 linhas marcadas?\n\n%2",
-               nullptr, total)
-                .arg(ids.size()).arg(linhas.join(QStringLiteral("\n"))),
+            tr("Remover %1 carta(s) total das %2 linhas marcadas?\n\n%3")
+                .arg(total).arg(ids.size())
+                .arg(linhas.join(QStringLiteral("\n"))),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (resp != QMessageBox::Yes) return;
 
