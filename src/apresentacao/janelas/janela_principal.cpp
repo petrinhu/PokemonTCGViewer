@@ -25,8 +25,12 @@
 #include "apresentacao/widgets/aba_vgc.h"
 #include "apresentacao/widgets/dialogo_ajuda.h"
 
+#include <QAction>
+#include <QActionGroup>
 #include <QApplication>
 #include <QButtonGroup>
+#include <QMenu>
+#include <QMenuBar>
 #include <QShortcut>
 #include <QKeySequence>
 #include <QStackedWidget>
@@ -206,6 +210,110 @@ void JanelaPrincipal::configurarUI()
     layoutCentral->addWidget(separador);
     layoutCentral->addWidget(m_stack, 1);
     setCentralWidget(centralWidget);
+
+    configurarMenuBar();
+}
+
+void JanelaPrincipal::configurarMenuBar()
+{
+    auto* menu_bar = menuBar();
+
+    // Arquivo
+    auto* m_arquivo = menu_bar->addMenu(tr("&Arquivo"));
+    auto* a_nova_aba = m_arquivo->addAction(tr("&Nova aba"));
+    a_nova_aba->setShortcut(QKeySequence::AddTab);  // Ctrl+T
+    connect(a_nova_aba, &QAction::triggered, this, &JanelaPrincipal::abrirNovaAbaInicial);
+
+    auto* a_fechar_aba = m_arquivo->addAction(tr("&Fechar aba"));
+    a_fechar_aba->setShortcut(QKeySequence::Close);  // Ctrl+W
+    connect(a_fechar_aba, &QAction::triggered, this, &JanelaPrincipal::fecharAbaAtiva);
+
+    m_arquivo->addSeparator();
+
+    auto* a_configuracoes = m_arquivo->addAction(tr("&Configurações…"));
+    a_configuracoes->setShortcut(QKeySequence::Preferences);  // Ctrl+, no Mac, Ctrl+Shift+, no Linux
+    connect(a_configuracoes, &QAction::triggered, this, &JanelaPrincipal::abrirConfiguracoes);
+
+    m_arquivo->addSeparator();
+
+    auto* a_sair = m_arquivo->addAction(tr("Sai&r"));
+    a_sair->setShortcut(QKeySequence::Quit);  // Ctrl+Q
+    a_sair->setMenuRole(QAction::QuitRole);
+    connect(a_sair, &QAction::triggered, this, &QWidget::close);
+
+    // Ver
+    auto* m_ver = menu_bar->addMenu(tr("&Ver"));
+    auto* a_tela_cheia = m_ver->addAction(tr("&Tela cheia"));
+    a_tela_cheia->setShortcut(QKeySequence::FullScreen);  // F11
+    a_tela_cheia->setCheckable(true);
+    connect(a_tela_cheia, &QAction::triggered, this, &JanelaPrincipal::alternarTelaCheia);
+
+    auto* m_tema = m_ver->addMenu(tr("Te&ma"));
+    auto* a_tema_claro  = m_tema->addAction(tr("&Claro"));
+    auto* a_tema_escuro = m_tema->addAction(tr("&Escuro"));
+    auto* a_tema_auto   = m_tema->addAction(tr("&Automático"));
+    a_tema_claro->setCheckable(true);
+    a_tema_escuro->setCheckable(true);
+    a_tema_auto->setCheckable(true);
+    auto* grupo_tema = new QActionGroup(this);
+    grupo_tema->addAction(a_tema_claro);
+    grupo_tema->addAction(a_tema_escuro);
+    grupo_tema->addAction(a_tema_auto);
+    grupo_tema->setExclusive(true);
+    auto sincronizarTemaActions = [a_tema_claro, a_tema_escuro, a_tema_auto]() {
+        using M = tema::ModoTema;
+        switch (tema::modoAtual()) {
+            case M::Claro:  a_tema_claro->setChecked(true);  break;
+            case M::Escuro: a_tema_escuro->setChecked(true); break;
+            case M::Auto:   a_tema_auto->setChecked(true);   break;
+        }
+    };
+    sincronizarTemaActions();
+    connect(a_tema_claro,  &QAction::triggered, this, []() { tema::definirModo(tema::ModoTema::Claro); });
+    connect(a_tema_escuro, &QAction::triggered, this, []() { tema::definirModo(tema::ModoTema::Escuro); });
+    connect(a_tema_auto,   &QAction::triggered, this, []() { tema::definirModo(tema::ModoTema::Auto); });
+    connect(&tema::notificador(), &tema::Notificador::modoMudou,
+            this, [sincronizarTemaActions](tema::ModoTema) { sincronizarTemaActions(); });
+
+    // Modo (TCG/VGC)
+    auto* m_modo = menu_bar->addMenu(tr("&Modo"));
+    auto* a_modo_tcg = m_modo->addAction(tr("Pokémon &TCG"));
+    auto* a_modo_vgc = m_modo->addAction(tr("Pokémon &VGC"));
+    a_modo_tcg->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_1));
+    a_modo_vgc->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_2));
+    a_modo_tcg->setCheckable(true);
+    a_modo_vgc->setCheckable(true);
+    a_modo_tcg->setChecked(true);
+    auto* grupo_modo_action = new QActionGroup(this);
+    grupo_modo_action->addAction(a_modo_tcg);
+    grupo_modo_action->addAction(a_modo_vgc);
+    grupo_modo_action->setExclusive(true);
+    connect(a_modo_tcg, &QAction::triggered, this, [this]() {
+        m_stack->setCurrentIndex(m_ultimo_idx_tcg);
+        if (m_btn_modo_tcg) m_btn_modo_tcg->setChecked(true);
+    });
+    connect(a_modo_vgc, &QAction::triggered, this, &JanelaPrincipal::mostrarModoVgc);
+
+    // Ajuda
+    auto* m_ajuda = menu_bar->addMenu(tr("A&juda"));
+    auto* a_ajuda = m_ajuda->addAction(tr("&Conteúdo"));
+    a_ajuda->setShortcut(QKeySequence::HelpContents);  // F1
+    connect(a_ajuda, &QAction::triggered, this, &JanelaPrincipal::abrirAjuda);
+}
+
+void JanelaPrincipal::fecharAbaAtiva()
+{
+    if (!m_tab_widget) return;
+    const int idx = m_tab_widget->currentIndex();
+    if (idx < 0) return;
+    if (m_tab_widget->widget(idx) == m_aba_decks) return;  // permanente
+    fecharAba(idx);
+}
+
+void JanelaPrincipal::alternarTelaCheia()
+{
+    if (isFullScreen()) showNormal();
+    else showFullScreen();
 }
 
 void JanelaPrincipal::abrirNovaAbaInicial()

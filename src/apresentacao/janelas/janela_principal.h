@@ -42,11 +42,14 @@ private slots:
     void fecharAba(int index);
     void abrirConfiguracoes();
     void abrirAjuda();
+    void fecharAbaAtiva();
+    void alternarTelaCheia();
 
 private:
     void configurarUI();
     void configurarServicos();
     void configurarBarraTitulo();
+    void configurarMenuBar();
     QTabWidget* criarWidgetAbas(QStackedWidget* stack);
     void ciclarTema();
     void atualizarBotaoTema();
