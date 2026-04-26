@@ -30,5 +30,12 @@
     </qresource>
     <qresource prefix="/temas">
         <file alias="breeze.qss.in">temas/breeze.qss.in</file>
+        <file alias="svgs/radio-on.svg">temas/svgs/radio-on.svg</file>
+        <file alias="svgs/radio-off.svg">temas/svgs/radio-off.svg</file>
+        <file alias="svgs/check-on.svg">temas/svgs/check-on.svg</file>
+        <file alias="svgs/check-off.svg">temas/svgs/check-off.svg</file>
+        <file alias="svgs/arrow-down.svg">temas/svgs/arrow-down.svg</file>
+        <file alias="svgs/arrow-up.svg">temas/svgs/arrow-up.svg</file>
+        <file alias="svgs/close.svg">temas/svgs/close.svg</file>
     </qresource>
 </RCC>

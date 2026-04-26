@@ -82,14 +82,18 @@ QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus,
 QComboBox:focus, QDateEdit:focus { border:2px solid @FOCUS_HALO@; padding:4px 7px; }
 
 QComboBox::drop-down { border:none; width:20px; }
-QComboBox::down-arrow { width:10px; height:10px; }
+QComboBox::down-arrow { width:10px; height:10px; image:url(:/temas/svgs/arrow-down.svg); }
+QSpinBox::down-arrow, QDateEdit::down-arrow { image:url(:/temas/svgs/arrow-down.svg); width:10px; height:10px; }
+QSpinBox::up-arrow,   QDateEdit::up-arrow   { image:url(:/temas/svgs/arrow-up.svg);   width:10px; height:10px; }
 QComboBox QAbstractItemView { background:@SUPERFICIE@; border:1px solid @BORDA@;
     selection-background-color:@ACENTO@; selection-color:@BRANCO@; }
 
 QCheckBox { color:@TEXTO@; spacing:6px; }
-QCheckBox::indicator { width:14px; height:14px; }
+QCheckBox::indicator           { width:14px; height:14px; image:url(:/temas/svgs/check-off.svg); }
+QCheckBox::indicator:checked   { image:url(:/temas/svgs/check-on.svg); }
 QRadioButton { color:@TEXTO@; spacing:6px; }
-QRadioButton::indicator { width:14px; height:14px; }
+QRadioButton::indicator         { width:14px; height:14px; image:url(:/temas/svgs/radio-off.svg); }
+QRadioButton::indicator:checked { image:url(:/temas/svgs/radio-on.svg); }
 
 /* === Tabelas e abas ========================================== */
 QTableWidget { background-color:@SUPERFICIE@; alternate-background-color:@ALTERNADA@;
@@ -107,7 +111,8 @@ QTabBar::tab { background-color:@FUNDO@; color:@SUBTEXTO@; padding:7px 20px; bor
     border-bottom:none; border-top-left-radius:5px; border-top-right-radius:5px; margin-right:2px; }
 QTabBar::tab:selected { background-color:@FUNDO@; color:@TEXTO@; border-top:2px solid @ACENTO@; margin-top:-1px; }
 QTabBar::tab:hover:!selected { background-color:@HOVER@; color:@TEXTO@; }
-QTabBar::close-button:hover { background:@NEGATIVO@; border-radius:3px; }
+QTabBar::close-button         { image:url(:/temas/svgs/close.svg); subcontrol-position:right; padding:2px; }
+QTabBar::close-button:hover   { background:@NEGATIVO@; border-radius:3px; }
 
 /* === Scrollbars ============================================== */
 QScrollBar:vertical   { background:@FUNDO@; width:8px;  margin:0; }
