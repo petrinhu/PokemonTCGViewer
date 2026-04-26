@@ -21,6 +21,7 @@ add_library(apresentacao STATIC
     widgets/dialogo_ajuda.cpp
     widgets/modelo_ajuda.cpp
     widgets/aba_vgc.cpp
+    widgets/dialogo_resultado_validacao.cpp
     rotacao/notificador.cpp
 )
 

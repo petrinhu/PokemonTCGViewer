@@ -25,6 +25,7 @@
 #include "apresentacao/widgets/aba_vgc.h"
 #include "apresentacao/widgets/dialogo_ajuda.h"
 #include "apresentacao/widgets/dialogo_escolher_deck.h"
+#include "apresentacao/widgets/dialogo_resultado_validacao.h"
 
 #include <QAction>
 #include <QActionGroup>
@@ -299,17 +300,8 @@ void JanelaPrincipal::configurarMenuBar()
     m_act_deckbuilder->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
     m_act_deckbuilder->setIcon(iconeTema(QStringLiteral("document-edit"), QStyle::SP_FileDialogNewFolder));
     m_act_deckbuilder->setToolTip(tr("Deckbuilder do deck atual — Ctrl+B"));
-    connect(m_act_deckbuilder, &QAction::triggered, this, [this]() {
-        if (m_aba_deckbuilder) {
-            m_stack->setCurrentWidget(m_aba_deckbuilder);
-            statusBar()->showMessage(
-                tr("Deckbuilder: %1").arg(m_aba_deckbuilder->nomeDeck()), 3000);
-        } else {
-            mostrarDecks();
-            statusBar()->showMessage(
-                tr("Nenhum deck aberto — selecione um deck na lista ou crie um novo."), 5000);
-        }
-    });
+    connect(m_act_deckbuilder, &QAction::triggered, this,
+            &JanelaPrincipal::abrirDeckbuilderEscolhendoSeNecessario);
 
     m_act_importar_deck = new QAction(tr("Importar deck…"), this);
     m_act_importar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_I));
@@ -327,22 +319,12 @@ void JanelaPrincipal::configurarMenuBar()
     connect(m_act_exportar_deck, &QAction::triggered, this,
             &JanelaPrincipal::exportarDeckAtualOuEscolher);
 
-    m_act_validar_deck = new QAction(tr("Validar deck atual"), this);
+    m_act_validar_deck = new QAction(tr("Validar deck…"), this);
     m_act_validar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_V));
     m_act_validar_deck->setIcon(iconeTema(QStringLiteral("dialog-ok-apply"), QStyle::SP_DialogApplyButton));
-    m_act_validar_deck->setToolTip(tr("Validar deck atual — Ctrl+Shift+V (vê o cabeçalho colorido)"));
-    connect(m_act_validar_deck, &QAction::triggered, this, [this]() {
-        if (!m_aba_deckbuilder) {
-            statusBar()->showMessage(
-                tr("Nenhum deck aberto — abra um deck no Deckbuilder para validar."), 5000);
-            mostrarDecks();
-            return;
-        }
-        m_stack->setCurrentWidget(m_aba_deckbuilder);
-        statusBar()->showMessage(
-            tr("Validação automática: confira o cabeçalho colorido (verde=válido, amarelo=incompleto, vermelho=erro)."),
-            8000);
-    });
+    m_act_validar_deck->setToolTip(tr("Validar deck (atual ou escolhido) — Ctrl+Shift+V"));
+    connect(m_act_validar_deck, &QAction::triggered, this,
+            &JanelaPrincipal::validarDeckEscolhendoSeNecessario);
 
     // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
     m_act_vgc_visao = new QAction(tr("Visão geral"), this);
@@ -553,6 +535,70 @@ void JanelaPrincipal::exportarDeckAtualOuEscolher()
         if (id.isEmpty()) return;
         abrirDeckPorId(id);
         if (m_aba_deckbuilder) m_aba_deckbuilder->exportarPdf();
+    });
+    dlg->open();
+}
+
+void JanelaPrincipal::abrirDeckbuilderEscolhendoSeNecessario()
+{
+    if (m_aba_deckbuilder) {
+        m_stack->setCurrentWidget(m_aba_deckbuilder);
+        statusBar()->showMessage(
+            tr("Deckbuilder: %1").arg(m_aba_deckbuilder->nomeDeck()), 3000);
+        return;
+    }
+    auto* dlg = new DialogoEscolherDeck(m_repo_decks, this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    connect(dlg, &QDialog::accepted, this, [this, dlg]() {
+        const QString id = dlg->deckEscolhido();
+        if (!id.isEmpty()) abrirDeckPorId(id);
+    });
+    dlg->open();
+}
+
+void JanelaPrincipal::validarDeckEscolhendoSeNecessario()
+{
+    auto abrir_resultado = [this](const dominio::Deck& deck) {
+        const auto estado = m_servico_deckbuilder->validar(deck);
+        auto* dlg_res = new DialogoResultadoValidacao(deck, estado, this);
+        dlg_res->setAttribute(Qt::WA_DeleteOnClose);
+
+        connect(dlg_res, &DialogoResultadoValidacao::exportarSolicitado, this,
+                [this](const QString& deck_id) {
+            abrirDeckPorId(deck_id);
+            if (m_aba_deckbuilder) m_aba_deckbuilder->exportarPdf();
+        });
+        connect(dlg_res, &DialogoResultadoValidacao::editarSolicitado, this,
+                [this](const QString& deck_id) {
+            abrirDeckPorId(deck_id);
+        });
+        connect(dlg_res, &DialogoResultadoValidacao::deletarSolicitado, this,
+                [this](const QString& deck_id) {
+            if (m_aba_deckbuilder && m_aba_deckbuilder->deckId() == deck_id) {
+                m_stack->removeWidget(m_aba_deckbuilder);
+                m_aba_deckbuilder->deleteLater();
+                m_aba_deckbuilder = nullptr;
+            }
+            m_repo_decks->deletar(deck_id);
+            mostrarDecks();
+            statusBar()->showMessage(tr("Deck deletado."), 4000);
+        });
+        dlg_res->open();
+    };
+
+    if (m_aba_deckbuilder) {
+        const auto deck_opt = m_repo_decks->buscar(m_aba_deckbuilder->deckId());
+        if (deck_opt) abrir_resultado(*deck_opt);
+        return;
+    }
+
+    auto* dlg = new DialogoEscolherDeck(m_repo_decks, this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    connect(dlg, &QDialog::accepted, this, [this, dlg, abrir_resultado]() {
+        const QString id = dlg->deckEscolhido();
+        if (id.isEmpty()) return;
+        const auto deck_opt = m_repo_decks->buscar(id);
+        if (deck_opt) abrir_resultado(*deck_opt);
     });
     dlg->open();
 }

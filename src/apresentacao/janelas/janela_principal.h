@@ -48,6 +48,8 @@ private slots:
     void fecharAbaAtiva();
     void alternarTelaCheia();
     void exportarDeckAtualOuEscolher();
+    void abrirDeckbuilderEscolhendoSeNecessario();
+    void validarDeckEscolhendoSeNecessario();
 
 private:
     void configurarUI();
