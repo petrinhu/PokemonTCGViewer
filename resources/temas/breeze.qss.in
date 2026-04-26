@@ -47,11 +47,21 @@ QPushButton:hover   { border-color:@ACENTO@; color:@ACENTO@; background-color:@H
 QPushButton:pressed { background-color:@BORDA@; color:@TEXTO@; }
 QPushButton:disabled { color:@SUBTEXTO@; border-color:@BORDA@; }
 
-QPushButton#chip { background-color:@SUPERFICIE@; border:1px solid @BORDA@; border-radius:13px;
+QPushButton#chip,
+QPushButton[class~="chip"] { background-color:@SUPERFICIE@; border:1px solid @BORDA@; border-radius:13px;
     padding:3px 14px; color:@SUBTEXTO@; font-size:12px; font-weight:500; min-height:26px; }
-QPushButton#chip:checked { background-color:@ACENTO@; border-color:@ACENTO@; color:@BRANCO@; font-weight:600; }
-QPushButton#chip:hover:!checked { border-color:@ACENTO@; color:@TEXTO@; background-color:@HOVER@; }
-QPushButton#chip:pressed { background-color:@BORDA@; }
+QPushButton#chip:checked,
+QPushButton[class~="chip"]:checked { background-color:@ACENTO@; border-color:@ACENTO@; color:@BRANCO@; font-weight:600; }
+QPushButton#chip:hover:!checked,
+QPushButton[class~="chip"]:hover:!checked { border-color:@ACENTO@; color:@TEXTO@; background-color:@HOVER@; }
+QPushButton#chip:pressed,
+QPushButton[class~="chip"]:pressed { background-color:@BORDA@; }
+QPushButton#chip:disabled,
+QPushButton[class~="chip"]:disabled {
+    background-color:transparent;
+    color:@BORDA@;
+    border:1px dashed @BORDA@;
+}
 
 QPushButton#reload { background-color:@SUPERFICIE@; border:1px solid @BORDA@; border-radius:6px;
     font-size:18px; color:@SUBTEXTO@; padding:0; min-width:40px; min-height:40px; }

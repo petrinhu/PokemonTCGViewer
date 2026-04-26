@@ -1,6 +1,7 @@
 #include "tela_inicial.h"
 #include "apresentacao/tema/tema.h"
 #include "apresentacao/animacoes/animacao_hover.h"
+#include "apresentacao/dialogos/dialogo_busca_avancada.h"
 
 #include <QHBoxLayout>
 #include <QPainter>
@@ -41,9 +42,23 @@ void TelaInicial::configurar()
     apresentacao::animacoes::aplicarHoverAnim(btn);
     connect(btn, &QPushButton::clicked, this, &TelaInicial::aoSubmeter);
 
+    auto* btn_avancada = new QPushButton(tr("Avançada…"), m_container_busca);
+    btn_avancada->setObjectName("secondary");
+    btn_avancada->setFixedHeight(36);
+    btn_avancada->setToolTip(tr("Abrir busca avançada com filtros estruturados"));
+    apresentacao::animacoes::aplicarHoverAnim(btn_avancada);
+    connect(btn_avancada, &QPushButton::clicked, this, [this]() {
+        auto* dlg = new apresentacao::DialogoBuscaAvancada(this);
+        dlg->setAttribute(Qt::WA_DeleteOnClose);
+        connect(dlg, &apresentacao::DialogoBuscaAvancada::aplicar,
+                this, &TelaInicial::buscarComCriteriosSolicitado);
+        dlg->open();
+    });
+
     layout->addWidget(icone);
     layout->addWidget(m_campo, 1);
     layout->addWidget(btn);
+    layout->addWidget(btn_avancada);
 
     // ── Texto de boas-vindas ──────────────────────────────────────────────────
     m_texto_bv = new QLabel(this);

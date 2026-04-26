@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dominio/criterios_busca.h"
 #include "dominio/interfaces/i_repositorio_cartas.h"
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_servico_deckbuilder.h"
@@ -96,6 +97,7 @@ private:
     void mostrarModoVgc();
     void mostrarDecks();
     void abrirAbaPesquisa(const QString& consulta);
+    void abrirAbaPesquisaComCriterios(const dominio::CriteriosBusca& criterios);
     void abrirNovaAbaInicial();
     void abrirDeckPorId(const QString& deck_id);
 

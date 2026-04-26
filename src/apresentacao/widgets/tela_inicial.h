@@ -1,5 +1,7 @@
 #pragma once
 
+#include "dominio/criterios_busca.h"
+
 #include <QWidget>
 #include <QLineEdit>
 #include <QLabel>
@@ -15,6 +17,7 @@ public:
 
 signals:
     void pesquisarSolicitado(const QString& consulta);
+    void buscarComCriteriosSolicitado(const dominio::CriteriosBusca& criterios);
 
 protected:
     void paintEvent(QPaintEvent* event) override;

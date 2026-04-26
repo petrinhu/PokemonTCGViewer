@@ -5,6 +5,19 @@ namespace dominio::filtros_client {
 
 namespace {
 
+// Combina N predicados conforme operador (E exige todos, OU basta um).
+template<typename Pred>
+bool combinaSubtipos(const QStringList& alvos, OperadorLogico op, Pred pred)
+{
+    if (alvos.isEmpty()) return true;
+    if (op == OperadorLogico::E) {
+        for (const auto& a : alvos) if (!pred(a)) return false;
+        return true;
+    }
+    for (const auto& a : alvos) if (pred(a)) return true;
+    return false;
+}
+
 bool casaSubtipoPokemon(const CartaPokemon& c, const QString& alvo)
 {
     if (c.supertipo != QStringLiteral("Pokémon")) return false;
@@ -46,9 +59,8 @@ bool passaPokemon(const CartaPokemon& c, const CriteriosBusca& cr)
     // Trainer/Energy não têm mecânica de Pokémon — passam direto quando há
     // chips Pokémon ativos (mesmo comportamento atual de AbaPesquisa).
     if (c.supertipo != QStringLiteral("Pokémon")) return true;
-    for (const auto& alvo : cr.subtipos_pokemon)
-        if (casaSubtipoPokemon(c, alvo)) return true;
-    return false;
+    return combinaSubtipos(cr.subtipos_pokemon, cr.operador_subtipos,
+        [&](const QString& alvo) { return casaSubtipoPokemon(c, alvo); });
 }
 
 bool passaTrainer(const CartaPokemon& c, const CriteriosBusca& cr)
@@ -56,18 +68,16 @@ bool passaTrainer(const CartaPokemon& c, const CriteriosBusca& cr)
     if (cr.subtipos_trainer.isEmpty()) return true;
     // Pokémon e Energy não são Trainer — não passam quando chips Trainer ativos.
     if (c.supertipo != QStringLiteral("Trainer")) return false;
-    for (const auto& alvo : cr.subtipos_trainer)
-        if (c.subtipos.contains(alvo, Qt::CaseInsensitive)) return true;
-    return false;
+    return combinaSubtipos(cr.subtipos_trainer, cr.operador_subtipos,
+        [&](const QString& alvo) { return c.subtipos.contains(alvo, Qt::CaseInsensitive); });
 }
 
 bool passaEnergia(const CartaPokemon& c, const CriteriosBusca& cr)
 {
     if (cr.subtipos_energia.isEmpty()) return true;
     if (c.supertipo != QStringLiteral("Energy")) return false;
-    for (const auto& alvo : cr.subtipos_energia)
-        if (c.subtipos.contains(alvo, Qt::CaseInsensitive)) return true;
-    return false;
+    return combinaSubtipos(cr.subtipos_energia, cr.operador_subtipos,
+        [&](const QString& alvo) { return c.subtipos.contains(alvo, Qt::CaseInsensitive); });
 }
 
 bool passaHabilidade(const CartaPokemon& c, const CriteriosBusca& cr)

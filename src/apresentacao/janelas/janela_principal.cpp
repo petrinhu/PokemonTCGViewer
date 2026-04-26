@@ -183,6 +183,8 @@ void JanelaPrincipal::configurarUI()
     // Wiring de navegação:
     connect(splash, &TelaInicial::pesquisarSolicitado,
             this, &JanelaPrincipal::abrirAbaPesquisa);
+    connect(splash, &TelaInicial::buscarComCriteriosSolicitado,
+            this, &JanelaPrincipal::abrirAbaPesquisaComCriterios);
     connect(m_aba_decks, &apresentacao::AbaDecks::abrirDeck,
             this, &JanelaPrincipal::abrirDeckPorId);
 
@@ -771,6 +773,22 @@ void JanelaPrincipal::abrirAbaPesquisa(const QString& consulta)
     m_stack->setCurrentWidget(m_aba_pesquisa);
 
     if (!consulta.isEmpty()) m_aba_pesquisa->pesquisarExterno(consulta);
+}
+
+void JanelaPrincipal::abrirAbaPesquisaComCriterios(
+    const dominio::CriteriosBusca& criterios)
+{
+    if (m_aba_pesquisa) {
+        m_stack->removeWidget(m_aba_pesquisa);
+        m_aba_pesquisa->deleteLater();
+        m_aba_pesquisa = nullptr;
+    }
+    m_aba_pesquisa = new AbaPesquisa(m_servico_cartas, *m_cliente_http, *m_cache, this);
+    connect(m_aba_pesquisa, &AbaPesquisa::cartaSelecionada,
+            this, &JanelaPrincipal::abrirAbaCarta);
+    m_stack->addWidget(m_aba_pesquisa);
+    m_stack->setCurrentWidget(m_aba_pesquisa);
+    m_aba_pesquisa->pesquisarComCriterios(criterios);
 }
 
 void JanelaPrincipal::mostrarTelaInicial()

@@ -53,6 +53,10 @@ private:
     QPushButton* m_chip_energia_basic{nullptr};
     QPushButton* m_chip_energia_special{nullptr};
 
+    // Combinação dos subtipos: OU (qualquer um) ou E (todos)
+    QRadioButton* m_op_subtipos_ou{nullptr};
+    QRadioButton* m_op_subtipos_e{nullptr};
+
     // Bloco 2.3 — Tipos elementais
     QList<QPushButton*> m_chips_elementais;
 
@@ -62,6 +66,7 @@ private:
     QRadioButton* m_rot_semlimites{nullptr};
     QRadioButton* m_rot_personalizado{nullptr};
     QLabel*       m_lbl_janela_standard{nullptr};
+    QWidget*      m_container_letras{nullptr};
     QList<QPushButton*> m_chips_letras;
 
     // Bloco 2.5 — HP

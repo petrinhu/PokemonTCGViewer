@@ -3,6 +3,7 @@
 #include "dominio/lucene_builder.h"
 #include "dominio/filtros_client.h"
 
+#include <QDebug>
 #include <memory>
 
 namespace servico {
@@ -61,21 +62,36 @@ void ServicoConsultaCartas::consultarCartasComCriterios(
     }
 
     const QString query = dominio::lucene_builder::montar(criterios);
+    qDebug() << "ServicoConsultaCartas::consultarCartasComCriterios query:" << query;
 
     auto acumulado    = std::make_shared<QVector<dominio::CartaPokemon>>();
     auto buscarPagina = std::make_shared<std::function<void(int)>>();
 
     *buscarPagina = [this, query, criterios, callback, acumulado, buscarPagina](int pagina) {
+        qDebug() << "ServicoConsultaCartas: buscando página" << pagina
+                 << "(acumulado:" << acumulado->size() << "cartas)";
         m_repositorio->buscarCartas(query, pagina, TAMANHO_PAGINA,
             [criterios, callback, acumulado, buscarPagina, pagina]
             (QVector<dominio::CartaPokemon> cartas, QString erro)
         {
-            if (!erro.isEmpty()) { callback({}, erro); return; }
+            if (!erro.isEmpty()) {
+                qWarning() << "ServicoConsultaCartas: erro na página" << pagina
+                           << ":" << erro;
+                callback({}, erro);
+                return;
+            }
+            qDebug() << "ServicoConsultaCartas: página" << pagina
+                     << "retornou" << cartas.size() << "cartas";
             *acumulado += cartas;
             if (cartas.size() >= TAMANHO_PAGINA) {
                 (*buscarPagina)(pagina + 1);
             } else {
-                callback(dominio::filtros_client::aplicar(*acumulado, criterios), {});
+                const auto filtradas =
+                    dominio::filtros_client::aplicar(*acumulado, criterios);
+                qDebug() << "ServicoConsultaCartas: total" << acumulado->size()
+                         << "antes do filtro client, " << filtradas.size()
+                         << "depois";
+                callback(filtradas, {});
             }
         });
     };

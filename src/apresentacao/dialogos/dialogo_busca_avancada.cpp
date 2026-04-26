@@ -28,7 +28,7 @@ QPushButton* criarChipSubtipo(QWidget* parent, const QString& objName,
     b->setProperty("class", "chip");
     b->setCheckable(true);
     b->setEnabled(false);
-    b->setFixedHeight(28);
+    b->setMinimumHeight(28);
     return b;
 }
 
@@ -39,8 +39,33 @@ QPushButton* criarChipLetra(QWidget* parent, const QString& letra)
     b->setProperty("class", "chip");
     b->setCheckable(true);
     b->setEnabled(false);
-    b->setFixedSize(32, 28);
+    b->setMinimumSize(40, 32);
     return b;
+}
+
+// F34.2 — labels e ícones dos tipos elementais.
+// Map en (API) → pt-br (UI) + ícone embutido em qrc.
+struct TipoElemental {
+    QString api_value;   // valor enviado para pokemontcg.io
+    QString label_ptbr;  // exibido na UI (com tr())
+    QString icon_alias;  // qrc:/<alias>
+};
+
+QList<TipoElemental> tiposElementais()
+{
+    return {
+        {"Grass",     QObject::tr("Planta"),    ":/tipos/Grass.png"},
+        {"Fire",      QObject::tr("Fogo"),      ":/tipos/Fire.png"},
+        {"Water",     QObject::tr("Água"),      ":/tipos/Water.png"},
+        {"Lightning", QObject::tr("Elétrico"),  ":/tipos/Lightning.png"},
+        {"Psychic",   QObject::tr("Psíquico"),  ":/tipos/Psychic.png"},
+        {"Fighting",  QObject::tr("Lutador"),   ":/tipos/Fighting.png"},
+        {"Darkness",  QObject::tr("Sombrio"),   ":/tipos/Darkness.png"},
+        {"Metal",     QObject::tr("Metálico"),  ":/tipos/Metal.png"},
+        {"Fairy",     QObject::tr("Fada"),      ":/tipos/Fairy.png"},
+        {"Dragon",    QObject::tr("Dragão"),    ":/tipos/Dragon.png"},
+        {"Colorless", QObject::tr("Incolor"),   ":/tipos/Colorless.png"},
+    };
 }
 
 } // anon
@@ -73,6 +98,25 @@ DialogoBuscaAvancada::DialogoBuscaAvancada(QWidget* parent)
     // ---------------- Bloco 2.2 — Subtipos ----------------
     auto* gb_sub  = new QGroupBox(tr("Subtipo"), container);
     auto* lay_sub = new QVBoxLayout(gb_sub);
+
+    // Header — operador lógico (OU/E) entre os chips marcados.
+    auto* lay_op = new QHBoxLayout();
+    auto* lbl_op = new QLabel(tr("Combinar com:"), gb_sub);
+    m_op_subtipos_ou = new QRadioButton(tr("OU (qualquer)"),  gb_sub);
+    m_op_subtipos_e  = new QRadioButton(tr("E (todos)"),       gb_sub);
+    m_op_subtipos_ou->setObjectName("op_subtipos_ou");
+    m_op_subtipos_e ->setObjectName("op_subtipos_e");
+    m_op_subtipos_ou->setToolTip(tr("Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla"));
+    m_op_subtipos_e ->setToolTip(tr("Card precisa MATCHAR TODOS os chips marcados — busca restritiva"));
+    m_op_subtipos_ou->setChecked(true);
+    auto* op_grupo = new QButtonGroup(this);
+    op_grupo->addButton(m_op_subtipos_ou);
+    op_grupo->addButton(m_op_subtipos_e);
+    lay_op->addWidget(lbl_op);
+    lay_op->addWidget(m_op_subtipos_ou);
+    lay_op->addWidget(m_op_subtipos_e);
+    lay_op->addStretch();
+    lay_sub->addLayout(lay_op);
 
     auto* linha_pkm = new QHBoxLayout();
     m_chip_subtipo_ex     = criarChipSubtipo(gb_sub, "subtipo_ex",     "EX");
@@ -112,22 +156,24 @@ DialogoBuscaAvancada::DialogoBuscaAvancada(QWidget* parent)
 
     // ---------------- Bloco 2.3 — Tipos elementais ----------------
     auto* gb_elem  = new QGroupBox(tr("Tipo elemental do Pokémon"), container);
-    auto* lay_elem = new QHBoxLayout(gb_elem);
-    const QStringList tipos_elem = {
-        "Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting",
-        "Darkness", "Metal", "Fairy", "Dragon", "Colorless"
-    };
-    for (const auto& t : tipos_elem) {
-        auto* b = new QPushButton(t, gb_elem);
-        b->setObjectName(QStringLiteral("tipo_%1").arg(t.toLower()));
+    // Grid 6×2 para 11 tipos — não esmaga em janela estreita.
+    auto* lay_elem = new QGridLayout(gb_elem);
+    lay_elem->setSpacing(4);
+    int linha_e = 0, col_e = 0;
+    for (const auto& t : tiposElementais()) {
+        auto* b = new QPushButton(t.label_ptbr, gb_elem);
+        b->setObjectName(QStringLiteral("tipo_%1").arg(t.api_value.toLower()));
         b->setProperty("class", "chip");
+        b->setProperty("api_value", t.api_value);  // recuperado em criteriosAtuais
+        b->setIcon(QIcon(t.icon_alias));
+        b->setIconSize(QSize(18, 18));
         b->setCheckable(true);
         b->setEnabled(false);
-        b->setFixedHeight(28);
+        b->setMinimumHeight(32);
         m_chips_elementais << b;
-        lay_elem->addWidget(b);
+        lay_elem->addWidget(b, linha_e, col_e);
+        if (++col_e == 6) { col_e = 0; ++linha_e; }
     }
-    lay_elem->addStretch();
     form->addWidget(gb_elem);
 
     // ---------------- Bloco 2.4 — Rotação ----------------
@@ -162,13 +208,24 @@ DialogoBuscaAvancada::DialogoBuscaAvancada(QWidget* parent)
         tr("Janela atual: ") + janela_inicial.join(", "));
     lay_rot->addWidget(m_lbl_janela_standard);
 
-    auto* lay_letras = new QHBoxLayout();
+    // Container das letras A-Z — só visível em Personalizado.
+    auto* container_letras = new QWidget(gb_rot);
+    container_letras->setObjectName("rot_container_letras");
+    container_letras->setVisible(false);
+    auto* lay_letras = new QGridLayout(container_letras);
+    lay_letras->setSpacing(4);
+    lay_letras->setContentsMargins(0, 4, 0, 0);
+    int idx = 0;
     for (char ch = 'A'; ch <= 'Z'; ++ch) {
-        auto* chip = criarChipLetra(gb_rot, QString(QChar(ch)));
+        auto* chip = criarChipLetra(container_letras, QString(QChar(ch)));
+        chip->setEnabled(true);  // sempre habilitado quando container visível
         m_chips_letras << chip;
-        lay_letras->addWidget(chip);
+        // Grid 13×2 — 13 chips por linha
+        lay_letras->addWidget(chip, idx / 13, idx % 13);
+        ++idx;
     }
-    lay_rot->addLayout(lay_letras);
+    lay_rot->addWidget(container_letras);
+    m_container_letras = container_letras;
     form->addWidget(gb_rot);
 
     // ---------------- Bloco 2.5 — HP ----------------
@@ -262,10 +319,8 @@ DialogoBuscaAvancada::DialogoBuscaAvancada(QWidget* parent)
     connect(m_chk_energia,   &QCheckBox::toggled,
             this, &DialogoBuscaAvancada::atualizarDependenciasTipo);
     connect(m_rot_personalizado, &QRadioButton::toggled, this, [this](bool on) {
-        for (auto* chip : m_chips_letras) {
-            chip->setEnabled(on);
-            if (!on) chip->setChecked(false);
-        }
+        m_container_letras->setVisible(on);
+        if (!on) for (auto* chip : m_chips_letras) chip->setChecked(false);
     });
 
     connect(btn_limpar,   &QPushButton::clicked, this, &DialogoBuscaAvancada::onLimpar);
@@ -331,9 +386,16 @@ dominio::CriteriosBusca DialogoBuscaAvancada::criteriosAtuais() const
     if (m_chip_energia_basic  ->isChecked()) c.subtipos_energia << "Basic";
     if (m_chip_energia_special->isChecked()) c.subtipos_energia << "Special";
 
-    // 2.3 — Tipos elementais
-    for (auto* chip : m_chips_elementais)
-        if (chip->isChecked()) c.tipos_elementais << chip->text();
+    c.operador_subtipos = m_op_subtipos_e->isChecked()
+        ? dominio::OperadorLogico::E
+        : dominio::OperadorLogico::OU;
+
+    // 2.3 — Tipos elementais (label em pt-br, mas API value em inglês)
+    for (auto* chip : m_chips_elementais) {
+        if (!chip->isChecked()) continue;
+        const QString api = chip->property("api_value").toString();
+        c.tipos_elementais << (api.isEmpty() ? chip->text() : api);
+    }
 
     // 2.4 — Rotação
     if (m_rot_standard->isChecked()) {
@@ -396,6 +458,7 @@ void DialogoBuscaAvancada::onLimpar()
     for (auto* chip : m_chips_elementais) chip->setChecked(false);
     for (auto* chip : m_chips_letras)     chip->setChecked(false);
 
+    m_op_subtipos_ou->setChecked(true);
     m_rot_standard->setChecked(true);
     m_combo_hp_operador->setCurrentIndex(0);
     m_spin_hp_valor->setValue(0);
