@@ -1,6 +1,7 @@
 #include "janela_principal.h"
 
 #include "apresentacao/tema/tema.h"
+#include "apresentacao/tema/notificador.h"
 #include "apresentacao/widgets/aba_pesquisa.h"
 #include "apresentacao/widgets/aba_carta.h"
 #include "apresentacao/widgets/tela_inicial.h"
@@ -277,6 +278,9 @@ void JanelaPrincipal::configurarBarraTitulo()
     m_btn_tema->setFixedSize(36, 36);
     atualizarBotaoTema();
     connect(m_btn_tema, &QToolButton::clicked, this, &JanelaPrincipal::ciclarTema);
+    // F32: ouvir mudanças vindas do DialogoConfiguracoes para manter o ícone sincronizado.
+    connect(&tema::notificador(), &tema::Notificador::modoMudou,
+            this, [this](tema::ModoTema) { atualizarBotaoTema(); });
 
     m_btn_configuracoes = new QPushButton("Configurações", this);
     connect(m_btn_configuracoes, &QPushButton::clicked,
