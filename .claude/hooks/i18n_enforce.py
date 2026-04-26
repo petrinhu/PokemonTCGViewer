@@ -40,7 +40,9 @@ PADROES = [
 
 BLACKLIST = {"", "  ", "...", "…", "—", "▶", "⟳", "−", "🔍", "×",
              "%1", "%2", "%n", "  %1  ", "OK", "primary", "danger",
-             "chip", "reload", "splashSearch"}
+             "chip", "reload", "splashSearch",
+             "PokemonTCGViewer", "Limitless TCG", "TCG", "VGC",
+             "TCGdex", "Scrydex", "pokemontcg.io"}
 
 
 def vale_a_pena(s: str) -> bool:
