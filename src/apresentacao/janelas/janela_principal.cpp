@@ -35,6 +35,9 @@
 #include <QMenuBar>
 #include <QNetworkInformation>
 #include <QProgressBar>
+#include <QFont>
+#include <QPainter>
+#include <QPixmap>
 #include <QShortcut>
 #include <QStatusBar>
 #include <QStyle>
@@ -279,33 +282,43 @@ void JanelaPrincipal::configurarMenuBar()
     connect(m_act_ajuda, &QAction::triggered, this, &JanelaPrincipal::abrirAjuda);
 
     // TCG actions
-    auto iconeTema = [this](const QString& nome, QStyle::StandardPixmap fb) {
-        auto ic = QIcon::fromTheme(nome);
-        return ic.isNull() ? style()->standardIcon(fb) : ic;
+    auto iconeEmoji = [](const QString& emoji) {
+        const int tam = 32;
+        QPixmap pix(tam, tam);
+        pix.fill(Qt::transparent);
+        QPainter p(&pix);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setRenderHint(QPainter::TextAntialiasing);
+        QFont f = p.font();
+        f.setPixelSize(static_cast<int>(tam * 0.78));
+        p.setFont(f);
+        p.drawText(pix.rect(), Qt::AlignCenter, emoji);
+        p.end();
+        return QIcon(pix);
     };
 
     m_act_busca = new QAction(tr("Busca"), this);
     m_act_busca->setShortcut(QKeySequence::Find);  // Ctrl+F
-    m_act_busca->setIcon(iconeTema(QStringLiteral("edit-find"), QStyle::SP_FileDialogContentsView));
+    m_act_busca->setIcon(iconeEmoji(QStringLiteral("🔍")));
     m_act_busca->setToolTip(tr("Buscar Cartas — Ctrl+F"));
     connect(m_act_busca, &QAction::triggered, this, &JanelaPrincipal::mostrarTelaInicial);
 
     m_act_decks = new QAction(tr("Decks"), this);
     m_act_decks->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
-    m_act_decks->setIcon(iconeTema(QStringLiteral("folder"), QStyle::SP_DirIcon));
+    m_act_decks->setIcon(iconeEmoji(QStringLiteral("🗂")));
     m_act_decks->setToolTip(tr("Lista dos seus decks — Ctrl+D"));
     connect(m_act_decks, &QAction::triggered, this, &JanelaPrincipal::mostrarDecks);
 
     m_act_deckbuilder = new QAction(tr("Deckbuilder"), this);
     m_act_deckbuilder->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
-    m_act_deckbuilder->setIcon(iconeTema(QStringLiteral("document-edit"), QStyle::SP_FileDialogNewFolder));
+    m_act_deckbuilder->setIcon(iconeEmoji(QStringLiteral("✏️")));
     m_act_deckbuilder->setToolTip(tr("Deckbuilder do deck atual — Ctrl+B"));
     connect(m_act_deckbuilder, &QAction::triggered, this,
             &JanelaPrincipal::abrirDeckbuilderEscolhendoSeNecessario);
 
     m_act_importar_deck = new QAction(tr("Importar deck…"), this);
     m_act_importar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_I));
-    m_act_importar_deck->setIcon(iconeTema(QStringLiteral("document-import"), QStyle::SP_ArrowDown));
+    m_act_importar_deck->setIcon(iconeEmoji(QStringLiteral("📥")));
     m_act_importar_deck->setToolTip(tr("Importar deck (PTCGL ou URL Limitless) — Ctrl+I"));
     connect(m_act_importar_deck, &QAction::triggered, this, [this]() {
         mostrarDecks();
@@ -314,21 +327,21 @@ void JanelaPrincipal::configurarMenuBar()
 
     m_act_exportar_deck = new QAction(tr("Exportar deck (PDF)…"), this);
     m_act_exportar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_E));
-    m_act_exportar_deck->setIcon(iconeTema(QStringLiteral("document-export"), QStyle::SP_ArrowUp));
+    m_act_exportar_deck->setIcon(iconeEmoji(QStringLiteral("📄")));
     m_act_exportar_deck->setToolTip(tr("Salvar PDF do deck atual (ou escolher um) — Ctrl+E"));
     connect(m_act_exportar_deck, &QAction::triggered, this,
             &JanelaPrincipal::exportarDeckAtualOuEscolher);
 
     m_act_validar_deck = new QAction(tr("Validar deck…"), this);
     m_act_validar_deck->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_V));
-    m_act_validar_deck->setIcon(iconeTema(QStringLiteral("dialog-ok-apply"), QStyle::SP_DialogApplyButton));
+    m_act_validar_deck->setIcon(iconeEmoji(QStringLiteral("✅")));
     m_act_validar_deck->setToolTip(tr("Validar deck (atual ou escolhido) — Ctrl+Shift+V"));
     connect(m_act_validar_deck, &QAction::triggered, this,
             &JanelaPrincipal::validarDeckEscolhendoSeNecessario);
 
     // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
     m_act_vgc_visao = new QAction(tr("Visão geral"), this);
-    m_act_vgc_visao->setIcon(iconeTema(QStringLiteral("applications-games"), QStyle::SP_FileDialogInfoView));
+    m_act_vgc_visao->setIcon(iconeEmoji(QStringLiteral("🎮")));
     m_act_vgc_visao->setToolTip(tr("VGC — visão geral"));
     connect(m_act_vgc_visao, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
@@ -336,7 +349,7 @@ void JanelaPrincipal::configurarMenuBar()
     });
 
     m_act_vgc_regras = new QAction(tr("Regras de torneio"), this);
-    m_act_vgc_regras->setIcon(iconeTema(QStringLiteral("view-list-text"), QStyle::SP_DialogApplyButton));
+    m_act_vgc_regras->setIcon(iconeEmoji(QStringLiteral("📜")));
     m_act_vgc_regras->setToolTip(tr("VGC — regras de torneio (4 vs 4 doubles)"));
     connect(m_act_vgc_regras, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
@@ -344,7 +357,7 @@ void JanelaPrincipal::configurarMenuBar()
     });
 
     m_act_vgc_equipe = new QAction(tr("Construção de equipe"), this);
-    m_act_vgc_equipe->setIcon(iconeTema(QStringLiteral("system-users"), QStyle::SP_DriveHDIcon));
+    m_act_vgc_equipe->setIcon(iconeEmoji(QStringLiteral("👥")));
     m_act_vgc_equipe->setToolTip(tr("VGC — construção de equipe (EVs / IVs / Naturezas)"));
     connect(m_act_vgc_equipe, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
@@ -352,7 +365,7 @@ void JanelaPrincipal::configurarMenuBar()
     });
 
     m_act_vgc_estrategias = new QAction(tr("Estratégias e papéis"), this);
-    m_act_vgc_estrategias->setIcon(iconeTema(QStringLiteral("view-statistics"), QStyle::SP_MediaPlay));
+    m_act_vgc_estrategias->setIcon(iconeEmoji(QStringLiteral("⚔️")));
     m_act_vgc_estrategias->setToolTip(tr("VGC — estratégias e papéis"));
     connect(m_act_vgc_estrategias, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
@@ -360,7 +373,7 @@ void JanelaPrincipal::configurarMenuBar()
     });
 
     m_act_vgc_recursos = new QAction(tr("Recursos do app para VGC"), this);
-    m_act_vgc_recursos->setIcon(iconeTema(QStringLiteral("applications-system"), QStyle::SP_ComputerIcon));
+    m_act_vgc_recursos->setIcon(iconeEmoji(QStringLiteral("🛠")));
     m_act_vgc_recursos->setToolTip(tr("VGC — recursos do app (em construção)"));
     connect(m_act_vgc_recursos, &QAction::triggered, this, [this]() {
         mostrarModoVgc();
@@ -371,11 +384,9 @@ void JanelaPrincipal::configurarMenuBar()
     // Ícone real é definido em atualizarBotaoTema (sun/moon/os_dois) com base no modo atual.
     connect(m_act_tema_cicla, &QAction::triggered, this, &JanelaPrincipal::ciclarTema);
 
-    // Configurações e Ajuda — também precisam de ícones temáticos para a toolbar.
-    m_act_configuracoes->setIcon(iconeTema(QStringLiteral("configure"),
-                                           QStyle::SP_FileDialogDetailedView));
-    m_act_ajuda->setIcon(iconeTema(QStringLiteral("help-contents"),
-                                   QStyle::SP_DialogHelpButton));
+    // Configurações e Ajuda — emojis coloridos consistentes com o restante.
+    m_act_configuracoes->setIcon(iconeEmoji(QStringLiteral("⚙")));
+    m_act_ajuda->setIcon(iconeEmoji(QStringLiteral("❓")));
 
     // Arquivo
     auto* m_arquivo = menu_bar->addMenu(tr("&Arquivo"));
