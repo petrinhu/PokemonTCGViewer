@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PokemonTCGViewer
+GenericName=Pokémon TCG Viewer
+Comment=Visualizador e pesquisador de cartas do Pokémon TCG
+Comment[pt_BR]=Visualizador e pesquisador de cartas do Pokémon TCG
+Exec=PokemonTCGViewer %U
+Icon=PokemonTCGViewer
+Terminal=false
+Categories=Game;CardGame;
+Keywords=pokemon;tcg;cards;deck;
+StartupNotify=true
+StartupWMClass=PokemonTCGViewer

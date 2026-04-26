@@ -47,3 +47,20 @@ include(CTest)
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
+
+include(GNUInstallDirs)
+
+install(TARGETS PokemonTCGViewer
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+foreach(SZ 16 22 24 32 48 64 128 256 512)
+    install(FILES ${CMAKE_SOURCE_DIR}/resources/icones/app_${SZ}.png
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${SZ}x${SZ}/apps
+        RENAME PokemonTCGViewer.png
+    )
+endforeach()
+
+install(FILES ${CMAKE_SOURCE_DIR}/resources/desktop/PokemonTCGViewer.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)

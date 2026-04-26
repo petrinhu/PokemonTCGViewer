@@ -1,0 +1,15 @@
+servico_autogen/timestamp: \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/CMakeLists.txt \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/exportador_pdf_decklist.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/exportador_pdf_decklist.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/serializador_ptcgl.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/serializador_ptcgl.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_consulta_cartas.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_consulta_cartas.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_deckbuilder.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_deckbuilder.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_resultados_competitivos.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_resultados_competitivos.h \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_sinergia.cpp \
+	/home/petrus/IDrive/Documentos/projetos_dev/PokemonTCGViewer/src/servico/servico_sinergia.h \
+	/usr/bin/cmake
