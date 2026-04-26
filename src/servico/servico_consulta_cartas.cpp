@@ -1,5 +1,8 @@
 #include "servico_consulta_cartas.h"
 
+#include "dominio/lucene_builder.h"
+#include "dominio/filtros_client.h"
+
 #include <memory>
 
 namespace servico {
@@ -46,6 +49,38 @@ void ServicoConsultaCartas::consultarCartaPorId(
     std::function<void(dominio::CartaPokemon, QString)> callback)
 {
     m_repositorio->buscarCartaPorId(id, callback);
+}
+
+void ServicoConsultaCartas::consultarCartasComCriterios(
+    const dominio::CriteriosBusca& criterios,
+    std::function<void(QVector<dominio::CartaPokemon>, QString)> callback)
+{
+    if (criterios.vazio()) {
+        callback({}, QStringLiteral("Nenhum critério selecionado."));
+        return;
+    }
+
+    const QString query = dominio::lucene_builder::montar(criterios);
+
+    auto acumulado    = std::make_shared<QVector<dominio::CartaPokemon>>();
+    auto buscarPagina = std::make_shared<std::function<void(int)>>();
+
+    *buscarPagina = [this, query, criterios, callback, acumulado, buscarPagina](int pagina) {
+        m_repositorio->buscarCartas(query, pagina, TAMANHO_PAGINA,
+            [criterios, callback, acumulado, buscarPagina, pagina]
+            (QVector<dominio::CartaPokemon> cartas, QString erro)
+        {
+            if (!erro.isEmpty()) { callback({}, erro); return; }
+            *acumulado += cartas;
+            if (cartas.size() >= TAMANHO_PAGINA) {
+                (*buscarPagina)(pagina + 1);
+            } else {
+                callback(dominio::filtros_client::aplicar(*acumulado, criterios), {});
+            }
+        });
+    };
+
+    (*buscarPagina)(1);
 }
 
 } // namespace servico

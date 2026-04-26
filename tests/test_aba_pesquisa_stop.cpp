@@ -28,6 +28,8 @@ public:
         m_callback_pendente = std::move(cb);
     }
     void consultarCartaPorId(const QString&, CallbackId) override {}
+    void consultarCartasComCriterios(const dominio::CriteriosBusca&,
+        std::function<void(QVector<dominio::CartaPokemon>, QString)>) override {}
 
     CallbackBusca m_callback_pendente;
 };
