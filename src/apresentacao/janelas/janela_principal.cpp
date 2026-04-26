@@ -285,7 +285,7 @@ void JanelaPrincipal::configurarMenuBar()
     m_act_busca = new QAction(tr("Busca"), this);
     m_act_busca->setShortcut(QKeySequence::Find);  // Ctrl+F
     m_act_busca->setIcon(iconeTema(QStringLiteral("edit-find"), QStyle::SP_FileDialogContentsView));
-    m_act_busca->setToolTip(tr("Busca de cartas (Pikachu) — Ctrl+F"));
+    m_act_busca->setToolTip(tr("Buscar Cartas — Ctrl+F"));
     connect(m_act_busca, &QAction::triggered, this, &JanelaPrincipal::mostrarTelaInicial);
 
     m_act_decks = new QAction(tr("Decks"), this);
@@ -297,10 +297,17 @@ void JanelaPrincipal::configurarMenuBar()
     m_act_deckbuilder = new QAction(tr("Deckbuilder"), this);
     m_act_deckbuilder->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_B));
     m_act_deckbuilder->setIcon(iconeTema(QStringLiteral("document-edit"), QStyle::SP_FileDialogNewFolder));
-    m_act_deckbuilder->setToolTip(tr("Editor do deck atual (ou abre lista de decks) — Ctrl+B"));
+    m_act_deckbuilder->setToolTip(tr("Deckbuilder do deck atual — Ctrl+B"));
     connect(m_act_deckbuilder, &QAction::triggered, this, [this]() {
-        if (m_aba_deckbuilder) m_stack->setCurrentWidget(m_aba_deckbuilder);
-        else mostrarDecks();
+        if (m_aba_deckbuilder) {
+            m_stack->setCurrentWidget(m_aba_deckbuilder);
+            statusBar()->showMessage(
+                tr("Deckbuilder: %1").arg(m_aba_deckbuilder->nomeDeck()), 3000);
+        } else {
+            mostrarDecks();
+            statusBar()->showMessage(
+                tr("Nenhum deck aberto — selecione um deck na lista ou crie um novo."), 5000);
+        }
     });
 
     // VGC actions — todas vão pra m_aba_vgc + selecionam sub-página
