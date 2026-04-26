@@ -7,13 +7,24 @@ namespace dominio {
 
 enum class FiltroHabilidade { Qualquer, Tem, NaoTem };
 
-// F34.1 — versão minimalista. Campos avançados (rotação, HP, sets,
-// raridade, tipos elementais) chegam em F34.2.
+enum class OperadorHp { MaiorOuIgual, MenorOuIgual, ExatamenteIgual };
+
+enum class FormatoRotacao { StandardAtual, Expandido, SemLimites, Personalizado };
+
 struct CriteriosBusca {
     QString          nome;
-    QStringList      subtipos_pokemon;   // EX, Mega, GX, V, VMAX, VSTAR, SinglePrize
-    QStringList      subtipos_trainer;   // Item, Supporter, Stadium, Tool, ACE SPEC
-    QStringList      subtipos_energia;   // Basic, Special
+    QStringList      supertipos;          // Pokémon, Trainer, Energy
+    QStringList      subtipos_pokemon;    // EX, Mega, GX, V, VMAX, VSTAR, SinglePrize
+    QStringList      subtipos_trainer;    // Item, Supporter, Stadium, Tool, ACE SPEC
+    QStringList      subtipos_energia;    // Basic, Special
+    QStringList      tipos_elementais;    // Fire, Water, Grass, ...
+    FormatoRotacao   formato{FormatoRotacao::StandardAtual};
+    QStringList      marcas_regulacao;    // injetada pelo caller (Standard/Expandido)
+                                          // ou marcada manualmente (Personalizado).
+    OperadorHp       hp_operador{OperadorHp::MaiorOuIgual};
+    int              hp_valor{0};         // 0 = ignorar HP
+    QStringList      sets;                // ids de coleções
+    QStringList      raridades;
     FiltroHabilidade tem_habilidade{FiltroHabilidade::Qualquer};
 
     [[nodiscard]] bool vazio() const noexcept;

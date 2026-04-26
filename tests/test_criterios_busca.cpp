@@ -13,6 +13,13 @@ private slots:
     void comSubtipoTrainer_retornaFalse();
     void comSubtipoEnergia_retornaFalse();
     void comTemHabilidade_retornaFalse();
+    void comSupertipo_retornaFalse();
+    void comTipoElemental_retornaFalse();
+    void comFormatoNaoStandardAtual_retornaFalse();
+    void comHpValor_retornaFalse();
+    void comSet_retornaFalse();
+    void comRaridade_retornaFalse();
+    void comMarcaPersonalizada_retornaFalse();
 };
 
 void TestCriteriosBusca::vazio_porPadrao_retornaTrue()
@@ -53,6 +60,56 @@ void TestCriteriosBusca::comTemHabilidade_retornaFalse()
 {
     dominio::CriteriosBusca c;
     c.tem_habilidade = dominio::FiltroHabilidade::Tem;
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comSupertipo_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.supertipos = {"Pokémon"};
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comTipoElemental_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.tipos_elementais = {"Fire"};
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comFormatoNaoStandardAtual_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.formato = dominio::FormatoRotacao::Expandido;
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comHpValor_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.hp_valor = 200;
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comSet_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.sets = {"sv2"};
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comRaridade_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.raridades = {"Rare Holo"};
+    QVERIFY(!c.vazio());
+}
+
+void TestCriteriosBusca::comMarcaPersonalizada_retornaFalse()
+{
+    dominio::CriteriosBusca c;
+    c.formato = dominio::FormatoRotacao::Personalizado;
+    c.marcas_regulacao = {"H","I","J"};
     QVERIFY(!c.vazio());
 }
 
