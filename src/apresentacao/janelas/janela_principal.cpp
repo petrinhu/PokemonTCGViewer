@@ -833,6 +833,8 @@ void JanelaPrincipal::abrirSobre()
 
         "<h3>Claude Code</h3>"
         "<ul>"
+        "<li><b>Site:</b> <a href='https://claude.com/claude-code'>"
+        "claude.com/claude-code</a></li>"
         "<li><b>Plugin:</b> superpowers</li>"
         "<li><b>Skills:</b> brainstorming, writing-plans, executing-plans, "
         "test-driven-development, finishing-a-development-branch, using-git-worktrees, "
