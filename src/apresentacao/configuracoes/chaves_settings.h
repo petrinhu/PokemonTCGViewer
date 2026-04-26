@@ -1,10 +1,9 @@
 #pragma once
 
 // Chaves centralizadas de QSettings.
-// Quando F31 (i18n) entrar, adicionar aqui kIdiomaLocale.
-// Quando outras prefs aparecerem, segui o mesmo padrão "Grupo/chave".
+// Quando F31 (i18n) entrar, adicionar aqui IDIOMA_LOCALE.
 namespace cfg {
 
-inline constexpr auto kAparenciaModo = "Aparencia/modo";
+inline constexpr auto APARENCIA_MODO = "Aparencia/modo";
 
 } // namespace cfg
