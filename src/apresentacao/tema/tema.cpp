@@ -79,6 +79,14 @@ QString hover()     { return eEscuro() ? Cor::HoverEscuro     : Cor::HoverClaro;
 QString alternada() { return eEscuro() ? Cor::AlternadaEscuro : Cor::AlternadaClaro; }
 QString focusHalo() { return eEscuro() ? Cor::FocusHaloEscuro : Cor::FocusHaloClaro; }
 
+QColor acentoCor()     { return QColor(acento());     }
+QColor hoverCor()      { return QColor(hover());      }
+QColor superficieCor() { return QColor(superficie()); }
+QColor fundoCor()      { return QColor(fundo());      }
+QColor textoCor()      { return QColor(texto());      }
+QColor positivoCor()   { return QColor(positivo());   }
+QColor negativoCor()   { return QColor(negativo());   }
+
 // ── Geração do QSS ───────────────────────────────────────────────────────────
 // Cada helper recebe a paleta inteira mas chama `arg()` apenas com os campos
 // que usa, com placeholders %1..%N renumerados localmente — caso contrário,

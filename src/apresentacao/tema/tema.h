@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QString>
+#include <QColor>
 
 // Paleta Breeze Light / Breeze Dark + fonte Inter + QSS global.
 // Light/dark: respeita configuração do SO (Auto) ou forçado via definirModo().
@@ -26,6 +27,15 @@ QString branco();   // #ffffff — texto sobre fundos coloridos ou escuros fixos
 QString hover();      // tom intermediário entre fundo e superficie para :hover
 QString alternada();  // alternate-background-color de tabelas
 QString focusHalo();  // cor da borda 2px ao redor de inputs com foco
+
+// Overloads QColor — para F32.1 (QPropertyAnimation interpola QColor, não QString)
+QColor acentoCor();
+QColor hoverCor();
+QColor superficieCor();
+QColor fundoCor();
+QColor textoCor();
+QColor positivoCor();
+QColor negativoCor();
 
 // Exposto para testes — retorna o QSS completo aplicado em `aplicar()`.
 QString gerarQss();

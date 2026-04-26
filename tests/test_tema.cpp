@@ -3,6 +3,7 @@
 #include <QTest>
 #include <QObject>
 #include <QString>
+#include <QColor>
 
 class TestTema : public QObject {
     Q_OBJECT
@@ -13,6 +14,9 @@ private slots:
     void alternada_modoEscuro_ehHexValido();
     void focusHalo_modoClaro_ehHexValido();
     void focusHalo_modoEscuro_ehHexValido();
+    void cor_acentoCor_igualAcentoStr();
+    void cor_hoverCor_igualHoverStr();
+    void cor_superficieCor_igualSuperficieStr();
 };
 
 namespace {
@@ -50,6 +54,19 @@ void TestTema::focusHalo_modoEscuro_ehHexValido() {
     tema::definirModo(tema::ModoTema::Escuro);
     QVERIFY2(ehHexValido(tema::focusHalo()),
         qPrintable("focusHalo escuro=" + tema::focusHalo()));
+}
+
+void TestTema::cor_acentoCor_igualAcentoStr() {
+    tema::definirModo(tema::ModoTema::Escuro);
+    QCOMPARE(tema::acentoCor(), QColor(tema::acento()));
+}
+void TestTema::cor_hoverCor_igualHoverStr() {
+    tema::definirModo(tema::ModoTema::Claro);
+    QCOMPARE(tema::hoverCor(), QColor(tema::hover()));
+}
+void TestTema::cor_superficieCor_igualSuperficieStr() {
+    tema::definirModo(tema::ModoTema::Escuro);
+    QCOMPARE(tema::superficieCor(), QColor(tema::superficie()));
 }
 
 QTEST_MAIN(TestTema)
