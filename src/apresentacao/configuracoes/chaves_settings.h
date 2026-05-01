@@ -9,5 +9,6 @@ inline constexpr auto AJUDA_NO_ATUAL = "Ajuda/no_atual";  // id do nó seleciona
 inline constexpr auto ROTACAO_ATUAL = "Regulacao/atual";        // F37: marca atual (1 letra A-Z, default "J")
 inline constexpr auto ROTACAO_ANTERIORES = "Regulacao/anteriores";  // F37: marcas anteriores válidas (int, default 2)
 inline constexpr auto IDIOMA = "Idioma/locale";  // F31: BCP-47 locale code (default QLocale::system())
+inline constexpr auto CONFIG_GEOMETRIA = "Configuracoes/geometria";  // F40: tamanho+posição do diálogo
 
 } // namespace cfg
