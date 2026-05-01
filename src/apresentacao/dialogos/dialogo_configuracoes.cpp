@@ -32,7 +32,6 @@ DialogoConfiguracoes::DialogoConfiguracoes(
     QWidget* parent)
     : QDialog(parent), m_chaves(chaves)
 {
-    setMinimumWidth(500);
     configurarLayout();
     retranslateUi();
     carregarChavesSalvas();
@@ -441,7 +440,7 @@ QWidget* DialogoConfiguracoes::criarPaginaRegulacao() {
     connect(m_campo_regulacao_atual, &QLineEdit::editingFinished, this, [this]() {
         const bool vazio = m_campo_regulacao_atual->text().isEmpty();
         m_campo_regulacao_atual->setStyleSheet(
-            vazio ? QStringLiteral("border: 1px solid red;") : QString());
+            vazio ? QString("border: 1px solid %1;").arg(tema::negativo()) : QString());
     });
 
     m_lbl_regulacao_anteriores = new QLabel(pag);
