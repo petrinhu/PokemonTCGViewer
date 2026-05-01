@@ -37,6 +37,11 @@ DialogoConfiguracoes::DialogoConfiguracoes(
     carregarChavesSalvas();
     sincronizarRadioComModo();
     tirarSnapshot();
+    {
+        QSettings s;
+        const QByteArray geom = s.value(cfg::CONFIG_GEOMETRIA).toByteArray();
+        if (!geom.isEmpty()) restoreGeometry(geom);
+    }
 
     // Sincronização com o #themeBtn do header (B1 + design §Sincronização).
     connect(&tema::notificador(), &tema::Notificador::modoMudou,
@@ -241,25 +246,8 @@ void DialogoConfiguracoes::sincronizarRadioComModo()
 
 void DialogoConfiguracoes::salvar()
 {
-    const QString chave = m_campo_limitless->text().trimmed();
-
-    if (!chave.isEmpty()) {
-        if (m_chaves.salvarChave("limitless", chave)) {
-            m_campo_limitless->clear();
-            m_campo_limitless->setPlaceholderText(tr("Chave salva (oculta por segurança)"));
-            m_status_limitless->setText(tr("Chave configurada"));
-            m_status_limitless->setStyleSheet(
-                QString("color: %1; font-size: 12px;").arg(tema::positivo()));
-            QMessageBox::information(this, tr("Salvo"),
-                tr("Chave da API Limitless TCG salva com criptografia AES-256."));
-        } else {
-            QMessageBox::warning(this, tr("Erro"),
-                tr("Falha ao salvar a chave no banco de dados."));
-        }
-    }
-
-    if (verificarTrocaIdioma()) return;
-    accept();
+    aplicar();
+    if (!estaModificado()) accept();
 }
 
 bool DialogoConfiguracoes::verificarTrocaIdioma()
@@ -303,22 +291,56 @@ void DialogoConfiguracoes::limparChave(const QString& id_servico)
 
 void DialogoConfiguracoes::reject()
 {
+    if (estaModificado()) {
+        const auto resp = QMessageBox::question(this,
+            tr("Descartar alterações?"),
+            tr("Você tem alterações não salvas em APIs & Chaves ou Idioma.\n"
+               "Descartar e fechar?"),
+            QMessageBox::Discard | QMessageBox::Cancel,
+            QMessageBox::Cancel);
+        if (resp != QMessageBox::Discard) return;
+    }
     QDialog::reject();
 }
 
 void DialogoConfiguracoes::closeEvent(QCloseEvent* e)
 {
+    QSettings s;
+    s.setValue(cfg::CONFIG_GEOMETRIA, saveGeometry());
     QDialog::closeEvent(e);
 }
 
 void DialogoConfiguracoes::aplicar()
 {
-    // Placeholder — implementação completa na Task F40
+    const QString chave = m_campo_limitless->text().trimmed();
+    if (!chave.isEmpty()) {
+        if (m_chaves.salvarChave("limitless", chave)) {
+            m_campo_limitless->clear();
+            m_campo_limitless->setPlaceholderText(tr("Chave salva (oculta por segurança)"));
+            m_status_limitless->setText(tr("Chave configurada"));
+            m_status_limitless->setStyleSheet(
+                QString("color: %1; font-size: 12px;").arg(tema::positivo()));
+        } else {
+            QMessageBox::warning(this, tr("Erro"),
+                tr("Falha ao salvar a chave no banco de dados."));
+            return;
+        }
+    }
+    verificarTrocaIdioma();
+    tirarSnapshot();
+    atualizarBotaoAplicar();
 }
 
 void DialogoConfiguracoes::restaurarPadroes()
 {
-    // Placeholder — implementação completa na Task F40
+    const auto resp = QMessageBox::question(this, tr("Restaurar padrões"),
+        tr("Restaurar regulação Standard para J com 2 marcas anteriores?\n"
+           "(Idioma e chave API não são alterados.)"),
+        QMessageBox::RestoreDefaults | QMessageBox::Cancel,
+        QMessageBox::Cancel);
+    if (resp != QMessageBox::RestoreDefaults) return;
+    m_campo_regulacao_atual->setText(QStringLiteral("J"));
+    m_spin_regulacao_anteriores->setValue(2);
 }
 
 QWidget* DialogoConfiguracoes::criarPaginaApis() {
