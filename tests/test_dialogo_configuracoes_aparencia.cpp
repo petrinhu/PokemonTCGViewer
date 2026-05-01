@@ -6,6 +6,7 @@
 #include <QTest>
 #include <QObject>
 #include <QSignalSpy>
+#include <QLineEdit>
 #include <QRadioButton>
 
 namespace {
@@ -23,6 +24,9 @@ class TestDialogoConfiguracoesAparencia : public QObject {
 private slots:
     void aberturaModoEscuro_radioEscuroChecked();
     void clickRadioClaro_aplicaTemaImediatamente();
+    void semMudanca_naoModificado();
+    void mudarCampoLimitless_estaModificado();
+    void semChaveAtual_mudarLimitless_estaModificado();
 };
 
 void TestDialogoConfiguracoesAparencia::aberturaModoEscuro_radioEscuroChecked() {
@@ -47,6 +51,31 @@ void TestDialogoConfiguracoesAparencia::clickRadioClaro_aplicaTemaImediatamente(
     QCOMPARE(spy.count(), 1);
     QCOMPARE(spy.first().at(0).value<tema::ModoTema>(), tema::ModoTema::Claro);
     QCOMPARE(tema::modoAtual(), tema::ModoTema::Claro);
+}
+
+void TestDialogoConfiguracoesAparencia::semMudanca_naoModificado() {
+    ChavesFake chaves;
+    apresentacao::DialogoConfiguracoes dlg(chaves);
+    QVERIFY(!dlg.estaModificado());
+}
+
+void TestDialogoConfiguracoesAparencia::mudarCampoLimitless_estaModificado() {
+    ChavesFake chaves;
+    apresentacao::DialogoConfiguracoes dlg(chaves);
+    auto* campo = dlg.findChild<QLineEdit*>("campoLimitless");
+    QVERIFY(campo);
+    QTest::keyClicks(campo, "nova-chave");
+    QVERIFY(dlg.estaModificado());
+}
+
+void TestDialogoConfiguracoesAparencia::semChaveAtual_mudarLimitless_estaModificado() {
+    ChavesFake chaves;
+    apresentacao::DialogoConfiguracoes dlg(chaves);
+    auto* campo = dlg.findChild<QLineEdit*>("campoLimitless");
+    QVERIFY(campo);
+    QVERIFY(!dlg.estaModificado());
+    QTest::keyClicks(campo, "abc");
+    QVERIFY(dlg.estaModificado());
 }
 
 QTEST_MAIN(TestDialogoConfiguracoesAparencia)
