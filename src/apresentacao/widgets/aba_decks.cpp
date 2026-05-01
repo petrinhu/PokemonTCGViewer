@@ -2,19 +2,26 @@
 
 #include "apresentacao/animacoes/menu_animavel.h"
 #include "apresentacao/animacoes/animacao_hover.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
+#include "dominio/interfaces/i_gerenciador_cache.h"
 #include "servico/servico_deckbuilder.h"
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
-#include <QListWidgetItem>
+#include <QListView>
+#include <QStandardItemModel>
+#include <QIcon>
+#include <QPixmap>
 #include <QInputDialog>
 #include <QMessageBox>
+#include <QSettings>
 #include <QUuid>
 #include <QDateTime>
 #include <QMenu>
 #include <QAction>
 #include <QClipboard>
 #include <QGuiApplication>
+#include <QItemSelectionModel>
 #include <QRegularExpression>
 #include <QShowEvent>
 
@@ -55,11 +62,13 @@ AbaDecks::AbaDecks(
     std::shared_ptr<dominio::IRepositorioDecks>    repo,
     std::shared_ptr<dominio::ISerializadorPtcgl>   serializador,
     std::shared_ptr<dominio::IImportadorLimitless> importador,
+    dominio::IGerenciadorCache*                    cache,
     QWidget* parent)
     : QWidget(parent)
     , m_repo(std::move(repo))
     , m_serializador(std::move(serializador))
     , m_importador(std::move(importador))
+    , m_cache(cache)
 {
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(8, 8, 8, 8);
@@ -77,71 +86,101 @@ AbaDecks::AbaDecks(
     topo->addWidget(m_btn_novo);
     topo->addWidget(m_btn_importar);
     topo->addWidget(m_btn_deletar);
+
+    auto* btn_toggle = new QPushButton(QStringLiteral("⊞"), this);
+    btn_toggle->setObjectName("btnToggleModo");
+    btn_toggle->setFixedWidth(32);
+    btn_toggle->setToolTip(tr("Alternar entre lista e grade"));
+    topo->addWidget(btn_toggle);
+    connect(btn_toggle, &QPushButton::clicked, this, &AbaDecks::simularAlternarModo);
+
     topo->addStretch();
     root->addLayout(topo);
 
-    m_lista = new QListWidget(this);
+    m_modelo = new QStandardItemModel(this);
+    m_lista  = new QListView(this);
+    m_lista->setModel(m_modelo);
     m_lista->setContextMenuPolicy(Qt::CustomContextMenu);
+    m_lista->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_lista->setSelectionMode(QAbstractItemView::SingleSelection);
+    {
+        QSettings s;
+        m_modo_visualizacao = s.value(cfg::DECKS_VISUALIZACAO,
+                                      QStringLiteral("lista")).toString();
+    }
+    aplicarModo(m_modo_visualizacao);
     root->addWidget(m_lista);
 
     connect(m_btn_novo, &QPushButton::clicked, this, &AbaDecks::simularNovoDeck);
-    connect(m_lista, &QListWidget::customContextMenuRequested,
+    connect(m_lista, &QListView::customContextMenuRequested,
             this, &AbaDecks::mostrarMenuContexto);
+    connect(m_lista->selectionModel(), &QItemSelectionModel::selectionChanged,
+            this, [this]() {
+        m_btn_deletar->setEnabled(m_lista->currentIndex().isValid());
+    });
+    connect(m_lista, &QListView::doubleClicked, this, [this](const QModelIndex& idx) {
+        emit abrirDeck(idx.data(Qt::UserRole).toString());
+    });
     connect(m_btn_importar, &QPushButton::clicked, this, &AbaDecks::importarTexto);
     connect(m_btn_deletar, &QPushButton::clicked, this, &AbaDecks::aoClicarBotaoDeletar);
-    connect(m_lista, &QListWidget::itemSelectionChanged, this, [this]() {
-        m_btn_deletar->setEnabled(m_lista->currentItem() != nullptr);
-    });
-    connect(m_lista, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem* it) {
-        emit abrirDeck(it->data(Qt::UserRole).toString());
-    });
 
     recarregar();
 }
 
 void AbaDecks::recarregar() {
-    m_lista->clear();
+    m_modelo->clear();
     for (const auto& d : m_repo->listar()) {
         int total = 0;
         for (const auto& it : d.itens) total += it.quantidade;
-        auto* item = new QListWidgetItem(
-            tr("%1   (%2 cards)", "lista de decks: nome + total")
+
+        auto* item = new QStandardItem(
+            tr("%1\n(%2 cards)", "grade de decks: nome + total")
                 .arg(d.nome).arg(total));
-        item->setData(Qt::UserRole, d.id);
-        m_lista->addItem(item);
+        item->setData(d.id, Qt::UserRole);
+        item->setEditable(false);
+
+        QPixmap placeholder(120, 168);
+        placeholder.fill(Qt::gray);
+        item->setIcon(QIcon(placeholder));
+
+        m_modelo->appendRow(item);
     }
 }
 
 int AbaDecks::tamanhoLista() const {
-    return m_lista ? m_lista->count() : 0;
+    return m_modelo ? m_modelo->rowCount() : 0;
 }
 
 QString AbaDecks::deckSelecionado() const {
     if (!m_lista) return {};
-    auto* item = m_lista->currentItem();
-    if (!item) return {};
-    return item->data(Qt::UserRole).toString();
+    const QModelIndex idx = m_lista->currentIndex();
+    if (!idx.isValid()) return {};
+    return idx.data(Qt::UserRole).toString();
 }
 
 void AbaDecks::simularSelecionar(const QString& deck_id) {
-    for (int i = 0; i < m_lista->count(); ++i) {
-        if (m_lista->item(i)->data(Qt::UserRole).toString() == deck_id) {
-            m_lista->setCurrentRow(i);
+    if (!m_modelo || !m_lista) return;
+    for (int i = 0; i < m_modelo->rowCount(); ++i) {
+        const QModelIndex idx = m_modelo->index(i, 0);
+        if (idx.data(Qt::UserRole).toString() == deck_id) {
+            m_lista->setCurrentIndex(idx);
             return;
         }
     }
 }
 
 void AbaDecks::simularClicarBotaoDeletar() {
-    auto* item = m_lista->currentItem();
-    if (!item) return;
-    deletarDeckSemConfirmacao(item->data(Qt::UserRole).toString());
+    if (!m_lista) return;
+    const QModelIndex idx = m_lista->currentIndex();
+    if (!idx.isValid()) return;
+    deletarDeckSemConfirmacao(idx.data(Qt::UserRole).toString());
 }
 
 void AbaDecks::aoClicarBotaoDeletar() {
-    auto* item = m_lista->currentItem();
-    if (!item) return;
-    deletarDeck(item->data(Qt::UserRole).toString());
+    if (!m_lista) return;
+    const QModelIndex idx = m_lista->currentIndex();
+    if (!idx.isValid()) return;
+    deletarDeck(idx.data(Qt::UserRole).toString());
 }
 
 void AbaDecks::showEvent(QShowEvent* e) {
@@ -206,9 +245,9 @@ void AbaDecks::importarTexto() {
 }
 
 void AbaDecks::mostrarMenuContexto(const QPoint& pos) {
-    auto* item = m_lista->itemAt(pos);
-    if (!item) return;
-    const QString id = item->data(Qt::UserRole).toString();
+    const QModelIndex idx = m_lista->indexAt(pos);
+    if (!idx.isValid()) return;
+    const QString id = idx.data(Qt::UserRole).toString();
     if (id.isEmpty()) return;
 
     apresentacao::animacoes::MenuAnimavel menu(this);
