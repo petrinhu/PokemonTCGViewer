@@ -10,5 +10,6 @@ inline constexpr auto ROTACAO_ATUAL = "Regulacao/atual";        // F37: marca at
 inline constexpr auto ROTACAO_ANTERIORES = "Regulacao/anteriores";  // F37: marcas anteriores válidas (int, default 2)
 inline constexpr auto IDIOMA = "Idioma/locale";  // F31: BCP-47 locale code (default QLocale::system())
 inline constexpr auto CONFIG_GEOMETRIA = "Configuracoes/geometria";  // F40: tamanho+posição do diálogo
+inline constexpr auto DECKS_VISUALIZACAO = "Decks/visualizacao";  // F36: "lista" | "grade"
 
 } // namespace cfg

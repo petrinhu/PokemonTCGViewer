@@ -1,10 +1,12 @@
 #include "apresentacao/widgets/aba_decks.h"
+#include "apresentacao/configuracoes/chaves_settings.h"
 #include "dominio/interfaces/i_repositorio_decks.h"
 #include "dominio/interfaces/i_serializador_ptcgl.h"
 #include "dominio/interfaces/i_importador_limitless.h"
 
 #include <QTest>
 #include <QObject>
+#include <QSettings>
 #include <memory>
 
 namespace {
@@ -70,6 +72,8 @@ private slots:
     void aoMostrarAba_recarregaListaDeRepoExterno();
     void clicarBotaoDeletar_comSelecao_removeDoRepo();
     void clicarBotaoDeletar_semSelecao_naoFaz();
+    void toggleGrade_persisteEmQSettings();
+    void toggleLista_restauraVisualizacaoLista();
 };
 
 void TestAbaDecks::clicarNovoDeck_chamaCriarERefresh() {
@@ -171,6 +175,30 @@ void TestAbaDecks::aoMostrarAba_recarregaListaDeRepoExterno() {
 
     // Aba deve refletir o deck recém-criado
     QCOMPARE(aba.tamanhoLista(), 1);
+}
+
+void TestAbaDecks::toggleGrade_persisteEmQSettings() {
+    QSettings().remove(cfg::DECKS_VISUALIZACAO);
+    auto repo = std::make_shared<RepoFake>();
+    apresentacao::AbaDecks aba(repo, nullptr);
+    QCOMPARE(aba.modoVisualizacaoAtual(), QStringLiteral("lista"));
+
+    aba.simularAlternarModo();
+
+    QCOMPARE(aba.modoVisualizacaoAtual(), QStringLiteral("grade"));
+    QSettings s;
+    QCOMPARE(s.value(cfg::DECKS_VISUALIZACAO).toString(), QStringLiteral("grade"));
+}
+
+void TestAbaDecks::toggleLista_restauraVisualizacaoLista() {
+    QSettings().setValue(cfg::DECKS_VISUALIZACAO, QStringLiteral("grade"));
+    auto repo = std::make_shared<RepoFake>();
+    apresentacao::AbaDecks aba(repo, nullptr);
+    QCOMPARE(aba.modoVisualizacaoAtual(), QStringLiteral("grade"));
+
+    aba.simularAlternarModo();
+
+    QCOMPARE(aba.modoVisualizacaoAtual(), QStringLiteral("lista"));
 }
 
 QTEST_MAIN(TestAbaDecks)
