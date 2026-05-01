@@ -14,6 +14,7 @@
 #include <QDialogButtonBox>
 #include <QEvent>
 #include <QFormLayout>
+#include <QFrame>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QMessageBox>
@@ -21,6 +22,7 @@
 #include <QRegularExpression>
 #include <QRegularExpressionValidator>
 #include <QSettings>
+#include <QShortcut>
 #include <QVBoxLayout>
 
 namespace apresentacao {
@@ -50,199 +52,117 @@ void DialogoConfiguracoes::changeEvent(QEvent* e)
 
 void DialogoConfiguracoes::configurarLayout()
 {
-    auto* layoutPrincipal = new QVBoxLayout(this);
-    layoutPrincipal->setSpacing(12);
-    layoutPrincipal->setContentsMargins(16, 16, 16, 16);
+    setMinimumSize(680, 480);
 
-    // --- Grupo: APIs sem chave ---
-    m_grupo_info = new QGroupBox(this);
-    auto* layoutInfo = new QVBoxLayout(m_grupo_info);
-    m_lbl_tcgdex  = new QLabel(this);
-    m_lbl_scrydex = new QLabel(this);
-    m_lbl_tcgdex->setStyleSheet(QString("color: %1;").arg(tema::positivo()));
-    m_lbl_scrydex->setStyleSheet(QString("color: %1;").arg(tema::positivo()));
-    layoutInfo->addWidget(m_lbl_tcgdex);
-    layoutInfo->addWidget(m_lbl_scrydex);
-    layoutPrincipal->addWidget(m_grupo_info);
+    auto* rootLayout = new QVBoxLayout(this);
+    rootLayout->setSpacing(0);
+    rootLayout->setContentsMargins(0, 0, 0, 0);
 
-    // --- Grupo: Limitless ---
-    m_grupo_limitless = new QGroupBox(this);
-    auto* layoutLimitless = new QFormLayout(m_grupo_limitless);
-    layoutLimitless->setSpacing(8);
+    // --- Barra de busca Ctrl+F ---
+    auto* barraBusca = new QWidget(this);
+    auto* layoutBusca = new QHBoxLayout(barraBusca);
+    layoutBusca->setContentsMargins(8, 8, 8, 4);
+    m_campo_busca = new QLineEdit(barraBusca);
+    m_campo_busca->setObjectName("campoBuscaConfig");
+    m_campo_busca->setClearButtonEnabled(true);
+    new QShortcut(QKeySequence(QStringLiteral("Ctrl+F")), this,
+                  [this]() { m_campo_busca->setFocus(); m_campo_busca->selectAll(); });
+    layoutBusca->addWidget(m_campo_busca);
+    rootLayout->addWidget(barraBusca);
 
-    m_campo_limitless = new QLineEdit(this);
-    m_campo_limitless->setObjectName("campoLimitless");
-    m_campo_limitless->setEchoMode(QLineEdit::Password);
+    // --- Corpo: sidebar + stack ---
+    auto* corpo = new QWidget(this);
+    auto* layoutCorpo = new QHBoxLayout(corpo);
+    layoutCorpo->setSpacing(0);
+    layoutCorpo->setContentsMargins(0, 0, 0, 0);
 
-    m_status_limitless = new QLabel(this);
-    m_status_limitless->setStyleSheet(
-        QString("color: %1; font-size: 12px;").arg(tema::subTexto()));
+    m_sidebar = new QListWidget(corpo);
+    m_sidebar->setObjectName("configSidebar");
+    m_sidebar->setFixedWidth(190);
+    m_sidebar->setFrameShape(QFrame::NoFrame);
+    m_sidebar->setSpacing(2);
 
-    m_btn_limpar_limitless = new QPushButton(this);
-    m_btn_limpar_limitless->setObjectName("danger");
-    connect(m_btn_limpar_limitless, &QPushButton::clicked, this, [this]() {
-        limparChave("limitless");
+    m_stack_paginas = new QStackedWidget(corpo);
+    m_stack_paginas->setContentsMargins(16, 8, 16, 8);
+
+    m_stack_paginas->addWidget(criarPaginaApis());
+    m_stack_paginas->addWidget(criarPaginaAparencia());
+    m_stack_paginas->addWidget(criarPaginaRegulacao());
+    m_stack_paginas->addWidget(criarPaginaIdioma());
+    m_stack_paginas->addWidget(criarPaginaStub(tr("Cache & Rede")));
+    m_stack_paginas->addWidget(criarPaginaStub(tr("Atalhos")));
+    m_stack_paginas->addWidget(criarPaginaStub(tr("Privacidade")));
+    m_stack_paginas->addWidget(criarPaginaStub(tr("Avançado")));
+
+    auto* separadorV = new QFrame(corpo);
+    separadorV->setFrameShape(QFrame::VLine);
+    separadorV->setFrameShadow(QFrame::Sunken);
+
+    layoutCorpo->addWidget(m_sidebar);
+    layoutCorpo->addWidget(separadorV);
+    layoutCorpo->addWidget(m_stack_paginas, 1);
+    rootLayout->addWidget(corpo, 1);
+
+    // --- Separador horizontal ---
+    auto* separadorH = new QFrame(this);
+    separadorH->setFrameShape(QFrame::HLine);
+    separadorH->setFrameShadow(QFrame::Sunken);
+    rootLayout->addWidget(separadorH);
+
+    // --- Rodapé ---
+    auto* rodape = new QWidget(this);
+    auto* layoutRodape = new QHBoxLayout(rodape);
+    layoutRodape->setContentsMargins(16, 8, 16, 8);
+
+    m_btn_restaurar = new QPushButton(rodape);
+    m_btn_restaurar->setObjectName("secondary");
+
+    m_btn_cancelar = new QPushButton(rodape);
+
+    m_btn_aplicar = new QPushButton(rodape);
+    m_btn_aplicar->setObjectName("primary");
+    m_btn_aplicar->setEnabled(false);
+
+    m_btn_ok = new QPushButton(rodape);
+    m_btn_ok->setObjectName("primary");
+
+    connect(m_btn_restaurar, &QPushButton::clicked, this,
+            &DialogoConfiguracoes::restaurarPadroes);
+    connect(m_btn_cancelar, &QPushButton::clicked, this,
+            &DialogoConfiguracoes::reject);
+    connect(m_btn_aplicar, &QPushButton::clicked, this,
+            &DialogoConfiguracoes::aplicar);
+    connect(m_btn_ok, &QPushButton::clicked, this, [this]() {
+        aplicar();
+        if (!estaModificado()) accept();
     });
 
-    auto* layoutStatusLimitless = new QHBoxLayout();
-    layoutStatusLimitless->addWidget(m_status_limitless);
-    layoutStatusLimitless->addStretch();
-    layoutStatusLimitless->addWidget(m_btn_limpar_limitless);
+    layoutRodape->addWidget(m_btn_restaurar);
+    layoutRodape->addStretch();
+    layoutRodape->addWidget(m_btn_cancelar);
+    layoutRodape->addWidget(m_btn_aplicar);
+    layoutRodape->addWidget(m_btn_ok);
+    rootLayout->addWidget(rodape);
 
-    layoutLimitless->addRow(QStringLiteral("API Key:"), m_campo_limitless);
-    layoutLimitless->addRow(QString(), layoutStatusLimitless);
-
-    m_lbl_limitless_nota = new QLabel(this);
-    m_lbl_limitless_nota->setStyleSheet(
-        QString("color: %1; font-size: 11px;").arg(tema::subTexto()));
-    m_lbl_limitless_nota->setWordWrap(true);
-    layoutLimitless->addRow(m_lbl_limitless_nota);
-
-    layoutPrincipal->addWidget(m_grupo_limitless);
-
-    // --- Grupo: Aparência (F32) ---
-    m_grupo_aparencia = new QGroupBox(this);
-    auto* layoutAparencia = new QVBoxLayout(m_grupo_aparencia);
-
-    m_lbl_aparencia_descricao = new QLabel(this);
-    m_lbl_aparencia_descricao->setStyleSheet(
-        QString("color: %1; font-size: 11px;").arg(tema::subTexto()));
-    m_lbl_aparencia_descricao->setWordWrap(true);
-    layoutAparencia->addWidget(m_lbl_aparencia_descricao);
-
-    m_radio_claro  = new QRadioButton(this);
-    m_radio_escuro = new QRadioButton(this);
-    m_radio_auto   = new QRadioButton(this);
-    m_radio_claro->setObjectName("aparenciaRadioClaro");     // B1
-    m_radio_escuro->setObjectName("aparenciaRadioEscuro");   // B1
-    m_radio_auto->setObjectName("aparenciaRadioAuto");       // B1
-
-    m_grupo_radio_aparencia = new QButtonGroup(this);
-    m_grupo_radio_aparencia->addButton(m_radio_claro,  0);
-    m_grupo_radio_aparencia->addButton(m_radio_escuro, 1);
-    m_grupo_radio_aparencia->addButton(m_radio_auto,   2);
-
-    layoutAparencia->addWidget(m_radio_claro);
-    layoutAparencia->addWidget(m_radio_escuro);
-    layoutAparencia->addWidget(m_radio_auto);
-
-    connect(m_grupo_radio_aparencia, &QButtonGroup::idToggled, this, [](int id, bool checked) {
-        if (!checked) return;
-        using M = tema::ModoTema;
-        switch (id) {
-            case 0: tema::definirModo(M::Claro);  break;
-            case 1: tema::definirModo(M::Escuro); break;
-            case 2: tema::definirModo(M::Auto);   break;
-        }
-    });
-
-    layoutPrincipal->addWidget(m_grupo_aparencia);
-
-    // --- Grupo: Regulação Standard (F37) ---
-    m_grupo_regulacao = new QGroupBox(this);
-    auto* layoutRegulacao = new QFormLayout(m_grupo_regulacao);
-    layoutRegulacao->setSpacing(8);
-
-    m_lbl_regulacao_atual = new QLabel(this);
-    m_campo_regulacao_atual = new QLineEdit(this);
-    m_campo_regulacao_atual->setObjectName("regulacaoAtual");
-    m_campo_regulacao_atual->setMaxLength(1);
-    m_campo_regulacao_atual->setMaximumWidth(50);
-    auto* validador = new QRegularExpressionValidator(
-        QRegularExpression(QStringLiteral("^[A-Za-z]?$")), m_campo_regulacao_atual);
-    m_campo_regulacao_atual->setValidator(validador);
-
-    m_lbl_regulacao_anteriores = new QLabel(this);
-    m_spin_regulacao_anteriores = new QSpinBox(this);
-    m_spin_regulacao_anteriores->setObjectName("regulacaoAnteriores");
-    m_spin_regulacao_anteriores->setRange(0, 25);
-    m_spin_regulacao_anteriores->setMaximumWidth(80);
-
-    m_lbl_regulacao_janela = new QLabel(this);
-    m_campo_regulacao_janela = new QLineEdit(this);
-    m_campo_regulacao_janela->setObjectName("regulacaoJanela");
-    m_campo_regulacao_janela->setReadOnly(true);
-    m_campo_regulacao_janela->setStyleSheet(
-        QString("color: %1; background: transparent;").arg(tema::positivo()));
-
-    layoutRegulacao->addRow(m_lbl_regulacao_atual, m_campo_regulacao_atual);
-    layoutRegulacao->addRow(m_lbl_regulacao_anteriores, m_spin_regulacao_anteriores);
-    layoutRegulacao->addRow(m_lbl_regulacao_janela, m_campo_regulacao_janela);
-
-    {
-        QSettings s;
-        m_campo_regulacao_atual->setText(
-            s.value(cfg::ROTACAO_ATUAL, QStringLiteral("J")).toString().toUpper());
-        m_spin_regulacao_anteriores->setValue(s.value(cfg::ROTACAO_ANTERIORES, 2).toInt());
-    }
-
-    auto recalcular_e_persistir = [this]() {
-        const QString atual = m_campo_regulacao_atual->text().toUpper();
-        if (atual != m_campo_regulacao_atual->text()) {
-            QSignalBlocker bloq(m_campo_regulacao_atual);
-            m_campo_regulacao_atual->setText(atual);
-        }
-        const int anteriores = m_spin_regulacao_anteriores->value();
-        const auto janela = dominio::regulacao::calcularJanela(atual, anteriores);
-        m_campo_regulacao_janela->setText(janela.join(QStringLiteral(", ")));
-
-        QSettings s;
-        s.setValue(cfg::ROTACAO_ATUAL, atual);
-        s.setValue(cfg::ROTACAO_ANTERIORES, anteriores);
-        rotacao::Notificador::instancia().emitirJanelaMudou(janela);
+    // --- Sidebar: categorias e navegação ---
+    const QStringList categorias = {
+        tr("APIs & Chaves"), tr("Aparência"), tr("Regulação Standard"),
+        tr("Idioma"), tr("Cache & Rede"), tr("Atalhos"),
+        tr("Privacidade"), tr("Avançado")
     };
+    for (const auto& cat : categorias)
+        m_sidebar->addItem(cat);
 
-    connect(m_campo_regulacao_atual, &QLineEdit::textChanged,
-            this, [recalcular_e_persistir](const QString&) { recalcular_e_persistir(); });
-    connect(m_spin_regulacao_anteriores, &QSpinBox::valueChanged,
-            this, [recalcular_e_persistir](int) { recalcular_e_persistir(); });
+    connect(m_sidebar, &QListWidget::currentRowChanged,
+            m_stack_paginas, &QStackedWidget::setCurrentIndex);
+    m_sidebar->setCurrentRow(0);
 
-    recalcular_e_persistir();  // estado inicial do readonly
-
-    layoutPrincipal->addWidget(m_grupo_regulacao);
-
-    // --- Grupo: Idioma (F31) ---
-    m_grupo_idioma = new QGroupBox(this);
-    auto* layoutIdioma = new QFormLayout(m_grupo_idioma);
-    layoutIdioma->setSpacing(8);
-
-    m_lbl_idioma = new QLabel(this);
-    m_combo_idioma = new QComboBox(this);
-    m_combo_idioma->setObjectName("idiomaCombo");
-    {
-        const QString sys_resolvido =
-            apresentacao::idioma::resolverLocale(
-                QString(apresentacao::idioma::VALOR_AUTO));
-        m_combo_idioma->addItem(
-            tr("Auto — %1").arg(apresentacao::idioma::nomeAmigavel(sys_resolvido)),
-            QString(apresentacao::idioma::VALOR_AUTO));
-        for (const QString& loc : apresentacao::idioma::localesSuportados()) {
-            m_combo_idioma->addItem(
-                apresentacao::idioma::nomeAmigavel(loc), loc);
-        }
-        QSettings s;
-        const QString atual =
-            s.value(cfg::IDIOMA, QString(apresentacao::idioma::VALOR_AUTO))
-             .toString();
-        const int idx = m_combo_idioma->findData(atual);
-        m_combo_idioma->setCurrentIndex(idx >= 0 ? idx : 0);
-    }
-    layoutIdioma->addRow(m_lbl_idioma, m_combo_idioma);
-    layoutPrincipal->addWidget(m_grupo_idioma);
-
-    // --- Botões ---
-    m_btn_salvar = new QPushButton(this);
-    m_btn_salvar->setObjectName("primary");
-    connect(m_btn_salvar, &QPushButton::clicked, this, &DialogoConfiguracoes::salvar);
-
-    m_btn_cancelar = new QPushButton(this);
-    connect(m_btn_cancelar, &QPushButton::clicked, this, &QDialog::reject);
-
-    auto* layoutBotoes = new QHBoxLayout();
-    layoutBotoes->addStretch();
-    layoutBotoes->addWidget(m_btn_cancelar);
-    layoutBotoes->addWidget(m_btn_salvar);
-    layoutPrincipal->addLayout(layoutBotoes);
+    connect(m_campo_busca, &QLineEdit::textChanged, this, [this](const QString& txt) {
+        for (int i = 0; i < m_sidebar->count(); ++i)
+            m_sidebar->item(i)->setHidden(
+                !txt.isEmpty() &&
+                !m_sidebar->item(i)->text().contains(txt, Qt::CaseInsensitive));
+    });
 }
 
 void DialogoConfiguracoes::retranslateUi()
@@ -287,8 +207,12 @@ void DialogoConfiguracoes::retranslateUi()
     m_campo_regulacao_janela->setToolTip(
         tr("Lista de marcas válidas no Standard atual (calculado automaticamente)."));
 
-    m_btn_salvar->setText(  tr("Salvar configurações"));
-    m_btn_cancelar->setText(tr("Cancelar"));
+    if (m_btn_restaurar) m_btn_restaurar->setText(tr("Restaurar padrões"));
+    if (m_btn_aplicar)   m_btn_aplicar->setText(  tr("Aplicar"));
+    if (m_btn_ok)        m_btn_ok->setText(        tr("OK"));
+    if (m_campo_busca)   m_campo_busca->setPlaceholderText(tr("Buscar configuração…  Ctrl+F"));
+    if (m_btn_salvar)    m_btn_salvar->setText(tr("Salvar configurações"));
+    if (m_btn_cancelar)  m_btn_cancelar->setText(tr("Cancelar"));
 }
 
 void DialogoConfiguracoes::carregarChavesSalvas()
@@ -398,11 +322,225 @@ void DialogoConfiguracoes::restaurarPadroes()
     // Placeholder — implementação completa na Task F40
 }
 
-QWidget* DialogoConfiguracoes::criarPaginaApis()      { return nullptr; }
-QWidget* DialogoConfiguracoes::criarPaginaAparencia() { return nullptr; }
-QWidget* DialogoConfiguracoes::criarPaginaRegulacao() { return nullptr; }
-QWidget* DialogoConfiguracoes::criarPaginaIdioma()    { return nullptr; }
-QWidget* DialogoConfiguracoes::criarPaginaStub(const QString&) { return nullptr; }
+QWidget* DialogoConfiguracoes::criarPaginaApis() {
+    auto* pag = new QWidget(this);
+    auto* layout = new QVBoxLayout(pag);
+    layout->setSpacing(12);
+
+    m_grupo_info = new QGroupBox(pag);
+    auto* layoutInfo = new QVBoxLayout(m_grupo_info);
+    m_lbl_tcgdex  = new QLabel(pag);
+    m_lbl_scrydex = new QLabel(pag);
+    m_lbl_tcgdex->setStyleSheet(QString("color: %1;").arg(tema::positivo()));
+    m_lbl_scrydex->setStyleSheet(QString("color: %1;").arg(tema::positivo()));
+    layoutInfo->addWidget(m_lbl_tcgdex);
+    layoutInfo->addWidget(m_lbl_scrydex);
+    layout->addWidget(m_grupo_info);
+
+    m_grupo_limitless = new QGroupBox(pag);
+    auto* layoutLimitless = new QFormLayout(m_grupo_limitless);
+    layoutLimitless->setSpacing(8);
+
+    m_campo_limitless = new QLineEdit(pag);
+    m_campo_limitless->setObjectName("campoLimitless");
+    m_campo_limitless->setEchoMode(QLineEdit::Password);
+
+    m_status_limitless = new QLabel(pag);
+    m_status_limitless->setStyleSheet(
+        QString("color: %1; font-size: 12px;").arg(tema::subTexto()));
+
+    m_btn_limpar_limitless = new QPushButton(pag);
+    m_btn_limpar_limitless->setObjectName("danger");
+    connect(m_btn_limpar_limitless, &QPushButton::clicked, this, [this]() {
+        limparChave("limitless");
+    });
+    connect(m_campo_limitless, &QLineEdit::textChanged, this,
+            [this](const QString&) { atualizarBotaoAplicar(); });
+
+    auto* layoutStatusLimitless = new QHBoxLayout();
+    layoutStatusLimitless->addWidget(m_status_limitless);
+    layoutStatusLimitless->addStretch();
+    layoutStatusLimitless->addWidget(m_btn_limpar_limitless);
+
+    layoutLimitless->addRow(QStringLiteral("API Key:"), m_campo_limitless);
+    layoutLimitless->addRow(QString(), layoutStatusLimitless);
+
+    m_lbl_limitless_nota = new QLabel(pag);
+    m_lbl_limitless_nota->setStyleSheet(
+        QString("color: %1; font-size: 11px;").arg(tema::subTexto()));
+    m_lbl_limitless_nota->setWordWrap(true);
+    layoutLimitless->addRow(m_lbl_limitless_nota);
+    layout->addWidget(m_grupo_limitless);
+    layout->addStretch();
+    return pag;
+}
+
+QWidget* DialogoConfiguracoes::criarPaginaAparencia() {
+    auto* pag = new QWidget(this);
+    auto* layout = new QVBoxLayout(pag);
+    layout->setSpacing(8);
+
+    m_grupo_aparencia = new QGroupBox(pag);
+    auto* layoutAparencia = new QVBoxLayout(m_grupo_aparencia);
+
+    m_lbl_aparencia_descricao = new QLabel(pag);
+    m_lbl_aparencia_descricao->setStyleSheet(
+        QString("color: %1; font-size: 11px;").arg(tema::subTexto()));
+    m_lbl_aparencia_descricao->setWordWrap(true);
+    layoutAparencia->addWidget(m_lbl_aparencia_descricao);
+
+    m_radio_claro  = new QRadioButton(pag);
+    m_radio_escuro = new QRadioButton(pag);
+    m_radio_auto   = new QRadioButton(pag);
+    m_radio_claro->setObjectName("aparenciaRadioClaro");
+    m_radio_escuro->setObjectName("aparenciaRadioEscuro");
+    m_radio_auto->setObjectName("aparenciaRadioAuto");
+
+    m_grupo_radio_aparencia = new QButtonGroup(this);
+    m_grupo_radio_aparencia->addButton(m_radio_claro,  0);
+    m_grupo_radio_aparencia->addButton(m_radio_escuro, 1);
+    m_grupo_radio_aparencia->addButton(m_radio_auto,   2);
+
+    layoutAparencia->addWidget(m_radio_claro);
+    layoutAparencia->addWidget(m_radio_escuro);
+    layoutAparencia->addWidget(m_radio_auto);
+
+    connect(m_grupo_radio_aparencia, &QButtonGroup::idToggled, this,
+            [](int id, bool checked) {
+        if (!checked) return;
+        using M = tema::ModoTema;
+        switch (id) {
+            case 0: tema::definirModo(M::Claro);  break;
+            case 1: tema::definirModo(M::Escuro); break;
+            case 2: tema::definirModo(M::Auto);   break;
+        }
+    });
+
+    layout->addWidget(m_grupo_aparencia);
+    layout->addStretch();
+    return pag;
+}
+
+QWidget* DialogoConfiguracoes::criarPaginaRegulacao() {
+    auto* pag = new QWidget(this);
+    auto* layout = new QVBoxLayout(pag);
+
+    m_grupo_regulacao = new QGroupBox(pag);
+    auto* layoutRegulacao = new QFormLayout(m_grupo_regulacao);
+    layoutRegulacao->setSpacing(8);
+
+    m_lbl_regulacao_atual = new QLabel(pag);
+    m_campo_regulacao_atual = new QLineEdit(pag);
+    m_campo_regulacao_atual->setObjectName("regulacaoAtual");
+    m_campo_regulacao_atual->setMaxLength(1);
+    m_campo_regulacao_atual->setMaximumWidth(50);
+    auto* validador = new QRegularExpressionValidator(
+        QRegularExpression(QStringLiteral("^[A-Za-z]?$")), m_campo_regulacao_atual);
+    m_campo_regulacao_atual->setValidator(validador);
+
+    connect(m_campo_regulacao_atual, &QLineEdit::editingFinished, this, [this]() {
+        const bool vazio = m_campo_regulacao_atual->text().isEmpty();
+        m_campo_regulacao_atual->setStyleSheet(
+            vazio ? QStringLiteral("border: 1px solid red;") : QString());
+    });
+
+    m_lbl_regulacao_anteriores = new QLabel(pag);
+    m_spin_regulacao_anteriores = new QSpinBox(pag);
+    m_spin_regulacao_anteriores->setObjectName("regulacaoAnteriores");
+    m_spin_regulacao_anteriores->setRange(0, 25);
+    m_spin_regulacao_anteriores->setMaximumWidth(80);
+
+    m_lbl_regulacao_janela = new QLabel(pag);
+    m_campo_regulacao_janela = new QLineEdit(pag);
+    m_campo_regulacao_janela->setObjectName("regulacaoJanela");
+    m_campo_regulacao_janela->setReadOnly(true);
+    m_campo_regulacao_janela->setStyleSheet(
+        QString("color: %1; background: transparent;").arg(tema::positivo()));
+
+    layoutRegulacao->addRow(m_lbl_regulacao_atual, m_campo_regulacao_atual);
+    layoutRegulacao->addRow(m_lbl_regulacao_anteriores, m_spin_regulacao_anteriores);
+    layoutRegulacao->addRow(m_lbl_regulacao_janela, m_campo_regulacao_janela);
+
+    {
+        QSettings s;
+        m_campo_regulacao_atual->setText(
+            s.value(cfg::ROTACAO_ATUAL, QStringLiteral("J")).toString().toUpper());
+        m_spin_regulacao_anteriores->setValue(s.value(cfg::ROTACAO_ANTERIORES, 2).toInt());
+    }
+
+    auto recalcular_e_persistir = [this]() {
+        const QString atual = m_campo_regulacao_atual->text().toUpper();
+        if (atual != m_campo_regulacao_atual->text()) {
+            QSignalBlocker bloq(m_campo_regulacao_atual);
+            m_campo_regulacao_atual->setText(atual);
+        }
+        const int anteriores = m_spin_regulacao_anteriores->value();
+        const auto janela = dominio::regulacao::calcularJanela(atual, anteriores);
+        m_campo_regulacao_janela->setText(janela.join(QStringLiteral(", ")));
+        QSettings s;
+        s.setValue(cfg::ROTACAO_ATUAL, atual);
+        s.setValue(cfg::ROTACAO_ANTERIORES, anteriores);
+        rotacao::Notificador::instancia().emitirJanelaMudou(janela);
+    };
+
+    connect(m_campo_regulacao_atual, &QLineEdit::textChanged,
+            this, [recalcular_e_persistir](const QString&) { recalcular_e_persistir(); });
+    connect(m_spin_regulacao_anteriores, &QSpinBox::valueChanged,
+            this, [recalcular_e_persistir](int) { recalcular_e_persistir(); });
+    recalcular_e_persistir();
+
+    layout->addWidget(m_grupo_regulacao);
+    layout->addStretch();
+    return pag;
+}
+
+QWidget* DialogoConfiguracoes::criarPaginaIdioma() {
+    auto* pag = new QWidget(this);
+    auto* layout = new QVBoxLayout(pag);
+
+    m_grupo_idioma = new QGroupBox(pag);
+    auto* layoutIdioma = new QFormLayout(m_grupo_idioma);
+    layoutIdioma->setSpacing(8);
+
+    m_lbl_idioma = new QLabel(pag);
+    m_combo_idioma = new QComboBox(pag);
+    m_combo_idioma->setObjectName("idiomaCombo");
+    {
+        const QString sys_resolvido =
+            apresentacao::idioma::resolverLocale(
+                QString(apresentacao::idioma::VALOR_AUTO));
+        m_combo_idioma->addItem(
+            tr("Auto — %1").arg(apresentacao::idioma::nomeAmigavel(sys_resolvido)),
+            QString(apresentacao::idioma::VALOR_AUTO));
+        for (const QString& loc : apresentacao::idioma::localesSuportados()) {
+            m_combo_idioma->addItem(apresentacao::idioma::nomeAmigavel(loc), loc);
+        }
+        QSettings s;
+        const QString atual =
+            s.value(cfg::IDIOMA, QString(apresentacao::idioma::VALOR_AUTO)).toString();
+        const int idx = m_combo_idioma->findData(atual);
+        m_combo_idioma->setCurrentIndex(idx >= 0 ? idx : 0);
+    }
+    connect(m_combo_idioma, &QComboBox::currentIndexChanged, this,
+            [this](int) { atualizarBotaoAplicar(); });
+
+    layoutIdioma->addRow(m_lbl_idioma, m_combo_idioma);
+    layout->addWidget(m_grupo_idioma);
+    layout->addStretch();
+    return pag;
+}
+
+QWidget* DialogoConfiguracoes::criarPaginaStub(const QString& titulo) {
+    auto* pag = new QWidget(this);
+    auto* layout = new QVBoxLayout(pag);
+    auto* lbl = new QLabel(
+        tr("(%1 — disponível em versão futura)").arg(titulo), pag);
+    lbl->setStyleSheet(
+        QString("color: %1; font-style: italic;").arg(tema::subTexto()));
+    lbl->setAlignment(Qt::AlignCenter);
+    layout->addWidget(lbl);
+    return pag;
+}
 
 void DialogoConfiguracoes::tirarSnapshot() {
     QSettings s;
