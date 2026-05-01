@@ -579,10 +579,35 @@ bool DialogoConfiguracoes::estaModificado() const {
 
 void DialogoConfiguracoes::atualizarBotaoAplicar() {
     if (m_btn_aplicar) m_btn_aplicar->setEnabled(estaModificado());
+    atualizarBadges();
 }
 
 void DialogoConfiguracoes::atualizarBadges() {
-    // Apenas placeholder por ora — implementação completa na Task 7
+    if (!m_sidebar) return;
+
+    const bool apis_mod  = !m_campo_limitless->text().trimmed().isEmpty();
+    const bool idioma_mod =
+        m_combo_idioma->currentData().toString() != m_snapshot.idioma;
+
+    // Labels base na mesma ordem das categorias criadas em configurarLayout()
+    static const QStringList labels_base = {
+        QStringLiteral("APIs & Chaves"),
+        QStringLiteral("Aparência"),
+        QStringLiteral("Regulação Standard"),
+        QStringLiteral("Idioma"),
+        QStringLiteral("Cache & Rede"),
+        QStringLiteral("Atalhos"),
+        QStringLiteral("Privacidade"),
+        QStringLiteral("Avançado")
+    };
+
+    for (int i = 0; i < m_sidebar->count() && i < labels_base.size(); ++i) {
+        const bool modificado = (i == 0 && apis_mod) || (i == 3 && idioma_mod);
+        m_sidebar->item(i)->setText(
+            modificado
+                ? labels_base[i] + QStringLiteral(" ●")
+                : labels_base[i]);
+    }
 }
 
 } // namespace apresentacao
