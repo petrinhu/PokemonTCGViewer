@@ -172,7 +172,9 @@ void JanelaPrincipal::configurarUI()
     m_stack->addWidget(splash);
 
     m_aba_decks = new apresentacao::AbaDecks(
-        m_repo_decks, m_serializador_ptcgl, m_importador_limitless, this);
+        m_repo_decks, m_serializador_ptcgl, m_importador_limitless,
+        nullptr,   // cache: será preenchido em F36-T6
+        this);
     m_stack->addWidget(m_aba_decks);
 
     m_aba_vgc = new apresentacao::AbaVgc(this);
