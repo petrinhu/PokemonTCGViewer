@@ -6,9 +6,12 @@
 #include "dominio/interfaces/i_importador_limitless.h"
 
 #include <QWidget>
-#include <QListWidget>
+#include <QListView>
+#include <QStandardItemModel>
 #include <QPushButton>
 #include <memory>
+
+namespace dominio { class IGerenciadorCache; }
 
 namespace apresentacao {
 
@@ -16,9 +19,10 @@ class AbaDecks : public QWidget {
     Q_OBJECT
 public:
     explicit AbaDecks(
-        std::shared_ptr<dominio::IRepositorioDecks>   repo,
-        std::shared_ptr<dominio::ISerializadorPtcgl>  serializador,
+        std::shared_ptr<dominio::IRepositorioDecks>    repo,
+        std::shared_ptr<dominio::ISerializadorPtcgl>   serializador,
         std::shared_ptr<dominio::IImportadorLimitless> importador = nullptr,
+        dominio::IGerenciadorCache*                    cache = nullptr,
         QWidget* parent = nullptr
     );
 
@@ -40,6 +44,9 @@ public:
     void simularClicarBotaoDeletar();
     int  tamanhoLista() const;
 
+    QString modoVisualizacaoAtual() const;
+    void    simularAlternarModo();
+
 signals:
     void abrirDeck(const QString& deck_id);
 
@@ -60,11 +67,17 @@ private:
     void recarregar();
     void importarTexto();
     void aoClicarBotaoDeletar();
+    void    aplicarModo(const QString& modo);
+    void    carregarThumbnail(QStandardItem* item, const QString& carta_id_api);
+    QString selecionarIdThumbnail(const dominio::Deck& deck) const;
 
     std::shared_ptr<dominio::IRepositorioDecks>    m_repo;
     std::shared_ptr<dominio::ISerializadorPtcgl>   m_serializador;
     std::shared_ptr<dominio::IImportadorLimitless> m_importador;
-    QListWidget* m_lista{nullptr};
+    QListView*                  m_lista{nullptr};
+    QStandardItemModel*         m_modelo{nullptr};
+    dominio::IGerenciadorCache* m_cache{nullptr};
+    QString                     m_modo_visualizacao;
     QPushButton* m_btn_novo{nullptr};
     QPushButton* m_btn_importar{nullptr};
     QPushButton* m_btn_deletar{nullptr};
