@@ -23,6 +23,7 @@
 #include <QGuiApplication>
 #include <QItemSelectionModel>
 #include <QRegularExpression>
+#include <QSize>
 #include <QShowEvent>
 
 namespace apresentacao {
@@ -260,7 +261,7 @@ void AbaDecks::mostrarMenuContexto(const QPoint& pos) {
     connect(aExportar, &QAction::triggered, this, [this, id]() { exportarDeck(id); });
     connect(aDeletar,  &QAction::triggered, this, [this, id]() { deletarDeck(id); });
 
-    menu.exec(m_lista->mapToGlobal(pos));
+    menu.exec(m_lista->viewport()->mapToGlobal(pos)); // QMenu::exec — modal; não é exec() de shell
 }
 
 void AbaDecks::duplicarDeck(const QString& deck_id) {
@@ -305,6 +306,71 @@ void AbaDecks::exportarDeck(const QString& deck_id) {
     exportarDeckParaClipboard(deck_id);
     QMessageBox::information(this, "Exportado",
         QString("Lista do deck \"%1\" copiada para a área de transferência.").arg(d->nome));
+}
+
+void AbaDecks::aplicarModo(const QString& modo) {
+    m_modo_visualizacao = modo;
+    if (modo == QStringLiteral("grade")) {
+        m_lista->setViewMode(QListView::IconMode);
+        m_lista->setIconSize(QSize(120, 168));
+        m_lista->setGridSize(QSize(160, 220));
+        m_lista->setWordWrap(true);
+        m_lista->setUniformItemSizes(true);
+        m_lista->setWrapping(true);
+        m_lista->setResizeMode(QListView::Adjust);
+    } else {
+        m_lista->setViewMode(QListView::ListMode);
+        m_lista->setIconSize(QSize(32, 44));
+        m_lista->setGridSize(QSize());
+        m_lista->setWordWrap(false);
+        m_lista->setUniformItemSizes(false);
+        m_lista->setResizeMode(QListView::Fixed);
+    }
+}
+
+QString AbaDecks::modoVisualizacaoAtual() const {
+    return m_modo_visualizacao;
+}
+
+void AbaDecks::simularAlternarModo() {
+    const QString novo = (m_modo_visualizacao == QStringLiteral("lista"))
+        ? QStringLiteral("grade")
+        : QStringLiteral("lista");
+    QSettings s;
+    s.setValue(cfg::DECKS_VISUALIZACAO, novo);
+    aplicarModo(novo);
+}
+
+QString AbaDecks::selecionarIdThumbnail(const dominio::Deck& deck) const {
+    if (!deck.pivots.isEmpty()) return deck.pivots.first();
+
+    QString melhor_id;
+    int melhor_qtd = 0;
+    for (const auto& it : deck.itens) {
+        if (it.supertipo != QStringLiteral("Pokémon")) continue;
+        if (it.subtipo_basic) continue;
+        if (it.quantidade > melhor_qtd) {
+            melhor_qtd = it.quantidade;
+            melhor_id  = it.carta_id_api;
+        }
+    }
+    if (!melhor_id.isEmpty()) return melhor_id;
+    if (!deck.itens.isEmpty()) return deck.itens.first().carta_id_api;
+    return {};
+}
+
+void AbaDecks::carregarThumbnail(QStandardItem* item, const QString& carta_id_api) {
+    if (!m_cache) return;
+    const auto carta_opt = m_cache->recuperarCarta(carta_id_api);
+    if (!carta_opt) return;
+    const QString url = carta_opt->url_imagem_pequena;
+    if (url.isEmpty()) return;
+    const auto dados_opt = m_cache->recuperarImagem(url);
+    if (!dados_opt) return;
+    QPixmap px;
+    if (!px.loadFromData(*dados_opt)) return;
+    px = px.scaled(120, 168, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    item->setIcon(QIcon(px));
 }
 
 } // namespace apresentacao
