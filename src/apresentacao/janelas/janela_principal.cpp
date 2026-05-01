@@ -173,7 +173,7 @@ void JanelaPrincipal::configurarUI()
 
     m_aba_decks = new apresentacao::AbaDecks(
         m_repo_decks, m_serializador_ptcgl, m_importador_limitless,
-        nullptr,   // cache: será preenchido em F36-T6
+        m_cache.get(),   // F36: thumbnails via GerenciadorCacheCartas
         this);
     m_stack->addWidget(m_aba_decks);
 
