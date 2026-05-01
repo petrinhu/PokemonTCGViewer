@@ -7,10 +7,12 @@
 #include <QLineEdit>
 #include <QLabel>
 #include <QGroupBox>
+#include <QListWidget>
 #include <QRadioButton>
 #include <QButtonGroup>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QStackedWidget>
 
 namespace apresentacao {
 
@@ -25,8 +27,12 @@ public:
         QWidget* parent = nullptr
     );
 
+    bool estaModificado() const;
+
 protected:
     void changeEvent(QEvent* e) override;
+    void reject() override;
+    void closeEvent(QCloseEvent* e) override;
 
 private slots:
     void salvar();
@@ -38,10 +44,30 @@ private:
     bool verificarTrocaIdioma();
 
 private:
+    struct Snapshot {
+        bool    tem_chave_limitless{false};
+        QString idioma;
+    };
+    Snapshot m_snapshot;
+    void tirarSnapshot();
+    void atualizarBotaoAplicar();
+    void atualizarBadges();
+
     void configurarLayout();
     void retranslateUi();
     void carregarChavesSalvas();
     void sincronizarRadioComModo();
+
+    // F40: páginas do QStackedWidget
+    QWidget* criarPaginaApis();
+    QWidget* criarPaginaAparencia();
+    QWidget* criarPaginaRegulacao();
+    QWidget* criarPaginaIdioma();
+    QWidget* criarPaginaStub(const QString& titulo);
+
+    // F40: slots adicionais
+    void aplicar();
+    void restaurarPadroes();
 
     dominio::IGerenciadorChaves& m_chaves;
 
@@ -80,6 +106,18 @@ private:
     QPushButton* m_btn_salvar{nullptr};
     QPushButton* m_btn_cancelar{nullptr};
     QPushButton* m_btn_limpar_limitless{nullptr};
+
+    // F40: sidebar + stack
+    QListWidget*    m_sidebar{nullptr};
+    QStackedWidget* m_stack_paginas{nullptr};
+
+    // F40: rodapé padronizado
+    QPushButton* m_btn_restaurar{nullptr};
+    QPushButton* m_btn_aplicar{nullptr};
+    QPushButton* m_btn_ok{nullptr};
+
+    // F40: busca Ctrl+F
+    QLineEdit*   m_campo_busca{nullptr};
 };
 
 } // namespace apresentacao
