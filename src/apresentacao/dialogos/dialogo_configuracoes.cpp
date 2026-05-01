@@ -8,6 +8,7 @@
 #include "dominio/regulacao.h"
 
 #include <QApplication>
+#include <QCloseEvent>
 #include <QLocale>
 #include <QProcess>
 #include <QDialogButtonBox>
@@ -34,6 +35,7 @@ DialogoConfiguracoes::DialogoConfiguracoes(
     retranslateUi();
     carregarChavesSalvas();
     sincronizarRadioComModo();
+    tirarSnapshot();
 
     // Sincronização com o #themeBtn do header (B1 + design §Sincronização).
     connect(&tema::notificador(), &tema::Notificador::modoMudou,
@@ -69,6 +71,7 @@ void DialogoConfiguracoes::configurarLayout()
     layoutLimitless->setSpacing(8);
 
     m_campo_limitless = new QLineEdit(this);
+    m_campo_limitless->setObjectName("campoLimitless");
     m_campo_limitless->setEchoMode(QLineEdit::Password);
 
     m_status_limitless = new QLabel(this);
@@ -373,6 +376,54 @@ void DialogoConfiguracoes::limparChave(const QString& id_servico)
             QString("color: %1; font-size: 12px;").arg(tema::subTexto()));
         QMessageBox::information(this, tr("Removida"), tr("Chave removida com sucesso."));
     }
+}
+
+void DialogoConfiguracoes::reject()
+{
+    QDialog::reject();
+}
+
+void DialogoConfiguracoes::closeEvent(QCloseEvent* e)
+{
+    QDialog::closeEvent(e);
+}
+
+void DialogoConfiguracoes::aplicar()
+{
+    // Placeholder — implementação completa na Task F40
+}
+
+void DialogoConfiguracoes::restaurarPadroes()
+{
+    // Placeholder — implementação completa na Task F40
+}
+
+QWidget* DialogoConfiguracoes::criarPaginaApis()      { return nullptr; }
+QWidget* DialogoConfiguracoes::criarPaginaAparencia() { return nullptr; }
+QWidget* DialogoConfiguracoes::criarPaginaRegulacao() { return nullptr; }
+QWidget* DialogoConfiguracoes::criarPaginaIdioma()    { return nullptr; }
+QWidget* DialogoConfiguracoes::criarPaginaStub(const QString&) { return nullptr; }
+
+void DialogoConfiguracoes::tirarSnapshot() {
+    QSettings s;
+    m_snapshot.tem_chave_limitless = !m_chaves.recuperarChave("limitless").isEmpty();
+    m_snapshot.idioma = s.value(cfg::IDIOMA,
+        QString(apresentacao::idioma::VALOR_AUTO)).toString();
+}
+
+bool DialogoConfiguracoes::estaModificado() const {
+    const bool chave_mudou = !m_campo_limitless->text().trimmed().isEmpty();
+    const QString idioma_atual = m_combo_idioma->currentData().toString();
+    const bool idioma_mudou = idioma_atual != m_snapshot.idioma;
+    return chave_mudou || idioma_mudou;
+}
+
+void DialogoConfiguracoes::atualizarBotaoAplicar() {
+    if (m_btn_aplicar) m_btn_aplicar->setEnabled(estaModificado());
+}
+
+void DialogoConfiguracoes::atualizarBadges() {
+    // Apenas placeholder por ora — implementação completa na Task 7
 }
 
 } // namespace apresentacao
