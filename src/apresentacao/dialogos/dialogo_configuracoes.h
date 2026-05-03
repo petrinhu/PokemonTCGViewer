@@ -35,13 +35,13 @@ protected:
     void closeEvent(QCloseEvent* e) override;
 
 private slots:
-    void salvar();
     void limparChave(const QString& id_servico);
 
 private:
     // F31: detecta troca em m_combo_idioma, persiste e dispara restart.
     // Retorna true se o app está reiniciando (caller deve sair sem accept).
     bool verificarTrocaIdioma();
+    void persistirGeometria();
 
 private:
     struct Snapshot {
@@ -103,7 +103,6 @@ private:
     QLabel*    m_lbl_scrydex{nullptr};
     QGroupBox* m_grupo_limitless{nullptr};
     QLabel*    m_lbl_limitless_nota{nullptr};
-    QPushButton* m_btn_salvar{nullptr};
     QPushButton* m_btn_cancelar{nullptr};
     QPushButton* m_btn_limpar_limitless{nullptr};
 

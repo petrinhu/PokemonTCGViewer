@@ -215,7 +215,6 @@ void DialogoConfiguracoes::retranslateUi()
     if (m_btn_aplicar)   m_btn_aplicar->setText(  tr("Aplicar"));
     if (m_btn_ok)        m_btn_ok->setText(        tr("OK"));
     if (m_campo_busca)   m_campo_busca->setPlaceholderText(tr("Buscar configuração…  Ctrl+F"));
-    if (m_btn_salvar)    m_btn_salvar->setText(tr("Salvar configurações"));
     if (m_btn_cancelar)  m_btn_cancelar->setText(tr("Cancelar"));
 }
 
@@ -242,12 +241,6 @@ void DialogoConfiguracoes::sincronizarRadioComModo()
     if (!alvo || alvo->isChecked()) return;
     QSignalBlocker bloq(m_grupo_radio_aparencia);
     alvo->setChecked(true);
-}
-
-void DialogoConfiguracoes::salvar()
-{
-    aplicar();
-    if (!estaModificado()) accept();
 }
 
 bool DialogoConfiguracoes::verificarTrocaIdioma()
@@ -289,8 +282,15 @@ void DialogoConfiguracoes::limparChave(const QString& id_servico)
     }
 }
 
+void DialogoConfiguracoes::persistirGeometria()
+{
+    QSettings s;
+    s.setValue(cfg::CONFIG_GEOMETRIA, saveGeometry());
+}
+
 void DialogoConfiguracoes::reject()
 {
+    persistirGeometria();
     if (estaModificado()) {
         const auto resp = QMessageBox::question(this,
             tr("Descartar alterações?"),
@@ -305,8 +305,12 @@ void DialogoConfiguracoes::reject()
 
 void DialogoConfiguracoes::closeEvent(QCloseEvent* e)
 {
-    QSettings s;
-    s.setValue(cfg::CONFIG_GEOMETRIA, saveGeometry());
+    persistirGeometria();
+    if (estaModificado()) {
+        e->ignore();
+        reject();
+        return;
+    }
     QDialog::closeEvent(e);
 }
 
@@ -585,28 +589,29 @@ void DialogoConfiguracoes::atualizarBotaoAplicar() {
 void DialogoConfiguracoes::atualizarBadges() {
     if (!m_sidebar) return;
 
-    const bool apis_mod  = !m_campo_limitless->text().trimmed().isEmpty();
+    const bool apis_mod   = !m_campo_limitless->text().trimmed().isEmpty();
     const bool idioma_mod =
         m_combo_idioma->currentData().toString() != m_snapshot.idioma;
 
-    // Labels base na mesma ordem das categorias criadas em configurarLayout()
-    static const QStringList labels_base = {
-        QStringLiteral("APIs & Chaves"),
-        QStringLiteral("Aparência"),
-        QStringLiteral("Regulação Standard"),
-        QStringLiteral("Idioma"),
-        QStringLiteral("Cache & Rede"),
-        QStringLiteral("Atalhos"),
-        QStringLiteral("Privacidade"),
-        QStringLiteral("Avançado")
-    };
+    // Índices fixos das seções rastreadas (ordem = criarPagina* em configurarLayout)
+    constexpr int IDX_APIS   = 0;
+    constexpr int IDX_IDIOMA = 3;
 
-    for (int i = 0; i < m_sidebar->count() && i < labels_base.size(); ++i) {
-        const bool modificado = (i == 0 && apis_mod) || (i == 3 && idioma_mod);
-        m_sidebar->item(i)->setText(
-            modificado
-                ? labels_base[i] + QStringLiteral(" ●")
-                : labels_base[i]);
+    for (int i = 0; i < m_sidebar->count(); ++i) {
+        auto* it = m_sidebar->item(i);
+        if (!it) continue;
+
+        const bool modificado = (i == IDX_APIS && apis_mod)
+                             || (i == IDX_IDIOMA && idioma_mod);
+
+        // Manipula apenas o sufixo ● sem tocar no texto base traduzido
+        QString texto = it->text();
+        const bool tem_badge = texto.endsWith(QStringLiteral(" ●"));
+
+        if (modificado && !tem_badge)
+            it->setText(texto + QStringLiteral(" ●"));
+        else if (!modificado && tem_badge)
+            it->setText(texto.chopped(2));  // remove " ●" (2 chars: espaço + ●)
     }
 }
 
