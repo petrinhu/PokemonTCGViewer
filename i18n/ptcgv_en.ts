@@ -153,6 +153,14 @@
         <translation>%1   (%2 cards)</translation>
     </message>
     <message>
+        <source>Importar deck</source>
+        <translation>Import deck</translation>
+    </message>
+    <message>
+        <source>O texto colado é grande demais (máximo 64 KB).</source>
+        <translation>The pasted text is too large (maximum 64 KB).</translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation>Duplicate</translation>
     </message>

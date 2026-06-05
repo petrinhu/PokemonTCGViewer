@@ -393,5 +393,7 @@
     "Buscar carta por nome": "Karte nach Namen suchen",
     "Marcar %1 como pivô para Sinergia": "%1 als Ankerkarte für Synergie markieren",
     "Selecionar %1 para deletar": "%1 zum Löschen auswählen",
-    "Pesquisar carta por nome": "Karte nach Namen durchsuchen"
+    "Pesquisar carta por nome": "Karte nach Namen durchsuchen",
+    "Importar deck": "Deck importieren",
+    "O texto colado é grande demais (máximo 64 KB).": "Der eingefügte Text ist zu groß (maximal 64 KB)."
 }

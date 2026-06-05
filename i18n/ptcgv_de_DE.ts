@@ -153,6 +153,14 @@
         <translation>%1   (%2 Karten)</translation>
     </message>
     <message>
+        <source>Importar deck</source>
+        <translation>Deck importieren</translation>
+    </message>
+    <message>
+        <source>O texto colado é grande demais (máximo 64 KB).</source>
+        <translation>Der eingefügte Text ist zu groß (maximal 64 KB).</translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation>Duplizieren</translation>
     </message>

@@ -394,5 +394,7 @@
     "Buscar carta por nome": "Rechercher une carte par nom",
     "Marcar %1 como pivô para Sinergia": "Marquer %1 comme carte pivot pour la Synergie",
     "Selecionar %1 para deletar": "Sélectionner %1 à supprimer",
-    "Pesquisar carta por nome": "Rechercher une carte par nom"
+    "Pesquisar carta por nome": "Rechercher une carte par nom",
+    "Importar deck": "Importer un deck",
+    "O texto colado é grande demais (máximo 64 KB).": "Le texte collé est trop volumineux (maximum 64 Ko)."
 }

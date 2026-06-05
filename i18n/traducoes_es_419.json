@@ -393,5 +393,7 @@
     "Buscar carta por nome": "Buscar carta por nombre",
     "Marcar %1 como pivô para Sinergia": "Marcar %1 como carta pivote para Sinergia",
     "Selecionar %1 para deletar": "Seleccionar %1 para eliminar",
-    "Pesquisar carta por nome": "Buscar carta por nombre"
+    "Pesquisar carta por nome": "Buscar carta por nombre",
+    "Importar deck": "Importar mazo",
+    "O texto colado é grande demais (máximo 64 KB).": "El texto pegado es demasiado grande (máximo 64 KB)."
 }

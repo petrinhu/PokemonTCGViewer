@@ -393,5 +393,7 @@
     "Buscar carta por nome": "Search card by name",
     "Marcar %1 como pivô para Sinergia": "Mark %1 as pivot for Synergy",
     "Selecionar %1 para deletar": "Select %1 to delete",
-    "Pesquisar carta por nome": "Search card by name"
+    "Pesquisar carta por nome": "Search card by name",
+    "Importar deck": "Import deck",
+    "O texto colado é grande demais (máximo 64 KB).": "The pasted text is too large (maximum 64 KB)."
 }

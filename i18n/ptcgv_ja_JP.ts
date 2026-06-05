@@ -153,6 +153,14 @@
         <translation>%1(%2枚)</translation>
     </message>
     <message>
+        <source>Importar deck</source>
+        <translation>デッキをインポート</translation>
+    </message>
+    <message>
+        <source>O texto colado é grande demais (máximo 64 KB).</source>
+        <translation>貼り付けられたテキストが大きすぎます（最大64 KB）。</translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation>複製</translation>
     </message>

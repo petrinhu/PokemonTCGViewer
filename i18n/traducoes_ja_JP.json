@@ -393,5 +393,7 @@
     "Buscar carta por nome": "名前でカードを検索",
     "Marcar %1 como pivô para Sinergia": "%1 をシナジーの基準としてマーク",
     "Selecionar %1 para deletar": "削除対象として %1 を選択",
-    "Pesquisar carta por nome": "名前でカードを検索"
+    "Pesquisar carta por nome": "名前でカードを検索",
+    "Importar deck": "デッキをインポート",
+    "O texto colado é grande demais (máximo 64 KB).": "貼り付けられたテキストが大きすぎます（最大64 KB）。"
 }

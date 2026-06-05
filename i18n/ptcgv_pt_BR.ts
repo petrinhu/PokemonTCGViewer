@@ -152,6 +152,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Importar deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>O texto colado é grande demais (máximo 64 KB).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation type="unfinished"></translation>
     </message>
