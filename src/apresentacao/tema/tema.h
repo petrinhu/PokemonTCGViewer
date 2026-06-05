@@ -33,7 +33,10 @@ QString aviso();    // amarelo (validação parcial / não-bloqueante)
 QString branco();   // #ffffff — texto sobre fundos coloridos ou escuros fixos
 QString hover();      // tom intermediário entre fundo e superficie para :hover
 QString alternada();  // alternate-background-color de tabelas
-QString focusHalo();  // cor da borda 2px ao redor de inputs com foco
+QString focusHalo();  // cor da borda 2px ao redor de inputs/foco (AA, AUD-A11Y-2)
+QString acentoTexto();   // acento como TEXTO sobre fundo (AA, AUD-A11Y-3)
+QString negativoTexto(); // negativo como TEXTO de erro (AA, AUD-A11Y-3)
+QString avisoTexto();    // aviso como TEXTO de validação (AA, AUD-A11Y-3)
 
 // Overloads QColor — para F32.1 (QPropertyAnimation interpola QColor, não QString)
 QColor acentoCor();

@@ -249,9 +249,9 @@ void TestAbaDeckbuilder::headerValidade_renderizaCorPorEstado() {
                  qPrintable("esperado '0/60' no label, obtido: " + lbl->text()));
         QVERIFY2(lbl->text().contains(QStringLiteral("⚠")),
                  qPrintable("esperado '⚠' no label incompleto, obtido: " + lbl->text()));
-        // Cor de aviso deve aparecer no texto HTML do label.
-        QVERIFY2(lbl->text().contains(tema::aviso()),
-                 qPrintable("esperado cor aviso '" + tema::aviso() + "', obtido: " + lbl->text()));
+        // Cor de aviso (variante de TEXTO, AA — AUD-A11Y-3) deve aparecer no HTML do label.
+        QVERIFY2(lbl->text().contains(tema::avisoTexto()),
+                 qPrintable("esperado cor avisoTexto '" + tema::avisoTexto() + "', obtido: " + lbl->text()));
     }
 
     // --- Estado 2: deck completo e válido (60 cartas, sem violação) → positivo (verde), ✓ ---

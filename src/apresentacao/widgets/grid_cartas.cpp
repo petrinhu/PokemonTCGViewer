@@ -5,6 +5,7 @@
 #include <QVBoxLayout>
 #include <QStackedWidget>
 #include <QMouseEvent>
+#include <QKeyEvent>
 #include <functional>
 #include <QDebug>
 
@@ -19,10 +20,14 @@ public:
         : QLabel(parent), m_ao_clicar(std::move(ao_clicar))
     {
         setCursor(Qt::PointingHandCursor);
+        // Acessibilidade (AUD-A11Y-1, WCAG 2.1.1): card alcançável por teclado
+        // (Tab) e acionável por Enter/Espaço, com foco visível.
+        setFocusPolicy(Qt::StrongFocus);
         setStyleSheet(
             QString("QLabel { background: %1; border: 1px solid %2; border-radius: 6px; color: %3; font-size: 11px; }"
-                    "QLabel:hover { border-color: %4; }")
-                .arg(tema::superficie(), tema::borda(), tema::subTexto(), tema::acento()));
+                    "QLabel:hover { border-color: %4; }"
+                    "QLabel:focus { border: 2px solid %5; }")
+                .arg(tema::superficie(), tema::borda(), tema::subTexto(), tema::acento(), tema::focusHalo()));
     }
 
 protected:
@@ -30,6 +35,17 @@ protected:
         if (ev->button() == Qt::LeftButton && m_ao_clicar)
             m_ao_clicar();
         QLabel::mousePressEvent(ev);
+    }
+
+    void keyPressEvent(QKeyEvent* ev) override {
+        if (m_ao_clicar
+            && (ev->key() == Qt::Key_Return || ev->key() == Qt::Key_Enter
+                || ev->key() == Qt::Key_Space)) {
+            m_ao_clicar();
+            ev->accept();
+            return;
+        }
+        QLabel::keyPressEvent(ev);
     }
 
 private:

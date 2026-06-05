@@ -195,7 +195,7 @@ void PainelDetalheCarta::renderizarAtaques(const dominio::CartaPokemon& carta, Q
     const QString corTexto   = tema::texto();
     const QString corSubText = tema::subTexto();
     const QString corNeg     = tema::negativo();
-    const QString corAcc     = tema::acento();
+    const QString corAcc     = tema::acentoTexto();  // usado como TEXTO "ATAQUE GX" (AUD-A11Y-3)
 
     QVector<dominio::Ataque> atkNormais, atkGx;
     for (const auto& a : carta.ataques)

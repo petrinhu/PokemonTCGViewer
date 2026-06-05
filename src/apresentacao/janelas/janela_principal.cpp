@@ -280,7 +280,7 @@ void JanelaPrincipal::configurarStatusBar()
             auto* badge = new QLabel(QStringLiteral("⚠ ") + tr("Tradução automática"), this);
             badge->setObjectName("statusTraducaoAutomatica");
             badge->setStyleSheet(QStringLiteral("color: %1; padding: 0 6px;")
-                                     .arg(tema::aviso()));
+                                     .arg(tema::avisoTexto()));
             badge->setToolTip(tr(
                 "Esta tradução foi gerada por IA. Reporte erros via Sobre…"));
             sb->addPermanentWidget(badge);

@@ -14,7 +14,7 @@ QGroupBox::title { subcontrol-origin:margin; subcontrol-position:top left;
 /* === Tipografia ============================================== */
 QLabel#titulo    { font-size:16px; font-weight:600; }
 QLabel#subtitulo { font-size:12px; color:@SUBTEXTO@; }
-QLabel#erro      { font-size:12px; color:@NEGATIVO@; }
+QLabel#erro      { font-size:12px; color:@NEGATIVO_TEXTO@; }
 QStatusBar { background-color:@FUNDO@; color:@SUBTEXTO@; border-top:1px solid @BORDA@; }
 
 /* === Menus =================================================== */
@@ -43,7 +43,7 @@ QPushButton#danger:pressed { background-color:@NEGATIVO_PRESSED@; }
 
 QPushButton { background-color:@SUPERFICIE@; border:1px solid @BORDA@; border-radius:6px;
     padding:5px 14px; color:@TEXTO@; }
-QPushButton:hover   { border-color:@ACENTO@; color:@ACENTO@; background-color:@HOVER@; }
+QPushButton:hover   { border-color:@ACENTO@; color:@ACENTO_TEXTO@; background-color:@HOVER@; }
 QPushButton:pressed { background-color:@BORDA@; color:@TEXTO@; }
 QPushButton:disabled { color:@SUBTEXTO@; border-color:@BORDA@; }
 
@@ -65,7 +65,7 @@ QPushButton[class~="chip"]:disabled {
 
 QPushButton#reload { background-color:@SUPERFICIE@; border:1px solid @BORDA@; border-radius:6px;
     font-size:18px; color:@SUBTEXTO@; padding:0; min-width:40px; min-height:40px; }
-QPushButton#reload:hover   { border-color:@ACENTO@; color:@ACENTO@; background-color:@HOVER@; }
+QPushButton#reload:hover   { border-color:@ACENTO@; color:@ACENTO_TEXTO@; background-color:@HOVER@; }
 QPushButton#reload:pressed { background-color:@BORDA@; }
 
 /* === ToolButtons ============================================= */
@@ -81,7 +81,7 @@ QToolButton#themeBtn:pressed { background-color:@BORDA@; }
 QToolButton#novaAba { background-color:@SUPERFICIE@; border:1px solid @BORDA@; border-radius:4px;
     padding:2px; font-size:18px; font-weight:bold; color:@TEXTO@;
     min-width:30px; min-height:30px; }
-QToolButton#novaAba:hover   { border-color:@ACENTO@; color:@ACENTO@; background-color:@HOVER@; }
+QToolButton#novaAba:hover   { border-color:@ACENTO@; color:@ACENTO_TEXTO@; background-color:@HOVER@; }
 QToolButton#novaAba:pressed { background-color:@BORDA@; }
 
 /* === Inputs ================================================== */
@@ -114,7 +114,7 @@ QHeaderView { background-color:@FUNDO@; }
 QHeaderView::section { background-color:@FUNDO@; border:none;
     border-right:1px solid @BORDA@; border-bottom:2px solid @ACENTO@;
     padding:6px 8px; font-weight:600; color:@TEXTO@; font-size:12px; }
-QHeaderView::section:hover { color:@ACENTO@; }
+QHeaderView::section:hover { color:@ACENTO_TEXTO@; }
 
 QTabWidget::pane { background-color:@FUNDO@; border:1px solid @BORDA@; border-top:none; }
 QTabBar::tab { background-color:@FUNDO@; color:@SUBTEXTO@; padding:7px 20px; border:1px solid @BORDA@;
@@ -134,3 +134,16 @@ QScrollBar::add-line, QScrollBar::sub-line { height:0; width:0; }
 
 /* === Diálogos ================================================ */
 QDialogButtonBox QPushButton { min-width:80px; }
+
+/* === Anel de foco visível (AUD-A11Y-2, WCAG 2.4.7) =========== */
+/* Inputs já têm :focus acima. Aqui: botões/chips/radios/checkboxes/abas.
+   Border 1px->2px compensada no padding para evitar layout-shift. */
+QPushButton:focus         { border:2px solid @FOCUS_HALO@; padding:4px 13px; }
+QPushButton#primary:focus { border:2px solid @FOCUS_HALO@; padding:4px 16px; }
+QPushButton#danger:focus  { border:2px solid @FOCUS_HALO@; padding:4px 13px; }
+QPushButton#chip:focus,
+QPushButton[class~="chip"]:focus { border:2px solid @FOCUS_HALO@; padding:2px 13px; }
+QToolButton:focus         { border:2px solid @FOCUS_HALO@; }
+QRadioButton:focus,
+QCheckBox:focus           { border:1px solid @FOCUS_HALO@; border-radius:4px; padding:1px; }
+QTabBar::tab:focus        { border:1px solid @FOCUS_HALO@; }

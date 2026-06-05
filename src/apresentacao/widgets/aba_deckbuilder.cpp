@@ -475,18 +475,18 @@ void AbaDeckbuilder::rerenderizar() {
             "&nbsp;— limite de 1 carta ACE SPEC por deck</span>")
             .arg(tema::negativo());
     } else if (!e.completo) {
-        cor = tema::aviso();
+        cor = tema::avisoTexto();
         const int delta = alvo - e.total;
         if (delta > 0) {
             aviso = QString(
                 " <span style='color:%1;font-weight:normal;font-size:12px'>"
                 "&nbsp;— faltam %2 carta(s) para o %3</span>")
-                .arg(tema::aviso()).arg(delta).arg(rotulo_alvo);
+                .arg(tema::avisoTexto()).arg(delta).arg(rotulo_alvo);
         } else {
             aviso = QString(
                 " <span style='color:%1;font-weight:normal;font-size:12px'>"
                 "&nbsp;— %2 carta(s) acima do %3</span>")
-                .arg(tema::aviso()).arg(-delta).arg(rotulo_alvo);
+                .arg(tema::avisoTexto()).arg(-delta).arg(rotulo_alvo);
         }
     }
     m_lbl_validade->setText(QString("<b style='color:%1'>%2/%3 %4</b>%5")

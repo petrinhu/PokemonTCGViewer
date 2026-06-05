@@ -32,15 +32,20 @@ namespace tema {
 
 // ── Paleta: Breeze Light / Breeze Dark ───────────────────────────────────────
 namespace Cor {
-    // Breeze Light
+    // Breeze Light — luminância ajustada para WCAG AA (AUD-A11Y-3); matiz Breeze preservada
     const QString FundoClaro      = QStringLiteral("#EFF0F1");
     const QString SuperficieClaro = QStringLiteral("#FFFFFF");
-    const QString BordaClaro      = QStringLiteral("#BDC3C7");
+    const QString BordaClaro      = QStringLiteral("#828B90");  // AA >=3:1 (era #BDC3C7)
     const QString TextoClaro      = QStringLiteral("#232629");
-    const QString SubTextoClaro   = QStringLiteral("#7F8C8D");
-    const QString AcentoClaro     = QStringLiteral("#3DAEE9");
-    const QString PositivoClaro   = QStringLiteral("#27AE60");
-    const QString NegativoClaro   = QStringLiteral("#DA4453");
+    const QString SubTextoClaro   = QStringLiteral("#55676A");  // AA texto (era #7F8C8D)
+    const QString AcentoClaro     = QStringLiteral("#1F79AB");  // fill: branco em cima 4.79 (era #3DAEE9)
+    const QString PositivoClaro   = QStringLiteral("#157A3C");  // AA texto (era #27AE60)
+    const QString NegativoClaro   = QStringLiteral("#C8303F");  // fill danger (era #DA4453)
+
+    // Variantes "de texto" (claro) — cor sobre fundo claro com AA >=4.5:1 (AUD-A11Y-3)
+    const QString AcentoTextoClaro   = QStringLiteral("#176B9A");
+    const QString NegativoTextoClaro = QStringLiteral("#BC2E3B");
+    const QString AvisoTextoClaro    = QStringLiteral("#8E5A07");
 
     // Variantes para feedback visual de :hover / :pressed
     const QString AcentoHover     = QStringLiteral("#5DBEEC");
@@ -48,23 +53,23 @@ namespace Cor {
     const QString NegativoHover   = QStringLiteral("#E5605E");
     const QString NegativoPressed = QStringLiteral("#B53A47");
 
-    // Breeze Dark
+    // Breeze Dark — Acento/Aviso já passam AA no escuro; ajusta SubTexto/Positivo/Negativo/Borda
     const QString FundoEscuro      = QStringLiteral("#31363B");
     const QString SuperficieEscuro = QStringLiteral("#1B1E20");
-    const QString BordaEscuro      = QStringLiteral("#575B5F");
+    const QString BordaEscuro      = QStringLiteral("#7C8186");  // AA >=3:1 (era #575B5F)
     const QString TextoEscuro      = QStringLiteral("#EFF0F1");
-    const QString SubTextoEscuro   = QStringLiteral("#7F8C8D");
-    const QString AcentoEscuro     = QStringLiteral("#3DAEE9");
-    const QString PositivoEscuro   = QStringLiteral("#27AE60");
-    const QString NegativoEscuro   = QStringLiteral("#DA4453");
+    const QString SubTextoEscuro   = QStringLiteral("#9AA7A8");  // AA texto (era #7F8C8D)
+    const QString AcentoEscuro     = QStringLiteral("#3DAEE9");  // já AA no escuro (4.90)
+    const QString PositivoEscuro   = QStringLiteral("#2ECC71");  // AA texto (era #27AE60)
+    const QString NegativoEscuro   = QStringLiteral("#EE817E");  // AA texto (era #DA4453)
     const QString AvisoClaro       = QStringLiteral("#F39C12");
     const QString AvisoEscuro      = QStringLiteral("#F39C12");
     const QString HoverClaro       = QStringLiteral("#D0E9F6");
     const QString HoverEscuro      = QStringLiteral("#3B4045");
     const QString AlternadaClaro   = QStringLiteral("#F5F5F5");
     const QString AlternadaEscuro  = QStringLiteral("#232629");
-    // FocusHalo é o mesmo acento — separado para que F32.1 possa interpolar com alpha
-    const QString FocusHaloClaro   = QStringLiteral("#3DAEE9");
+    // FocusHalo: anel de foco 2px (AUD-A11Y-2). Claro escurecido p/ AA >=3:1; escuro já passa.
+    const QString FocusHaloClaro   = QStringLiteral("#1D8EC9");  // AA foco 3.19 (era #3DAEE9 / 2.18)
     const QString FocusHaloEscuro  = QStringLiteral("#3DAEE9");
 }
 
@@ -98,6 +103,12 @@ QString branco()    { return QStringLiteral("#ffffff"); }
 QString hover()     { return eEscuro() ? Cor::HoverEscuro     : Cor::HoverClaro;     }
 QString alternada() { return eEscuro() ? Cor::AlternadaEscuro : Cor::AlternadaClaro; }
 QString focusHalo() { return eEscuro() ? Cor::FocusHaloEscuro : Cor::FocusHaloClaro; }
+// Variantes "de texto" (AUD-A11Y-3): cor da MESMA família usada quando a cor é
+// texto/realce sobre o fundo (não preenchimento). No escuro coincide com a cor
+// de fill, que já passa AA; no claro usa a versão escurecida AA.
+QString acentoTexto()   { return eEscuro() ? Cor::AcentoEscuro   : Cor::AcentoTextoClaro;   }
+QString negativoTexto() { return eEscuro() ? Cor::NegativoEscuro : Cor::NegativoTextoClaro; }
+QString avisoTexto()    { return eEscuro() ? Cor::AvisoEscuro    : Cor::AvisoTextoClaro;    }
 
 QColor acentoCor()     { return QColor(acento());     }
 QColor hoverCor()      { return QColor(hover());      }
@@ -131,12 +142,15 @@ QString substituirTokens(const QString& template_qss)
     r.replace(QStringLiteral("@BORDA@"),            borda());
     r.replace(QStringLiteral("@ACENTO_HOVER@"),     Cor::AcentoHover);
     r.replace(QStringLiteral("@ACENTO_PRESSED@"),   Cor::AcentoPressed);
+    r.replace(QStringLiteral("@ACENTO_TEXTO@"),     acentoTexto());  // antes de @ACENTO@
     r.replace(QStringLiteral("@ACENTO@"),           acento());
     r.replace(QStringLiteral("@HOVER@"),            hover());
     r.replace(QStringLiteral("@POSITIVO@"),         positivo());
     r.replace(QStringLiteral("@NEGATIVO_HOVER@"),   Cor::NegativoHover);
     r.replace(QStringLiteral("@NEGATIVO_PRESSED@"), Cor::NegativoPressed);
+    r.replace(QStringLiteral("@NEGATIVO_TEXTO@"),   negativoTexto());  // antes de @NEGATIVO@
     r.replace(QStringLiteral("@NEGATIVO@"),         negativo());
+    r.replace(QStringLiteral("@AVISO_TEXTO@"),      avisoTexto());     // antes de @AVISO@
     r.replace(QStringLiteral("@AVISO@"),            aviso());
     r.replace(QStringLiteral("@BRANCO@"),           branco());
     r.replace(QStringLiteral("@FOCUS_HALO@"),       focusHalo());
