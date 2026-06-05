@@ -75,9 +75,9 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
 | AUD-QA-1 | 🟠 IMPORTANTE | Aberto | Novo | Build limpo do zero + `build_*/` no `.gitignore` + memória atualizada |
-| AUD-QA-2 | 🟠 IMPORTANTE | Aberto | Relaciona F27 | Cobertura repos Limitless > meta com fixtures HTML offline |
+| AUD-QA-2 | 🟠 IMPORTANTE | **Em andamento** (2026-06-05: parser de decklist Limitless testado; `resultados_limitless` exige refactor de testabilidade) | TODO 🟡 | Cobertura repos Limitless com fixtures HTML offline — decklist **verde**; resultados pendente |
 | AUD-QA-3 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `test_gerenciador_chaves`, 5 casos verdes) | TODO ✅ | Cobertura `gerenciador_chaves` (round-trip + adulteração + sem vazamento) — **verde** |
-| AUD-QA-4 | 🟠 IMPORTANTE | Aberto | Relaciona F2 | Cobertura `repositorio_cartas_scrydex` (JSON real + erros) |
+| AUD-QA-4 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: +4 casos em `test_repositorio_cartas_scrydex` — múltiplas cartas, nome/supertipo, sem-data, JSON inválido) | TODO ✅ | Cobertura scrydex (JSON real + malformado) — **verde** |
 | AUD-QA-5 | 🟠 IMPORTANTE | Aberto | Relaciona F42 | `test_atalhos` via `QTest::keyClick` verde |
 | AUD-QA-6 | 🟠 IMPORTANTE | Aberto | Relaciona F39 | `test_janela_principal` smoke + regressão F25.0.2 verde |
 | AUD-QA-7 | 🟢 COSMÉTICO | Aberto | Novo (relaciona F19) | Build após remoção dos repos mortos |
@@ -139,9 +139,9 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 4 | 20 | 17 | 41 |
-| Em andamento | 3 | 5 | 1 | 9 |
-| Fechado | 6 | 9 | 1 | 16 |
+| Aberto | 4 | 18 | 17 | 39 |
+| Em andamento | 3 | 6 | 1 | 10 |
+| Fechado | 6 | 10 | 1 | 17 |
 
 > **Atualização 2026-06-05 (pós-decisões do líder + ondas W1, W2 completa, W3-segurança + T4):**
 > - **Fechados (16):** LEGAL-1/2/3, COD-7, I18N-5, A11Y-4, A11Y-8, SEC-1/2/3, SEC-7, QA-3, **e os 3 UAF COD-1/2/3 + COD-5** — verificados sob ASan (T4): suíte 31/31 com `-DSANITIZE=ON` sem nenhum erro de sanitizer; `test_uaf_callbacks` reproduz o cenário destruição-com-callback-em-vôo.
