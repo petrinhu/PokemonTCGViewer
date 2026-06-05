@@ -1,6 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="ja_JP">
 <extra-human-reviewed>false</extra-human-reviewed><extra-translation-source>llm:claude-opus-4-7</extra-translation-source><context>
+    <name>AbaDecks</name>
+    <message>
+        <source>O deck importado tem regras violadas:
+
+• </source>
+        <translation>インポートしたデッキにルール違反があります:
+
+• </translation>
+    </message>
+    <message>
+        <source>
+
+Deseja salvar mesmo assim?</source>
+        <translation>
+
+それでも保存しますか？</translation>
+    </message>
+    <message>
+        <source>Deck com violações</source>
+        <translation>ルール違反のあるデッキ</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <source>Em construção, aguarde a versão 2.0</source>
@@ -77,6 +100,30 @@
         <source>+ Adicionar a deck</source>
         <translation>+ デッキに追加</translation>
     </message>
+    <message>
+        <source>Deck não encontrado</source>
+        <translation>デッキが見つかりません</translation>
+    </message>
+    <message>
+        <source>O deck selecionado não pôde ser localizado.</source>
+        <translation>選択したデッキが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Limite atingido</source>
+        <translation>上限に達しました</translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de "%1" no deck "%2" (somando mecânicas ex/V/VMAX/VSTAR/GX).</source>
+        <translation>デッキ「%2」にはすでに「%1」が4枚あります（ex／V／VMAX／VSTAR／GXのメカニクスを合算）。</translation>
+    </message>
+    <message>
+        <source>Adicionada</source>
+        <translation>追加しました</translation>
+    </message>
+    <message>
+        <source>"%1" adicionada ao deck "%2".</source>
+        <translation>「%1」をデッキ「%2」に追加しました。</translation>
+    </message>
 </context>
 <context>
     <name>apresentacao::AbaDeckbuilder</name>
@@ -93,12 +140,24 @@
         <translation>PTCGLをコピー</translation>
     </message>
     <message>
+        <source>Exportado</source>
+        <translation>エクスポートしました</translation>
+    </message>
+    <message>
+        <source>Lista do deck copiada para a área de transferência.</source>
+        <translation>デッキリストをクリップボードにコピーしました。</translation>
+    </message>
+    <message>
         <source>Salvar PDF…</source>
         <translation>PDFを保存…</translation>
     </message>
     <message>
         <source>Deletar deck</source>
         <translation>デッキを削除</translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck "%1"? Esta ação não pode ser desfeita.</source>
+        <translation>本当にデッキ「%1」を削除しますか？この操作は元に戻せません。</translation>
     </message>
     <message>
         <source>Deletar selecionadas</source>
@@ -125,8 +184,60 @@
         <translation>デッキの目標サイズ(公式デフォルト:60)</translation>
     </message>
     <message>
+        <source>Confirmar tamanho</source>
+        <translation>枚数の確認</translation>
+    </message>
+    <message>
+        <source>Decks oficiais sempre têm 60 cartas. Confirma o uso de %1 carta(s) como alvo deste deck?</source>
+        <translation>公式のデッキは常に60枚です。このデッキの目標枚数を%1枚にしてよろしいですか？</translation>
+    </message>
+    <message>
         <source>Sinergia ▶</source>
         <translation>シナジー ▶</translation>
+    </message>
+    <message>
+        <source>Limite de %1 cartas atingido</source>
+        <translation>%1枚の上限に達しました</translation>
+    </message>
+    <message>
+        <source>O deck já tem %1 carta(s). O alvo configurado é %2. Adicionar mesmo assim?</source>
+        <translation>デッキにはすでに%1枚あります。設定された目標は%2枚です。それでも追加しますか？</translation>
+    </message>
+    <message>
+        <source>Limite de 4 atingido</source>
+        <translation>4枚の上限に達しました</translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de "%1" no deck. A regra oficial do Pokémon TCG limita a 4 cartas com mesmo nome (mecânicas como ex / V / VMAX / GX são nomes distintos e não compartilham o limite).</source>
+        <translation>デッキにはすでに「%1」が4枚あります。ポケモンカードゲームの公式ルールでは、同じ名前のカードは4枚までに制限されています（ex／V／VMAX／GXなどのメカニクスは別の名前であり、この上限を共有しません）。</translation>
+    </message>
+    <message>
+        <source>Limite de 1 carta ACE SPEC por deck</source>
+        <translation>デッキにACE SPECは1枚まで</translation>
+    </message>
+    <message>
+        <source>"%1" é uma carta ACE SPEC. O deck já contém "%2". A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC por deck — remova "%2" antes de adicionar "%1".</source>
+        <translation>「%1」はACE SPECのカードです。デッキにはすでに「%2」が入っています。ポケモンカードゲームの公式ルールでは、デッキにACE SPECは1枚までしか入れられません。「%1」を追加する前に「%2」を取り除いてください。</translation>
+    </message>
+    <message>
+        <source>Erro ao salvar</source>
+        <translation>保存エラー</translation>
+    </message>
+    <message>
+        <source>Não foi possível salvar o arquivo em:
+%1</source>
+        <translation>次の場所にファイルを保存できませんでした:
+%1</translation>
+    </message>
+    <message>
+        <source>PDF salvo</source>
+        <translation>PDFを保存しました</translation>
+    </message>
+    <message>
+        <source>Decklist salvo em:
+%1</source>
+        <translation>デッキリストを次の場所に保存しました:
+%1</translation>
     </message>
 </context>
 <context>
@@ -161,12 +272,36 @@
         <translation>貼り付けられたテキストが大きすぎます（最大64 KB）。</translation>
     </message>
     <message>
+        <source>Erro de import</source>
+        <translation>インポートエラー</translation>
+    </message>
+    <message>
+        <source>Linha %1: %2</source>
+        <translation>%1行目: %2</translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation>複製</translation>
     </message>
     <message>
         <source>Exportar</source>
         <translation>エクスポート</translation>
+    </message>
+    <message>
+        <source>Deletar deck</source>
+        <translation>デッキを削除</translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck "%1"?</source>
+        <translation>本当にデッキ「%1」を削除しますか？</translation>
+    </message>
+    <message>
+        <source>Exportado</source>
+        <translation>エクスポートしました</translation>
+    </message>
+    <message>
+        <source>Lista do deck "%1" copiada para a área de transferência.</source>
+        <translation>デッキ「%1」のリストをクリップボードにコピーしました。</translation>
     </message>
 </context>
 <context>
@@ -296,7 +431,7 @@
     </message>
     <message>
         <source>Esta seção cobrirá os fundamentos do Pokémon VGC (Video Game Championships) — o formato competitivo oficial de batalhas em videogame da Pokémon Company. Diferente do TCG (que usa cartas físicas), o VGC é jogado nos jogos principais (Scarlet/Violet, futuras gerações) em duplas 4×4 com regras específicas.</source>
-        <translation>This section will cover the fundamentals of Pokémon VGC (Video Game Championships) — the official competitive format from The Pokémon Company. Unlike the TCG (which uses physical cards), VGC is played in main-series games (Scarlet/Violet, future generations) in 4×4 doubles with specific rules.</translation>
+        <translation>このセクションでは、ポケモンVGC（ビデオゲームチャンピオンシップス）の基礎を扱います。VGCは、ポケモンカンパニーが主催するビデオゲームの公式競技フォーマットです。物理的なカードを使うTCGとは異なり、VGCはメインのゲーム（スカーレット／バイオレット、今後の世代）で、特定のルールに基づき4対4のダブルバトルでプレイされます。</translation>
     </message>
     <message>
         <source>Regras de torneio</source>
@@ -304,7 +439,7 @@
     </message>
     <message>
         <source>Detalhes do formato vigente: duplas 4 vs 4 (Doubles), banimentos da Restricted/Banned List, Terastal e Tera Type, Item Clause, Species Clause, mecânicas de Open Team Sheet, tempo por turno, formato Best-of-3 das fases finais.</source>
-        <translation>Details of the current format: 4 vs 4 doubles, Restricted/Banned List bans, Terastal and Tera Type, Item Clause, Species Clause, Open Team Sheet mechanics, time per turn, Best-of-3 format for finals.</translation>
+        <translation>現行フォーマットの詳細: 4対4のダブルバトル（Doubles）、レストリクテッド／禁止リストによる制限、テラスタルとテラスタイプ、アイテム条項、種族条項、オープンチームシートのメカニクス、ターンごとの持ち時間、決勝ラウンドの3本先取（Best-of-3）形式。</translation>
     </message>
     <message>
         <source>Construção de equipe</source>
@@ -312,7 +447,7 @@
     </message>
     <message>
         <source>Ferramentas para montar equipes competitivas: distribuição de EVs (Effort Values) e IVs (Individual Values), escolha de Naturezas, Habilidades e Itens, Movimentos e cobertura de tipos, validação contra a Restricted List atual.</source>
-        <translation>Tools to build competitive teams: EV (Effort Values) and IV (Individual Values) distribution, Nature selection, Abilities and Items, Moves and type coverage, validation against the current Restricted List.</translation>
+        <translation>競技用チームを構築するためのツール: 努力値（EV）と個体値（IV）の配分、性格・特性・持ち物の選択、技とタイプ相性の補完、現行のレストリクテッドリストに対する検証。</translation>
     </message>
     <message>
         <source>Estratégias e papéis</source>
@@ -320,7 +455,7 @@
     </message>
     <message>
         <source>Conceitos táticos: arquétipos (Trick Room, Sun, Rain, Tailwind, Hyper Offense), papéis (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), previsões e mind games, calculadora de dano integrada, replays comentados.</source>
-        <translation>Tactical concepts: archetypes (Trick Room, Sun, Rain, Tailwind, Hyper Offense), roles (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), predictions and mind games, integrated damage calculator, commented replays.</translation>
+        <translation>戦術的な概念: アーキタイプ（トリックルーム、晴れ、雨、おいかぜ、ハイパーオフェンス）、役割（リード、ピボット、積みエース、壁破り、サポート、リダイレクト）、読み合いと心理戦、統合されたダメージ計算機、解説付きのリプレイ。</translation>
     </message>
     <message>
         <source>Recursos do app para VGC</source>
@@ -328,7 +463,7 @@
     </message>
     <message>
         <source>Funcionalidades planejadas: importação de equipes do PokéPaste/Pokémon Showdown, exportação no formato oficial, biblioteca de equipes salvas, integração com Smogon Damage Calculator, lista de torneios e resultados, ranking de meta.</source>
-        <translation>Planned features: team import from PokéPaste/Pokémon Showdown, export in official format, saved teams library, integration with Smogon Damage Calculator, tournament list and results, meta ranking.</translation>
+        <translation>予定されている機能: PokéPaste／Pokémon Showdownからのチームのインポート、公式形式でのエクスポート、保存したチームのライブラリ、Smogon Damage Calculatorとの連携、大会と結果の一覧、メタのランキング。</translation>
     </message>
 </context>
 <context>
@@ -719,6 +854,14 @@ Com chave aprovada: limite elevado + endpoint /decks disponível.</source>
     <message>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <source>Seleção vazia</source>
+        <translation>選択がありません</translation>
+    </message>
+    <message>
+        <source>Selecione um deck ou crie um novo antes de confirmar.</source>
+        <translation>確定する前に、デッキを選択するか新しく作成してください。</translation>
     </message>
 </context>
 <context>
@@ -1115,7 +1258,7 @@ Esta ação NÃO pode ser desfeita.</source>
     </message>
     <message>
         <source>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Versão:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, com Deckbuilder, importação/exportação, sinergia baseada em torneios e validação de regras de construção.&lt;/p&gt;&lt;h3&gt;Estado atual&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Tema:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Idioma:&lt;/b&gt; pt-br &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Tecnologias&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Linguagem/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistência:&lt;/b&gt; SQLite (Domínio público)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Criptografia:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tipografia:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tema:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Regras &amp;amp; dados&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Regras:&lt;/b&gt; oficiais de &lt;a href='https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/'&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; com chave gratuita obtida de &lt;a href='https://dev.pokemontcg.io'&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resultados de torneios:&lt;/b&gt; &lt;a href='https://limitlesstcg.com'&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Equipe&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ideia, autoria, design principal, arquitetura, vibe coding básico, stack, mid/back/fundação:&lt;/b&gt; &lt;a href='https://github.com/DragonDRV'&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;UI/UX frontend principal, vibe coding avançado, tokens do Claude Code:&lt;/b&gt; Petrus (pai do DragonDRV ali...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Recursos visuais&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ícone do app:&lt;/b&gt; &lt;a href='https://blog.google/products/gemini/updated-image-editing-model/'&gt;Nano Banana&lt;/a&gt; (modelo de imagem do Google Gemini, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ícones dos botões:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pós-processamento:&lt;/b&gt; &lt;a href='https://www.remove.bg'&gt;remove.bg&lt;/a&gt; (remoção de fundo)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Site:&lt;/b&gt; &lt;a href='https://claude.com/claude-code'&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repositório &amp;amp; licença&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repositório:&lt;/b&gt; &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer'&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Licença:&lt;/b&gt; &lt;a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — uso pessoal e educacional permitido, uso comercial proibido.&lt;/p&gt;&lt;h3&gt;Contato &amp;amp; reportes (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'&gt;Codeberg Issues (label i18n)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Reportes de tradução: por favor escreva em &lt;b&gt;português&lt;/b&gt; ou &lt;b&gt;inglês internacional&lt;/b&gt; — são os idiomas que o mantenedor lê com fluência.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Por favor não me processem, não tenho dinheiro e não ganho nada com isso, só gastei uns 15 milhões de tokens (isso não é brincadeira!) da Anthropic, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Version:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Desktop application for browsing and searching Pokémon TCG cards, with Deckbuilder, import/export, tournament-based synergy and deck-construction rule validation.&lt;/p&gt;&lt;h3&gt;Current state&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Theme:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Language:&lt;/b&gt; en &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Technologies&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Language/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistence:&lt;/b&gt; SQLite (Public domain)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Cryptography:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Typography:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Theme:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Rules &amp;amp; data&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Rules:&lt;/b&gt; official from &lt;a href='https://www.pokemon.com/us/pokemon-tcg/'&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; with free key from &lt;a href='https://dev.pokemontcg.io'&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tournament results:&lt;/b&gt; &lt;a href='https://limitlesstcg.com'&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Team&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Idea, authorship, main design, architecture, basic vibe coding, stack, mid/back/foundation:&lt;/b&gt; &lt;a href='https://github.com/DragonDRV'&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;Main UI/UX frontend, advanced vibe coding, Claude Code tokens:&lt;/b&gt; Petrus (DragonDRV's dad over there...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Visual assets&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;App icon:&lt;/b&gt; &lt;a href='https://blog.google/products/gemini/updated-image-editing-model/'&gt;Nano Banana&lt;/a&gt; (Google Gemini image model, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Button icons:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Post-processing:&lt;/b&gt; &lt;a href='https://www.remove.bg'&gt;remove.bg&lt;/a&gt; (background removal)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Site:&lt;/b&gt; &lt;a href='https://claude.com/claude-code'&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repository &amp;amp; license&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repository:&lt;/b&gt; &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer'&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;License:&lt;/b&gt; &lt;a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — personal and educational use permitted, commercial use prohibited.&lt;/p&gt;&lt;h3&gt;Contact &amp;amp; reports (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'&gt;Codeberg Issues (i18n label)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Translation reports: please write in &lt;b&gt;Portuguese&lt;/b&gt; or &lt;b&gt;international English&lt;/b&gt; — those are the languages the maintainer reads fluently.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon and related trademarks belong to The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Please don't sue me, I have no money and gain nothing from this, I just spent some 15 million tokens (no joke!) from Anthropic, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;バージョン:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;ビルド:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;ポケモンカードゲームのカードを閲覧・検索するためのデスクトップアプリです。デッキビルダー、インポート／エクスポート、大会データに基づくシナジー、構築ルールの検証を備えています。&lt;/p&gt;&lt;h3&gt;現在の状態&lt;/h3&gt;&lt;p&gt;&lt;b&gt;テーマ:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;言語:&lt;/b&gt; 日本語 &amp;nbsp;·&amp;nbsp; &lt;b&gt;スタンダード:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;使用技術&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;言語／フレームワーク:&lt;/b&gt; C++23、Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;永続化:&lt;/b&gt; SQLite (パブリックドメイン)&lt;/li&gt;&lt;li&gt;&lt;b&gt;暗号化:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;タイポグラフィ:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;テーマ:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;ルール &amp;amp; データ&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;ルール:&lt;/b&gt; &lt;a href='https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/'&gt;pokemon.com&lt;/a&gt; の公式ルール&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; &lt;a href='https://dev.pokemontcg.io'&gt;dev.pokemontcg.io&lt;/a&gt; で取得した無料キーを使用&lt;/li&gt;&lt;li&gt;&lt;b&gt;大会の結果:&lt;/b&gt; &lt;a href='https://limitlesstcg.com'&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;チーム&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;アイデア、制作、メインデザイン、アーキテクチャ、基本的なバイブコーディング、スタック、ミドル／バック／基盤:&lt;/b&gt; &lt;a href='https://github.com/DragonDRV'&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;UI/UXフロントエンドのメイン担当、高度なバイブコーディング、Claude Codeのトークン:&lt;/b&gt; Petrus（DragonDRVの父…）&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;ビジュアル素材&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;アプリのアイコン:&lt;/b&gt; &lt;a href='https://blog.google/products/gemini/updated-image-editing-model/'&gt;Nano Banana&lt;/a&gt;（GoogleのGeminiの画像モデル、&lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;）&lt;/li&gt;&lt;li&gt;&lt;b&gt;ボタンのアイコン:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;後処理:&lt;/b&gt; &lt;a href='https://www.remove.bg'&gt;remove.bg&lt;/a&gt;（背景の除去）&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;サイト:&lt;/b&gt; &lt;a href='https://claude.com/claude-code'&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;プラグイン:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;スキル:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;フック:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;エージェント:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;リポジトリ &amp;amp; ライセンス&lt;/h3&gt;&lt;p&gt;&lt;b&gt;リポジトリ:&lt;/b&gt; &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer'&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;ライセンス:&lt;/b&gt; &lt;a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — 個人および教育目的での使用は許可、商用利用は禁止。&lt;/p&gt;&lt;h3&gt;連絡先 &amp;amp; 報告 (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'&gt;Codeberg Issues（ラベル i18n）&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;翻訳の報告: &lt;b&gt;ポルトガル語&lt;/b&gt;または&lt;b&gt;国際英語&lt;/b&gt;でお書きください。これらはメンテナーが流暢に読める言語です。&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;ポケモンおよびその商標は The Pokémon Company / Nintendo / Game Freak / Creatures Inc. に帰属します。&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;どうか訴えないでください。お金もないし、これで何も稼いでいません。Anthropicのトークンを1500万ほど使っただけです（冗談じゃないですよ！）、へへ… 😭💸&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>🔄 Verificar atualizações</source>
@@ -1314,34 +1457,34 @@ cumprir uma das condições de vitória descritas em "Como vencer".&lt;/p&gt;
 GLC), consulte a página oficial em &lt;i&gt;pokemon.com&lt;/i&gt; da sua região.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;Como começar uma partida&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;Como vencer&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Official Pokémon TCG rules&lt;/h2&gt;
+        <translation>&lt;h2&gt;ポケモンカードゲームの公式ルール&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;The &lt;i&gt;Pokémon Trading Card Game&lt;/i&gt; is a card game for 2 players
-published by The Pokémon Company International. Each player builds a
-60-card deck and plays alternating turns. Whoever fulfills one of the
-victory conditions described in "How to win" wins.&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;&lt;i&gt;ポケモンカードゲーム&lt;/i&gt;は、The Pokémon Company International が
+発行する2人用のカードゲームです。各プレイヤーは60枚の
+デッキを組み、ターンを交互に行いながら対戦します。「勝ち方」で説明される
+勝利条件のいずれかを満たした方が勝ちます。&lt;/p&gt;
 
-&lt;h3&gt;Structure of this section&lt;/h3&gt;
-&lt;p&gt;This section covers the fundamental rules across 11 sub-topics:&lt;/p&gt;
+&lt;h3&gt;このセクションの構成&lt;/h3&gt;
+&lt;p&gt;このセクションでは、11個のサブトピックに分けて基本ルールを扱います:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;How to start a match&lt;/b&gt; — initial setup.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Active Pokémon and Bench&lt;/b&gt; — in-play positioning.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Turn phases&lt;/b&gt; — ordered sequence of actions.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Attack, damage, weakness and resistance&lt;/b&gt; — combat.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Retreat and Energy cost&lt;/b&gt; — switching the Active.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Special conditions&lt;/b&gt; — status effects (5 types).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Trainer cards&lt;/b&gt; — Items, Supporters, Stadiums, Tools.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution&lt;/b&gt; — turning Basic into Stage 1 and 2.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Basic vs special Energy&lt;/b&gt; — combat resources.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;How to win&lt;/b&gt; — end-of-match conditions.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;対戦の始め方&lt;/b&gt; — 最初の準備。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;バトル場とベンチ&lt;/b&gt; — 場での配置。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ターンの流れ&lt;/b&gt; — 行動の決められた順序。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ワザ、ダメージ、弱点、抵抗力&lt;/b&gt; — 戦闘。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;にげると必要なエネルギー&lt;/b&gt; — バトルポケモンの交代。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;特殊状態&lt;/b&gt; — 状態の効果（5種類）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;トレーナーズカード&lt;/b&gt; — グッズ、サポート、スタジアム、ポケモンのどうぐ。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;進化&lt;/b&gt; — たねポケモンから1進化・2進化への変化。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;基本エネルギーと特殊エネルギー&lt;/b&gt; — 戦闘のリソース。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;勝ち方&lt;/b&gt; — 対戦の終了条件。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Reference source&lt;/h3&gt;
-&lt;p&gt;For the full competitive ruleset (Standard, Expanded and GLC formats),
-consult the official page at &lt;i&gt;pokemon.com&lt;/i&gt; for your region.&lt;/p&gt;
+&lt;h3&gt;参照元&lt;/h3&gt;
+&lt;p&gt;競技ルールの全文（スタンダード、エクストラ、GLCの各フォーマット）については、
+お住まいの地域の &lt;i&gt;pokemon.com&lt;/i&gt; の公式ページをご覧ください。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;How to start a match&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;How to win&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;対戦の始め方&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;勝ち方&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Como começar uma partida</source>
@@ -1397,54 +1540,54 @@ faz um &lt;b&gt;mulligan&lt;/b&gt;:&lt;/p&gt;
 &lt;li&gt;Quem joga primeiro &lt;b&gt;não pode usar carta de Apoiador&lt;/b&gt; no primeiro turno.&lt;/li&gt;
 &lt;li&gt;Pokémon que acabou de chegar &lt;b&gt;não pode evoluir&lt;/b&gt; ainda — espera o próximo turno!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;How to start playing 🎬&lt;/h2&gt;
+        <translation>&lt;h2&gt;遊び方を始めよう 🎬&lt;/h2&gt;
 
-&lt;h3&gt;What you need&lt;/h3&gt;
+&lt;h3&gt;必要なもの&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;2 decks of 60 cards (1 per player) 🃏&lt;/li&gt;
-&lt;li&gt;1 coin 🪙&lt;/li&gt;
-&lt;li&gt;Markers to track damage ❤&lt;/li&gt;
+&lt;li&gt;60枚のデッキ2つ（プレイヤーごとに1つ） 🃏&lt;/li&gt;
+&lt;li&gt;コイン1枚 🪙&lt;/li&gt;
+&lt;li&gt;ダメージを記録するためのカウンター ❤&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Step by step&lt;/h3&gt;
+&lt;h3&gt;ステップ・バイ・ステップ&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Shuffle&lt;/b&gt; your deck.&lt;/li&gt;
-&lt;li&gt;Flip a &lt;b&gt;coin&lt;/b&gt;. Whoever wins chooses to go first!&lt;/li&gt;
-&lt;li&gt;Each one &lt;b&gt;draws 7 cards&lt;/b&gt;. ✋&lt;/li&gt;
-&lt;li&gt;Place &lt;b&gt;1 Basic Pokémon&lt;/b&gt; as Active (in front). 💪&lt;/li&gt;
-&lt;li&gt;You can place up to &lt;b&gt;5 Pokémon&lt;/b&gt; on the Bench (behind). 🪑&lt;/li&gt;
-&lt;li&gt;Set aside &lt;b&gt;6 prize cards&lt;/b&gt;. 🎁&lt;/li&gt;
-&lt;li&gt;You both flip everything face up and the game begins! 🎉&lt;/li&gt;
+&lt;li&gt;デッキを&lt;b&gt;シャッフル&lt;/b&gt;します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;コイントス&lt;/b&gt;をします。勝った人が先攻か後攻かを選べます！&lt;/li&gt;
+&lt;li&gt;それぞれ&lt;b&gt;カードを7枚引きます&lt;/b&gt;。 ✋&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;たねポケモン1匹&lt;/b&gt;をバトル場（手前）に置きます。 💪&lt;/li&gt;
+&lt;li&gt;ベンチ（後ろ）には&lt;b&gt;最大5匹のポケモン&lt;/b&gt;を置けます。 🪑&lt;/li&gt;
+&lt;li&gt;サイドとして&lt;b&gt;6枚のカード&lt;/b&gt;を分けて置きます。 🎁&lt;/li&gt;
+&lt;li&gt;全部を表にして、ゲーム開始です！ 🎉&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;No Pokémon came? Mulligan!&lt;/h3&gt;
-&lt;p&gt;If your 7-card hand has no Basic Pokémon, you take a
-&lt;b&gt;mulligan&lt;/b&gt;:&lt;/p&gt;
+&lt;h3&gt;ポケモンが1匹も来なかった？マリガン！&lt;/h3&gt;
+&lt;p&gt;引いた7枚の手札にたねポケモンが1匹もいない場合は、
+&lt;b&gt;マリガン&lt;/b&gt;をします:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Show the 7 cards to the opponent.&lt;/li&gt;
-&lt;li&gt;Shuffle everything back into the deck.&lt;/li&gt;
-&lt;li&gt;Draw 7 cards again.&lt;/li&gt;
-&lt;li&gt;If still no Basic, take another mulligan and repeat!&lt;/li&gt;
-&lt;li&gt;When a Basic finally comes, the game starts normally.&lt;/li&gt;
+&lt;li&gt;7枚のカードを相手に見せます。&lt;/li&gt;
+&lt;li&gt;全部をデッキに戻してシャッフルします。&lt;/li&gt;
+&lt;li&gt;もう一度7枚引きます。&lt;/li&gt;
+&lt;li&gt;それでもたねポケモンが来なければ、もう一度マリガンを繰り返します！&lt;/li&gt;
+&lt;li&gt;ようやくたねポケモンが来たら、ふつうにゲームを始めます。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Consolation prize for the opponent 🍬&lt;/h3&gt;
-&lt;p&gt;For &lt;b&gt;each&lt;/b&gt; mulligan you take, the opponent draws
-&lt;b&gt;1 extra card&lt;/b&gt;! It accumulates:&lt;/p&gt;
+&lt;h3&gt;相手への思いやりプレゼント 🍬&lt;/h3&gt;
+&lt;p&gt;あなたがマリガンを&lt;b&gt;1回&lt;/b&gt;するごとに、相手は
+&lt;b&gt;カードを1枚多く&lt;/b&gt;引けます！どんどん増えていきます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;1 mulligan = opponent draws 1 extra card&lt;/li&gt;
-&lt;li&gt;2 mulligans = opponent draws 2 extra cards&lt;/li&gt;
-&lt;li&gt;3 mulligans = opponent draws 3 extra cards&lt;/li&gt;
-&lt;li&gt;...and so on!&lt;/li&gt;
+&lt;li&gt;マリガン1回 = 相手はカードを1枚多く引く&lt;/li&gt;
+&lt;li&gt;マリガン2回 = 相手はカードを2枚多く引く&lt;/li&gt;
+&lt;li&gt;マリガン3回 = 相手はカードを3枚多く引く&lt;/li&gt;
+&lt;li&gt;…という具合に！&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;💡 That is why it is good to have &lt;b&gt;several Basic Pokémon&lt;/b&gt; in the deck — about
-8 to 12 — to reduce mulligan chances!&lt;/p&gt;
+&lt;p&gt;💡 だからこそ、デッキには&lt;b&gt;たねポケモンを何匹も&lt;/b&gt;——だいたい
+8〜12匹——入れておくとよいのです。マリガンの可能性を減らせます！&lt;/p&gt;
 
-&lt;h3&gt;⚠ Important first turn rules&lt;/h3&gt;
+&lt;h3&gt;⚠ 最初のターンの大事なルール&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;cannot attack&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;cannot play a Supporter card&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;A Pokémon that just arrived &lt;b&gt;cannot evolve&lt;/b&gt; yet — wait for next turn!&lt;/li&gt;
+&lt;li&gt;先攻のプレイヤーは、最初のターンに&lt;b&gt;ワザを使えません&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;先攻のプレイヤーは、最初のターンに&lt;b&gt;サポートのカードを使えません&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;場に出たばかりのポケモンは、&lt;b&gt;まだ進化できません&lt;/b&gt;——次のターンを待ちましょう！&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -1537,95 +1680,92 @@ evolução madura).&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Pokémon Ativo e Banco&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Fases do turno&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolução&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;How to start a match&lt;/h2&gt;
+        <translation>&lt;h2&gt;対戦の始め方&lt;/h2&gt;
 
-&lt;h3&gt;Prerequisites&lt;/h3&gt;
+&lt;h3&gt;前提条件&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;2 official decks of 60 cards each (1 per player).&lt;/li&gt;
-&lt;li&gt;1 standard coin (heads/tails) or a 6-sided die.&lt;/li&gt;
-&lt;li&gt;1 set of damage counters (10 and 50 points) per player.&lt;/li&gt;
-&lt;li&gt;1 Active Pokémon marker (optional, standard GX/V/VMAX of the era).&lt;/li&gt;
+&lt;li&gt;60枚ずつの公式デッキ2つ（プレイヤーごとに1つ）。&lt;/li&gt;
+&lt;li&gt;標準的なコイン（表／裏）1枚、または6面ダイス1個。&lt;/li&gt;
+&lt;li&gt;プレイヤーごとにダメージカウンター1式（10と50）。&lt;/li&gt;
+&lt;li&gt;バトルポケモンのマーカー1つ（任意、その時代のGX／V／VMAXの標準）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Opening procedure (algorithm)&lt;/h3&gt;
+&lt;h3&gt;開始の手順（アルゴリズム）&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Shuffle&lt;/b&gt; your 60-card deck. Present it to the opponent for an optional
-cut.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Determine the starting player&lt;/b&gt; via coin flip. The winner decides
-to play first or second.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Draw 7 cards&lt;/b&gt; as the opening hand.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Check for a Basic Pokémon&lt;/b&gt; in your hand:
+&lt;li&gt;60枚のデッキを&lt;b&gt;シャッフル&lt;/b&gt;します。任意で相手にカットしてもらうために差し出します。&lt;/li&gt;
+&lt;li&gt;コイントスで&lt;b&gt;先攻プレイヤーを決めます&lt;/b&gt;。勝った方が先攻か後攻かを決めます。&lt;/li&gt;
+&lt;li&gt;初手として&lt;b&gt;カードを7枚引きます&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;手札に&lt;b&gt;たねポケモンがあるか確認します&lt;/b&gt;:
   &lt;ul&gt;
-  &lt;li&gt;If at least 1 Basic Pokémon is present, place 1 as the &lt;b&gt;Active
-  Pokémon&lt;/b&gt; (facing the opponent, face down).&lt;/li&gt;
-  &lt;li&gt;If no Basic Pokémon is in hand, declare a &lt;b&gt;mulligan&lt;/b&gt;
-  (redraw procedure).&lt;/li&gt;
+  &lt;li&gt;たねポケモンが1匹以上いれば、1匹を&lt;b&gt;バトル
+  ポケモン&lt;/b&gt;として置きます（相手に向け、裏向きに）。&lt;/li&gt;
+  &lt;li&gt;手札にたねポケモンが1匹もいなければ、&lt;b&gt;マリガン&lt;/b&gt;
+  （引き直しの手順）を宣言します。&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Optionally place up to 5 Basic Pokémon on the Bench&lt;/b&gt;, face
-down.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Set aside 6 cards from the top of the deck&lt;/b&gt; as &lt;b&gt;Prize
-Cards&lt;/b&gt;, face down, positioned to your left.&lt;/li&gt;
-&lt;li&gt;When both players finish setup, flip the Active Pokémon and those on the
-Bench face up simultaneously.&lt;/li&gt;
-&lt;li&gt;The starting player begins the first turn.&lt;/li&gt;
+&lt;li&gt;任意で&lt;b&gt;たねポケモンを最大5匹までベンチに置きます&lt;/b&gt;。裏向きにします。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキの上から6枚を&lt;/b&gt;、&lt;b&gt;サイド&lt;/b&gt;として裏向きで
+自分の左側に置きます。&lt;/li&gt;
+&lt;li&gt;両プレイヤーが準備を終えたら、バトルポケモンとベンチの
+ポケモンを同時に表にします。&lt;/li&gt;
+&lt;li&gt;先攻プレイヤーが最初のターンを始めます。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Mulligan procedure&lt;/h3&gt;
-&lt;p&gt;When the initial 7-card hand contains no Basic Pokémon, the
-player declares a &lt;b&gt;mulligan&lt;/b&gt; and executes this procedure:&lt;/p&gt;
+&lt;h3&gt;マリガンの手順&lt;/h3&gt;
+&lt;p&gt;初手の7枚にたねポケモンが1匹も含まれていない場合、
+プレイヤーは&lt;b&gt;マリガン&lt;/b&gt;を宣言し、この手順を行います:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Reveal all 7 cards in hand to the opponent to confirm the
-absence of a Basic.&lt;/li&gt;
-&lt;li&gt;Shuffle the 7 cards back into the deck.&lt;/li&gt;
-&lt;li&gt;Draw 7 new cards.&lt;/li&gt;
-&lt;li&gt;Check again: if the new hand also has no Basic, declare
-another mulligan and repeat from step 1.&lt;/li&gt;
-&lt;li&gt;When the hand finally contains at least 1 Basic Pokémon, proceed
-with normal setup (place the Basic as Active, etc.).&lt;/li&gt;
+&lt;li&gt;たねポケモンがいないことを確認するため、手札の7枚すべてを
+相手に見せます。&lt;/li&gt;
+&lt;li&gt;7枚をデッキに戻してシャッフルします。&lt;/li&gt;
+&lt;li&gt;新たに7枚引きます。&lt;/li&gt;
+&lt;li&gt;もう一度確認します: 新しい手札にもたねポケモンがいなければ、
+さらにマリガンを宣言し、手順1から繰り返します。&lt;/li&gt;
+&lt;li&gt;ようやく手札にたねポケモンが1匹以上来たら、通常の準備
+（たねポケモンをバトル場に置くなど）に進みます。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Compensation to the opponent (cumulative)&lt;/h3&gt;
-&lt;p&gt;For each declared mulligan, the opponent gains the right to draw
-&lt;b&gt;1 additional card&lt;/b&gt; at the end of the procedure. Additional
-cards are cumulative:&lt;/p&gt;
+&lt;h3&gt;相手への補償（累積）&lt;/h3&gt;
+&lt;p&gt;マリガンを宣言するごとに、相手は手順の最後に
+&lt;b&gt;カードを1枚多く&lt;/b&gt;引く権利を得ます。追加で引ける
+カードは累積します:&lt;/p&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Mulligans declared&lt;/th&gt;&lt;th&gt;Extra cards the opponent draws&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1 card&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;2 cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;3 cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;N&lt;/td&gt;&lt;td&gt;N cards&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;宣言したマリガン&lt;/th&gt;&lt;th&gt;相手が多く引けるカード&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1枚&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;2枚&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;3枚&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;N&lt;/td&gt;&lt;td&gt;N枚&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
-&lt;p&gt;The opponent decides whether or not to accept the extra cards (may decline
-in tournaments to avoid late deck-out). There is no maximum limit of
-consecutive mulligans. In extreme cases (8+ mulligans), the opponent
-keeps the option of declining part or all of the compensation.&lt;/p&gt;
+&lt;p&gt;相手は追加のカードを受け取るかどうかを決められます（大会では、
+終盤の山切れを避けるため辞退できます）。連続でできるマリガンの
+上限はありません。極端な場合（8回以上）、相手は補償の一部または
+すべてを辞退する選択を保持します。&lt;/p&gt;
 
-&lt;h3&gt;Practical example&lt;/h3&gt;
-&lt;p&gt;Case: player A starts with a 7-card hand without a Basic (mulligan 1),
-shuffles, draws 7 new ones, still no Basic (mulligan 2), shuffles,
-draws 7 new ones, now has 1 Basic. Result: 2 mulligans declared.
-Player B (opponent) gains 2 extra cards at the end of setup,
-totaling an opening hand of 9 cards.&lt;/p&gt;
+&lt;h3&gt;具体例&lt;/h3&gt;
+&lt;p&gt;例: プレイヤーAは初手7枚にたねポケモンがなく（マリガン1回）、
+シャッフルして新たに7枚引いてもまだたねポケモンがなく（マリガン2回）、
+シャッフルして新たに7枚引き、ようやくたねポケモンが1匹来ます。結果: マリガン2回。
+プレイヤーB（相手）は準備の最後にカードを2枚多く引き、
+初手は合計9枚になります。&lt;/p&gt;
 
-&lt;h3&gt;First turn restrictions&lt;/h3&gt;
+&lt;h3&gt;最初のターンの制限&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Player 1 &lt;b&gt;cannot attack&lt;/b&gt; on the first turn (rule
-introduced in 2020).&lt;/li&gt;
-&lt;li&gt;Player 1 &lt;b&gt;cannot play a Supporter&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;A freshly played Pokémon cannot evolve on the same turn (mature evolution
-rule).&lt;/li&gt;
+&lt;li&gt;先攻プレイヤーは最初のターンに&lt;b&gt;ワザを使えません&lt;/b&gt;（2020年に
+導入されたルール）。&lt;/li&gt;
+&lt;li&gt;先攻プレイヤーは最初のターンに&lt;b&gt;サポートを使えません&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;場に出たばかりのポケモンは、同じターンに進化できません（進化に
+関する成熟ルール）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;トラブルシューティング&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The deck contains fewer than 60 cards.&lt;/td&gt;&lt;td&gt;The deck is invalid. Add cards until it reaches 60.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The deck contains zero Basic Pokémon.&lt;/td&gt;&lt;td&gt;The deck is invalid. Add at least 1 Basic Pokémon (recommended: 8 to 12).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;3+ consecutive mulligans by the same player.&lt;/td&gt;&lt;td&gt;The opponent accumulates 3+ extra cards. Consider revising the proportion of Basics in the deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;もし&lt;/th&gt;&lt;th&gt;その場合&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;デッキが60枚未満。&lt;/td&gt;&lt;td&gt;そのデッキは無効です。60枚になるまでカードを追加してください。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;デッキにたねポケモンが0匹。&lt;/td&gt;&lt;td&gt;そのデッキは無効です。たねポケモンを最低1匹（推奨: 8〜12匹）追加してください。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;同じプレイヤーが3回以上連続でマリガン。&lt;/td&gt;&lt;td&gt;相手はカードを3枚以上多く引きます。デッキ内のたねポケモンの割合を見直すとよいでしょう。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Active Pokémon and Bench&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Turn phases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolution&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;バトル場とベンチ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;ターンの流れ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;進化&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Pokémon Ativo e Banco</source>
@@ -1673,46 +1813,47 @@ normalmente.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;Como vencer&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Active Pokémon and Bench&lt;/h2&gt;
+        <translation>&lt;h2&gt;バトル場とベンチ&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;In play, a player keeps Pokémon in two distinct zones:&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;対戦中、プレイヤーは2つの異なるゾーンにポケモンを置きます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Active position&lt;/b&gt; (1 required Pokémon): the Pokémon that attacks,
-receives direct attacks and whose fall concedes a prize to the opponent.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Bench&lt;/b&gt; (up to 5 Pokémon): reserve zone. Bench Pokémon do not
-attack nor receive direct damage, except by specific effects of
-attacks or abilities that indicate "Bench damage".&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;バトル場&lt;/b&gt;（必ずポケモン1匹）: ワザで攻撃し、
+直接ワザを受け、きぜつすると相手にサイドを取られるポケモン。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチ&lt;/b&gt;（最大5匹）: 控えのゾーン。ベンチのポケモンは
+攻撃も直接のダメージも受けません。ただし「ベンチへのダメージ」を
+指定するワザや特性の特定の効果による場合を除きます。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Detailed mechanics&lt;/h3&gt;
+&lt;h3&gt;詳しいメカニクス&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;The Active Pokémon is the only valid target for most attacks.&lt;/li&gt;
-&lt;li&gt;The Bench accepts at most 5 Pokémon at the same time. If the limit is
-reached, the player cannot play more Basics from the bench until space opens.&lt;/li&gt;
-&lt;li&gt;When the Active Pokémon is knocked out (KO), the player chooses a
-Bench Pokémon to promote to the Active position immediately.&lt;/li&gt;
-&lt;li&gt;If the player has no Pokémon on the Bench and the Active is knocked out,
-the player &lt;b&gt;loses&lt;/b&gt; the match (condition "No Pokémon in play").&lt;/li&gt;
-&lt;li&gt;Basic Pokémon can be played to the Bench directly from hand at any
-time during the main phase of the turn.&lt;/li&gt;
-&lt;li&gt;Energies and Tools attached to the Pokémon stay with it
-when promoted from Bench to Active.&lt;/li&gt;
+&lt;li&gt;バトルポケモンは、ほとんどのワザの唯一の有効な対象です。&lt;/li&gt;
+&lt;li&gt;ベンチには同時に最大5匹までのポケモンしか置けません。上限に
+達した場合、空きができるまでベンチにたねポケモンを出せません。&lt;/li&gt;
+&lt;li&gt;バトルポケモンがきぜつ（KO）したら、プレイヤーはベンチから
+ポケモンを1匹選び、すぐにバトル場へ出します。&lt;/li&gt;
+&lt;li&gt;ベンチにポケモンがおらず、バトルポケモンがきぜつした場合、
+そのプレイヤーは対戦に&lt;b&gt;負けます&lt;/b&gt;（「場にポケモンがいない」条件）。&lt;/li&gt;
+&lt;li&gt;たねポケモンは、ターンのメインの段階であればいつでも手札から
+直接ベンチに出せます。&lt;/li&gt;
+&lt;li&gt;ポケモンについたエネルギーやどうぐは、ベンチからバトル場へ
+出されるときも一緒に移ります。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Retreat:&lt;/b&gt; voluntarily switching the Active Pokémon costs Energy
-(see "Retreat and Energy cost").&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Forced promotion:&lt;/b&gt; some attacks (e.g., &lt;i&gt;Boss's Orders&lt;/i&gt;)
-force the opponent to switch their Active for one from the Bench you choose.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Passive abilities on the Bench:&lt;/b&gt; certain abilities
-(&lt;i&gt;Ability&lt;/i&gt;) activate even from the Bench. Always check the card text.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Bench damage:&lt;/b&gt; attacks like "Spread Damage" or "Snipe Damage"
-spread damage to Bench Pokémon. Weakness and resistance apply normally.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;にげる:&lt;/b&gt; バトルポケモンを自分から交代するにはエネルギーが
+必要です（「にげると必要なエネルギー」を参照）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;強制的な入れ替え:&lt;/b&gt; 一部のワザ（例: &lt;i&gt;ボスの指令&lt;/i&gt;）は、
+相手のバトルポケモンを、あなたが選んだベンチのポケモンと入れ替えさせます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチでの受動的な特性:&lt;/b&gt; 一部の特性
+（&lt;i&gt;Ability&lt;/i&gt;）はベンチからでも発動します。必ずカードのテキストを確認してください。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチへのダメージ:&lt;/b&gt; 「ばらまきダメージ」や「ねらいうち
+ダメージ」のようなワザは、ベンチのポケモンにもダメージを与えます。弱点と抵抗力は
+通常どおり適用されます。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;How to win&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;にげると必要なエネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;勝ち方&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Fases do turno</source>
@@ -1778,65 +1919,63 @@ efeitos secundários, condições especiais aplicadas e checagem de KO.&lt;/li&g
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.trainer"&gt;Cartas de Treinador&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Turn phases&lt;/h2&gt;
+        <translation>&lt;h2&gt;ターンの流れ&lt;/h2&gt;
 
-&lt;h3&gt;Prerequisites&lt;/h3&gt;
-&lt;p&gt;The active player has at least 1 Active Pokémon in play. Otherwise,
-the match ends due to the "No Pokémon in play" condition.&lt;/p&gt;
+&lt;h3&gt;前提条件&lt;/h3&gt;
+&lt;p&gt;手番のプレイヤーは、場に少なくとも1匹のバトルポケモンを持っています。そうで
+なければ、「場にポケモンがいない」条件で対戦は終了します。&lt;/p&gt;
 
-&lt;h3&gt;Ordered turn sequence&lt;/h3&gt;
+&lt;h3&gt;ターンの決められた流れ&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Start of turn — automatic effects.&lt;/b&gt; Resolve abilities
-and continuous effects marked "at the start of your turn". Apply
-special conditions that take effect between turns (Poisoned, Burned).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Mandatory draw.&lt;/b&gt; Draw 1 card from the top of the deck. If the
-deck is empty, the match ends (immediate loss by
-"No cards in deck").&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Main phase&lt;/b&gt; (actions in free order, repeatable unless
-stated otherwise):
+&lt;li&gt;&lt;b&gt;ターンの最初 — 自動的な効果。&lt;/b&gt;「自分のターンの最初に」と
+記された特性や継続的な効果を処理します。ターン間に処理する特殊状態
+（どく、やけど）を適用します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;必ずカードを引く。&lt;/b&gt;デッキの上からカードを1枚引きます。デッキが
+空なら、対戦は終了します（「デッキにカードがない」による即時の
+敗北）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;メインの段階&lt;/b&gt;（指示がない限り順不同・繰り返し可能の行動）:
 &lt;ol&gt;
-&lt;li&gt;Play Basic Pokémon from your hand to the Bench (up to filling 5 slots).&lt;/li&gt;
-&lt;li&gt;Evolve Pokémon in play (Basic → Stage 1, Stage 1 → Stage 2). Each
-Pokémon evolves at most 1 time per turn.&lt;/li&gt;
-&lt;li&gt;Attach 1 Energy (strict limit of 1 per turn, except for special
-effects).&lt;/li&gt;
-&lt;li&gt;Play as many &lt;b&gt;Item&lt;/b&gt; cards as you wish (no limit).&lt;/li&gt;
-&lt;li&gt;Play 1 &lt;b&gt;Supporter&lt;/b&gt; card (limit of 1 per turn).&lt;/li&gt;
-&lt;li&gt;Play 1 &lt;b&gt;Stadium&lt;/b&gt; card (replaces the Stadium in play, if
-any).&lt;/li&gt;
-&lt;li&gt;Attach 1 &lt;b&gt;Pokémon Tool&lt;/b&gt; per Pokémon (no total limit).&lt;/li&gt;
-&lt;li&gt;Activate available abilities of Pokémon in play according to card
-text.&lt;/li&gt;
-&lt;li&gt;Retreat the Active Pokémon, switching it for one from the Bench (Energy cost
-described in "Retreat").&lt;/li&gt;
+&lt;li&gt;手札からたねポケモンをベンチに出す（空いている5つの枠まで）。&lt;/li&gt;
+&lt;li&gt;場のポケモンを進化させる（たね → 1進化、1進化 → 2進化）。各
+ポケモンは1ターンに最大1回まで進化します。&lt;/li&gt;
+&lt;li&gt;エネルギーを1枚つける（特殊な効果を除き、1ターンに1枚の厳格な
+上限）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;グッズ&lt;/b&gt;を好きなだけ使う（上限なし）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;サポート&lt;/b&gt;のカードを1枚使う（1ターンに1枚の上限）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;スタジアム&lt;/b&gt;のカードを1枚使う（場にスタジアムがあれば置き
+換えます）。&lt;/li&gt;
+&lt;li&gt;ポケモン1匹につき&lt;b&gt;ポケモンのどうぐ&lt;/b&gt;を1つつける（合計の上限なし）。&lt;/li&gt;
+&lt;li&gt;カードのテキストに従い、場のポケモンの使える特性を発動する。&lt;/li&gt;
+&lt;li&gt;バトルポケモンをベンチのポケモンと入れ替えてにげる（必要な
+エネルギーは「にげる」を参照）。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Attack phase (optional).&lt;/b&gt; The Active Pokémon executes 1 attack,
-provided the Energy requirements are paid. Resolve damage,
-secondary effects, special conditions applied and KO check.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;End of turn — final effects.&lt;/b&gt; Apply effects marked
-"at the end of your turn". Cards marked with duration
-"until the end of the next turn" decrement counter.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pass the turn to the opponent.&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ワザの段階（任意）。&lt;/b&gt;必要なエネルギーが支払われている限り、
+バトルポケモンはワザを1回使います。ダメージ、追加効果、適用される
+特殊状態、KOの確認を処理します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ターンの終わり — 最後の効果。&lt;/b&gt;「自分のターンの終わりに」と
+記された効果を適用します。「次のターンの終わりまで」の継続時間を持つ
+カードはカウンターを減らします。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;相手にターンを渡す。&lt;/b&gt;&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;First turn restrictions&lt;/h3&gt;
+&lt;h3&gt;ゲームの最初のターンの制限&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Restriction&lt;/th&gt;&lt;th&gt;Applies to&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cannot attack.&lt;/td&gt;&lt;td&gt;Player 1 only, first turn.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cannot play Supporter.&lt;/td&gt;&lt;td&gt;Player 1 only, first turn.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cannot evolve a freshly played Pokémon.&lt;/td&gt;&lt;td&gt;Both players, always.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;制限&lt;/th&gt;&lt;th&gt;適用対象&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ワザを使えない。&lt;/td&gt;&lt;td&gt;先攻プレイヤーのみ、最初のターン。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;サポートを使えない。&lt;/td&gt;&lt;td&gt;先攻プレイヤーのみ、最初のターン。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;場に出たばかりのポケモンを進化できない。&lt;/td&gt;&lt;td&gt;両プレイヤー、常に。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;トラブルシューティング&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The mandatory draw empties the deck.&lt;/td&gt;&lt;td&gt;The player loses the match.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;You forget the mandatory draw.&lt;/td&gt;&lt;td&gt;Resolve immediately upon noticing, before other actions.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;You play 2 Supporters in the same turn.&lt;/td&gt;&lt;td&gt;Reverse the second play. Each turn allows only 1 Supporter.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;もし&lt;/th&gt;&lt;th&gt;その場合&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;必ず引くカードでデッキが空になる。&lt;/td&gt;&lt;td&gt;そのプレイヤーは対戦に負けます。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;必ず引くカードを引き忘れる。&lt;/td&gt;&lt;td&gt;気づいた時点で、ほかの行動の前にすぐ処理します。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;同じターンにサポートを2枚使う。&lt;/td&gt;&lt;td&gt;2枚目を取り消します。各ターンに使えるサポートは1枚だけです。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.trainer"&gt;Trainer Cards&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.trainer"&gt;トレーナーズカード&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;にげると必要なエネルギー&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Ataque, dano, fraqueza e resistência</source>
@@ -1903,62 +2042,59 @@ não pagam custo nem contam como recuo voluntário.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Condições especiais&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Pokémon Ativo e Banco&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Retreat and Energy cost&lt;/h2&gt;
+        <translation>&lt;h2&gt;にげると必要なエネルギー&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Retreat is the voluntary action of removing the Active Pokémon
-from combat, switching it for one from the Bench. The retreat cost is
-shown in the lower right corner of each Pokémon card, in
-Colorless Energy symbols.&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;「にげる」とは、バトルポケモンを戦闘から自分の意思で外し、
+ベンチのポケモンと交代する行動です。にげるための必要エネルギーは、
+各ポケモンのカードの右下に、無色エネルギーのマークで示されています。&lt;/p&gt;
 
-&lt;h3&gt;Detailed mechanics&lt;/h3&gt;
+&lt;h3&gt;詳しいメカニクス&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Check eligibility.&lt;/b&gt; Retreat is available during the
-main phase of the player's turn. Each turn allows at most
-1 voluntary retreat.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Check Bench availability.&lt;/b&gt; Retreat requires at least
-1 Pokémon on the Bench to take the Active position.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pay the cost.&lt;/b&gt; Discard from the Energy attached to the Active
-Pokémon the number of Energies indicated by the cost. Energies of any type
-satisfy the Colorless cost.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Switch positions.&lt;/b&gt; Move the Active Pokémon to the Bench with
-all remaining Energy, damage counters, special conditions,
-Tools and evolutions.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Promote from the Bench.&lt;/b&gt; Choose 1 Pokémon from the Bench and move it to
-the Active position. All Energy, Tools and counters come with it.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Cure special conditions.&lt;/b&gt; Retreating &lt;b&gt;cures all special
-conditions&lt;/b&gt; (Asleep, Confused, Paralyzed, Poisoned, Burned)
-on the retreated Pokémon. Damage counters remain.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;使えるか確認する。&lt;/b&gt;「にげる」は自分のターンのメインの
+段階に行えます。各ターンに自分の意思でにげられるのは最大1回までです。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチの有無を確認する。&lt;/b&gt;「にげる」には、バトル場に
+出すためのポケモンがベンチに最低1匹必要です。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;コストを支払う。&lt;/b&gt;バトルポケモンについたエネルギーから、
+必要な数のエネルギーをトラッシュします。どのタイプのエネルギーでも
+無色のコストを満たせます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;位置を入れ替える。&lt;/b&gt;バトルポケモンを、残りのすべての
+エネルギー、ダメージカウンター、特殊状態、どうぐ、進化とともに
+ベンチへ移します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチから出す。&lt;/b&gt;ベンチからポケモンを1匹選び、バトル場へ
+移します。すべてのエネルギー、どうぐ、カウンターが一緒に移ります。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;特殊状態を回復する。&lt;/b&gt;「にげる」は、にげたポケモンの
+&lt;b&gt;すべての特殊状態&lt;/b&gt;（ねむり、こんらん、マヒ、どく、やけど）を
+回復します。ダメージカウンターは残ります。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Zero cost (Free Retreat)&lt;/h3&gt;
-&lt;p&gt;Pokémon with retreat cost "0" do not pay Energy. The retreat is
-instant and still cures special conditions.&lt;/p&gt;
+&lt;h3&gt;コスト0（にげるが0）&lt;/h3&gt;
+&lt;p&gt;にげるための必要エネルギーが「0」のポケモンはエネルギーを
+支払いません。即座ににげられ、それでも特殊状態は回復します。&lt;/p&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Paralysis blocks retreat:&lt;/b&gt; a Paralyzed Pokémon cannot retreat
-voluntarily. Wait for the paralysis to be cured (at the end of the opponent's next
-turn).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Sleep blocks retreat:&lt;/b&gt; an Asleep Pokémon cannot retreat.
-Cured by flipping heads at the start of your own turn.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Cards that reduce cost:&lt;/b&gt; effects like &lt;i&gt;Switch&lt;/i&gt;,
-&lt;i&gt;Escape Rope&lt;/i&gt;, &lt;i&gt;Energy Switch&lt;/i&gt; or specific Tools
-may allow swaps without paying retreat cost (considered
-"switches", not "retreats").&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Forced switches:&lt;/b&gt; opponent's effects that remove your Active
-do not pay cost nor count as a voluntary retreat.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;マヒはにげるを妨げる:&lt;/b&gt; マヒのポケモンは自分の意思で
+にげられません。マヒが回復するのを待ちます（相手の次のターンの終わりに）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ねむりはにげるを妨げる:&lt;/b&gt; ねむりのポケモンはにげられません。
+自分のターンの最初にコインの表が出ると回復します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;コストを下げるカード:&lt;/b&gt; &lt;i&gt;Switch&lt;/i&gt;、
+&lt;i&gt;Escape Rope&lt;/i&gt;、&lt;i&gt;Energy Switch&lt;/i&gt; のような効果や特定のどうぐは、
+にげるためのコストを支払わずに交代できる場合があります（「にげる」ではなく
+「いれかえ」とみなされます）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;強制的な入れ替え:&lt;/b&gt; あなたのバトルポケモンを外す相手の
+効果は、コストを支払わず、自分の意思の「にげる」にも数えません。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;トラブルシューティング&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Active Pokémon is Paralyzed.&lt;/td&gt;&lt;td&gt;Retreat is blocked. Use a card such as &lt;i&gt;Switch&lt;/i&gt; to swap without retreating.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Bench is empty.&lt;/td&gt;&lt;td&gt;Retreat is blocked. With no alternative, keep the Active Pokémon in play.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Energy attached does not cover the retreat cost.&lt;/td&gt;&lt;td&gt;Voluntary retreat is invalid. Use a switch card or wait for more Energy.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;もし&lt;/th&gt;&lt;th&gt;その場合&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;バトルポケモンがマヒしている。&lt;/td&gt;&lt;td&gt;「にげる」はできません。&lt;i&gt;Switch&lt;/i&gt; のようなカードでにげずに交代しましょう。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ベンチが空。&lt;/td&gt;&lt;td&gt;「にげる」はできません。手段がないので、バトルポケモンを場に保ちます。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ついているエネルギーがにげるコストに足りない。&lt;/td&gt;&lt;td&gt;自分の意思の「にげる」は無効です。いれかえのカードを使うか、エネルギーが増えるのを待ちます。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Special Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Active Pokémon and Bench&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;特殊状態&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;バトル場とベンチ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Condições especiais (status)&lt;/h2&gt;
@@ -2022,67 +2158,67 @@ Deckbuilder e na Aba Carta:&lt;/p&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolução&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Special Conditions (status)&lt;/h2&gt;
+        <translation>&lt;h2&gt;特殊状態（ステータス）&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Special Conditions are persistent effects applied to the Active
-Pokémon (rarely to the Bench). They mark the Pokémon with negative effects
-that remain until cured. The TCG recognizes &lt;b&gt;5 conditions&lt;/b&gt;:
-Asleep, Confused, Paralyzed, Poisoned and Burned.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;特殊状態は、バトルポケモン（まれにベンチ）に与えられる
+持続的な効果です。回復するまで残る不利な効果でポケモンを
+しるしづけます。TCGには&lt;b&gt;5つの状態&lt;/b&gt;があります:
+ねむり、こんらん、マヒ、どく、やけど。&lt;/p&gt;
 
-&lt;h3&gt;Condition table&lt;/h3&gt;
+&lt;h3&gt;状態の一覧&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;Effect&lt;/th&gt;&lt;th&gt;Cure&lt;/th&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;状態&lt;/th&gt;&lt;th&gt;効果&lt;/th&gt;&lt;th&gt;回復&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Asleep&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;
-&lt;td&gt;At the start of your own turn, flip a coin. Heads: cured. Tails: stays asleep.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;ねむり&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;ポケモンはワザを使えず、にげられません。&lt;/td&gt;
+&lt;td&gt;自分のターンの最初にコインを投げます。表: 回復。裏: ねむりが続く。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Confused&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;When declaring an attack, flip a coin. Tails: the attack fails and the Pokémon takes 30 damage to itself (no weakness/resistance).&lt;/td&gt;
-&lt;td&gt;Retreat, evolution, or specific card effect cures.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;こんらん&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;ワザを宣言するときコインを投げます。裏: ワザは失敗し、ポケモンは自分自身に30ダメージを受けます（弱点／抵抗力なし）。&lt;/td&gt;
+&lt;td&gt;にげる、進化、または特定のカードの効果で回復。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Paralyzed&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;
-&lt;td&gt;Cures automatically at the end of the opponent's next turn.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;マヒ&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;ポケモンはワザを使えず、にげられません。&lt;/td&gt;
+&lt;td&gt;相手の次のターンの終わりに自動で回復。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Poisoned&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;Between turns, the Pokémon takes 10 damage per poison marker.&lt;/td&gt;
-&lt;td&gt;Retreat, evolution, or card effect. Persists indefinitely otherwise.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;どく&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;ターン間に、どくマーカー1個ごとにポケモンは10ダメージを受けます。&lt;/td&gt;
+&lt;td&gt;にげる、進化、またはカードの効果。いつまでも続きます。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Burned&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;Between turns, flip a coin. Tails: 20 damage. Heads: cured.&lt;/td&gt;
-&lt;td&gt;Cure by coin (above), retreat, evolution or specific effect.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;やけど&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;ターン間にコインを投げます。裏: 20ダメージ。表: 回復。&lt;/td&gt;
+&lt;td&gt;コイン（上記）、にげる、進化、または特定の効果で回復。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;System messages&lt;/h3&gt;
-&lt;p&gt;The application displays Special Condition icons over the card in
-the Deckbuilder and Card tab:&lt;/p&gt;
+&lt;h3&gt;システムのメッセージ&lt;/h3&gt;
+&lt;p&gt;アプリは、デッキビルダーとカードのタブで、カードの上に
+特殊状態のアイコンを表示します:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;💤 Asleep&lt;/li&gt;
-&lt;li&gt;❓ Confused&lt;/li&gt;
-&lt;li&gt;⚡ Paralyzed&lt;/li&gt;
-&lt;li&gt;☠ Poisoned&lt;/li&gt;
-&lt;li&gt;🔥 Burned&lt;/li&gt;
+&lt;li&gt;💤 ねむり&lt;/li&gt;
+&lt;li&gt;❓ こんらん&lt;/li&gt;
+&lt;li&gt;⚡ マヒ&lt;/li&gt;
+&lt;li&gt;☠ どく&lt;/li&gt;
+&lt;li&gt;🔥 やけど&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Edge cases (interactions)&lt;/h3&gt;
+&lt;h3&gt;例外的なケース（相互作用）&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Combination&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Asleep + new condition that replaces (Paralyzed, Confused, Burned).&lt;/td&gt;&lt;td&gt;Only the new condition remains. Asleep is cured.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Confused + Paralyzed.&lt;/td&gt;&lt;td&gt;Only Paralyzed remains (condition mutation rule).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Poisoned + Burned.&lt;/td&gt;&lt;td&gt;They coexist. Apply both effects between turns.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Retreat of an affected Pokémon.&lt;/td&gt;&lt;td&gt;Cures all conditions on the retreated Pokémon.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Evolution of an affected Pokémon.&lt;/td&gt;&lt;td&gt;Cures all conditions.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pokémon knocked out while affected.&lt;/td&gt;&lt;td&gt;The KO is resolved normally. Damage counters and conditions do not persist after KO.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;組み合わせ&lt;/th&gt;&lt;th&gt;結果&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ねむり + 置き換える新しい状態（マヒ、こんらん、やけど）。&lt;/td&gt;&lt;td&gt;新しい状態だけが残ります。ねむりは回復します。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;こんらん + マヒ。&lt;/td&gt;&lt;td&gt;マヒだけが残ります（状態が変化するルール）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;どく + やけど。&lt;/td&gt;&lt;td&gt;共存します。ターン間に両方の効果を適用します。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;状態異常のポケモンがにげる。&lt;/td&gt;&lt;td&gt;にげたポケモンのすべての状態を回復します。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;状態異常のポケモンが進化。&lt;/td&gt;&lt;td&gt;すべての状態を回復します。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;状態異常中にポケモンがきぜつ。&lt;/td&gt;&lt;td&gt;きぜつは通常どおり処理されます。ダメージカウンターと状態はKO後に残りません。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolution&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;にげると必要なエネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;進化&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Cartas de Treinador (Trainer Cards)&lt;/h2&gt;
@@ -2167,88 +2303,88 @@ históricas em formato Expandido.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Fases do turno&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Trainer Cards&lt;/h2&gt;
+        <translation>&lt;h2&gt;トレーナーズカード (Trainer Cards)&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Trainer Cards represent strategic actions taken by the player.
-They are divided into 5 subtypes with distinct usage rules. Trainers
-remain in the discard pile after use, except Stadiums and
-Tools (which stay in play until replaced or discarded).&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;トレーナーズカードは、プレイヤーの戦略的な行動を表します。
+使い方のルールが異なる5つのサブタイプに分かれます。トレーナーズは
+使用後にトラッシュに置かれますが、スタジアムと
+どうぐは例外です（置き換えやトラッシュされるまで場に残ります）。&lt;/p&gt;
 
-&lt;h3&gt;Subtype table&lt;/h3&gt;
+&lt;h3&gt;サブタイプの一覧&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Subtype&lt;/th&gt;&lt;th&gt;Limit/turn&lt;/th&gt;&lt;th&gt;Persistence&lt;/th&gt;&lt;th&gt;Example&lt;/th&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;サブタイプ&lt;/th&gt;&lt;th&gt;1ターンの上限&lt;/th&gt;&lt;th&gt;持続性&lt;/th&gt;&lt;th&gt;例&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Item&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;No limit&lt;/td&gt;
-&lt;td&gt;Goes to discard after use&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;グッズ&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;上限なし&lt;/td&gt;
+&lt;td&gt;使用後にトラッシュへ&lt;/td&gt;
 &lt;td&gt;Nest Ball, Ultra Ball, Energy Search&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Supporter&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;1 per turn&lt;/td&gt;
-&lt;td&gt;Goes to discard after use&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;サポート&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;1ターンに1枚&lt;/td&gt;
+&lt;td&gt;使用後にトラッシュへ&lt;/td&gt;
 &lt;td&gt;Iono, Boss's Orders, Professor's Research&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Stadium&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;1 per turn&lt;/td&gt;
-&lt;td&gt;Stays in play until replaced by a new Stadium or by a discard effect&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;スタジアム&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;1ターンに1枚&lt;/td&gt;
+&lt;td&gt;新しいスタジアムやトラッシュ効果で置き換わるまで場に残る&lt;/td&gt;
 &lt;td&gt;Path to the Peak, Town Store&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Pokémon Tool&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;No total limit (1 per Pokémon)&lt;/td&gt;
-&lt;td&gt;Attached to a Pokémon, persists in play&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;ポケモンのどうぐ&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;合計の上限なし（ポケモン1匹につき1つ）&lt;/td&gt;
+&lt;td&gt;ポケモンにつけられ、場に残る&lt;/td&gt;
 &lt;td&gt;Defiance Band, Forest Seal Stone&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;&lt;br&gt;(Item subtype)&lt;/td&gt;
-&lt;td&gt;No limit per turn (but &lt;b&gt;1 per deck&lt;/b&gt;)&lt;/td&gt;
-&lt;td&gt;Goes to discard after use&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;&lt;br&gt;（グッズのサブタイプ）&lt;/td&gt;
+&lt;td&gt;1ターンの上限なし（ただし&lt;b&gt;デッキに1枚&lt;/b&gt;）&lt;/td&gt;
+&lt;td&gt;使用後にトラッシュへ&lt;/td&gt;
 &lt;td&gt;Master Ball, Hero's Cape, Maximum Belt&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Usage mechanics&lt;/h3&gt;
+&lt;h3&gt;使用のメカニクス&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Item:&lt;/b&gt; play it from your hand and resolve the effect immediately. An Item
-does not use a Pokémon as cost (unless the text specifies).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Supporter:&lt;/b&gt; play it from your hand. Only 1 Supporter per turn.
-Strict restriction for Player 1: zero Supporters on the first turn of the
-game.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stadium:&lt;/b&gt; play it from your hand into the central area of the play space. If a
-Stadium is already in play (yours or the opponent's), the previous one is
-discarded. The Stadium effect applies to both players
-simultaneously.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pokémon Tool:&lt;/b&gt; attach it to a Pokémon in play (Active or
-Bench). 1 Tool per Pokémon. It stays with the Pokémon until an effect
-removes it. If the Pokémon is knocked out, the Tool goes to the discard pile
-along with it.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;ACE SPEC:&lt;/b&gt; follows all Item rules. Additionally,
-the entire deck contains &lt;b&gt;at most 1 ACE SPEC&lt;/b&gt;. The application
-validator checks this rule automatically.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;グッズ:&lt;/b&gt; 手札から使い、効果をすぐに処理します。グッズは
+（テキストで指定されない限り）ポケモンをコストにしません。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;サポート:&lt;/b&gt; 手札から使います。サポートは1ターンに1枚だけ。
+先攻プレイヤーの厳格な制限: ゲームの最初のターンはサポート
+0枚です。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;スタジアム:&lt;/b&gt; 手札から場の中央へ出します。すでに
+場にスタジアム（自分または相手のもの）があれば、前のものは
+トラッシュされます。スタジアムの効果は両プレイヤーに
+同時に適用されます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ポケモンのどうぐ:&lt;/b&gt; 場のポケモン（バトル場または
+ベンチ）につけます。ポケモン1匹につきどうぐ1つ。効果で取り除かれる
+まで、ポケモンと一緒に残ります。ポケモンがきぜつすると、どうぐも
+一緒にトラッシュされます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ACE SPEC:&lt;/b&gt; グッズのすべてのルールに従います。さらに、
+デッキ全体に&lt;b&gt;ACE SPECは最大1枚&lt;/b&gt;です。アプリの検証機能が
+このルールを自動でチェックします。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;System messages (validator)&lt;/h3&gt;
+&lt;h3&gt;システムのメッセージ（検証機能）&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;th&gt;Message&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deck contains 2 or more ACE SPEC.&lt;/td&gt;&lt;td&gt;"Limit of 1 ACE SPEC card per deck exceeded"&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Trainer outside the current Standard regulation.&lt;/td&gt;&lt;td&gt;"Card [name] is outside the current regulation"&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;状況&lt;/th&gt;&lt;th&gt;メッセージ&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;デッキにACE SPECが2枚以上ある。&lt;/td&gt;&lt;td&gt;「デッキにACE SPECは1枚までの上限を超えています」&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;トレーナーズが現行スタンダードのレギュレーション外。&lt;/td&gt;&lt;td&gt;「カード［名前］は現行のレギュレーション外です」&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Stadium that discards itself:&lt;/b&gt; some Stadiums have continuous effect
-+ self-destruction under specific condition (rare).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tools that change owner:&lt;/b&gt; via effects like Pokémon swap,
-the Tool follows the Pokémon, not the player.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;ACE SPEC in a previous era:&lt;/b&gt; a category reintroduced in 2024
-(Paldean Fates). Old ACE SPEC cards (2013-2014) follow historical
-rules in Expanded format.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;自身をトラッシュするスタジアム:&lt;/b&gt; 一部のスタジアムは
+継続的な効果 + 特定の条件での自己トラッシュを持ちます（まれ）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;持ち主が変わるどうぐ:&lt;/b&gt; ポケモンの交代などの効果により、
+どうぐはプレイヤーではなくポケモンに付いていきます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;過去の時代のACE SPEC:&lt;/b&gt; 2024年（パルデアの仲間たち）に
+再導入されたカテゴリです。古いACE SPECのカード（2013〜2014年）は
+エクストラフォーマットで過去のルールに従います。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Turn phases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;ターンの流れ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Evolução</source>
@@ -2289,39 +2425,39 @@ de Básico para Fase 2! 🚀&lt;/p&gt;
 &lt;li&gt;Cada Pokémon só evolui &lt;b&gt;1 vez por turno&lt;/b&gt;.&lt;/li&gt;
 &lt;li&gt;Quem joga primeiro &lt;b&gt;não pode evoluir no primeiro turno&lt;/b&gt;.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Evolution 🌱➡🔥&lt;/h2&gt;
+        <translation>&lt;h2&gt;進化 🌱➡🔥&lt;/h2&gt;
 
-&lt;h3&gt;What is evolving?&lt;/h3&gt;
-&lt;p&gt;Evolving is your Pokémon becoming stronger and changing form!
-Charmander becomes Charmeleon becomes Charizard! 🐲&lt;/p&gt;
+&lt;h3&gt;進化って何？&lt;/h3&gt;
+&lt;p&gt;進化は、ポケモンがもっと強くなって姿が変わること！
+ヒトカゲがリザードになってリザードンになる！ 🐲&lt;/p&gt;
 
-&lt;h3&gt;The 3 stages&lt;/h3&gt;
+&lt;h3&gt;3つの進化段階&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🥚 &lt;b&gt;Basic&lt;/b&gt; — played straight from hand to Bench.&lt;/li&gt;
-&lt;li&gt;🐾 &lt;b&gt;Stage 1&lt;/b&gt; — placed on top of a Basic.&lt;/li&gt;
-&lt;li&gt;👑 &lt;b&gt;Stage 2&lt;/b&gt; — placed on top of a Stage 1.&lt;/li&gt;
+&lt;li&gt;🥚 &lt;b&gt;たね&lt;/b&gt; — 手札から直接ベンチに出す。&lt;/li&gt;
+&lt;li&gt;🐾 &lt;b&gt;1進化&lt;/b&gt; — たねの上に置く。&lt;/li&gt;
+&lt;li&gt;👑 &lt;b&gt;2進化&lt;/b&gt; — 1進化の上に置く。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Evolution line — Charizard!&lt;/h3&gt;
-&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmander 🥚&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmeleon 🐾&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard 🔥&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;h3&gt;進化ライン — リザードン！&lt;/h3&gt;
+&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;ヒトカゲ 🥚&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;リザード 🐾&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;リザードン 🔥&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 
-&lt;h3&gt;How to evolve&lt;/h3&gt;
+&lt;h3&gt;進化のしかた&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;The Pokémon must be in play since last turn (cannot have just
-arrived).&lt;/li&gt;
-&lt;li&gt;Play the evolution on top of it.&lt;/li&gt;
-&lt;li&gt;🎉 Energies and Tools stay attached!&lt;/li&gt;
-&lt;li&gt;🩹 &lt;b&gt;BONUS:&lt;/b&gt; evolving heals all special conditions!&lt;/li&gt;
+&lt;li&gt;そのポケモンは前のターンから場に出ていないといけません（出た
+ばかりではダメ）。&lt;/li&gt;
+&lt;li&gt;進化カードをその上に置きます。&lt;/li&gt;
+&lt;li&gt;🎉 エネルギーやどうぐはくっついたまま！&lt;/li&gt;
+&lt;li&gt;🩹 &lt;b&gt;ボーナス:&lt;/b&gt; 進化するとすべての特殊状態が回復します！&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚡ Quick trick — Rare Candy&lt;/h3&gt;
-&lt;p&gt;The &lt;b&gt;Rare Candy&lt;/b&gt; card lets you skip Stage 1 and go straight
-from Basic to Stage 2! 🚀&lt;/p&gt;
+&lt;h3&gt;⚡ お役立ちワザ — ふしぎなアメ&lt;/h3&gt;
+&lt;p&gt;&lt;b&gt;ふしぎなアメ&lt;/b&gt;のカードを使うと、1進化をとばして
+たねから直接2進化へ進化できます！ 🚀&lt;/p&gt;
 
-&lt;h3&gt;⚠ Remember&lt;/h3&gt;
+&lt;h3&gt;⚠ 覚えておこう&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Each Pokémon evolves only &lt;b&gt;1 time per turn&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;cannot evolve on the first turn&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;各ポケモンは&lt;b&gt;1ターンに1回&lt;/b&gt;しか進化できません。&lt;/li&gt;
+&lt;li&gt;先攻のプレイヤーは&lt;b&gt;最初のターンに進化できません&lt;/b&gt;。&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -2399,80 +2535,79 @@ Charizard VMAX evolui apenas de Charizard V.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Condições especiais&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Evolution&lt;/h2&gt;
+        <translation>&lt;h2&gt;進化&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Evolution is the transformation of a Pokémon in play into a more
-powerful version of the same character. There are 3 stages in the standard
-evolutionary line:&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;進化とは、場のポケモンを同じキャラクターのより強力な
+バージョンへ変化させることです。標準的な進化ラインには
+3つの段階があります:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Basic&lt;/b&gt;: starting point. The only stage playable
-directly from hand to the Bench.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stage 1&lt;/b&gt;: evolves from a specific Basic.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stage 2&lt;/b&gt;: evolves from a specific Stage 1.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;たね&lt;/b&gt;: 出発点。手札から直接ベンチに
+出せる唯一の段階です。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;1進化&lt;/b&gt;: 特定のたねから進化します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2進化&lt;/b&gt;: 特定の1進化から進化します。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Detailed mechanics&lt;/h3&gt;
+&lt;h3&gt;詳しいメカニクス&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;The evolution card explicitly names the Pokémon it evolves from
-(text: "Evolves from [Name]").&lt;/li&gt;
-&lt;li&gt;Play the evolution onto the named Pokémon (Active or Bench). The
-new card goes on top; the previous one stays underneath.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Each Pokémon evolves at most 1 time per turn&lt;/b&gt;. To go from
-Basic to Stage 2 takes a minimum of 2 turns (Basic → Stage 1 turn N,
-Stage 1 → Stage 2 turn N+1), except via Rare Candy.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;"Mature evolution" restriction:&lt;/b&gt; a freshly played Pokémon (in
-the same turn) does not evolve. Wait for the next turn.&lt;/li&gt;
-&lt;li&gt;Player 1 does not evolve on the first turn of the game.&lt;/li&gt;
-&lt;li&gt;HP, attached Energies, Tools and damage counters persist
-through evolution.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution cures all special conditions&lt;/b&gt; on the
-evolved Pokémon.&lt;/li&gt;
-&lt;li&gt;Abilities and attacks of the evolution replace those of the previous form
-(use the top card).&lt;/li&gt;
+&lt;li&gt;進化カードには、何から進化するかが明記されています
+（テキスト: 「［名前］から進化」）。&lt;/li&gt;
+&lt;li&gt;進化を、名前で指定されたポケモン（バトル場またはベンチ）の上に
+置きます。新しいカードが上になり、前のものは下に残ります。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;各ポケモンは1ターンに最大1回まで進化します&lt;/b&gt;。たねから
+2進化までは最低2ターンかかります（たね → 1進化がターンN、
+1進化 → 2進化がターンN+1）。ただしふしぎなアメを使う場合を除きます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;「成熟した進化」の制限:&lt;/b&gt; 同じターンに場に出たばかりの
+ポケモンは進化できません。次のターンを待ちます。&lt;/li&gt;
+&lt;li&gt;先攻プレイヤーはゲームの最初のターンに進化できません。&lt;/li&gt;
+&lt;li&gt;HP、ついているエネルギー、どうぐ、ダメージカウンターは
+進化しても残ります。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;進化は、進化したポケモンのすべての特殊状態を回復します&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;進化のワザと特性は前の姿のものを置き換えます
+（一番上のカードを使います）。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Sample evolutionary line&lt;/h3&gt;
-&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmander&lt;br&gt;(Basic)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmeleon&lt;br&gt;(Stage 1)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(Stage 2)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;Charmander is Basic (played from hand). On the next turn after Charmander
-is in play, you play Charmeleon onto it. On the following turn, you play
-Charizard onto Charmeleon.&lt;/p&gt;
+&lt;h3&gt;進化ラインの例&lt;/h3&gt;
+&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;ヒトカゲ&lt;br&gt;（たね）&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;リザード&lt;br&gt;（1進化）&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;リザードン&lt;br&gt;（2進化）&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;ヒトカゲはたね（手札から出す）です。ヒトカゲが場に出た次の
+ターンに、その上にリザードを置きます。さらに次のターンに、
+リザードの上にリザードンを置きます。&lt;/p&gt;
 
-&lt;h3&gt;Shortcut via Rare Candy&lt;/h3&gt;
-&lt;p&gt;The Item card &lt;i&gt;Rare Candy&lt;/i&gt; allows skipping Stage 1 and evolving
-directly from Basic → Stage 2. It applies even to a Pokémon that played
-Basic on the same turn (but not on Player 1's first turn).&lt;/p&gt;
+&lt;h3&gt;ふしぎなアメによるショートカット&lt;/h3&gt;
+&lt;p&gt;グッズの&lt;i&gt;ふしぎなアメ&lt;/i&gt;のカードは、1進化をとばして
+たね → 2進化へ直接進化させます。同じターンにたねを出した
+ポケモンにも使えます（ただし先攻プレイヤーの最初のターンは不可）。&lt;/p&gt;
 
-&lt;h3&gt;Modern variants (subtypes)&lt;/h3&gt;
+&lt;h3&gt;現代のバリエーション（サブタイプ）&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Subtype&lt;/th&gt;&lt;th&gt;Typical stage&lt;/th&gt;&lt;th&gt;Prizes awarded&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;EX (modern SV era: lowercase "ex")&lt;/td&gt;&lt;td&gt;Basic, Stage 1 or Stage 2&lt;/td&gt;&lt;td&gt;2 Prize Cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;Basic&lt;/td&gt;&lt;td&gt;2 Prize Cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;VMAX&lt;/td&gt;&lt;td&gt;Evolves from V&lt;/td&gt;&lt;td&gt;3 Prize Cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;VSTAR&lt;/td&gt;&lt;td&gt;Evolves from V&lt;/td&gt;&lt;td&gt;2 Prize Cards + VSTAR attack/ability (1 time per game)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;GX (previous era)&lt;/td&gt;&lt;td&gt;Basic or Stage&lt;/td&gt;&lt;td&gt;2 Prize Cards&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;サブタイプ&lt;/th&gt;&lt;th&gt;典型的な段階&lt;/th&gt;&lt;th&gt;取られるサイド&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;EX（現代のSV時代: 小文字の「ex」）&lt;/td&gt;&lt;td&gt;たね、1進化、または2進化&lt;/td&gt;&lt;td&gt;サイド2枚&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;たね&lt;/td&gt;&lt;td&gt;サイド2枚&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VMAX&lt;/td&gt;&lt;td&gt;Vから進化&lt;/td&gt;&lt;td&gt;サイド3枚&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VSTAR&lt;/td&gt;&lt;td&gt;Vから進化&lt;/td&gt;&lt;td&gt;サイド2枚 + VSTARのワザ／特性（ゲーム中に1回）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GX（過去の時代）&lt;/td&gt;&lt;td&gt;たねまたは進化&lt;/td&gt;&lt;td&gt;サイド2枚&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Return to hand:&lt;/b&gt; effects like &lt;i&gt;Boss's Orders&lt;/i&gt; do not
-undo evolution. But cards that return Pokémon to hand (&lt;i&gt;Switch
-Cart&lt;/i&gt;) take all evolutions with them.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution on Player 1 turn 1:&lt;/b&gt; prohibited. Wait for turn 2.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pokémon ex/V does not evolve from a common Pokémon:&lt;/b&gt; the evolutionary
-relationship respects the subtype. E.g.: Charizard ex evolves from Charmeleon (any);
-Charizard VMAX evolves only from Charizard V.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;手札への戻し:&lt;/b&gt; &lt;i&gt;ボスの指令&lt;/i&gt;のような効果は進化を
+取り消しません。ただしポケモンを手札に戻すカード（&lt;i&gt;Switch
+Cart&lt;/i&gt;）は、すべての進化を一緒に戻します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;先攻プレイヤーの最初のターンの進化:&lt;/b&gt; 禁止です。2ターン目を待ちます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ex／Vのポケモンはふつうのポケモンから進化しない:&lt;/b&gt; 進化の
+関係はサブタイプを尊重します。例: リザードンexはリザード（どれでも）から
+進化しますが、リザードンVMAXはリザードンVからのみ進化します。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;トラブルシューティング&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Pokémon does not have the correct predecessor in play.&lt;/td&gt;&lt;td&gt;The evolution is invalid. Wait or redirect strategy.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Basic Pokémon played on the same turn.&lt;/td&gt;&lt;td&gt;Evolution blocked. Wait for the next turn (or use Rare Candy if applicable).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tries to evolve 2× on the same turn (same Pokémon).&lt;/td&gt;&lt;td&gt;The second evolution is invalid. Strict limit of 1 evolution per Pokémon per turn.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;もし&lt;/th&gt;&lt;th&gt;その場合&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;場に正しい進化元のポケモンがいない。&lt;/td&gt;&lt;td&gt;その進化は無効です。待つか、戦略を切り替えます。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;同じターンに出したたねポケモン。&lt;/td&gt;&lt;td&gt;進化はできません。次のターンを待ちます（または使えるならふしぎなアメを使います）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;同じターンに同じポケモンを2回進化させようとする。&lt;/td&gt;&lt;td&gt;2回目の進化は無効です。1匹のポケモンは1ターンに1回までの厳格な上限です。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Special Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;特殊状態&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Energia básica vs especial</source>
@@ -2566,93 +2701,92 @@ verifique o texto da carta.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Energy: basic vs special&lt;/h2&gt;
+        <translation>&lt;h2&gt;エネルギー: 基本と特殊&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Energy is the resource needed to execute attacks. Each attack
-lists the required Energy symbols in its cost. The player
-attaches &lt;b&gt;1 Energy from hand per turn&lt;/b&gt; to a Pokémon in play
-(Active or Bench), unless special effects apply.&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;エネルギーは、ワザを使うために必要なリソースです。各ワザは
+必要なエネルギーのマークをコストに記しています。プレイヤーは
+特殊な効果がない限り、&lt;b&gt;1ターンに手札からエネルギーを1枚&lt;/b&gt;、
+場のポケモン（バトル場またはベンチ）につけます。&lt;/p&gt;
 
-&lt;h3&gt;Energy types&lt;/h3&gt;
+&lt;h3&gt;エネルギーのタイプ&lt;/h3&gt;
 
-&lt;h4&gt;Elemental types throughout TCG history&lt;/h4&gt;
-&lt;p&gt;11 types in total. The first 8 have a corresponding Basic Energy
-card and are active in the current Standard:&lt;/p&gt;
+&lt;h4&gt;TCGの歴史を通じた各タイプ&lt;/h4&gt;
+&lt;p&gt;全部で11タイプ。最初の8つは対応する基本エネルギーカードを持ち、
+現行スタンダードで使えます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🌿 &lt;b&gt;Grass&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;🔥 &lt;b&gt;Fire&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;💧 &lt;b&gt;Water&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;⚡ &lt;b&gt;Lightning&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;🔮 &lt;b&gt;Psychic&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;👊 &lt;b&gt;Fighting&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;🌑 &lt;b&gt;Darkness&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;⚙ &lt;b&gt;Metal&lt;/b&gt; — active in current Standard.&lt;/li&gt;
+&lt;li&gt;🌿 &lt;b&gt;くさ&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;🔥 &lt;b&gt;ほのお&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;💧 &lt;b&gt;みず&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;⚡ &lt;b&gt;でんき&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;🔮 &lt;b&gt;エスパー&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;👊 &lt;b&gt;かくとう&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;🌑 &lt;b&gt;あく&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
+&lt;li&gt;⚙ &lt;b&gt;はがね&lt;/b&gt; — 現行スタンダードで使用可。&lt;/li&gt;
 &lt;li&gt;&lt;img src="qrc:/tipos/Colorless.png" width="20" height="20" /&gt;
-&lt;b&gt;Colorless&lt;/b&gt; — neutral category. Pokémon like Eevee, Snorlax,
-Pidgey, Rattata, Meowth and Furret belong to this category in the TCG.
-&lt;b&gt;There is no Basic Colorless Energy card&lt;/b&gt; — the neutral
-symbol in attack cost is satisfied by any type of Energy
-attached (basic or special).&lt;/li&gt;
-&lt;li&gt;🧚 &lt;b&gt;Fairy&lt;/b&gt; — &lt;b&gt;discontinued in 2020&lt;/b&gt; (Sword &amp;amp;
-Shield era). Existing Fairy cards remain playable in Expanded
-format. Pokémon previously of Fairy type (Sylveon, Gardevoir, Mr. Mime,
-Clefairy) were reclassified as Psychic in the current Standard.&lt;/li&gt;
-&lt;li&gt;🐉 &lt;b&gt;Dragon&lt;/b&gt; — no corresponding Basic Energy card.
-Dragon Pokémon attacks require combinations of other Energies
-(typically 2 or 3 different types).&lt;/li&gt;
+&lt;b&gt;むしょく&lt;/b&gt; — 中立のカテゴリ。イーブイ、カビゴン、
+ポッポ、コラッタ、ニャース、オオタチのようなポケモンがTCGでこのカテゴリに属します。
+&lt;b&gt;基本むしょくエネルギーのカードは存在しません&lt;/b&gt; — ワザのコストの
+無色のマークは、ついているどのタイプのエネルギー（基本でも特殊でも）
+でも満たせます。&lt;/li&gt;
+&lt;li&gt;🧚 &lt;b&gt;フェアリー&lt;/b&gt; — &lt;b&gt;2020年に廃止&lt;/b&gt;（ソード&amp;amp;
+シールド時代）。既存のフェアリーのカードはエクストラフォーマットで
+使えます。以前フェアリータイプだったポケモン（ニンフィア、サーナイト、バリヤード、
+ピッピ）は、現行スタンダードでエスパーに再分類されました。&lt;/li&gt;
+&lt;li&gt;🐉 &lt;b&gt;ドラゴン&lt;/b&gt; — 対応する基本エネルギーカードはありません。
+ドラゴンポケモンのワザは、ほかのエネルギーの組み合わせ
+（ふつう2〜3種類の異なるタイプ）を必要とします。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;&lt;b&gt;Characteristic:&lt;/b&gt; no effect text. Provides only 1 unit
-of Energy of the corresponding type. &lt;b&gt;May be included in unlimited
-quantity&lt;/b&gt; in the deck.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;特徴:&lt;/b&gt; 効果テキストはありません。対応するタイプのエネルギーを
+1個分提供するだけです。&lt;b&gt;デッキに無制限に入れられます&lt;/b&gt;。&lt;/p&gt;
 
-&lt;h4&gt;Special Energy&lt;/h4&gt;
-&lt;p&gt;Energy cards with additional effect text. Provides energy +
-bonus (heal, shield, extra damage, type change, etc.). Follows the normal
-rule of &lt;b&gt;maximum 4 copies per canonical name&lt;/b&gt; in the deck.&lt;/p&gt;
+&lt;h4&gt;特殊エネルギー&lt;/h4&gt;
+&lt;p&gt;追加の効果テキストを持つエネルギーカードです。エネルギー +
+ボーナス（回復、シールド、追加ダメージ、タイプの変更など）を提供します。
+&lt;b&gt;同じ正式名は最大4枚まで&lt;/b&gt;という通常のルールに従います。&lt;/p&gt;
 
-&lt;p&gt;Common examples:&lt;/p&gt;
+&lt;p&gt;よくある例:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;i&gt;Double Turbo Energy&lt;/i&gt; (provides 2 Colorless + reduces damage by 20)&lt;/li&gt;
-&lt;li&gt;&lt;i&gt;Capture Energy&lt;/i&gt; (searches for a Basic when attached)&lt;/li&gt;
-&lt;li&gt;&lt;i&gt;Reversal Energy&lt;/i&gt; (provides combination if Pokémon has 3+ damage
-counters)&lt;/li&gt;
-&lt;li&gt;&lt;i&gt;Jet Energy&lt;/i&gt; (provides 1 Colorless + allows switching the Active Pokémon)&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Double Turbo Energy&lt;/i&gt;（無色2個分 + ダメージを20軽減）&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Capture Energy&lt;/i&gt;（つけたときにたねポケモンをサーチ）&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Reversal Energy&lt;/i&gt;（ポケモンにダメージカウンターが3個以上あれば組み合わせを提供）&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Jet Energy&lt;/i&gt;（無色1個分 + バトルポケモンを交代できる）&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Colorless Energy&lt;/h3&gt;
-&lt;p&gt;⭐ symbol in attack cost. Accepts &lt;b&gt;any type&lt;/b&gt; of Energy
-(basic or special). There is no "Basic Colorless Energy" card — the
-Colorless symbol is always satisfied by other Energies.&lt;/p&gt;
+&lt;h3&gt;むしょくエネルギー&lt;/h3&gt;
+&lt;p&gt;ワザのコストの ⭐ マーク。&lt;b&gt;どのタイプ&lt;/b&gt;のエネルギー
+（基本でも特殊でも）でも受け付けます。「基本むしょくエネルギー」の
+カードは存在しません — 無色のマークは常にほかのエネルギーで
+満たされます。&lt;/p&gt;
 
-&lt;h3&gt;Attachment per turn&lt;/h3&gt;
+&lt;h3&gt;1ターンごとの取り付け&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Rule&lt;/th&gt;&lt;th&gt;Detail&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Limit per turn&lt;/td&gt;&lt;td&gt;1 Energy attached from hand.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Effects that add attachments&lt;/td&gt;&lt;td&gt;Specific abilities (e.g., Magnezone &lt;i&gt;Magnetic Charge&lt;/i&gt;) or cards like &lt;i&gt;Energy Switch&lt;/i&gt; allow moving Energies already in play without using the turn's attachment.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Attached Energy does not return to hand by choice&lt;/td&gt;&lt;td&gt;Only specific effects (forced discard, return) take Energy off Pokémon in play.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ルール&lt;/th&gt;&lt;th&gt;詳細&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1ターンの上限&lt;/td&gt;&lt;td&gt;手札からつけるエネルギー1枚。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;取り付けを追加する効果&lt;/td&gt;&lt;td&gt;特定の特性（例: レアコイルの&lt;i&gt;Magnetic Charge&lt;/i&gt;）や&lt;i&gt;Energy Switch&lt;/i&gt;のようなカードは、そのターンの取り付けを使わずに、すでに場にあるエネルギーを移動できます。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;つけたエネルギーは選んで手札に戻せない&lt;/td&gt;&lt;td&gt;特定の効果（強制トラッシュ、戻し）だけが、場のポケモンからエネルギーを外します。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Forgetting to attach:&lt;/b&gt; the turn's attachment is optional. If
-not used, the opportunity is lost (does not accumulate).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Energy on a knocked-out Pokémon:&lt;/b&gt; goes to the discard pile along with
-the Pokémon.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Special Energy counts as which type?&lt;/b&gt; It counts as Colorless
-for generic costs, or as the type declared in the text. Always
-check the card text.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;つけ忘れ:&lt;/b&gt; そのターンの取り付けは任意です。使わなければ、
+そのターンの機会を失います（持ち越せません）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;きぜつしたポケモンのエネルギー:&lt;/b&gt; ポケモンと一緒に
+トラッシュされます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;特殊エネルギーは何タイプとして数える？&lt;/b&gt; 一般的なコストには
+無色として、またはテキストで宣言されたタイプとして数えます。必ず
+カードのテキストを確認してください。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Validator messages&lt;/h3&gt;
+&lt;h3&gt;検証機能のメッセージ&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deck with 30 Basic Fire Energies.&lt;/td&gt;&lt;td&gt;Valid. Basic Energies have no limit.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deck with 5 copies of &lt;i&gt;Double Turbo Energy&lt;/i&gt;.&lt;/td&gt;&lt;td&gt;Invalid. Special Energy follows the limit of 4 per name.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;状況&lt;/th&gt;&lt;th&gt;結果&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;基本ほのおエネルギー30枚のデッキ。&lt;/td&gt;&lt;td&gt;有効。基本エネルギーに上限はありません。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;i&gt;Double Turbo Energy&lt;/i&gt;を5枚入れたデッキ。&lt;/td&gt;&lt;td&gt;無効。特殊エネルギーは同名4枚までの上限に従います。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;にげると必要なエネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Como vencer</source>
@@ -2718,65 +2852,65 @@ jogador da vez se ambos cumpriram exatamente "Sem Pokémon em jogo").&lt;/li&gt;
 momento. Não há penalidade.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Fases do turno&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Pokémon Ativo e Banco&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;How to win the match&lt;/h2&gt;
+        <translation>&lt;h2&gt;対戦の勝ち方&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;The match ends when one of the 3 win conditions is met.
-There is no turn limit for natural ending; in official tournaments,
-there is a timed limit (50 minutes + 3 extra turns).&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;3つの勝利条件のいずれかが満たされると対戦は終了します。
+自然な終了までのターン数に制限はありませんが、公式の大会では
+計測された制限時間（50分 + 延長3ターン）があります。&lt;/p&gt;
 
-&lt;h3&gt;Win conditions&lt;/h3&gt;
+&lt;h3&gt;勝利条件&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th&gt;Who wins&lt;/th&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;条件&lt;/th&gt;&lt;th&gt;説明&lt;/th&gt;&lt;th&gt;勝つ人&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Take all Prize Cards&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;Collect the 6 (or 4 or 3) initial Prize Cards by knocking out the opponent's Pokémon.&lt;/td&gt;
-&lt;td&gt;Player who collected all prizes.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;すべてのサイドを取る&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;相手のポケモンをきぜつさせ、最初の6枚（または4枚や3枚）のサイドをすべて集める。&lt;/td&gt;
+&lt;td&gt;すべてのサイドを取ったプレイヤー。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;No Pokémon in play&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The opponent has no Active Pokémon nor any on the Bench after a knockout.&lt;/td&gt;
-&lt;td&gt;Opposing player.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;場にポケモンがいない&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;きぜつの後、相手がバトル場にもベンチにもポケモンがいなくなる。&lt;/td&gt;
+&lt;td&gt;その相手のプレイヤー。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;No cards in deck&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The opponent is unable to draw a card during the mandatory draw phase (empty deck).&lt;/td&gt;
-&lt;td&gt;Opposing player.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;デッキにカードがない&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;必ず引く段階で相手がカードを引けない（山切れ）。&lt;/td&gt;
+&lt;td&gt;その相手のプレイヤー。&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Prizes awarded per knockout&lt;/h3&gt;
+&lt;h3&gt;きぜつによるサイドの付与&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type of Pokémon knocked out&lt;/th&gt;&lt;th&gt;Prizes awarded&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Common Pokémon (Basic, Stage 1, Stage 2 with no special subtype)&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pokémon ex / V / VSTAR / GX / EX (previous era)&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pokémon VMAX&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;きぜつしたポケモンのタイプ&lt;/th&gt;&lt;th&gt;取られるサイド&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ふつうのポケモン（特殊なサブタイプのないたね、1進化、2進化）&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ex / V / VSTAR / GX / EX（過去の時代）のポケモン&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VMAXのポケモン&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Prize size in alternative formats&lt;/h3&gt;
+&lt;h3&gt;別フォーマットでのサイドの枚数&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Standard Format (60 cards):&lt;/b&gt; 6 prizes.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Reduced Format (40 cards, casual):&lt;/b&gt; 4 prizes.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Beginner Format (30 cards):&lt;/b&gt; 3 prizes.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;スタンダードフォーマット（60枚）:&lt;/b&gt; サイド6枚。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;少枚数フォーマット（40枚、カジュアル）:&lt;/b&gt; サイド4枚。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;初心者フォーマット（30枚）:&lt;/b&gt; サイド3枚。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Special cases (simultaneous KO)&lt;/h3&gt;
-&lt;p&gt;When both players knock out Pokémon in the same event (e.g., damage
-from Confusion defeats the Active Pokémon + an attack defeats the opponent):&lt;/p&gt;
+&lt;h3&gt;特殊なケース（同時KO）&lt;/h3&gt;
+&lt;p&gt;両プレイヤーが同じイベントでポケモンをきぜつさせる場合（例:
+こんらんのダメージで自分のバトルポケモンが倒れ + ワザで相手が倒れる）:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Resolve the KO caused by the player whose turn it is first.&lt;/li&gt;
-&lt;li&gt;If the active player wins the match, they win (even if the opponent
-also had a condition met).&lt;/li&gt;
-&lt;li&gt;If both met conditions simultaneously and the active player did not
-win, fall back on the rule's tiebreaker (SV era: victory awarded to the
-active player if both met exactly "No Pokémon in play").&lt;/li&gt;
+&lt;li&gt;手番のプレイヤーが引き起こしたKOを先に処理します。&lt;/li&gt;
+&lt;li&gt;手番のプレイヤーが対戦に勝つなら、その人が勝ちます（相手も
+条件を満たしていたとしても）。&lt;/li&gt;
+&lt;li&gt;両方が同時に条件を満たし、手番のプレイヤーが勝っていない
+場合は、ルールの決着に従います（SV時代: 両方がちょうど「場にポケモンが
+いない」を満たした場合、手番のプレイヤーに勝利が与えられます）。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Victory by concession&lt;/h3&gt;
-&lt;p&gt;In tournaments, any player can concede the match at any
-moment. There is no penalty.&lt;/p&gt;
+&lt;h3&gt;投了による勝利&lt;/h3&gt;
+&lt;p&gt;大会では、どのプレイヤーもいつでも対戦を投了できます。
+ペナルティはありません。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Turn phases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Active Pokémon and Bench&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;ターンの流れ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;バトル場とベンチ&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Pesquisar cartas</source>
@@ -2784,7 +2918,7 @@ moment. There is no penalty.&lt;/p&gt;
     </message>
     <message>
         <source>&lt;h2&gt;Buscar cartas&lt;/h2&gt;&lt;p&gt;Na aba &lt;b&gt;Pesquisa&lt;/b&gt;, digite o nome do Pokémon que você quer ver. Pikachu, Charizard, Mewtwo... 🔎&lt;/p&gt;&lt;p&gt;Use os botões coloridos para filtrar por tipo: EX, GX, V, e mais!&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Search cards&lt;/h2&gt;&lt;p&gt;In the &lt;b&gt;Search&lt;/b&gt; tab, type the name of the Pokémon you want to see. Pikachu, Charizard, Mewtwo... 🔎&lt;/p&gt;&lt;p&gt;Use the colored buttons to filter by type: EX, GX, V, and more!&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;カードを探す&lt;/h2&gt;&lt;p&gt;&lt;b&gt;検索&lt;/b&gt;タブで、見たいポケモンの名前を入力します。ピカチュウ、リザードン、ミュウツー… 🔎&lt;/p&gt;&lt;p&gt;色つきのボタンでタイプによる絞り込みができます: EX、GX、Vなど！&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Pesquisar cartas&lt;/h2&gt;
@@ -2803,22 +2937,22 @@ moment. There is no penalty.&lt;/p&gt;
 &lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — só cartas com PV entre 100 e 200&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Quando uma busca está em andamento, o botão &lt;b&gt;Stop&lt;/b&gt; fica disponível para interrompê-la (útil em redes lentas).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Search cards&lt;/h2&gt;
-&lt;p&gt;The search area is where you look for cards to see details or add to a deck. The canonical name (without accent, in English) is the most reliable way to find the right card.&lt;/p&gt;
+        <translation>&lt;h2&gt;カードを検索する&lt;/h2&gt;
+&lt;p&gt;検索エリアは、カードの詳細を見たり、デッキに追加したりするためにカードを探す場所です。正式名（アクセントなし、英語）が、目的のカードを見つけるのに最も確実です。&lt;/p&gt;
 
-&lt;h3&gt;How it works&lt;/h3&gt;
-&lt;p&gt;The top bar accepts free text — type the name of a Pokémon, Trainer, Item or Energy and press &lt;b&gt;Enter&lt;/b&gt; or click &lt;b&gt;Search&lt;/b&gt;. The app queries an official card database via the internet and shows the results in a visual grid.&lt;/p&gt;
-&lt;p&gt;Next to the search are &lt;b&gt;filter chips&lt;/b&gt; (small buttons): EX, Mega, GX, V, VMAX, Single Prizer. Click one to show only cards of that type. You can combine several at the same time.&lt;/p&gt;
+&lt;h3&gt;使い方&lt;/h3&gt;
+&lt;p&gt;上部のバーは自由なテキストを受け付けます — ポケモン、トレーナーズ、グッズ、エネルギーの名前を入力し、&lt;b&gt;Enter&lt;/b&gt;を押すか&lt;b&gt;検索&lt;/b&gt;をクリックします。アプリはインターネット経由で公式のカードデータベースを参照し、結果をビジュアルなグリッドで表示します。&lt;/p&gt;
+&lt;p&gt;検索の横には&lt;b&gt;フィルターチップ&lt;/b&gt;（小さなボタン）があります: EX、Mega、GX、V、VMAX、Single Prizer。1つをクリックすると、そのタイプのカードだけを表示します。複数を同時に組み合わせることもできます。&lt;/p&gt;
 
-&lt;h3&gt;Advanced operators&lt;/h3&gt;
-&lt;p&gt;The search bar accepts a special syntax to refine results. See the "Advanced search" section for full details.&lt;/p&gt;
-&lt;p&gt;Quick examples:&lt;/p&gt;
+&lt;h3&gt;高度な演算子&lt;/h3&gt;
+&lt;p&gt;検索バーは、結果を絞り込むための特別な構文を受け付けます。詳しくは「高度な検索」のセクションを参照してください。&lt;/p&gt;
+&lt;p&gt;簡単な例:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;name:Pikachu&lt;/code&gt; — only cards with name containing "Pikachu"&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;set.id:sv1&lt;/code&gt; — only cards from "Scarlet &amp;amp; Violet base" set&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — only cards with HP between 100 and 200&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;name:Pikachu&lt;/code&gt; — 名前に「Pikachu」を含むカードのみ&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;set.id:sv1&lt;/code&gt; — 拡張「Scarlet &amp;amp; Violet base」のカードのみ&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — HPが100〜200のカードのみ&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;When a search is in progress, the &lt;b&gt;Stop&lt;/b&gt; button is available to interrupt it (useful on slow networks).&lt;/p&gt;</translation>
+&lt;p&gt;検索の実行中は、それを中断するための&lt;b&gt;Stop&lt;/b&gt;ボタンが使えます（回線が遅いときに便利です）。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Busca avançada&lt;/h2&gt;
@@ -2845,30 +2979,30 @@ moment. There is no penalty.&lt;/p&gt;
 &lt;li&gt;&lt;b&gt;campo:valor&lt;/b&gt; — filtra por campo específico (name, hp, types, set.id, supertype, subtypes, regulationMark)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Se a sintaxe estiver errada, a busca pode não retornar nada — verifique aspas e parênteses.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Advanced search&lt;/h2&gt;
-&lt;p&gt;Beyond typing a simple name, you can use a syntax that allows combining criteria. This syntax is the same used by search databases worldwide — worth learning if you search for cards frequently.&lt;/p&gt;
+        <translation>&lt;h2&gt;高度な検索&lt;/h2&gt;
+&lt;p&gt;単純な名前を入力するだけでなく、条件を組み合わせられる構文を使えます。この構文は、世界中の検索データベースで使われているものと同じです — カードをよく探すなら、覚えておく価値があります。&lt;/p&gt;
 
-&lt;h3&gt;Practical examples&lt;/h3&gt;
+&lt;h3&gt;実用的な例&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;What you want&lt;/th&gt;&lt;th&gt;How to type&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pikachu from any set&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Pikachu&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard ex (exact text)&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:"Charizard ex"&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cards from the "Twilight Masquerade" set&lt;/td&gt;&lt;td&gt;&lt;code&gt;set.id:sv6&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cards with HP between 100 and 200&lt;/td&gt;&lt;td&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fire-type Pokémon&lt;/td&gt;&lt;td&gt;&lt;code&gt;types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard AND Fire type&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard AND types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard OR Blastoise&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard OR name:Blastoise&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Not Pokémon (only Trainer/Energy)&lt;/td&gt;&lt;td&gt;&lt;code&gt;NOT supertype:Pokémon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;探したいもの&lt;/th&gt;&lt;th&gt;入力のしかた&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;どの拡張のPikachuでも&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Pikachu&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard ex（完全一致）&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:"Charizard ex"&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;拡張「Twilight Masquerade」のカード&lt;/td&gt;&lt;td&gt;&lt;code&gt;set.id:sv6&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;HPが100〜200のカード&lt;/td&gt;&lt;td&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ほのおタイプのポケモン&lt;/td&gt;&lt;td&gt;&lt;code&gt;types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ほのおタイプのCharizard&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard AND types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CharizardまたはBlastoise&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard OR name:Blastoise&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ポケモン以外（トレーナーズ／エネルギーのみ）&lt;/td&gt;&lt;td&gt;&lt;code&gt;NOT supertype:Pokémon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Available operators&lt;/h3&gt;
+&lt;h3&gt;使える演算子&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;AND, OR, NOT&lt;/b&gt; — logical combinations (always uppercase)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;"exact phrase"&lt;/b&gt; — double quotes for literal text&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;[N TO M]&lt;/b&gt; — numeric range&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;field:value&lt;/b&gt; — filter by specific field (name, hp, types, set.id, supertype, subtypes, regulationMark)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;AND, OR, NOT&lt;/b&gt; — 論理の組み合わせ（常に大文字）&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;"完全なフレーズ"&lt;/b&gt; — リテラルなテキストには二重引用符&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;[N TO M]&lt;/b&gt; — 数値の範囲&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;field:value&lt;/b&gt; — 特定のフィールドで絞り込み（name, hp, types, set.id, supertype, subtypes, regulationMark）&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;If the syntax is wrong, the search may return nothing — check quotes and parentheses.&lt;/p&gt;</translation>
+&lt;p&gt;構文が間違っていると、検索が何も返さないことがあります — 引用符とかっこを確認してください。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Aba Carta (detalhes)&lt;/h2&gt;
@@ -2883,18 +3017,18 @@ moment. There is no penalty.&lt;/p&gt;
 &lt;h3&gt;Cache local&lt;/h3&gt;
 &lt;p&gt;As cartas que você visualiza ficam guardadas no seu computador (cache local) por 7 dias. Isso significa que se você abrir a mesma carta de novo, ela carrega instantaneamente sem usar internet. O cache é limpo automaticamente quando expira.&lt;/p&gt;
 &lt;p&gt;Você pode forçar limpeza do cache em &lt;b&gt;Configurações&lt;/b&gt; se precisar economizar espaço ou se uma carta foi atualizada e o app está mostrando dados antigos.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Card Tab (details)&lt;/h2&gt;
-&lt;p&gt;When clicking a card in the search grid, a dedicated tab opens with all the details of that card: high-resolution image, name, set, number, rarity, HP, type, attacks, abilities, weakness, resistance, retreat cost and regulation mark.&lt;/p&gt;
+        <translation>&lt;h2&gt;カードのタブ（詳細）&lt;/h2&gt;
+&lt;p&gt;検索のグリッドでカードをクリックすると、そのカードのすべての詳細を表示する専用のタブが開きます: 高解像度の画像、名前、拡張、番号、レアリティ、HP、タイプ、ワザ、特性、弱点、抵抗力、にげるための必要エネルギー、レギュレーションマーク。&lt;/p&gt;
 
-&lt;h3&gt;Available functions&lt;/h3&gt;
+&lt;h3&gt;使える機能&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;+ Add to deck&lt;/b&gt;: opens a selector to choose which deck to add the card to. If you have no deck created, offers to create a new one.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tournament results&lt;/b&gt;: if the card was used in decks that won or placed well in recent tournaments (Limitless TCG), a list with direct link appears.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;+ デッキに追加&lt;/b&gt;: どのデッキにカードを追加するかを選ぶセレクターを開きます。デッキを1つも作っていない場合は、新規作成を提案します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;大会での結果&lt;/b&gt;: そのカードが最近の大会（Limitless TCG）で優勝や上位に入ったデッキで使われていた場合、直接のリンク付きの一覧が表示されます。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Local cache&lt;/h3&gt;
-&lt;p&gt;The cards you view are kept on your computer (local cache) for 7 days. This means if you open the same card again, it loads instantly without using the internet. The cache is cleaned automatically when it expires.&lt;/p&gt;
-&lt;p&gt;You can force cache cleanup in &lt;b&gt;Settings&lt;/b&gt; if you need to save space or if a card was updated and the app is showing old data.&lt;/p&gt;</translation>
+&lt;h3&gt;ローカルキャッシュ&lt;/h3&gt;
+&lt;p&gt;閲覧したカードは、お使いのコンピュータに7日間保存されます（ローカルキャッシュ）。つまり、同じカードをもう一度開くと、インターネットを使わず即座に読み込まれます。キャッシュは期限が切れると自動で消去されます。&lt;/p&gt;
+&lt;p&gt;容量を節約したい場合や、カードが更新されたのにアプリが古いデータを表示している場合は、&lt;b&gt;設定&lt;/b&gt;でキャッシュの消去を強制できます。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks — montagem e gerenciamento&lt;/h2&gt;
@@ -2924,33 +3058,33 @@ aplicativo. Sem necessidade de "Salvar" manual. A persistência é
 imediata após cada modificação.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Lista de decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Montador de decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Regras de Jogo (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Decks — building and management&lt;/h2&gt;
+        <translation>&lt;h2&gt;デッキ — 構築と管理&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;A deck is an ordered set of cards the player uses in a
-match. Official Pokémon TCG requires exactly 60 cards. This
-section of the app covers all deck-related flows.&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;デッキとは、プレイヤーが対戦で使うカードの順序づけられた集合です。
+公式のポケモンカードゲームはちょうど60枚を必要とします。アプリの
+このセクションは、デッキに関するすべての流れを扱います。&lt;/p&gt;
 
-&lt;h3&gt;Structure of this section&lt;/h3&gt;
+&lt;h3&gt;このセクションの構成&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Deck list&lt;/b&gt; — overview of saved decks.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Deck builder&lt;/b&gt; — main editing interface.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Construction rules&lt;/b&gt; — official restrictions validated
-automatically.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Custom target size&lt;/b&gt; — non-official formats
-(40, 30 cards).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Synergy&lt;/b&gt; — automated suggestions based on
-competitive statistics.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Import&lt;/b&gt; — bring decks from PTCGL or Limitless TCG.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Export&lt;/b&gt; — send to PTCGL (text) or registration PDF.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキ一覧&lt;/b&gt; — 保存したデッキの概要。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキビルダー&lt;/b&gt; — メインの編集インターフェース。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;構築ルール&lt;/b&gt; — 自動で検証される公式の
+制限。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;カスタムの目標枚数&lt;/b&gt; — 非公式の
+フォーマット（40枚、30枚）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;シナジー&lt;/b&gt; — 競技統計に基づく
+自動の提案。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;インポート&lt;/b&gt; — PTCGLやLimitless TCGからデッキを取り込む。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;エクスポート&lt;/b&gt; — PTCGL（テキスト）や登録用のPDFへ出力する。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Persistence&lt;/h3&gt;
-&lt;p&gt;Decks are saved automatically in the app's local database.
-No manual "Save" needed. Persistence is immediate after every
-modification.&lt;/p&gt;
+&lt;h3&gt;永続化&lt;/h3&gt;
+&lt;p&gt;デッキはアプリのローカルデータベースに自動で
+保存されます。手動で「保存」する必要はありません。変更のたびに
+すぐに永続化されます。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Deck list&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Deck builder&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Game Rules (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;デッキ一覧&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;デッキビルダー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;ゲームのルール (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Lista de decks&lt;/h2&gt;
@@ -2971,24 +3105,24 @@ modification.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;p&gt;Os decks ficam salvos no seu computador. Você pode ter quantos quiser. Se exportar para PDF, gera uma folha de papel com todas as cartas (útil para mostrar em torneio).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Deck list&lt;/h2&gt;
-&lt;p&gt;The "Decks" tab shows all decks you have created or imported. Each deck appears with:&lt;/p&gt;
+        <translation>&lt;h2&gt;デッキ一覧&lt;/h2&gt;
+&lt;p&gt;「デッキ」タブには、これまでに作成またはインポートしたすべてのデッキが表示されます。各デッキは次の情報とともに表示されます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Name (you define on creation)&lt;/li&gt;
-&lt;li&gt;Total cards (60 official, or custom)&lt;/li&gt;
-&lt;li&gt;Format detected automatically (Standard, Expanded, or Casual)&lt;/li&gt;
+&lt;li&gt;名前（作成時に自分で決めます）&lt;/li&gt;
+&lt;li&gt;合計枚数（公式の60枚、またはカスタム）&lt;/li&gt;
+&lt;li&gt;自動で検出されたフォーマット（スタンダード、エクストラ、またはカジュアル）&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Available actions&lt;/h3&gt;
+&lt;h3&gt;使える操作&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;+ New deck&lt;/b&gt;: creates an empty deck. Asks for the name.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Import text&lt;/b&gt;: paste a list in PTCGL format (from official Pokémon TCG Live) or a Limitless TCG link.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Click on a deck&lt;/b&gt;: opens the Deck Builder for editing.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Right-click on a deck&lt;/b&gt;: menu with Duplicate, Export, Delete.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Select and Delete&lt;/b&gt;: removes the deck. Asks for confirmation because deletion is permanent.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;+ 新しいデッキ&lt;/b&gt;: 空のデッキを作ります。名前を尋ねられます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;テキストをインポート&lt;/b&gt;: PTCGL形式（公式のPokémon TCG Liveのもの）のリストや、Limitless TCGのリンクを貼り付けます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキをクリック&lt;/b&gt;: デッキビルダーを開いて編集します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキを右クリック&lt;/b&gt;: 複製、エクスポート、削除のメニューが出ます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;選択して削除&lt;/b&gt;: デッキを削除します。削除は元に戻せないため、確認を求められます。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;Decks are saved on your computer. You can have as many as you want. If you export to PDF, it generates a paper sheet with all the cards (useful to show at a tournament).&lt;/p&gt;</translation>
+&lt;p&gt;デッキはお使いのコンピュータに保存されます。好きなだけ持てます。PDFにエクスポートすると、すべてのカードを載せた紙が作られます（大会で見せるのに便利です）。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Montador de decks&lt;/h2&gt;
@@ -3014,29 +3148,29 @@ modification.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;p&gt;Tudo é salvo automaticamente no seu computador a cada mudança — não precisa apertar "Salvar".&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Deck builder&lt;/h2&gt;
-&lt;p&gt;This is the main deck editing screen. It has three areas:&lt;/p&gt;
+        <translation>&lt;h2&gt;デッキビルダー&lt;/h2&gt;
+&lt;p&gt;デッキを編集するためのメイン画面です。3つのエリアがあります:&lt;/p&gt;
 
-&lt;h3&gt;Left — List of cards in the deck&lt;/h3&gt;
-&lt;p&gt;Shows each card in the deck with the number of copies. + and − buttons to adjust the count.&lt;/p&gt;
-&lt;p&gt;There are also two checkbox columns on each row: the first marks the card as a "pivot" for Synergy analysis (see Synergy section). The second, when added (under construction), will mark for batch deletion.&lt;/p&gt;
+&lt;h3&gt;左 — デッキ内のカード一覧&lt;/h3&gt;
+&lt;p&gt;デッキの各カードを枚数とともに表示します。枚数を調整する + と − のボタンがあります。&lt;/p&gt;
+&lt;p&gt;各行には2列のチェックボックスもあります。1列目はそのカードをシナジー分析の「ピボット」としてしるしづけます（シナジーのセクションを参照）。2列目は、実装され次第（開発中）、一括削除の対象としてしるしづけます。&lt;/p&gt;
 
-&lt;h3&gt;Center — Quick search panel&lt;/h3&gt;
-&lt;p&gt;A smaller search bar to find cards and add them directly to the deck without leaving the screen. Same syntax as the main search.&lt;/p&gt;
+&lt;h3&gt;中央 — クイック検索パネル&lt;/h3&gt;
+&lt;p&gt;画面を離れずにカードを探してデッキに直接追加するための、小さめの検索バーです。メイン検索と同じ構文です。&lt;/p&gt;
 
-&lt;h3&gt;Right — Synergy panel&lt;/h3&gt;
-&lt;p&gt;Card suggestions that combine with your deck appear here. See the dedicated section for more details.&lt;/p&gt;
+&lt;h3&gt;右 — シナジーパネル&lt;/h3&gt;
+&lt;p&gt;ここには、あなたのデッキと相性のよいカードの提案が表示されます。詳しくは専用のセクションを参照してください。&lt;/p&gt;
 
-&lt;h3&gt;Deck header&lt;/h3&gt;
+&lt;h3&gt;デッキのヘッダー&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Name&lt;/b&gt;: editable (click and type)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Player&lt;/b&gt;: optional, appears on the export PDF&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Validity&lt;/b&gt;: colored indicator — green when the deck is valid, red when it violates a rule&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Export&lt;/b&gt;: menu with PTCGL (text) and PDF&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Delete deck&lt;/b&gt;: removes the entire deck (asks for confirmation)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;名前&lt;/b&gt;: 編集可能（クリックして入力）&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;プレイヤー&lt;/b&gt;: 任意。エクスポートのPDFに表示されます&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;有効性&lt;/b&gt;: 色つきのインジケーター — デッキが有効なら緑、ルールに違反していれば赤&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;エクスポート&lt;/b&gt;: PTCGL（テキスト）とPDFのメニュー&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキを削除&lt;/b&gt;: デッキ全体を削除します（確認を求められます）&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;Everything is saved automatically on your computer with every change — no need to press "Save".&lt;/p&gt;</translation>
+&lt;p&gt;変更のたびに、すべてお使いのコンピュータに自動で保存されます — 「保存」を押す必要はありません。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Tamanho-alvo personalizado&lt;/h2&gt;
@@ -3054,21 +3188,21 @@ modification.&lt;/p&gt;
 &lt;h3&gt;Validação&lt;/h3&gt;
 &lt;p&gt;Todas as outras regras continuam valendo (máximo 4 cópias por nome, 1 ACE SPEC, marcas de regulação). Apenas a contagem total de cartas é ajustada para o seu valor.&lt;/p&gt;
 &lt;p&gt;O tamanho-alvo é por deck — você pode ter um deck de 60 cartas (oficial) e outro de 40 cartas (treino) coexistindo na sua lista.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Custom target size&lt;/h2&gt;
-&lt;p&gt;The official Pokémon TCG uses decks of exactly 60 cards. The app respects this standard, but lets you customize the deck target size for other formats:&lt;/p&gt;
+        <translation>&lt;h2&gt;カスタムの目標枚数&lt;/h2&gt;
+&lt;p&gt;公式のポケモンカードゲームはちょうど60枚のデッキを使います。アプリはこの基準を尊重しますが、ほかのフォーマット向けにデッキの目標枚数をカスタマイズできます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;40 cards&lt;/b&gt; — child/beginner format (introductory rule)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;30 cards&lt;/b&gt; — casual format among friends&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;60 cards&lt;/b&gt; — official standard (default)&lt;/li&gt;
-&lt;li&gt;Other values — any number &amp;gt; 0&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;40枚&lt;/b&gt; — 子ども／初心者向けフォーマット（入門ルール）&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;30枚&lt;/b&gt; — 友達同士のカジュアルなフォーマット&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;60枚&lt;/b&gt; — 公式の基準（デフォルト）&lt;/li&gt;
+&lt;li&gt;その他の値 — 0より大きい任意の数&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How to change&lt;/h3&gt;
-&lt;p&gt;In the Deck Builder, edit the "Target size" field in the header. If you set a value different from 60, the app shows a message asking: "Official decks always have 60 cards. Confirm using N cards as the target for this deck?". Confirm if intentional.&lt;/p&gt;
+&lt;h3&gt;変更のしかた&lt;/h3&gt;
+&lt;p&gt;デッキビルダーで、ヘッダーの「目標枚数」のフィールドを編集します。60と異なる値を入れると、アプリは「公式のデッキは常に60枚です。このデッキの目標枚数をN枚にしてよろしいですか？」というメッセージを表示します。意図的なら確定してください。&lt;/p&gt;
 
-&lt;h3&gt;Validation&lt;/h3&gt;
-&lt;p&gt;All other rules remain valid (maximum 4 copies per name, 1 ACE SPEC, regulation marks). Only the total card count is adjusted to your value.&lt;/p&gt;
-&lt;p&gt;Target size is per deck — you can have a 60-card deck (official) and a 40-card deck (training) coexisting in your list.&lt;/p&gt;</translation>
+&lt;h3&gt;検証&lt;/h3&gt;
+&lt;p&gt;ほかのすべてのルールは引き続き有効です（同名4枚まで、ACE SPEC1枚、レギュレーションマーク）。調整されるのはカードの合計枚数だけです。&lt;/p&gt;
+&lt;p&gt;目標枚数はデッキごとです — 60枚のデッキ（公式）と40枚のデッキ（練習用）を一覧に同時に持てます。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Sinergia (sugestões de cartas)&lt;/h2&gt;
@@ -3090,25 +3224,25 @@ modification.&lt;/p&gt;
 
 &lt;h3&gt;Limite de pivôs&lt;/h3&gt;
 &lt;p&gt;Marcar mais de 3 pivôs não é permitido — o aplicativo desabilita o botão de sugerir nesse caso. A razão: combinar muitas cartas reduz drasticamente a quantidade de decks similares e a sugestão fica pouco útil.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Synergy (card suggestions)&lt;/h2&gt;
-&lt;p&gt;The Synergy panel analyzes what you already have in the deck and suggests additional cards that combine well. It queries a database of real competitive decks to discover which cards tend to appear together.&lt;/p&gt;
+        <translation>&lt;h2&gt;シナジー（カードの提案）&lt;/h2&gt;
+&lt;p&gt;シナジーパネルは、すでにデッキに入っているものを分析し、相性のよい追加のカードを提案します。実際の競技デッキのデータベースを参照し、どのカードがよく一緒に使われるかを調べます。&lt;/p&gt;
 
-&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;h3&gt;使い方&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;In the Deck Builder, mark one or more cards as a &lt;b&gt;pivot&lt;/b&gt; using the first checkbox column in the list (up to 3 pivots).&lt;/li&gt;
-&lt;li&gt;Click &lt;b&gt;Suggest cards&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;The right panel shows a list ordered by synergy score (most relevant to least).&lt;/li&gt;
-&lt;li&gt;Click a suggestion to see the card details. If you like it, add it to the deck.&lt;/li&gt;
+&lt;li&gt;デッキビルダーで、一覧の1列目のチェックボックスを使い、1枚以上のカードを&lt;b&gt;ピボット&lt;/b&gt;としてしるしづけます（最大3つのピボット）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;カードを提案&lt;/b&gt;をクリックします。&lt;/li&gt;
+&lt;li&gt;右のパネルに、シナジーのスコア順（関連度の高い順）に並んだ一覧が表示されます。&lt;/li&gt;
+&lt;li&gt;提案をクリックするとカードの詳細を見られます。気に入ったらデッキに追加します。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;How the score is computed&lt;/h3&gt;
-&lt;p&gt;For each candidate card, the app counts how many competitive decks contain both your pivots and the candidate. The higher the frequency, the higher the score. Cards appearing in almost all decks with your pivots get a high score — they are "must-have".&lt;/p&gt;
+&lt;h3&gt;スコアの計算方法&lt;/h3&gt;
+&lt;p&gt;候補となる各カードについて、アプリはあなたのピボットと候補の両方を含む競技デッキの数を数えます。頻度が高いほどスコアも高くなります。あなたのピボットを含むほぼすべてのデッキに現れるカードは高いスコアになります — 「必須」のカードです。&lt;/p&gt;
 
-&lt;h3&gt;Format filter&lt;/h3&gt;
-&lt;p&gt;You can choose whether to want suggestions from Standard format (current tournament-valid cards) or any format. Use the selector at the top of the panel.&lt;/p&gt;
+&lt;h3&gt;フォーマットのフィルター&lt;/h3&gt;
+&lt;p&gt;スタンダードフォーマット（大会で有効な現行のカード）の提案がほしいか、どのフォーマットでもよいかを選べます。パネル上部のセレクターを使います。&lt;/p&gt;
 
-&lt;h3&gt;Pivot limit&lt;/h3&gt;
-&lt;p&gt;Marking more than 3 pivots is not allowed — the app disables the suggest button in that case. The reason: combining many cards drastically reduces the number of similar decks and the suggestion becomes not useful.&lt;/p&gt;</translation>
+&lt;h3&gt;ピボットの上限&lt;/h3&gt;
+&lt;p&gt;3つを超えるピボットは指定できません — その場合、アプリは提案のボタンを無効にします。理由: 多くのカードを組み合わせると、似たデッキの数が激減し、提案があまり役に立たなくなるためです。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Importar deck (texto PTCGL ou link Limitless)&lt;/h2&gt;
@@ -3140,11 +3274,11 @@ Energia: 18
 &lt;h3&gt;Validação após importação&lt;/h3&gt;
 &lt;p&gt;Importações &lt;b&gt;não passam pela validação automática&lt;/b&gt; antes de adicionar (porque vêm de fora). Se houver violação (5 Meowth canônicos por exemplo), uma mensagem aparece pedindo para você confirmar ou cancelar a importação.&lt;/p&gt;
 &lt;p&gt;Após importar, o deck aparece na sua lista normalmente. Você pode editar, validar e exportar como qualquer deck criado do zero.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Import deck (PTCGL text or Limitless link)&lt;/h2&gt;
-&lt;p&gt;You can bring decks from other sources into the app. Two formats are supported:&lt;/p&gt;
+        <translation>&lt;h2&gt;デッキをインポート（PTCGLテキストまたはLimitlessリンク）&lt;/h2&gt;
+&lt;p&gt;ほかのソースからアプリにデッキを取り込めます。対応する形式は2つあります:&lt;/p&gt;
 
-&lt;h3&gt;1. Text in PTCGL format&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG Live (PTCGL) — the official Pokémon Company app — exports decks as plain text. Example:&lt;/p&gt;
+&lt;h3&gt;1. PTCGL形式のテキスト&lt;/h3&gt;
+&lt;p&gt;Pokémon TCG Live（PTCGL）— ポケモンカンパニーの公式アプリ — は、デッキを単純なテキストとしてエクスポートします。例:&lt;/p&gt;
 &lt;pre style="background:#1B1E20;color:#EFF0F1;padding:8px;font-size:11px;"&gt;
 Pokémon: 12
 4 Charizard ex OBF 125
@@ -3161,14 +3295,14 @@ Energy: 18
 14 Fire Energy
 4 Fighting Energy
 &lt;/pre&gt;
-&lt;p&gt;Paste that text into the import window. The app identifies each card, queries the API and adds it to the deck.&lt;/p&gt;
+&lt;p&gt;このテキストをインポート用のウィンドウに貼り付けます。アプリは各カードを識別し、APIで検索してデッキに追加します。&lt;/p&gt;
 
-&lt;h3&gt;2. Limitless TCG link&lt;/h3&gt;
-&lt;p&gt;Limitless TCG is the main competitive tournament site. Every published deck has a unique URL, e.g., &lt;code&gt;play.limitlesstcg.com/decks/123456&lt;/code&gt;. Paste that URL and the app fetches the full deck automatically.&lt;/p&gt;
+&lt;h3&gt;2. Limitless TCGのリンク&lt;/h3&gt;
+&lt;p&gt;Limitless TCGは、競技大会の主要なサイトです。公開された各デッキには固有のURLがあります。例: &lt;code&gt;play.limitlesstcg.com/decks/123456&lt;/code&gt;。このURLを貼り付けると、アプリが完全なデッキを自動で取得します。&lt;/p&gt;
 
-&lt;h3&gt;Validation after import&lt;/h3&gt;
-&lt;p&gt;Imports &lt;b&gt;do not go through automatic validation&lt;/b&gt; before adding (because they come from outside). If there is a violation (5 canonical Meowth for example), a message appears asking you to confirm or cancel the import.&lt;/p&gt;
-&lt;p&gt;After importing, the deck appears in your list normally. You can edit, validate and export it like any deck created from scratch.&lt;/p&gt;</translation>
+&lt;h3&gt;インポート後の検証&lt;/h3&gt;
+&lt;p&gt;インポートは、追加の前に&lt;b&gt;自動の検証を通りません&lt;/b&gt;（外部から来るためです）。違反がある場合（例: 正式名で5枚のニャース）、インポートを確定するかキャンセルするかを尋ねるメッセージが表示されます。&lt;/p&gt;
+&lt;p&gt;インポート後、デッキは通常どおり一覧に表示されます。一から作ったデッキと同じように編集、検証、エクスポートができます。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Exportar deck (PTCGL ou PDF)&lt;/h2&gt;
@@ -3200,35 +3334,35 @@ Pokémon: 12
 
 &lt;h3&gt;Quando exportar fica desabilitado&lt;/h3&gt;
 &lt;p&gt;O botão Exportar PDF fica cinza se o deck estiver vazio ou inválido. Corrija as violações primeiro (use a tela de Validação para identificar).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Export deck (PTCGL or PDF)&lt;/h2&gt;
-&lt;p&gt;When your deck is ready, you can export it in two formats:&lt;/p&gt;
+        <translation>&lt;h2&gt;デッキをエクスポート（PTCGLまたはPDF）&lt;/h2&gt;
+&lt;p&gt;デッキが完成したら、2つの形式でエクスポートできます:&lt;/p&gt;
 
-&lt;h3&gt;1. PTCGL (text to clipboard)&lt;/h3&gt;
-&lt;p&gt;Copies the deck in the same format the official Pokémon TCG Live uses. Useful for:&lt;/p&gt;
+&lt;h3&gt;1. PTCGL（クリップボード用テキスト）&lt;/h3&gt;
+&lt;p&gt;公式のPokémon TCG Liveが使うのと同じ形式でデッキをコピーします。次の用途に便利です:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Importing into PTCGL to play online&lt;/li&gt;
-&lt;li&gt;Sharing in forums or Discord&lt;/li&gt;
-&lt;li&gt;Posting on social media&lt;/li&gt;
+&lt;li&gt;オンラインで遊ぶためにPTCGLにインポートする&lt;/li&gt;
+&lt;li&gt;フォーラムやDiscordで共有する&lt;/li&gt;
+&lt;li&gt;SNSに投稿する&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;After copying, open any editor and paste — the text is in the format:&lt;/p&gt;
+&lt;p&gt;コピーしたら、任意のエディタを開いて貼り付けます — テキストは次の形式になります:&lt;/p&gt;
 &lt;pre style="background:#1B1E20;color:#EFF0F1;padding:8px;font-size:11px;"&gt;
 Pokémon: 12
 4 Charizard ex OBF 125
 ...
 &lt;/pre&gt;
 
-&lt;h3&gt;2. PDF (registration sheet)&lt;/h3&gt;
-&lt;p&gt;Generates a PDF file with layout formatted for printing. Includes:&lt;/p&gt;
+&lt;h3&gt;2. PDF（登録用シート）&lt;/h3&gt;
+&lt;p&gt;印刷用に整えたレイアウトのPDFファイルを作ります。次の内容を含みます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Deck name&lt;/li&gt;
-&lt;li&gt;Player name&lt;/li&gt;
-&lt;li&gt;Complete list of cards separated by category (Pokémon, Trainer, Energy)&lt;/li&gt;
-&lt;li&gt;Total per category and grand total&lt;/li&gt;
+&lt;li&gt;デッキ名&lt;/li&gt;
+&lt;li&gt;プレイヤー名&lt;/li&gt;
+&lt;li&gt;カテゴリ別（ポケモン、トレーナーズ、エネルギー）に分けたカードの全リスト&lt;/li&gt;
+&lt;li&gt;各カテゴリの合計と全体の合計&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;This is the registration sheet used at official tournaments. Print it and bring it with your physical deck.&lt;/p&gt;
+&lt;p&gt;公式の大会で使われる登録用シートです。印刷して、物理的なデッキと一緒に持っていきましょう。&lt;/p&gt;
 
-&lt;h3&gt;When export is disabled&lt;/h3&gt;
-&lt;p&gt;The Export PDF button turns grey if the deck is empty or invalid. Fix violations first (use the Validation screen to identify).&lt;/p&gt;</translation>
+&lt;h3&gt;エクスポートが無効になるとき&lt;/h3&gt;
+&lt;p&gt;デッキが空または無効の場合、PDFエクスポートのボタンはグレーになります。先に違反を修正してください（検証画面で特定できます）。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Atalhos de teclado ⌨&lt;/h2&gt;
@@ -3470,71 +3604,71 @@ de construção e estimativa de tokens consumidos.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://boas_vindas"&gt;Boas-vindas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://configuracoes"&gt;Configurações&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Credits and licenses&lt;/h2&gt;
+        <translation>&lt;h2&gt;クレジットとライセンス&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG Viewer is a fan application for fans, with no
-official affiliation with The Pokémon Company. This section lists all
-the technologies, data sources and contributions that make the
-application possible.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;Pokémon TCG Viewerは、ファンによるファンのためのアプリで、
+The Pokémon Companyとの公式な提携はありません。このセクションでは、
+アプリを可能にしているすべての技術、データソース、貢献を
+一覧にします。&lt;/p&gt;
 
-&lt;h3&gt;Technologies and libraries&lt;/h3&gt;
+&lt;h3&gt;技術とライブラリ&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Qt&lt;/b&gt; — cross-platform library for graphical interface.
-Site: qt.io&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;OpenSSL&lt;/b&gt; — cryptography for secure storage of API
-keys.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SQLite&lt;/b&gt; — local database (decks, card cache,
-settings).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Qt&lt;/b&gt; — グラフィカルインターフェース用のマルチプラットフォーム
+ライブラリ。サイト: qt.io&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;OpenSSL&lt;/b&gt; — APIキーを安全に保存するための
+暗号化。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;SQLite&lt;/b&gt; — ローカルデータベース（デッキ、カードの
+キャッシュ、設定）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Card data sources&lt;/h3&gt;
+&lt;h3&gt;カードデータのソース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;pokemontcg.io&lt;/b&gt; — public, free API with over 18,000
-Pokémon cards catalogued. Maintained by the community since 2016.
-Original images come from this API.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Limitless TCG&lt;/b&gt; — competitive tournament data. Site:
+&lt;li&gt;&lt;b&gt;pokemontcg.io&lt;/b&gt; — 18,000枚以上のポケモンカードを
+カタログ化した、公開かつ無料のAPI。2016年からコミュニティが
+運営しています。オリジナルの画像はこのAPIから取得しています。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Limitless TCG&lt;/b&gt; — 競技大会のデータ。サイト:
 play.limitlesstcg.com&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Pokémon content&lt;/h3&gt;
-&lt;p&gt;Pokémon and all associated trademarks (including Pokémon names,
-attack names, card illustrations, game mechanics) belong
-exclusively to:&lt;/p&gt;
+&lt;h3&gt;ポケモンのコンテンツ&lt;/h3&gt;
+&lt;p&gt;ポケモンおよび関連するすべての商標（ポケモンの名前、
+ワザの名前、カードのイラスト、ゲームのメカニクスを含む）は、
+次の各社に独占的に帰属します:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;This application is unofficial and not affiliated with these
-companies. It is not for sale. All intellectual property displayed
-belongs to the respective rights holders.&lt;/p&gt;
+&lt;p&gt;このアプリは公式ではなく、これらの企業との提携もありません。
+販売もされていません。表示されるすべての知的財産は、
+それぞれの権利者に帰属します。&lt;/p&gt;
 
-&lt;h3&gt;Application license&lt;/h3&gt;
-&lt;p&gt;The source code of this application is distributed under the:&lt;/p&gt;
+&lt;h3&gt;アプリのライセンス&lt;/h3&gt;
+&lt;p&gt;このアプリのソースコードは、次のライセンスで配布されています:&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;PolyForm Noncommercial License 1.0.0&lt;/b&gt;&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;✅ Personal use allowed.&lt;/li&gt;
-&lt;li&gt;✅ Educational use allowed.&lt;/li&gt;
-&lt;li&gt;❌ Commercial use prohibited.&lt;/li&gt;
-&lt;li&gt;✅ Modifications allowed (under the same license).&lt;/li&gt;
-&lt;li&gt;✅ Redistribution allowed (with credit retained).&lt;/li&gt;
+&lt;li&gt;✅ 個人での使用は許可。&lt;/li&gt;
+&lt;li&gt;✅ 教育目的での使用は許可。&lt;/li&gt;
+&lt;li&gt;❌ 商用利用は禁止。&lt;/li&gt;
+&lt;li&gt;✅ 改変は許可（同じライセンスのもとで）。&lt;/li&gt;
+&lt;li&gt;✅ 再配布は許可（クレジットを保持すること）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Full license text available in the repository
-(LICENSE file).&lt;/p&gt;
+&lt;p&gt;ライセンスの全文はリポジトリ（LICENSEファイル）で
+入手できます。&lt;/p&gt;
 
-&lt;h3&gt;Development&lt;/h3&gt;
-&lt;p&gt;Developed by &lt;b&gt;DragonDRV&lt;/b&gt; (petrinhu@yahoo.com.br) with
-assistance from &lt;b&gt;Claude Code&lt;/b&gt; (Anthropic) as a programming pair.
-See the &lt;i&gt;About…&lt;/i&gt; window for detailed information about the
-build process and estimated tokens consumed.&lt;/p&gt;
+&lt;h3&gt;開発&lt;/h3&gt;
+&lt;p&gt;&lt;b&gt;DragonDRV&lt;/b&gt;（petrinhu@yahoo.com.br）が、ペアプログラミングの
+相手として&lt;b&gt;Claude Code&lt;/b&gt;（Anthropic）の助けを借りて
+開発しました。構築の過程と消費トークンの見積もりの詳細は、
+&lt;i&gt;アプリについて…&lt;/i&gt;のウィンドウをご覧ください。&lt;/p&gt;
 
-&lt;h3&gt;Contact&lt;/h3&gt;
+&lt;h3&gt;連絡先&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📧 Email: petrinhu@yahoo.com.br&lt;/li&gt;
-&lt;li&gt;🐉 Repository: codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
-&lt;li&gt;📝 Reports in pt-br or en-INTL.&lt;/li&gt;
+&lt;li&gt;📧 メール: petrinhu@yahoo.com.br&lt;/li&gt;
+&lt;li&gt;🐉 リポジトリ: codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
+&lt;li&gt;📝 報告はポルトガル語または国際英語で。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://boas_vindas"&gt;Welcome&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://configuracoes"&gt;Settings&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://boas_vindas"&gt;ようこそ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://configuracoes"&gt;設定&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Apêndice: o tipo Fada 🧚&lt;/h2&gt;
@@ -3569,37 +3703,37 @@ build process and estimated tokens consumed.&lt;/p&gt;
 &lt;li&gt;✅ Em torneio Estendido: sim!&lt;/li&gt;
 &lt;li&gt;✅ Jogando com amigos: claro! 🎉&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: the Fairy type 🧚&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: フェアリータイプ 🧚&lt;/h2&gt;
 
-&lt;h3&gt;What happened to Fairy?&lt;/h3&gt;
-&lt;p&gt;Fairy was a special type in the TCG between 2014 and 2020. It was
-&lt;b&gt;removed&lt;/b&gt; in 2020 when the Sword &amp;amp; Shield era began. 😢&lt;/p&gt;
+&lt;h3&gt;フェアリーはどうなった？&lt;/h3&gt;
+&lt;p&gt;フェアリーは、2014年から2020年までTCGにあった特別なタイプでした。
+ソード&amp;amp;シールド時代が始まった2020年に&lt;b&gt;廃止&lt;/b&gt;されました。 😢&lt;/p&gt;
 
-&lt;h3&gt;Where did the Fairy Pokémon go?&lt;/h3&gt;
-&lt;p&gt;Almost all became &lt;b&gt;Psychic&lt;/b&gt;! 🔮&lt;/p&gt;
+&lt;h3&gt;フェアリーのポケモンはどこへ？&lt;/h3&gt;
+&lt;p&gt;ほとんどが&lt;b&gt;エスパー&lt;/b&gt;になりました！ 🔮&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Fairy era&lt;/th&gt;&lt;th&gt;Now is&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Clefairy / Clefable&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Jigglypuff / Wigglytuff&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sylveon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Gardevoir&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Togepi / Togekiss&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mr. Mime&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marill / Azumarill&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Whimsicott&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Klefki&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Koko&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Lele&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Carbink / Diancie&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Xerneas&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Legendary Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;フェアリー時代&lt;/th&gt;&lt;th&gt;今は&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ピッピ / ピクシー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;プリン / プクリン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ニンフィア&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;サーナイト&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;トゲピー / トゲキッス&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;バリヤード&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マリル / マリルリ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;エルフーン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;クレッフィ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カプ・コケコ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カプ・テテフ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;メレシー / ディアンシー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ゼルネアス&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; フェアリー（伝説）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Can I use my old Fairy cards?&lt;/h3&gt;
+&lt;h3&gt;昔のフェアリーのカードは使える？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;❌ In Standard tournament: no.&lt;/li&gt;
-&lt;li&gt;✅ In Expanded tournament: yes!&lt;/li&gt;
-&lt;li&gt;✅ Playing with friends: of course! 🎉&lt;/li&gt;
+&lt;li&gt;❌ スタンダードの大会では: ダメ。&lt;/li&gt;
+&lt;li&gt;✅ エクストラの大会では: いいよ！&lt;/li&gt;
+&lt;li&gt;✅ 友達と遊ぶとき: もちろん！ 🎉&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -3697,100 +3831,99 @@ Psíquico (ou outro tipo da reclassificação) para encontrar versões
 modernas do mesmo personagem.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Apêndice: Pokémon de tipo duplo&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: Fairy type&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: フェアリータイプ (Fairy)&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;The elemental type &lt;b&gt;Fairy&lt;/b&gt; was introduced in the Pokémon TCG in
-&lt;b&gt;February 2014&lt;/b&gt; with the XY expansion (X &amp;amp; Y era) and
-&lt;b&gt;discontinued in February 2020&lt;/b&gt; with the start of the Sword
-&amp;amp; Shield era. For 6 years, it was the 11th elemental type of the TCG, with
-its own Basic Energy card and unique mechanics (strong against Darkness
-and Dragon; weak against Metal).&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;エレメンタルタイプの&lt;b&gt;フェアリー&lt;/b&gt;は、ポケモンカードゲームに
+&lt;b&gt;2014年2月&lt;/b&gt;にXY拡張（X &amp;amp; Y時代）で導入され、
+ソード&amp;amp;シールド時代が始まった&lt;b&gt;2020年2月に廃止&lt;/b&gt;されました。
+6年間、TCGの11番目のエレメンタルタイプとして、専用の基本エネルギーカードと
+固有のメカニクス（あくとドラゴンに強く、はがねに弱い）を持っていました。&lt;/p&gt;
 
-&lt;h3&gt;Historical context in the TCG&lt;/h3&gt;
-&lt;p&gt;The Fairy type was introduced in the TCG in &lt;b&gt;February 2014&lt;/b&gt;
-with the XY expansion, accompanying the namesake era. The motivation was
-to broaden elemental combat diversity and to offer a strong strategic
-response against the Dragon type, then dominant in the
-metagame.&lt;/p&gt;
+&lt;h3&gt;TCGにおける歴史的背景&lt;/h3&gt;
+&lt;p&gt;フェアリータイプは&lt;b&gt;2014年2月&lt;/b&gt;に、同名の時代に合わせて
+XY拡張でTCGに導入されました。狙いは、エレメンタル戦闘の
+多様性を広げ、当時メタゲームを支配していたドラゴンタイプに対する
+強い戦略的な対抗手段を提供することでした。&lt;/p&gt;
 
-&lt;p&gt;In &lt;b&gt;February 2020&lt;/b&gt;, with the start of the Sword &amp;amp;
-Shield era, The Pokémon Company chose to &lt;b&gt;retire Fairy from the TCG&lt;/b&gt; to
-simplify the pool of active types in the competitive format and reduce
-the number of Energy combinations required. Pokémon previously of Fairy type
-were reclassified as shown in the table below.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;2020年2月&lt;/b&gt;、ソード&amp;amp;シールド時代の始まりとともに、
+ポケモンカンパニーは競技フォーマットでアクティブなタイプの
+プールを簡素化し、必要なエネルギーの組み合わせの数を減らすため、
+&lt;b&gt;TCGからフェアリーを外す&lt;/b&gt;ことを選びました。以前フェアリーだった
+ポケモンは、下の表のとおり再分類されました。&lt;/p&gt;
 
-&lt;h3&gt;Current TCG status&lt;/h3&gt;
+&lt;h3&gt;TCGでの現在の状態&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Standard:&lt;/b&gt; the Fairy type does not exist. Pokémon previously of Fairy type are
-reclassified (list below).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Expanded:&lt;/b&gt; old Fairy cards (XY through Sun &amp;amp; Moon)
-remain playable. The Basic Fairy Energy card remains in
-circulation.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;GLC and Casual:&lt;/b&gt; local rules apply.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;スタンダード:&lt;/b&gt; フェアリータイプは存在しません。以前
+フェアリーだったポケモンは再分類されています（下の一覧）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;エクストラ:&lt;/b&gt; 古いフェアリーのカード（XYからサン&amp;amp;ムーン）
+は引き続き使えます。基本フェアリーエネルギーのカードも
+流通しています。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;GLCとカジュアル:&lt;/b&gt; ローカルのルールが適用されます。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Reclassification of formerly Fairy Pokémon&lt;/h3&gt;
-&lt;p&gt;The vast majority of Pokémon that were Fairy were reclassified
-as &lt;b&gt;Psychic&lt;/b&gt; in the current Standard:&lt;/p&gt;
+&lt;h3&gt;以前フェアリーだったポケモンの再分類&lt;/h3&gt;
+&lt;p&gt;フェアリーだったポケモンの圧倒的多数は、現行スタンダードで
+&lt;b&gt;エスパー&lt;/b&gt;として再分類されました:&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Fairy type (2014-2020)&lt;/th&gt;&lt;th&gt;Current TCG type&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Clefairy / Clefable&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Jigglypuff / Wigglytuff&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Snubbull / Granbull&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Togepi / Togetic / Togekiss&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mr. Mime / Mr. Rime&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mime Jr.&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cleffa&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Igglybuff&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sylveon&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Gardevoir / Gallade&lt;/td&gt;&lt;td&gt;Fairy (XY/SuMo era)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mawile&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic (rarely Metal)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ralts / Kirlia&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marill / Azumarill / Azurill&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Whimsicott&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cottonee / Whimsicott&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Klefki&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Carbink&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Fighting (Rock type)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Diancie&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Xerneas&lt;/td&gt;&lt;td&gt;Fairy (Legendary)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Koko&lt;/td&gt;&lt;td&gt;Fairy (SuMo era)&lt;/td&gt;&lt;td&gt;Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Lele&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Bulu&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Fini&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Magearna&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zacian&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Metal (Crowned) / Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zamazenta&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Metal (Crowned) / Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Hatenna / Hattrem / Hatterene&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Impidimp / Morgrem / Grimmsnarl&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Psychic (rarely Darkness)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Milcery / Alcremie&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Wyrdeer&lt;/td&gt;&lt;td&gt;(SV onward)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;フェアリータイプ（2014-2020）&lt;/th&gt;&lt;th&gt;TCGでの現在のタイプ&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ピッピ / ピクシー&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;プリン / プクリン&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ブルー / グランブル&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;トゲピー / トゲチック / トゲキッス&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;バリヤード / バリコオル&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マネネ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ピィ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ププリン&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ニンフィア&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;サーナイト / エルレイド&lt;/td&gt;&lt;td&gt;フェアリー（XY/SuMo時代）&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;クチート&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー（まれにはがね）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ラルトス / キルリア&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マリル / マリルリ / ルリリ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;エルフーン&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;モンメン / エルフーン&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;クレッフィ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;メレシー&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;かくとう（いわタイプ）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ディアンシー&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ゼルネアス&lt;/td&gt;&lt;td&gt;フェアリー（伝説）&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カプ・コケコ&lt;/td&gt;&lt;td&gt;フェアリー（SuMo時代）&lt;/td&gt;&lt;td&gt;でんき&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カプ・テテフ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カプ・ブルル&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カプ・レヒレ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マギアナ&lt;/td&gt;&lt;td&gt;フェアリー&lt;/td&gt;&lt;td&gt;はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ザシアン&lt;/td&gt;&lt;td&gt;（SwSh以降）&lt;/td&gt;&lt;td&gt;はがね（けんのおう）／かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ザマゼンタ&lt;/td&gt;&lt;td&gt;（SwSh以降）&lt;/td&gt;&lt;td&gt;はがね（たてのおう）／かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ミブリム / テブリム / ブリムオン&lt;/td&gt;&lt;td&gt;（SwSh以降）&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ベロバー / ギモー / オーロンゲ&lt;/td&gt;&lt;td&gt;（SwSh以降）&lt;/td&gt;&lt;td&gt;エスパー（まれにあく）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マホミル / マホイップ&lt;/td&gt;&lt;td&gt;（SwSh以降）&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;アヤシシ&lt;/td&gt;&lt;td&gt;（SV以降）&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;p&gt;Dual-type Pokémon (e.g., Gardevoir Psychic+Fairy) typically
-kept only the Psychic type in the TCG after Fairy was removed.&lt;/p&gt;
+&lt;p&gt;デュアルタイプのポケモン（例: エスパー+フェアリーのサーナイト）は、
+フェアリー廃止後、TCGではふつうエスパータイプだけを
+保ちました。&lt;/p&gt;
 
-&lt;h3&gt;Notable Fairy cards (Expanded format)&lt;/h3&gt;
+&lt;h3&gt;注目すべきフェアリーのカード（エクストラフォーマット）&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Xerneas BREAK&lt;/b&gt; (XY Furious Fists, 2014) — first playable
-Legendary Fairy card.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Gardevoir EX&lt;/b&gt; (XY Primal Clash, 2015) — competitive pivot of the
-XY era.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Sylveon GX&lt;/b&gt; (SuMo Guardians Rising, 2017) — meta of the
-Sun &amp;amp; Moon era.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tapu Lele GX&lt;/b&gt; (Guardians Rising, 2017) — one of the most
-impactful cards of the Expanded format to date.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Mega Gardevoir EX&lt;/b&gt; (XY Primal Clash, 2015).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Xerneas BREAK&lt;/b&gt;（XY Furious Fists、2014年）— 最初に
+使えるフェアリーの伝説のカード。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Gardevoir EX&lt;/b&gt;（XY Primal Clash、2015年）— XY時代の
+競技の軸。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Sylveon GX&lt;/b&gt;（SuMo Guardians Rising、2017年）— サン&amp;amp;
+ムーン時代のメタ。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Tapu Lele GX&lt;/b&gt;（Guardians Rising、2017年）— 今日まで
+エクストラフォーマットで最も影響力のあるカードの1つ。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Mega Gardevoir EX&lt;/b&gt;（XY Primal Clash、2015年）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Why it matters for deck building&lt;/h3&gt;
-&lt;p&gt;Decks in &lt;b&gt;Expanded&lt;/b&gt; format still use Fairy cards
-strategically. In &lt;b&gt;current Standard&lt;/b&gt;, simply search for the
-Psychic type (or whichever type the reclassification gave) to find modern
-versions of the same character.&lt;/p&gt;
+&lt;h3&gt;デッキ構築にとってなぜ重要か&lt;/h3&gt;
+&lt;p&gt;&lt;b&gt;エクストラ&lt;/b&gt;フォーマットのデッキでは、今もフェアリーの
+カードを戦略的に使います。&lt;b&gt;現行スタンダード&lt;/b&gt;では、同じキャラクターの
+現代のバージョンを見つけるには、エスパータイプ（または再分類された
+ほかのタイプ）を探すだけで済みます。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Appendix: Dual-type Pokémon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;付録: デュアルタイプのポケモン&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Apêndice: cartas históricas com mais de 1 tipo no TCG</source>
@@ -3884,93 +4017,92 @@ verifique a expansão de origem (Aquapolis, Skyridge, EX Holon Phantoms,
 EX Crystal Guardians, etc.) e o ícone δ no nome quando aplicável.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Apêndice: tipo Fada&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.historico_regras"&gt;Apêndice: histórico de regras&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: historical cards with more than 1 type in the TCG&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: TCGで2タイプ以上を持つ歴史的なカード&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;The current Standard assigns exactly &lt;b&gt;1 elemental type&lt;/b&gt; to each
-card. However, throughout TCG history, three special categories
-allowed a single card to operate with multiple types:
-&lt;b&gt;Shining Pokémon&lt;/b&gt; (2001), &lt;b&gt;Crystal Pokémon&lt;/b&gt; (2002-2003) and
-&lt;b&gt;Delta Species&lt;/b&gt; (2006-2007). This section documents these categories
-and their status in the current TCG.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;現行スタンダードは、各カードにちょうど&lt;b&gt;1つのエレメンタルタイプ&lt;/b&gt;を
+割り当てます。しかしTCGの歴史を通じて、3つの特別なカテゴリが、
+同じカードを複数のタイプで機能させることを許しました:
+&lt;b&gt;Shining Pokémon&lt;/b&gt;（2001年）、&lt;b&gt;Crystal Pokémon&lt;/b&gt;（2002-2003年）、
+&lt;b&gt;Delta Species&lt;/b&gt;（2006-2007年）。このセクションでは、これらのカテゴリと
+現在のTCGでの状態を記録します。&lt;/p&gt;
 
-&lt;h3&gt;1. Shining Pokémon (Neo Revelation, 2001)&lt;/h3&gt;
-&lt;p&gt;Sub-category introduced in Neo Revelation. Shining cards
-showed the Pokémon with an &lt;b&gt;alternate color&lt;/b&gt; and an elemental type
-different from the expected. In several cases, the card displayed 2 types in the
-attack cost (e.g.: Shining Charizard used Fire + Darkness).&lt;/p&gt;
-
-&lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Card&lt;/th&gt;&lt;th&gt;Type(s)&lt;/th&gt;&lt;th&gt;Current status&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Charizard&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (attack cost)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Magikarp&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Mewtwo&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Steelix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;/table&gt;
-
-&lt;h3&gt;2. Crystal Pokémon (Aquapolis and Skyridge, 2002-2003)&lt;/h3&gt;
-&lt;p&gt;Special Holo Rare cards that &lt;b&gt;changed type&lt;/b&gt; based on the
-Energy attached. Each Crystal Pokémon had an ability called
-"Crystal Type" that allowed the player to declare the card as one of
-3 different elemental types.&lt;/p&gt;
+&lt;h3&gt;1. Shining Pokémon (Neo Revelation、2001年)&lt;/h3&gt;
+&lt;p&gt;Neo Revelationで導入されたサブカテゴリ。Shiningのカードは、
+&lt;b&gt;色違い&lt;/b&gt;のポケモンと、想定とは異なるエレメンタルタイプを
+表していました。多くの場合、ワザのコストに2タイプを表示しました
+（例: Shining Charizardはほのお + あくを使用）。&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Card&lt;/th&gt;&lt;th&gt;Selectable types&lt;/th&gt;&lt;th&gt;Current status&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Charizard (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Lugia (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning · &lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Ho-Oh (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Celebi (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Kabutops (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;カード&lt;/th&gt;&lt;th&gt;タイプ&lt;/th&gt;&lt;th&gt;現在の状態&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Charizard&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく（ワザのコスト）&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Magikarp&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Mewtwo&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Steelix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;3. δ Species — Delta Species (EX Holon Phantoms to EX Power Keepers, 2006-2007)&lt;/h3&gt;
-&lt;p&gt;Subtype identified by the δ (delta) symbol next to the
-Pokémon's name. Delta Pokémon presented an elemental type &lt;b&gt;different
-from the traditional&lt;/b&gt; for the character (e.g.: Charizard δ was Lightning instead
-of Fire). Some δ Species cards had &lt;b&gt;2 simultaneous
-types&lt;/b&gt;, requiring Energy of both types for certain
-attacks.&lt;/p&gt;
+&lt;h3&gt;2. Crystal Pokémon (Aquapolis と Skyridge、2002-2003年)&lt;/h3&gt;
+&lt;p&gt;ついたエネルギーに応じて&lt;b&gt;タイプが変わる&lt;/b&gt;特別なHolo Rareの
+カード。各Crystal Pokémonは「Crystal Type」という特性を持ち、
+プレイヤーはそのカードを3つの異なるエレメンタルタイプのうち1つとして
+宣言できました。&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Card&lt;/th&gt;&lt;th&gt;Type(s)&lt;/th&gt;&lt;th&gt;Current status&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard δ (Holon Phantoms)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning (instead of Fire)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (instead of Fire)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mewtwo δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal (instead of Psychic)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Dragonite δ EX (Delta Species)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal (dual attack cost)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Salamence δ EX&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Holon's Castform (several)&lt;/td&gt;&lt;td&gt;Variable (4 different versions)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;カード&lt;/th&gt;&lt;th&gt;選べるタイプ&lt;/th&gt;&lt;th&gt;現在の状態&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Charizard (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Lugia (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき · &lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Ho-Oh (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Celebi (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Kabutops (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Status in the current TCG&lt;/h3&gt;
-&lt;p&gt;None of the three categories above is playable in current Standard or
-Expanded. They all rotated out many years ago. They remain
-as collectible cards of high historical value in the vintage
-card market.&lt;/p&gt;
+&lt;h3&gt;3. δ Species — Delta Species (EX Holon Phantoms から EX Power Keepers、2006-2007年)&lt;/h3&gt;
+&lt;p&gt;ポケモンの名前の横の δ（デルタ）の記号で識別されるサブタイプ。
+Deltaのポケモンは、そのキャラクターにとって&lt;b&gt;従来とは異なる&lt;/b&gt;
+エレメンタルタイプを表していました（例: Charizard δ はほのおではなく
+でんきでした）。一部の δ Species のカードは&lt;b&gt;2タイプを同時に&lt;/b&gt;
+持ち、特定のワザに両方のタイプのエネルギーを必要としました。&lt;/p&gt;
 
-&lt;p&gt;The current Standard exclusively uses the model of &lt;b&gt;1 elemental
-type per card&lt;/b&gt;. There are no plans for the return of multi-type
-cards in modern eras.&lt;/p&gt;
-
-&lt;h3&gt;Modern equivalents (same characters, no multi-type)&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Character&lt;/th&gt;&lt;th&gt;Historical multi-type version&lt;/th&gt;&lt;th&gt;Current Standard version&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard&lt;/td&gt;&lt;td&gt;Shining (Fire+Darkness), Crystal (3 types), Delta (Lightning/Darkness)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire (Charizard ex)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mewtwo&lt;/td&gt;&lt;td&gt;Shining (Psychic), Delta (Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic (Mewtwo ex)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Lugia&lt;/td&gt;&lt;td&gt;Crystal (Water/Lightning/Colorless)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless (Lugia VSTAR / ex)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ho-Oh&lt;/td&gt;&lt;td&gt;Crystal (Fire/Psychic/Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Celebi&lt;/td&gt;&lt;td&gt;Crystal (Grass/Psychic/Lightning)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Dragonite&lt;/td&gt;&lt;td&gt;Delta EX (Psychic+Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon (Dragonite ex/V)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Salamence&lt;/td&gt;&lt;td&gt;Delta EX (Lightning+Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;カード&lt;/th&gt;&lt;th&gt;タイプ&lt;/th&gt;&lt;th&gt;現在の状態&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard δ (Holon Phantoms)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき（ほのおの代わり）&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく（ほのおの代わり）&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mewtwo δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね（エスパーの代わり）&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Dragonite δ EX (Delta Species)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね（デュアルのワザのコスト）&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Salamence δ EX&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Holon's Castform (各種)&lt;/td&gt;&lt;td&gt;可変（4つの異なるバージョン）&lt;/td&gt;&lt;td&gt;スタンダード・エクストラ外。コレクション向け。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;How to search historical versions in the application&lt;/h3&gt;
-&lt;p&gt;Historical versions (Shining/Crystal/δ) appear in the search results
-by character name. The type shown in the "Type" column reflects
-the main type printed on the card. To identify Crystal or Delta,
-check the originating expansion (Aquapolis, Skyridge, EX Holon Phantoms,
-EX Crystal Guardians, etc.) and the δ icon in the name when applicable.&lt;/p&gt;
+&lt;h3&gt;現在のTCGでの状態&lt;/h3&gt;
+&lt;p&gt;上記の3つのカテゴリは、いずれも現在のスタンダードや
+エクストラでは使えません。すべて何年も前にローテーションを外れました。
+ヴィンテージカード市場では、歴史的価値の高いコレクション向けの
+カードとして残っています。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Appendix: Fairy type&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.historico_regras"&gt;Appendix: rule history&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;p&gt;現行スタンダードは、&lt;b&gt;カードごとに1つのエレメンタルタイプ&lt;/b&gt;という
+モデルだけを使います。現代の時代にマルチタイプのカードが戻る
+予定はありません。&lt;/p&gt;
+
+&lt;h3&gt;現代の同等品（同じキャラクター、マルチタイプなし）&lt;/h3&gt;
+&lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;キャラクター&lt;/th&gt;&lt;th&gt;歴史的なマルチタイプのバージョン&lt;/th&gt;&lt;th&gt;現行スタンダードのバージョン&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard&lt;/td&gt;&lt;td&gt;Shining（ほのお+あく）、Crystal（3タイプ）、Delta（でんき／あく）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお（Charizard ex）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mewtwo&lt;/td&gt;&lt;td&gt;Shining（エスパー）、Delta（はがね）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー（Mewtwo ex）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Lugia&lt;/td&gt;&lt;td&gt;Crystal（みず／でんき／むしょく）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく（Lugia VSTAR／ex）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ho-Oh&lt;/td&gt;&lt;td&gt;Crystal（ほのお／エスパー／はがね）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Celebi&lt;/td&gt;&lt;td&gt;Crystal（くさ／エスパー／でんき）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Dragonite&lt;/td&gt;&lt;td&gt;Delta EX（エスパー+はがね）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; ドラゴン（Dragonite ex／V）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Salamence&lt;/td&gt;&lt;td&gt;Delta EX（でんき+はがね）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; ドラゴン&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;アプリで歴史的なバージョンを探すには&lt;/h3&gt;
+&lt;p&gt;歴史的なバージョン（Shining／Crystal／δ）は、キャラクターの
+名前での検索結果に表示されます。「タイプ」の列に表示されるタイプは、
+そのカードに印刷されたメインのタイプを反映します。CrystalやDeltaを
+見分けるには、出典の拡張（Aquapolis、Skyridge、EX Holon Phantoms、
+EX Crystal Guardians など）と、該当する場合は名前の δ の記号を確認してください。&lt;/p&gt;
+
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;ワザ、ダメージ、弱点、抵抗力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;付録: フェアリータイプ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.historico_regras"&gt;付録: ルールの変遷&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Apêndice: histórico de alterações de regras do TCG&lt;/h2&gt;
@@ -4062,95 +4194,94 @@ oficial anunciado até a data desta documentação.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;Como começar uma partida&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Apêndice: tipo Fada&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: history of TCG rule changes&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: TCGのルール変更の歴史&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Timeline of the main rule and mechanic changes of the
-Pokémon TCG since the 1996 release. The changes reflect
-balancing corrections, mechanic expansions and adaptation to the
-competitive market. Dates refer to Western publication
-(TPCi); the original Japanese release (Media Factory/Creatures)
-generally occurred months earlier.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;1996年の発売以来の、ポケモンカードゲームの主要なルールと
+メカニクスの変更のタイムラインです。これらの変更は、バランス
+調整、メカニクスの拡張、競技市場への適応を反映しています。
+日付は西洋（TPCi）での発行を指します。日本のオリジナルの発売
+（メディアファクトリー／クリーチャーズ）はふつう数か月前でした。&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Year&lt;/th&gt;&lt;th&gt;Era / expansion&lt;/th&gt;&lt;th&gt;Main change&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996 (Japan)&lt;/b&gt;&lt;br&gt;&lt;b&gt;1999 (US/EU)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Base Set&lt;/td&gt;&lt;td&gt;Original release. 102 cards. 60-card decks. 6 prizes. Types: Grass, Fire, Water, Lightning, Psychic, Fighting, Colorless.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2000&lt;/td&gt;&lt;td&gt;Neo Genesis&lt;/td&gt;&lt;td&gt;Introduction of &lt;b&gt;Darkness&lt;/b&gt; and &lt;b&gt;Metal&lt;/b&gt; types. "Baby" Pokémon (pre-evolutions).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2002&lt;/td&gt;&lt;td&gt;Aquapolis / Skyridge&lt;/td&gt;&lt;td&gt;"Crystal" cards — multi-type Pokémon. End of the WotC era.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2003&lt;/b&gt;&lt;/td&gt;&lt;td&gt;EX Ruby &amp;amp; Sapphire&lt;/td&gt;&lt;td&gt;Nintendo USA takes over publication. &lt;b&gt;EX&lt;/b&gt; subtype introduced (grants 2 prizes). Modern attributes such as Ability ruby.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2004&lt;/td&gt;&lt;td&gt;EX Sandstorm&lt;/td&gt;&lt;td&gt;"Pokémon-ex" mechanic as Basic or Stage. Special Energy standardized.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2007&lt;/td&gt;&lt;td&gt;Diamond &amp;amp; Pearl&lt;/td&gt;&lt;td&gt;Beginning of "Lv.X" usage (advanced levels). First Standard rotation formally codified.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2009&lt;/td&gt;&lt;td&gt;Platinum&lt;/td&gt;&lt;td&gt;"SP Pokémon" and "Lost Zone" introduced.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Black &amp;amp; White&lt;/td&gt;&lt;td&gt;&lt;b&gt;Dragon&lt;/b&gt; type introduced (no Basic Energy card). Supporter restriction to 1/turn reinforced. Prize limit kept at 6.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2013&lt;/td&gt;&lt;td&gt;Plasma Storm / Plasma Freeze&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt; category introduced (1 per deck) — first time.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;XY (X &amp;amp; Y)&lt;/td&gt;&lt;td&gt;&lt;b&gt;Fairy&lt;/b&gt; type introduced. "Mega Evolution" Pokémon with their own mechanics. Visual reset of card identity.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2015&lt;/td&gt;&lt;td&gt;XY Furious Fists&lt;/td&gt;&lt;td&gt;"Tag Team" mechanic announced (popularized in 2019).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;Sun &amp;amp; Moon&lt;/td&gt;&lt;td&gt;&lt;b&gt;GX&lt;/b&gt; subtype introduced (grants 2 prizes; GX attack limited to 1/game). "Unit" Energy for special costs.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2018&lt;/td&gt;&lt;td&gt;SuMo Crimson Invasion&lt;/td&gt;&lt;td&gt;Tag Team GX Pokémon (grants 3 prizes).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020 (February)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sword &amp;amp; Shield&lt;/td&gt;&lt;td&gt;&lt;b&gt;V&lt;/b&gt; and &lt;b&gt;VMAX&lt;/b&gt; subtypes introduced (V = 2 prizes; VMAX = 3 prizes). &lt;b&gt;Fairy type removed&lt;/b&gt;. Turn 1 restrictions: Player 1 cannot attack nor play a Supporter. Pokémon Tools standardized.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;SwSh Brilliant Stars&lt;/td&gt;&lt;td&gt;&lt;b&gt;VSTAR&lt;/b&gt; subtype introduced (evolves from V; grants 2 prizes + VSTAR attack/ability 1×/game).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;SwSh Lost Origin&lt;/td&gt;&lt;td&gt;"Lost Zone" reintroduced as a persistent zone.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023 (March)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Scarlet &amp;amp; Violet&lt;/td&gt;&lt;td&gt;Beginning of the SV era. Lowercase &lt;b&gt;ex&lt;/b&gt; subtype (similar to old EX, grants 2 prizes; simpler than V/VMAX). Regulation marks &lt;b&gt;G&lt;/b&gt;, &lt;b&gt;H&lt;/b&gt;, &lt;b&gt;I&lt;/b&gt;. &lt;b&gt;Tera Type&lt;/b&gt; mechanic introduced.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2024 (January)&lt;/td&gt;&lt;td&gt;Paldean Fates&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC reintroduced&lt;/b&gt; (after 11 years without). "Shiny" Pokémon cards.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2024 (May)&lt;/td&gt;&lt;td&gt;Twilight Masquerade&lt;/td&gt;&lt;td&gt;Mark &lt;b&gt;I&lt;/b&gt; becomes current. "Ancient/Future Pokémon" mechanic (related to Tera).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2025 (April)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standard Rotation&lt;/td&gt;&lt;td&gt;Marks D, E, F (SwSh era) leave Standard. Marks G, H, I remain. SwSh era available only in Expanded.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2025 (second half)&lt;/td&gt;&lt;td&gt;Surging Sparks&lt;/td&gt;&lt;td&gt;Mark &lt;b&gt;J&lt;/b&gt; enters Standard. Mark &lt;b&gt;G&lt;/b&gt; leaves on the next rotation. Window moves to H, I, J.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026 (current)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Current rules&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standard: marks &lt;b&gt;H, I, J&lt;/b&gt;. Valid subtypes: Basic, Stage 1, Stage 2, ex, V, VMAX, VSTAR. Deck size: 60 cards. Prizes: 6. ACE SPEC: 1 per deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;年&lt;/th&gt;&lt;th&gt;時代／拡張&lt;/th&gt;&lt;th&gt;主な変更&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996年（日本）&lt;/b&gt;&lt;br&gt;&lt;b&gt;1999年（米／欧）&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Base Set&lt;/td&gt;&lt;td&gt;オリジナルの発売。102枚。60枚のデッキ。サイド6枚。タイプ: くさ、ほのお、みず、でんき、エスパー、かくとう、むしょく。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2000年&lt;/td&gt;&lt;td&gt;Neo Genesis&lt;/td&gt;&lt;td&gt;&lt;b&gt;あく&lt;/b&gt;と&lt;b&gt;はがね&lt;/b&gt;タイプの導入。「ベイビィ」ポケモン（進化前）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2002年&lt;/td&gt;&lt;td&gt;Aquapolis / Skyridge&lt;/td&gt;&lt;td&gt;「Crystal」のカード — マルチタイプのポケモン。WotC時代の終わり。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2003年&lt;/b&gt;&lt;/td&gt;&lt;td&gt;EX Ruby &amp;amp; Sapphire&lt;/td&gt;&lt;td&gt;Nintendo USAが発行を引き継ぐ。&lt;b&gt;EX&lt;/b&gt;サブタイプの導入（サイド2枚を与える）。特性のルビーのような現代的な属性。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2004年&lt;/td&gt;&lt;td&gt;EX Sandstorm&lt;/td&gt;&lt;td&gt;「Pokémon-ex」がたねまたは進化として機能するメカニクス。特殊エネルギーの標準化。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2007年&lt;/td&gt;&lt;td&gt;Diamond &amp;amp; Pearl&lt;/td&gt;&lt;td&gt;「Lv.X」（上級レベル）の使用開始。最初のスタンダードローテーションが正式に成文化される。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2009年&lt;/td&gt;&lt;td&gt;Platinum&lt;/td&gt;&lt;td&gt;「SP Pokémon」と「Lost Zone」の導入。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2011年&lt;/td&gt;&lt;td&gt;Black &amp;amp; White&lt;/td&gt;&lt;td&gt;&lt;b&gt;ドラゴン&lt;/b&gt;タイプの導入（基本エネルギーカードなし）。サポートを1ターン1枚に制限するルールが強化される。サイドの枚数は6枚を維持。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2013年&lt;/td&gt;&lt;td&gt;Plasma Storm / Plasma Freeze&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;カテゴリの導入（デッキに1枚）— 初めて。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014年&lt;/td&gt;&lt;td&gt;XY (X &amp;amp; Y)&lt;/td&gt;&lt;td&gt;&lt;b&gt;フェアリー&lt;/b&gt;タイプの導入。固有のメカニクスを持つ「メガシンカ」ポケモン。カードの見た目の刷新。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2015年&lt;/td&gt;&lt;td&gt;XY Furious Fists&lt;/td&gt;&lt;td&gt;「Tag Team」メカニクスの予告（2019年に普及）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017年&lt;/td&gt;&lt;td&gt;Sun &amp;amp; Moon&lt;/td&gt;&lt;td&gt;&lt;b&gt;GX&lt;/b&gt;サブタイプの導入（サイド2枚を与える。GXワザはゲーム中1回まで）。特殊なコスト用の「Unit」エネルギー。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2018年&lt;/td&gt;&lt;td&gt;SuMo Crimson Invasion&lt;/td&gt;&lt;td&gt;タッグチームGXのポケモン（サイド3枚を与える）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020年（2月）&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sword &amp;amp; Shield&lt;/td&gt;&lt;td&gt;&lt;b&gt;V&lt;/b&gt;と&lt;b&gt;VMAX&lt;/b&gt;サブタイプの導入（V = サイド2枚、VMAX = サイド3枚）。&lt;b&gt;フェアリー&lt;/b&gt;タイプの廃止。最初のターンの制限: 先攻プレイヤーはワザもサポートも使えない。ポケモンのどうぐの標準化。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2021年&lt;/td&gt;&lt;td&gt;SwSh Brilliant Stars&lt;/td&gt;&lt;td&gt;&lt;b&gt;VSTAR&lt;/b&gt;サブタイプの導入（Vから進化。サイド2枚 + ゲーム中1回のVSTARワザ／特性を与える）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2022年&lt;/td&gt;&lt;td&gt;SwSh Lost Origin&lt;/td&gt;&lt;td&gt;「Lost Zone」が持続するゾーンとして再導入。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023年（3月）&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Scarlet &amp;amp; Violet&lt;/td&gt;&lt;td&gt;SV時代の始まり。小文字の&lt;b&gt;ex&lt;/b&gt;サブタイプ（旧EXに似て、サイド2枚を与える。V/VMAXより単純）。レギュレーションマーク&lt;b&gt;G&lt;/b&gt;、&lt;b&gt;H&lt;/b&gt;、&lt;b&gt;I&lt;/b&gt;。&lt;b&gt;テラスタイプ&lt;/b&gt;のメカニクスの導入。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024年（1月）&lt;/td&gt;&lt;td&gt;Paldean Fates&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPECの再導入&lt;/b&gt;（11年ぶり）。「色違い」ポケモンのカード。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024年（5月）&lt;/td&gt;&lt;td&gt;Twilight Masquerade&lt;/td&gt;&lt;td&gt;マーク&lt;b&gt;I&lt;/b&gt;が現行に。「Ancient/Future Pokémon」メカニクス（テラに関連）。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2025年（4月）&lt;/b&gt;&lt;/td&gt;&lt;td&gt;スタンダードローテーション&lt;/td&gt;&lt;td&gt;マークD、E、F（SwSh時代）がスタンダードを外れる。マークG、H、Iは残る。SwSh時代はエクストラでのみ利用可。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2025年（下半期）&lt;/td&gt;&lt;td&gt;Surging Sparks&lt;/td&gt;&lt;td&gt;マーク&lt;b&gt;J&lt;/b&gt;がスタンダードに入る。次のローテーションでマーク&lt;b&gt;G&lt;/b&gt;が外れる。範囲はH、I、Jへ。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026年（現在）&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;現行のルール&lt;/b&gt;&lt;/td&gt;&lt;td&gt;スタンダード: マーク&lt;b&gt;H、I、J&lt;/b&gt;。有効なサブタイプ: たね、1進化、2進化、ex、V、VMAX、VSTAR。デッキの枚数: 60枚。サイド: 6枚。ACE SPEC: デッキに1枚。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Notable mechanical changes over time&lt;/h3&gt;
+&lt;h3&gt;時代を通じた注目すべきメカニクスの変更&lt;/h3&gt;
 
-&lt;h4&gt;Weakness calculation&lt;/h4&gt;
+&lt;h4&gt;弱点の計算&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;WotC era (1999-2003):&lt;/b&gt; +20 fixed.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;EX era (2003-2010):&lt;/b&gt; ×2 multiplier.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;BW/XY era (2011-2016):&lt;/b&gt; +20 or +30 fixed (varies).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SuMo+ era (2017-present):&lt;/b&gt; ×2 multiplier (SV: stable ×2).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;WotC時代（1999-2003年）:&lt;/b&gt; +20固定。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;EX時代（2003-2010年）:&lt;/b&gt; ×2の倍率。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;BW/XY時代（2011-2016年）:&lt;/b&gt; +20または+30固定（変動）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;SuMo以降の時代（2017年-現在）:&lt;/b&gt; ×2の倍率（SV: ×2で安定）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Supporter limit&lt;/h4&gt;
+&lt;h4&gt;サポートの上限&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;WotC era:&lt;/b&gt; no explicit limit; "Trainer" was the single type.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;EX era (2003):&lt;/b&gt; Trainer subdivided into Item, Supporter,
-Stadium. Supporter limited to 1/turn.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;BW era (2011):&lt;/b&gt; rule reinforced and codified.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;WotC時代:&lt;/b&gt; 明示的な上限なし。「Trainer」の単一タイプ。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;EX時代（2003年）:&lt;/b&gt; トレーナーズがグッズ、サポート、
+スタジアムに細分化。サポートは1ターン1枚に制限。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;BW時代（2011年）:&lt;/b&gt; ルールが強化・成文化される。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;First turn restrictions&lt;/h4&gt;
+&lt;h4&gt;最初のターンの制限&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Pre-2020:&lt;/b&gt; Player 1 could attack and play a Supporter on the
-first turn (initial draw = 7 cards for both).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2020 onward (SwSh):&lt;/b&gt; Player 1 CANNOT attack nor play a
-Supporter on the first turn.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2020年以前:&lt;/b&gt; 先攻プレイヤーは最初のターンにワザを使い、
+サポートを使えた（初手 = 両者7枚）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2020年以降（SwSh）:&lt;/b&gt; 先攻プレイヤーは最初のターンに
+ワザもサポートも使えない。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Mulligan&lt;/h4&gt;
+&lt;h4&gt;マリガン&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;WotC era:&lt;/b&gt; no compensation to the opponent.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;EX era onward:&lt;/b&gt; opponent draws 1 extra card per
-declared mulligan (cumulative).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;WotC時代:&lt;/b&gt; 相手への補償なし。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;EX時代以降:&lt;/b&gt; 宣言したマリガンごとに相手がカードを1枚
+多く引く（累積）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Active elemental types per era&lt;/h4&gt;
+&lt;h4&gt;時代ごとのアクティブなエレメンタルタイプ&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;1996-1999:&lt;/b&gt; 7 types (Grass, Fire, Water, Lightning, Psychic,
-Fighting, Colorless).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2000-2010:&lt;/b&gt; 9 types (+ Darkness, Metal).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2011-2013:&lt;/b&gt; 10 types (+ Dragon).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2014-2019:&lt;/b&gt; 11 types (+ Fairy).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2020-present:&lt;/b&gt; 10 types (- Fairy).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;1996-1999年:&lt;/b&gt; 7タイプ（くさ、ほのお、みず、でんき、エスパー、
+かくとう、むしょく）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2000-2010年:&lt;/b&gt; 9タイプ（+ あく、はがね）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2011-2013年:&lt;/b&gt; 10タイプ（+ ドラゴン）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2014-2019年:&lt;/b&gt; 11タイプ（+ フェアリー）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2020年-現在:&lt;/b&gt; 10タイプ（- フェアリー）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Upcoming expected changes (informed speculation)&lt;/h3&gt;
+&lt;h3&gt;今後予想される変更（情報に基づく推測）&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;2026 H2 (estimated):&lt;/b&gt; rotation that removes mark &lt;b&gt;H&lt;/b&gt;,
-keeping I, J and a new mark &lt;b&gt;K&lt;/b&gt;. Possible introduction of a new
-competitive subtype to succeed ex/V/VMAX/VSTAR.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2026+ (speculative):&lt;/b&gt; Fairy type remains without official
-return announced as of the date of this documentation.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2026年下半期（推定）:&lt;/b&gt; マーク&lt;b&gt;H&lt;/b&gt;を外し、I、Jと
+新しいマーク&lt;b&gt;K&lt;/b&gt;を残すローテーション。ex/V/VMAX/VSTARを継ぐ
+新しい競技サブタイプの導入の可能性。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2026年以降（推測）:&lt;/b&gt; フェアリータイプは、この文書の日付
+時点で公式に発表された復活はありません。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;How to start a match&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Appendix: Fairy type&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;対戦の始め方&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;付録: フェアリータイプ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Apêndice: formas regionais de Pokémon no TCG</source>
@@ -4194,43 +4325,43 @@ as versões! Olhe o nome completo da carta para escolher a certa. ✨&lt;/p&gt;
 &lt;p&gt;Você pode ter 4 cópias de cada forma diferente no mesmo deck!
 Por exemplo: 4 Vulpix normais + 4 Alolan Vulpix = 8 Vulpix no
 total! 🎉&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Appendix: regional forms 🗺&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: リージョンフォーム 🗺&lt;/h2&gt;
 
-&lt;h3&gt;What is a regional form?&lt;/h3&gt;
-&lt;p&gt;Some Pokémon have &lt;b&gt;different versions&lt;/b&gt; depending on the
-region where they appear. In the TCG, each version is a &lt;b&gt;separate
-card&lt;/b&gt; with a different name!&lt;/p&gt;
+&lt;h3&gt;リージョンフォームって何？&lt;/h3&gt;
+&lt;p&gt;一部のポケモンは、現れる地方によって&lt;b&gt;異なる姿&lt;/b&gt;を
+持ちます。TCGでは、それぞれの姿が&lt;b&gt;別のカード&lt;/b&gt;として、
+名前も異なります！&lt;/p&gt;
 
-&lt;h3&gt;5 regional families&lt;/h3&gt;
+&lt;h3&gt;5つのリージョンの仲間&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Alolan&lt;/b&gt; 🌴 — comes from the Sun &amp;amp; Moon era (2017)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Galarian&lt;/b&gt; 🏰 — comes from the Sword &amp;amp; Shield era (2020)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Hisuian&lt;/b&gt; 🗻 — comes from the Astral Radiance era (2022)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Paldean&lt;/b&gt; 🌶 — comes from the Scarlet &amp;amp; Violet era (2023)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Paradox&lt;/b&gt; ⏳ — ancient (Past) or futuristic (Future) forms&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;アローラ（Alolan）&lt;/b&gt; 🌴 — サン&amp;amp;ムーン時代（2017年）から&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ガラル（Galarian）&lt;/b&gt; 🏰 — ソード&amp;amp;シールド時代（2020年）から&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ヒスイ（Hisuian）&lt;/b&gt; 🗻 — Astral Radiance時代（2022年）から&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;パルデア（Paldean）&lt;/b&gt; 🌶 — スカーレット&amp;amp;バイオレット時代（2023年）から&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;パラドックス（Paradox）&lt;/b&gt; ⏳ — 古代（Past）または未来（Future）の姿&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Cool examples!&lt;/h3&gt;
+&lt;h3&gt;面白い例！&lt;/h3&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Normal form&lt;/th&gt;&lt;th&gt;Regional form&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Vulpix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;Alolan: &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Meowth&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;Alolan: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness · Galarian: &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marowak&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;Alolan: &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Slowpoke&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Galarian: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ponyta&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;Galarian: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Voltorb&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;Hisuian: &lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Growlithe&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;Hisuian: &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Wooper&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Paldean: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;通常のすがた&lt;/th&gt;&lt;th&gt;リージョンフォーム&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ロコン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;アローラ: &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ニャース&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;アローラ: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく · ガラル: &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ガラガラ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;td&gt;アローラ: &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ヤドン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;ガラル: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ポニータ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;ガラル: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ビリリダマ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;td&gt;ヒスイ: &lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ガーディ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;ヒスイ: &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ウパー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;パルデア: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;💡 Tip&lt;/h3&gt;
-&lt;p&gt;When searching by name (e.g., "Vulpix"), &lt;b&gt;all&lt;/b&gt; versions
-appear! Look at the full card name to pick the right one. ✨&lt;/p&gt;
+&lt;h3&gt;💡 ヒント&lt;/h3&gt;
+&lt;p&gt;名前（例: 「ロコン」）で検索すると、&lt;b&gt;すべての&lt;/b&gt;
+バージョンが出てきます！カードのフルネームを見て、正しいものを選びましょう。 ✨&lt;/p&gt;
 
-&lt;p&gt;You can have 4 copies of each different form in the same deck!
-For example: 4 normal Vulpix + 4 Alolan Vulpix = 8 Vulpix in
-total! 🎉&lt;/p&gt;</translation>
+&lt;p&gt;違うフォームなら、それぞれ同じデッキに4枚ずつ入れられます！
+たとえば: 通常のロコン4枚 + アローラロコン4枚 = 合計8匹の
+ロコン！ 🎉&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Apêndice: formas regionais de Pokémon no TCG&lt;/h2&gt;
@@ -4358,130 +4489,131 @@ você pode ter 4 cópias de "Vulpix" (forma base) E 4 cópias de
 diferentes (Fogo + Água).&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Apêndice: Pokémon de tipo duplo&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Apêndice: tipo Fada&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: regional Pokémon forms in the TCG&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: TCGにおけるポケモンのリージョンフォーム&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Some Pokémon species have &lt;b&gt;regional forms&lt;/b&gt; — versions
-visually and typographically distinct from the original form. In the TCG,
-each regional form appears as a &lt;b&gt;separate card&lt;/b&gt;, with a modified
-name (region suffix) and potentially different elemental type. This section lists the 5 regional families recognized in the
-TCG as of the date of this documentation.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;一部のポケモンの種は&lt;b&gt;リージョンフォーム&lt;/b&gt;を持ちます — 元の
+姿とは見た目も表記も異なるバージョンです。TCGでは、各リージョン
+フォームは、修正された名前（地方の接尾辞）と、場合によっては異なる
+エレメンタルタイプを持つ&lt;b&gt;別のカード&lt;/b&gt;として現れます。このセクションでは、
+この文書の日付時点でTCGに認められている5つのリージョンの仲間を
+一覧にします。&lt;/p&gt;
 
-&lt;h3&gt;Recognized regional families&lt;/h3&gt;
+&lt;h3&gt;認められているリージョンの仲間&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Family&lt;/th&gt;&lt;th&gt;Suffix in card name&lt;/th&gt;&lt;th&gt;Appeared in the TCG starting from&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Alolan&lt;/td&gt;&lt;td&gt;"Alolan [Pokémon]"&lt;/td&gt;&lt;td&gt;Sun &amp;amp; Moon era (2017)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Galarian&lt;/td&gt;&lt;td&gt;"Galarian [Pokémon]"&lt;/td&gt;&lt;td&gt;Sword &amp;amp; Shield era (2020)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Hisuian&lt;/td&gt;&lt;td&gt;"Hisuian [Pokémon]"&lt;/td&gt;&lt;td&gt;SwSh Astral Radiance era (2022)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Paldean&lt;/td&gt;&lt;td&gt;"Paldean [Pokémon]"&lt;/td&gt;&lt;td&gt;Scarlet &amp;amp; Violet era (2023)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Paradox&lt;/td&gt;&lt;td&gt;"Iron [...]" / ancient "[...]"&lt;/td&gt;&lt;td&gt;SV era (2023). Includes Iron Hands, Iron Bundle, Great Tusk, etc.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;仲間&lt;/th&gt;&lt;th&gt;カード名の接尾辞&lt;/th&gt;&lt;th&gt;TCGに登場した時期&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;アローラ&lt;/td&gt;&lt;td&gt;「Alolan [ポケモン]」&lt;/td&gt;&lt;td&gt;サン&amp;amp;ムーン時代（2017年）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ガラル&lt;/td&gt;&lt;td&gt;「Galarian [ポケモン]」&lt;/td&gt;&lt;td&gt;ソード&amp;amp;シールド時代（2020年）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ヒスイ&lt;/td&gt;&lt;td&gt;「Hisuian [ポケモン]」&lt;/td&gt;&lt;td&gt;SwSh Astral Radiance時代（2022年）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;パルデア&lt;/td&gt;&lt;td&gt;「Paldean [ポケモン]」&lt;/td&gt;&lt;td&gt;スカーレット&amp;amp;バイオレット時代（2023年）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;パラドックス&lt;/td&gt;&lt;td&gt;「Iron [...]」／古代の「[...]」&lt;/td&gt;&lt;td&gt;SV時代（2023年）。Iron Hands、Iron Bundle、Great Tusk などを含む。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Examples: base form vs. regional form in the TCG&lt;/h3&gt;
+&lt;h3&gt;例: 基本フォーム vs. TCGでのリージョンフォーム&lt;/h3&gt;
 
-&lt;h4&gt;Alolan family&lt;/h4&gt;
+&lt;h4&gt;アローラの仲間&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Alolan form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Vulpix / Ninetales&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sandshrew / Sandslash&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Diglett / Dugtrio&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Meowth / Persian&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Geodude / Graveler / Golem&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Grimer / Muk&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (kept)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Exeggutor&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass (kept)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marowak (evolved Cubone)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Raichu&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning (Alolan gains &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic in some TCG releases)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;基本フォーム（TCGのタイプ）&lt;/th&gt;&lt;th&gt;アローラのすがた（TCGのタイプ）&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ロコン / キュウコン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;サンド / サンドパン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ディグダ / ダグトリオ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ニャース / ペルシアン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;イシツブテ / ゴローン / ゴローニャ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ベトベター / ベトベトン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく（維持）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ナッシー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ（維持）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ガラガラ（カラカラの進化）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ライチュウ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき（アローラはTCGの一部の弾で &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパーを得る）&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Galarian family&lt;/h4&gt;
+&lt;h4&gt;ガラルの仲間&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Galarian form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Meowth (second regional form)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ponyta / Rapidash&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Slowpoke / Slowbro / Slowking&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic (Slowking-Galarian: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Farfetch'd / Sirfetch'd&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Weezing&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mr. Mime / Mr. Rime&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Articuno / Zapdos / Moltres (Galarian)&lt;/td&gt;&lt;td&gt;💧 / ⚡ / 🔥 originals&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic (Galarian Articuno) · &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting (Zapdos) · &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (Moltres)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Corsola / Cursola&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Yamask / Cofagrigus&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zigzagoon / Linoone&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Darumaka / Darmanitan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water (Galarian) · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal (Galarian Zen Mode)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Stunfisk&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;基本フォーム（TCGのタイプ）&lt;/th&gt;&lt;th&gt;ガラルのすがた（TCGのタイプ）&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ニャース（2つ目のリージョンフォーム）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ポニータ / ギャロップ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ヤドン / ヤドラン / ヤドキング&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー（ガラルのヤドキング: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;カモネギ / ネギガナイト&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マタドガス&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;バリヤード / バリコオル&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;フリーザー / サンダー / ファイヤー（ガラル）&lt;/td&gt;&lt;td&gt;💧 / ⚡ / 🔥 のオリジナル&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー（ガラルのフリーザー）· &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう（サンダー）· &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく（ファイヤー）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;サニーゴ / サニゴーン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;デスマス / デスカーン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ジグザグマ / マッスグマ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ダルマッカ / ヒヒダルマ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず（ガラル）· &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね（ガラルのダルマモード）&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;マッギョ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Hisuian family&lt;/h4&gt;
+&lt;h4&gt;ヒスイの仲間&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Hisuian form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Growlithe / Arcanine&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Voltorb / Electrode&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Typhlosion&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Qwilfish / Overqwil&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sneasel / Sneasler&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Samurott&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Lilligant&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zorua / Zoroark&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Braviary&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sliggoo / Goodra&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Avalugg&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Decidueye&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;基本フォーム（TCGのタイプ）&lt;/th&gt;&lt;th&gt;ヒスイのすがた（TCGのタイプ）&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ガーディ / ウインディ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ビリリダマ / マルマイン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;バクフーン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ハリーセン / ハリーマン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ニューラ / オオニューラ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ダイケンキ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ドレディア&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ゾロア / ゾロアーク&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ウォーグル&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ヌメイル / ヌメルゴン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; ドラゴン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;クレベース&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ジュナイパー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; くさ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Paldean family&lt;/h4&gt;
+&lt;h4&gt;パルデアの仲間&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Paldean form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tauros (Combat Breed)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tauros (Blaze Breed)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tauros (Aqua Breed)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Wooper / Clodsire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;ポケモン&lt;/th&gt;&lt;th&gt;基本フォーム（TCGのタイプ）&lt;/th&gt;&lt;th&gt;パルデアのすがた（TCGのタイプ）&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ケンタロス（コンバット種）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ケンタロス（ブレイズ種）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ケンタロス（アクア種）&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; むしょく&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ウパー / ドオー&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Paradox family (Past and Future)&lt;/h4&gt;
-&lt;p&gt;Paradox Pokémon are alternate versions of known species
-brought by the Tera mechanic. They appear in two strands:
-&lt;b&gt;Ancient/Past&lt;/b&gt; (prehistoric forms, e.g.: Great Tusk =
-ancestral Donphan) and &lt;b&gt;Future&lt;/b&gt; (futuristic robotic forms,
-e.g.: Iron Treads = futuristic Donphan).&lt;/p&gt;
+&lt;h4&gt;パラドックスの仲間（PastとFuture）&lt;/h4&gt;
+&lt;p&gt;パラドックスポケモンは、テラのメカニクスによってもたらされた、
+既知の種の別バージョンです。2つの系統で現れます:
+&lt;b&gt;Ancient/Past&lt;/b&gt;（先史時代の姿、例: Great Tusk =
+古代のドンファン）と&lt;b&gt;Future&lt;/b&gt;（未来的なロボットの姿、
+例: Iron Treads = 未来のドンファン）。&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Paradox Pokémon&lt;/th&gt;&lt;th&gt;Equivalent original form&lt;/th&gt;&lt;th&gt;TCG type&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Great Tusk (Past)&lt;/td&gt;&lt;td&gt;Ancestral Donphan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Treads (Future)&lt;/td&gt;&lt;td&gt;Futuristic Donphan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Scream Tail (Past)&lt;/td&gt;&lt;td&gt;Ancestral Jigglypuff&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Bundle (Future)&lt;/td&gt;&lt;td&gt;Futuristic Delibird&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Brute Bonnet (Past)&lt;/td&gt;&lt;td&gt;Ancestral Amoonguss&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Hands (Future)&lt;/td&gt;&lt;td&gt;Futuristic Hariyama&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Flutter Mane (Past)&lt;/td&gt;&lt;td&gt;Ancestral Misdreavus&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Jugulis (Future)&lt;/td&gt;&lt;td&gt;Futuristic Hydreigon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Slither Wing (Past)&lt;/td&gt;&lt;td&gt;Ancestral Volcarona&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Moth (Future)&lt;/td&gt;&lt;td&gt;Futuristic Volcarona&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sandy Shocks (Past)&lt;/td&gt;&lt;td&gt;Ancestral Magneton&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Thorns (Future)&lt;/td&gt;&lt;td&gt;Futuristic Tyranitar&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Roaring Moon (Past)&lt;/td&gt;&lt;td&gt;Ancestral Salamence&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Valiant (Future)&lt;/td&gt;&lt;td&gt;Futuristic Gardevoir/Gallade&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;パラドックスポケモン&lt;/th&gt;&lt;th&gt;対応するオリジナルの姿&lt;/th&gt;&lt;th&gt;TCGのタイプ&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Great Tusk（Past）&lt;/td&gt;&lt;td&gt;古代のドンファン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Treads（Future）&lt;/td&gt;&lt;td&gt;未来のドンファン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Scream Tail（Past）&lt;/td&gt;&lt;td&gt;古代のプリン&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Bundle（Future）&lt;/td&gt;&lt;td&gt;未来のデリバード&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みず&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Brute Bonnet（Past）&lt;/td&gt;&lt;td&gt;古代のモロバレル&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Hands（Future）&lt;/td&gt;&lt;td&gt;未来のハリテヤマ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flutter Mane（Past）&lt;/td&gt;&lt;td&gt;古代のムウマ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; エスパー&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Jugulis（Future）&lt;/td&gt;&lt;td&gt;未来のサザンドラ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あく&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Slither Wing（Past）&lt;/td&gt;&lt;td&gt;古代のウルガモス&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Moth（Future）&lt;/td&gt;&lt;td&gt;未来のウルガモス&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sandy Shocks（Past）&lt;/td&gt;&lt;td&gt;古代のレアコイル&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Thorns（Future）&lt;/td&gt;&lt;td&gt;未来のバンギラス&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roaring Moon（Past）&lt;/td&gt;&lt;td&gt;古代のボーマンダ&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; ドラゴン&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Valiant（Future）&lt;/td&gt;&lt;td&gt;未来のサーナイト／エルレイド&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; かくとう&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;How to search regional forms in the application&lt;/h3&gt;
-&lt;p&gt;When searching by Pokémon name (e.g.: "Vulpix"), the application
-returns &lt;b&gt;all variants&lt;/b&gt; in the results. Identify the desired form
-by:&lt;/p&gt;
+&lt;h3&gt;アプリでリージョンフォームを探すには&lt;/h3&gt;
+&lt;p&gt;ポケモンの名前（例: 「ロコン」）で検索すると、アプリは
+&lt;b&gt;すべてのバリエーション&lt;/b&gt;を結果に返します。目的のフォームを
+次の方法で見分けます:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Suffix in the name:&lt;/b&gt; "Alolan Vulpix", "Galarian Slowking",
-"Hisuian Decidueye".&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Originating expansion:&lt;/b&gt; Alolan forms come from the Sun &amp;amp;
-Moon era; Galarian, Sword &amp;amp; Shield; Hisuian, SwSh Astral Radiance
-onward; Paldean and Paradox, Scarlet &amp;amp; Violet.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Card artwork:&lt;/b&gt; the illustration shows the specific form.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;名前の接尾辞:&lt;/b&gt;「Alolan Vulpix」、「Galarian Slowking」、
+「Hisuian Decidueye」。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;出典の拡張:&lt;/b&gt; アローラのフォームはサン&amp;amp;
+ムーン時代、ガラルはソード&amp;amp;シールド、ヒスイはSwSh Astral Radiance
+以降、パルデアとパラドックスはスカーレット&amp;amp;バイオレットから。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;カードのアート:&lt;/b&gt; イラストが特定のフォームを示します。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Implication for deck building&lt;/h3&gt;
-&lt;p&gt;Each regional form has a canonical name distinct from the base form. The
-rule of maximum 4 copies per canonical name applies separately:
-you can have 4 copies of "Vulpix" (base form) AND 4 copies of
-"Alolan Vulpix" in the same deck — totaling 8 Vulpix of different
-types (Fire + Water).&lt;/p&gt;
+&lt;h3&gt;デッキ構築への影響&lt;/h3&gt;
+&lt;p&gt;各リージョンフォームは、基本フォームとは異なる正式名を持ちます。
+同じ正式名は4枚までというルールは別々に適用されます:
+「Vulpix」（基本フォーム）4枚と「Alolan Vulpix」4枚を同じデッキに
+入れられます — 合計で異なるタイプ（ほのお + みず）の8匹のロコンに
+なります。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Appendix: Dual-type Pokémon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Appendix: Fairy type&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;構築ルール&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;付録: デュアルタイプのポケモン&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;付録: フェアリータイプ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Barra de busca e chips de filtro</source>
@@ -4509,27 +4641,27 @@ types (Fire + Water).&lt;/p&gt;
 &lt;h3&gt;Truque útil&lt;/h3&gt;
 &lt;p&gt;💡 Pressione a tecla &lt;b&gt;F1&lt;/b&gt; em qualquer tela para abrir esta
 ajuda rapidinho!&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Hello! 👋&lt;/h2&gt;
-&lt;p&gt;Here you learn how to use the Pokémon card app. 🃏&lt;/p&gt;
+        <translation>&lt;h2&gt;こんにちは！ 👋&lt;/h2&gt;
+&lt;p&gt;ここでは、ポケモンカードのアプリの使い方を学べます。 🃏&lt;/p&gt;
 
-&lt;h3&gt;What you will find&lt;/h3&gt;
+&lt;h3&gt;見つかるもの&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📖 &lt;b&gt;Game rules&lt;/b&gt; — how to play Pokémon TCG.&lt;/li&gt;
-&lt;li&gt;🔍 &lt;b&gt;Search cards&lt;/b&gt; — find your favorite cards.&lt;/li&gt;
-&lt;li&gt;🗂 &lt;b&gt;Decks&lt;/b&gt; — build and organize decks.&lt;/li&gt;
-&lt;li&gt;🎮 &lt;b&gt;Pokémon VGC&lt;/b&gt; — competitive format (coming soon!).&lt;/li&gt;
+&lt;li&gt;📖 &lt;b&gt;ゲームのルール&lt;/b&gt; — ポケモンカードゲームの遊び方。&lt;/li&gt;
+&lt;li&gt;🔍 &lt;b&gt;カードを検索&lt;/b&gt; — お気に入りのカードを見つける。&lt;/li&gt;
+&lt;li&gt;🗂 &lt;b&gt;デッキ&lt;/b&gt; — デッキを組んで整理する。&lt;/li&gt;
+&lt;li&gt;🎮 &lt;b&gt;ポケモンVGC&lt;/b&gt; — 競技フォーマット（近日公開！）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How to read this help&lt;/h3&gt;
-&lt;p&gt;At the top, choose between:&lt;/p&gt;
+&lt;h3&gt;このヘルプの読み方&lt;/h3&gt;
+&lt;p&gt;上で、次から選びます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Child&lt;/b&gt; (this mode) — simple explanations with emojis.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Adult&lt;/b&gt; — detailed explanations for those who want more.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;こども向け&lt;/b&gt;（このモード）— 絵文字つきのかんたんな説明。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;おとな向け&lt;/b&gt; — もっと知りたい人向けの詳しい説明。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Useful tip&lt;/h3&gt;
-&lt;p&gt;💡 Press the &lt;b&gt;F1&lt;/b&gt; key on any screen to quickly open this
-help!&lt;/p&gt;</translation>
+&lt;h3&gt;べんりなワザ&lt;/h3&gt;
+&lt;p&gt;💡 どの画面でも&lt;b&gt;F1&lt;/b&gt;キーを押すと、このヘルプが
+すぐ開きます！&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Bem-vindo ao Pokémon TCG Viewer&lt;/h2&gt;
@@ -4568,50 +4700,50 @@ edge cases e referências cruzadas.&lt;/li&gt;
 ajuda no contexto correspondente.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Regras de Jogo (TCG)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks"&gt;Decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://pesquisar"&gt;Pesquisar cartas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Welcome to Pokémon TCG Viewer&lt;/h2&gt;
+        <translation>&lt;h2&gt;Pokémon TCG Viewer へようこそ&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG Viewer is a desktop app for browsing, building and
-validating &lt;i&gt;Pokémon Trading Card Game&lt;/i&gt; decks. It covers modern
-eras (Sword &amp;amp; Shield and Scarlet &amp;amp; Violet), with integration
-to official public sources for card data and tournament results.&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;Pokémon TCG Viewer は、&lt;i&gt;ポケモンカードゲーム&lt;/i&gt;のデッキを
+参照・構築・検証するためのデスクトップアプリです。現代の時代
+（ソード&amp;amp;シールドとスカーレット&amp;amp;バイオレット）を扱い、
+カードデータと大会結果の公開された公式ソースと連携します。&lt;/p&gt;
 
-&lt;h3&gt;Structure of this help&lt;/h3&gt;
-&lt;p&gt;The help is split into 4 hierarchical areas, navigable via the tree
-on the left:&lt;/p&gt;
+&lt;h3&gt;このヘルプの構成&lt;/h3&gt;
+&lt;p&gt;ヘルプは、左のツリーで移動できる4つの階層的なエリアに
+分かれています:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Game Rules (TCG)&lt;/b&gt; — fundamentals of the card game.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Search cards&lt;/b&gt; — query and filter flows.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Decks&lt;/b&gt; — creation, import, validation and export.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pokémon VGC&lt;/b&gt; (Video Game Championships) — placeholder for
-the parallel competitive module (under development).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ゲームのルール (TCG)&lt;/b&gt; — カードゲームの基礎。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;カードを検索&lt;/b&gt; — 参照と絞り込みの流れ。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキ&lt;/b&gt; — 作成、インポート、検証、エクスポート。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ポケモンVGC&lt;/b&gt;（ビデオゲームチャンピオンシップス）— 並行する
+競技モジュール用の予約スペース（開発中）。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Auxiliary areas: &lt;b&gt;Settings&lt;/b&gt;, &lt;b&gt;Keyboard shortcuts&lt;/b&gt;,
-&lt;b&gt;Glossary&lt;/b&gt; and &lt;b&gt;Credits&lt;/b&gt;.&lt;/p&gt;
+&lt;p&gt;補助エリア: &lt;b&gt;設定&lt;/b&gt;、&lt;b&gt;キーボードショートカット&lt;/b&gt;、
+&lt;b&gt;用語集&lt;/b&gt;、&lt;b&gt;クレジット&lt;/b&gt;。&lt;/p&gt;
 
-&lt;h3&gt;Reading modes&lt;/h3&gt;
-&lt;p&gt;The &lt;b&gt;Child / Adult&lt;/b&gt; toggle at the top of this window switches the
-content depth:&lt;/p&gt;
+&lt;h3&gt;読み方のモード&lt;/h3&gt;
+&lt;p&gt;このウィンドウの上部にある&lt;b&gt;こども向け／おとな向け&lt;/b&gt;の
+切り替えで、内容の深さを変えられます:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Child:&lt;/b&gt; accessible language for children 6+, with visual examples
-and short sentences.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Adult:&lt;/b&gt; complete wiki-style documentation, with tables,
-edge cases and cross-references.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;こども向け:&lt;/b&gt; 6歳以上の子ども向けの分かりやすい言葉、
+視覚的な例と短い文。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;おとな向け:&lt;/b&gt; 表、例外的なケース、相互参照を備えた、
+完全なwiki形式の文書。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Quick access&lt;/h3&gt;
-&lt;p&gt;Press &lt;b&gt;F1&lt;/b&gt; on any screen of the app to open this help in the
-corresponding context.&lt;/p&gt;
+&lt;h3&gt;クイックアクセス&lt;/h3&gt;
+&lt;p&gt;アプリのどの画面でも&lt;b&gt;F1&lt;/b&gt;を押すと、対応する文脈で
+このヘルプが開きます。&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Game Rules (TCG)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks"&gt;Decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://pesquisar"&gt;Search cards&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;ゲームのルール (TCG)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks"&gt;デッキ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://pesquisar"&gt;カードを検索&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Como buscar&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;Clique na aba &lt;b&gt;Pesquisa&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Digite o nome do Pokémon (ex.: pikachu).&lt;/li&gt;&lt;li&gt;Aperte &lt;b&gt;Enter&lt;/b&gt; ou clique em &lt;b&gt;Buscar&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Aparece um monte de cartas! 🎴&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Quer ver só os Pokémon-EX? Aperte o botãozinho &lt;b&gt;EX&lt;/b&gt; em cima.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;How to search&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;Click the &lt;b&gt;Search&lt;/b&gt; tab.&lt;/li&gt;&lt;li&gt;Type the name of the Pokémon (e.g., pikachu).&lt;/li&gt;&lt;li&gt;Press &lt;b&gt;Enter&lt;/b&gt; or click &lt;b&gt;Search&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;A bunch of cards appears! 🎴&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Want to see only Pokémon-EX? Press the little &lt;b&gt;EX&lt;/b&gt; button at the top.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;探し方&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;検索&lt;/b&gt;タブをクリックします。&lt;/li&gt;&lt;li&gt;ポケモンの名前を入力します（例: pikachu）。&lt;/li&gt;&lt;li&gt;&lt;b&gt;Enter&lt;/b&gt;を押すか&lt;b&gt;検索&lt;/b&gt;をクリックします。&lt;/li&gt;&lt;li&gt;たくさんのカードが出てきます！ 🎴&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Pokémon-EXだけを見たい？上の小さな&lt;b&gt;EX&lt;/b&gt;ボタンを押しましょう。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Barra de busca e chips de filtro&lt;/h2&gt;&lt;p&gt;Campo de texto livre + 6 chips alternáveis: &lt;b&gt;EX, Mega, GX, V, VMAX, Single Prizer&lt;/b&gt; (carta de 1 Prêmio). Os chips se combinam com a busca textual via filtro de subtipo:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;i&gt;Pikachu&lt;/i&gt; + EX = somente Pikachu-EX&lt;/li&gt;&lt;li&gt;Sem texto + Single Prizer = qualquer carta de 1 Prêmio&lt;/li&gt;&lt;li&gt;Cartas de Treinador e Energia passam por todos os chips de subtipo de Pokémon (não são excluídas)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;O resultado é paginado com carregamento preguiçoso das imagens via &lt;i&gt;QNetworkAccessManager&lt;/i&gt;.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Search bar and filter chips&lt;/h2&gt;&lt;p&gt;Free-text field + 6 togglable chips: &lt;b&gt;EX, Mega, GX, V, VMAX, Single Prizer&lt;/b&gt; (1-Prize card). The chips combine with the text search via subtype filter:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;i&gt;Pikachu&lt;/i&gt; + EX = only Pikachu-EX&lt;/li&gt;&lt;li&gt;No text + Single Prizer = any 1-Prize card&lt;/li&gt;&lt;li&gt;Trainer and Energy cards pass through all Pokémon subtype chips (not excluded)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Results are paginated with lazy image loading via the network manager.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;検索バーとフィルターチップ&lt;/h2&gt;&lt;p&gt;自由なテキスト欄 + 切り替え可能な6つのチップ: &lt;b&gt;EX、Mega、GX、V、VMAX、Single Prizer&lt;/b&gt;（サイド1枚のカード）。チップはサブタイプのフィルターでテキスト検索と組み合わさります:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;i&gt;Pikachu&lt;/i&gt; + EX = Pikachu-EXのみ&lt;/li&gt;&lt;li&gt;テキストなし + Single Prizer = サイド1枚のどのカードでも&lt;/li&gt;&lt;li&gt;トレーナーズとエネルギーのカードは、ポケモンのサブタイプのすべてのチップを通過します（除外されません）&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;結果はページ分けされ、画像は&lt;i&gt;QNetworkAccessManager&lt;/i&gt;で遅延読み込みされます。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Parar e recarregar a busca</source>
@@ -4619,11 +4751,11 @@ corresponding context.&lt;/p&gt;
     </message>
     <message>
         <source>&lt;h2&gt;Parar a busca&lt;/h2&gt;&lt;p&gt;Se a busca está demorando muito, aperte &lt;b&gt;Stop&lt;/b&gt; 🛑 para mostrar só o que já carregou.&lt;/p&gt;&lt;p&gt;Quer recomeçar? Aperte &lt;b&gt;↻&lt;/b&gt; para recarregar.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Stop the search&lt;/h2&gt;&lt;p&gt;If the search is taking too long, press &lt;b&gt;Stop&lt;/b&gt; 🛑 to show only what already loaded.&lt;/p&gt;&lt;p&gt;Want to start over? Press &lt;b&gt;↻&lt;/b&gt; to reload.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;検索を止める&lt;/h2&gt;&lt;p&gt;検索に時間がかかりすぎているときは、&lt;b&gt;Stop&lt;/b&gt; 🛑 を押すと、すでに読み込まれたものだけを表示します。&lt;/p&gt;&lt;p&gt;やり直したい？ &lt;b&gt;↻&lt;/b&gt; を押すと再読み込みします。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Parar e recarregar a busca&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Botão &lt;b&gt;Stop&lt;/b&gt;: aborta a requisição HTTP atual via &lt;i&gt;QNetworkReply::abort()&lt;/i&gt;; a grade renderiza apenas as imagens já baixadas.&lt;/li&gt;&lt;li&gt;Botão &lt;b&gt;↻&lt;/b&gt; (recarregar): limpa a grade e refaz a requisição com os mesmos filtros atuais.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;O botão &lt;b&gt;Buscar&lt;/b&gt; fica desabilitado enquanto há requisição em andamento (proteção contra clique duplo).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Stop and reload the search&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Stop&lt;/b&gt; button: aborts the current HTTP request via the underlying network library; the grid renders only the images already downloaded.&lt;/li&gt;&lt;li&gt;&lt;b&gt;↻&lt;/b&gt; button (reload): clears the grid and reissues the request with the same active filters.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The &lt;b&gt;Search&lt;/b&gt; button is disabled while a request is in progress (double-click protection).&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;検索の停止と再読み込み&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Stop&lt;/b&gt;ボタン: &lt;i&gt;QNetworkReply::abort()&lt;/i&gt; で現在のHTTPリクエストを中断します。グリッドは、すでにダウンロードされた画像だけを描画します。&lt;/li&gt;&lt;li&gt;&lt;b&gt;↻&lt;/b&gt;（再読み込み）ボタン: グリッドをクリアし、現在と同じフィルターでリクエストをやり直します。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;検索&lt;/b&gt;ボタンは、リクエストの実行中は無効になります（二重クリックの防止）。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Busca avançada (Lucene)</source>
@@ -4635,7 +4767,7 @@ corresponding context.&lt;/p&gt;
     </message>
     <message>
         <source>&lt;h2&gt;Olhando uma carta&lt;/h2&gt;&lt;p&gt;Quando você clica numa carta na busca, abre uma janela com tudo sobre ela: 📋&lt;/p&gt;&lt;ul&gt;&lt;li&gt;HP (vida)&lt;/li&gt;&lt;li&gt;Tipo (fogo, água, etc.)&lt;/li&gt;&lt;li&gt;Ataques e quanto dano fazem&lt;/li&gt;&lt;li&gt;Habilidades&lt;/li&gt;&lt;li&gt;Fraqueza e Resistência&lt;/li&gt;&lt;li&gt;Quanto custa para recuar&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Looking at a card&lt;/h2&gt;&lt;p&gt;When you click a card in the search, a window opens with everything about it: 📋&lt;/p&gt;&lt;ul&gt;&lt;li&gt;HP (health)&lt;/li&gt;&lt;li&gt;Type (fire, water, etc.)&lt;/li&gt;&lt;li&gt;Attacks and how much damage they deal&lt;/li&gt;&lt;li&gt;Abilities&lt;/li&gt;&lt;li&gt;Weakness and Resistance&lt;/li&gt;&lt;li&gt;How much it costs to retreat&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;カードを見る&lt;/h2&gt;&lt;p&gt;検索でカードをクリックすると、そのカードのすべてを表示するウィンドウが開きます: 📋&lt;/p&gt;&lt;ul&gt;&lt;li&gt;HP（体力）&lt;/li&gt;&lt;li&gt;タイプ（ほのお、みずなど）&lt;/li&gt;&lt;li&gt;ワザと、どれだけダメージを与えるか&lt;/li&gt;&lt;li&gt;特性&lt;/li&gt;&lt;li&gt;弱点と抵抗力&lt;/li&gt;&lt;li&gt;にげるのにどれだけかかるか&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Decks</source>
@@ -4664,28 +4796,28 @@ corresponding context.&lt;/p&gt;
 
 &lt;p&gt;👉 Clique em qualquer item para aprender. Você também pode trocar
 para o modo Adulto para ler explicações com mais detalhes!&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;How to play Pokémon TCG 🎴&lt;/h2&gt;
+        <translation>&lt;h2&gt;ポケモンカードゲームの遊び方 🎴&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG is a card game for &lt;b&gt;2 players&lt;/b&gt;. Each one:&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;ポケモンカードゲームは&lt;b&gt;2人&lt;/b&gt;用のカードゲームです。それぞれ:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🃏 Builds a deck of &lt;b&gt;60 cards&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;⚔ Battles their Pokémon against the opponent's.&lt;/li&gt;
-&lt;li&gt;🏆 Tries to win by grabbing all &lt;b&gt;6 prize cards&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;🃏 &lt;b&gt;60枚&lt;/b&gt;のデッキを組みます。&lt;/li&gt;
+&lt;li&gt;⚔ 自分のポケモンで相手のポケモンとバトルします。&lt;/li&gt;
+&lt;li&gt;🏆 &lt;b&gt;6枚のサイド&lt;/b&gt;をすべて取って勝とうとします！&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;What you will learn here&lt;/h3&gt;
-&lt;p&gt;Each item on the left explains a part of the game:&lt;/p&gt;
+&lt;h3&gt;ここで学べること&lt;/h3&gt;
+&lt;p&gt;左の各項目が、ゲームの一部分を説明します:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;How to start a match&lt;/li&gt;
-&lt;li&gt;Where to place your Pokémon&lt;/li&gt;
-&lt;li&gt;How to attack&lt;/li&gt;
-&lt;li&gt;How to evolve&lt;/li&gt;
-&lt;li&gt;And much more!&lt;/li&gt;
+&lt;li&gt;対戦の始め方&lt;/li&gt;
+&lt;li&gt;ポケモンをどこに置くか&lt;/li&gt;
+&lt;li&gt;攻撃のしかた&lt;/li&gt;
+&lt;li&gt;進化のしかた&lt;/li&gt;
+&lt;li&gt;そのほかいろいろ！&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;👉 Click any item to learn. You can also switch to Adult mode to
-read more detailed explanations!&lt;/p&gt;</translation>
+&lt;p&gt;👉 どれかの項目をクリックして学びましょう。おとな向けモードに
+切り替えて、もっと詳しい説明を読むこともできます！&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Pokémon Ativo e Banco 💪🪑&lt;/h2&gt;
@@ -4715,32 +4847,32 @@ o novo Ativo. 🔋&lt;/li&gt;
 &lt;li&gt;Alguns ataques fazem dano nos Pokémon do Banco também — fique
 de olho!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Active Pokémon and Bench 💪🪑&lt;/h2&gt;
+        <translation>&lt;h2&gt;バトル場とベンチ 💪🪑&lt;/h2&gt;
 
-&lt;h3&gt;What is each one?&lt;/h3&gt;
+&lt;h3&gt;それぞれ何？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;💪 &lt;b&gt;Active Pokémon&lt;/b&gt;: 1 Pokémon that is fighting now.&lt;/li&gt;
-&lt;li&gt;🪑 &lt;b&gt;Bench&lt;/b&gt;: up to 5 Pokémon waiting their turn.&lt;/li&gt;
+&lt;li&gt;💪 &lt;b&gt;バトルポケモン&lt;/b&gt;: いま戦っているポケモン1匹。&lt;/li&gt;
+&lt;li&gt;🪑 &lt;b&gt;ベンチ&lt;/b&gt;: 出番を待っている最大5匹のポケモン。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How it works&lt;/h3&gt;
+&lt;h3&gt;どう動くか&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Only the Active Pokémon can attack. ⚔&lt;/li&gt;
-&lt;li&gt;The ones on the Bench stand by, ready to come in.&lt;/li&gt;
-&lt;li&gt;If the Active is defeated, you choose one from the Bench to become
-the new Active. 🔄&lt;/li&gt;
-&lt;li&gt;If you have no Pokémon left (neither Active nor Bench), you
-&lt;b&gt;lose&lt;/b&gt;! 😱&lt;/li&gt;
+&lt;li&gt;攻撃できるのはバトルポケモンだけ。 ⚔&lt;/li&gt;
+&lt;li&gt;ベンチのポケモンは控えていて、いつでも出る準備をしています。&lt;/li&gt;
+&lt;li&gt;バトルポケモンが倒されたら、ベンチから1匹選んで
+新しいバトルポケモンにします。 🔄&lt;/li&gt;
+&lt;li&gt;ポケモンが1匹もいなくなったら（バトル場もベンチも）、あなたの
+&lt;b&gt;負け&lt;/b&gt;です！ 😱&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Important tricks&lt;/h3&gt;
+&lt;h3&gt;大事なワザ&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;You can place Basic Pokémon on the Bench any time during your
-turn. ✨&lt;/li&gt;
-&lt;li&gt;Energies attached to the Pokémon go along with it if it becomes
-the new Active. 🔋&lt;/li&gt;
-&lt;li&gt;Some attacks deal damage to Pokémon on the Bench too — keep an
-eye out!&lt;/li&gt;
+&lt;li&gt;たねポケモンは、自分のターンならいつでもベンチに
+置けます。 ✨&lt;/li&gt;
+&lt;li&gt;ポケモンについたエネルギーは、そのポケモンが新しい
+バトルポケモンになるとき一緒に移ります。 🔋&lt;/li&gt;
+&lt;li&gt;ベンチのポケモンにもダメージを与えるワザがあります — 
+気をつけて！&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -4780,41 +4912,41 @@ suficiente).&lt;/li&gt;
 &lt;li&gt;Se acabarem as cartas do seu deck na hora de comprar, você &lt;b&gt;perde&lt;/b&gt;! 📭&lt;/li&gt;
 &lt;li&gt;Só joga &lt;b&gt;1 Apoiador por turno&lt;/b&gt;. 1, não 2!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Turn phases ⏱&lt;/h2&gt;
+        <translation>&lt;h2&gt;ターンの流れ ⏱&lt;/h2&gt;
 
-&lt;h3&gt;What happens each turn?&lt;/h3&gt;
-&lt;p&gt;On each turn you do things in order:&lt;/p&gt;
+&lt;h3&gt;各ターンに何が起こる？&lt;/h3&gt;
+&lt;p&gt;各ターンで、順番にいろいろします:&lt;/p&gt;
 
 &lt;ol&gt;
-&lt;li&gt;🌅 &lt;b&gt;Turn starts&lt;/b&gt; — special effects happen.&lt;/li&gt;
-&lt;li&gt;📥 &lt;b&gt;Draw 1 card&lt;/b&gt; from the top of the deck. (Required!)&lt;/li&gt;
-&lt;li&gt;🎮 &lt;b&gt;Your turn to play:&lt;/b&gt;
+&lt;li&gt;🌅 &lt;b&gt;ターンが始まる&lt;/b&gt; — 特別な効果が起こります。&lt;/li&gt;
+&lt;li&gt;📥 デッキの上から&lt;b&gt;カードを1枚引く&lt;/b&gt;。（必ず！）&lt;/li&gt;
+&lt;li&gt;🎮 &lt;b&gt;自分の番:&lt;/b&gt;
   &lt;ul&gt;
-  &lt;li&gt;Place Basic Pokémon on the Bench&lt;/li&gt;
-  &lt;li&gt;Evolve your Pokémon&lt;/li&gt;
-  &lt;li&gt;Attach &lt;b&gt;1 Energy&lt;/b&gt; to a Pokémon&lt;/li&gt;
-  &lt;li&gt;Play &lt;b&gt;Item&lt;/b&gt; cards (as many as you want!)&lt;/li&gt;
-  &lt;li&gt;Play &lt;b&gt;1 Supporter&lt;/b&gt; (only 1 per turn)&lt;/li&gt;
-  &lt;li&gt;Play &lt;b&gt;1 Stadium&lt;/b&gt; if you want&lt;/li&gt;
-  &lt;li&gt;Attach &lt;b&gt;Tools&lt;/b&gt; to Pokémon&lt;/li&gt;
-  &lt;li&gt;Retreat the Active if you want to switch&lt;/li&gt;
+  &lt;li&gt;たねポケモンをベンチに置く&lt;/li&gt;
+  &lt;li&gt;ポケモンを進化させる&lt;/li&gt;
+  &lt;li&gt;どれかのポケモンに&lt;b&gt;エネルギーを1枚&lt;/b&gt;つける&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;グッズ&lt;/b&gt;のカードを使う（何枚でも！）&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;サポート&lt;/b&gt;を使う（1ターンに1枚だけ）&lt;/li&gt;
+  &lt;li&gt;使いたければ&lt;b&gt;スタジアム&lt;/b&gt;を1枚使う&lt;/li&gt;
+  &lt;li&gt;ポケモンに&lt;b&gt;どうぐ&lt;/b&gt;をつける&lt;/li&gt;
+  &lt;li&gt;交代したければバトルポケモンをにがす&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;⚔ &lt;b&gt;Attack!&lt;/b&gt; The Active Pokémon makes 1 attack (if it has
-enough Energy).&lt;/li&gt;
-&lt;li&gt;🌙 &lt;b&gt;Turn ends&lt;/b&gt; — opponent's turn.&lt;/li&gt;
+&lt;li&gt;⚔ &lt;b&gt;攻撃！&lt;/b&gt; バトルポケモンがワザを1回使います（エネルギーが
+足りていれば）。&lt;/li&gt;
+&lt;li&gt;🌙 &lt;b&gt;ターンが終わる&lt;/b&gt; — 相手の番です。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚠ First turn rules&lt;/h3&gt;
+&lt;h3&gt;⚠ 最初のターンのルール&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;CANNOT attack&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;CANNOT use Supporter&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;先攻のプレイヤーは、最初のターンに&lt;b&gt;ワザを使えません&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;先攻のプレイヤーは、&lt;b&gt;サポートを使えません&lt;/b&gt;。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Watch out!&lt;/h3&gt;
+&lt;h3&gt;💡 気をつけて！&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;If your deck runs out of cards when drawing, you &lt;b&gt;lose&lt;/b&gt;! 📭&lt;/li&gt;
-&lt;li&gt;Only play &lt;b&gt;1 Supporter per turn&lt;/b&gt;. 1, not 2!&lt;/li&gt;
+&lt;li&gt;引くときにデッキのカードがなくなると、あなたの&lt;b&gt;負け&lt;/b&gt;です！ 📭&lt;/li&gt;
+&lt;li&gt;サポートは&lt;b&gt;1ターンに1枚だけ&lt;/b&gt;。1枚、2枚じゃないよ！&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -4853,41 +4985,41 @@ de certo tipo.&lt;/li&gt;
 &lt;h3&gt;💡 Dica&lt;/h3&gt;
 &lt;p&gt;Olhe sempre a fraqueza do oponente — atacar com o tipo certo faz
 muito mais dano! 🎯&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Attack and deal damage! ⚔💥&lt;/h2&gt;
+        <translation>&lt;h2&gt;攻撃してダメージを与えよう！ ⚔💥&lt;/h2&gt;
 
-&lt;h3&gt;How to attack&lt;/h3&gt;
-&lt;p&gt;Each Pokémon has attacks on the card. To use an attack you need
-to have Energies attached to the Pokémon. 🔋&lt;/p&gt;
+&lt;h3&gt;攻撃のしかた&lt;/h3&gt;
+&lt;p&gt;ポケモンには、カードにワザがあります。ワザを使うには
+ポケモンにエネルギーがついている必要があります。 🔋&lt;/p&gt;
 
 &lt;ol&gt;
-&lt;li&gt;👀 Look at the attack on the card — how many Energies does it need?&lt;/li&gt;
-&lt;li&gt;✅ If you have those Energies attached, you can attack!&lt;/li&gt;
-&lt;li&gt;💥 The attack deals damage to the opponent's Active Pokémon.&lt;/li&gt;
-&lt;li&gt;📍 Place damage counters on the Pokémon that took the hit.&lt;/li&gt;
+&lt;li&gt;👀 カードのワザを見ます — エネルギーが何個必要？&lt;/li&gt;
+&lt;li&gt;✅ そのエネルギーがついていれば、攻撃できます！&lt;/li&gt;
+&lt;li&gt;💥 ワザは相手のバトルポケモンにダメージを与えます。&lt;/li&gt;
+&lt;li&gt;📍 ダメージを受けたポケモンにダメージカウンターを置きます。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Weakness and resistance&lt;/h3&gt;
-&lt;p&gt;Each Pokémon has a type (Fire, Water, Grass, etc). Some types
-deal more damage to others, some deal less:&lt;/p&gt;
+&lt;h3&gt;弱点と抵抗力&lt;/h3&gt;
+&lt;p&gt;どのポケモンにもタイプ（ほのお、みず、くさなど）があります。あるタイプは
+ほかのタイプに多くダメージを与え、別のタイプは少なくします:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🔥 &lt;b&gt;Fire&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Grass&lt;/b&gt; (weakness)&lt;/li&gt;
-&lt;li&gt;💧 &lt;b&gt;Water&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Fire&lt;/b&gt;&lt;/li&gt;
-&lt;li&gt;⚡ &lt;b&gt;Lightning&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Water&lt;/b&gt;&lt;/li&gt;
-&lt;li&gt;🛡 Some Pokémon have &lt;b&gt;resistance&lt;/b&gt; — they take &lt;b&gt;less&lt;/b&gt; damage
-from certain types.&lt;/li&gt;
+&lt;li&gt;🔥 &lt;b&gt;ほのお&lt;/b&gt;は&lt;b&gt;くさ&lt;/b&gt;に&lt;b&gt;余分な&lt;/b&gt;ダメージを与えます（弱点）&lt;/li&gt;
+&lt;li&gt;💧 &lt;b&gt;みず&lt;/b&gt;は&lt;b&gt;ほのお&lt;/b&gt;に&lt;b&gt;余分な&lt;/b&gt;ダメージを与えます&lt;/li&gt;
+&lt;li&gt;⚡ &lt;b&gt;でんき&lt;/b&gt;は&lt;b&gt;みず&lt;/b&gt;に&lt;b&gt;余分な&lt;/b&gt;ダメージを与えます&lt;/li&gt;
+&lt;li&gt;🛡 一部のポケモンには&lt;b&gt;抵抗力&lt;/b&gt;があります — あるタイプから
+受けるダメージが&lt;b&gt;少なく&lt;/b&gt;なります。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;When the Pokémon "dies" (KO)&lt;/h3&gt;
-&lt;p&gt;When damage equals or exceeds the Pokémon's HP, it is knocked out:&lt;/p&gt;
+&lt;h3&gt;ポケモンが「やられる」とき（KO）&lt;/h3&gt;
+&lt;p&gt;ダメージがポケモンのHP以上になると、そのポケモンはきぜつします:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🪦 Goes to the discard pile with everything (Energies, Tools).&lt;/li&gt;
-&lt;li&gt;🏆 Whoever knocked it out takes &lt;b&gt;1 Prize Card&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;💎 If it was a special Pokémon (ex, V, VMAX, VSTAR), takes &lt;b&gt;2 Cards&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;🪦 すべて（エネルギー、どうぐ）とともにトラッシュに行きます。&lt;/li&gt;
+&lt;li&gt;🏆 きぜつさせた人は&lt;b&gt;サイドを1枚&lt;/b&gt;取ります。&lt;/li&gt;
+&lt;li&gt;💎 特別なポケモン（ex、V、VMAX、VSTAR）なら、&lt;b&gt;2枚&lt;/b&gt;取れます！&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Tip&lt;/h3&gt;
-&lt;p&gt;Always look at the opponent's weakness — attacking with the right type deals
-much more damage! 🎯&lt;/p&gt;</translation>
+&lt;h3&gt;💡 ヒント&lt;/h3&gt;
+&lt;p&gt;いつも相手の弱点を見ましょう — 正しいタイプで攻撃すると
+ずっと多くダメージを与えられます！ 🎯&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Ataque, dano, fraqueza e resistência&lt;/h2&gt;
@@ -4965,81 +5097,81 @@ contra o novo tipo declarado.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Condições especiais&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Attack, damage, weakness and resistance&lt;/h2&gt;
+        <translation>&lt;h2&gt;ワザ、ダメージ、弱点、抵抗力&lt;/h2&gt;
 
-&lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Combat is the primary interaction of the game. An Active Pokémon executes 1
-attack per turn, directed at the opponent's Active Pokémon, provided that
-all Energy requirements of the chosen attack are paid.&lt;/p&gt;
+&lt;h3&gt;定義&lt;/h3&gt;
+&lt;p&gt;戦闘は、ゲームの中心となるやり取りです。バトルポケモンは、
+選んだワザの必要なエネルギーがすべて支払われている限り、
+1ターンに1回、相手のバトルポケモンに向けてワザを使います。&lt;/p&gt;
 
-&lt;h3&gt;Detailed attack mechanics&lt;/h3&gt;
+&lt;h3&gt;ワザの詳しいメカニクス&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Check Energy cost.&lt;/b&gt; Each attack lists the required Energy
-symbols. The Active Pokémon must have, attached, Energies
-matching them (Colorless Energy accepts any type).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Declare the attack.&lt;/b&gt; Announce which attack you execute. Indicate the target
-(default: opponent's Active Pokémon).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Calculate base damage.&lt;/b&gt; The number to the right of the attack name is
-the base damage.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply weakness.&lt;/b&gt; If the attacker's type matches the
-defender's weakness, damage is &lt;b&gt;multiplied&lt;/b&gt; (SV era: ×2; previous
-eras: +20 or +30, depending on era).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply resistance.&lt;/b&gt; If the attacker's type matches the
-defender's resistance, damage is &lt;b&gt;reduced&lt;/b&gt; by 30 (SV era) or
-20-30 (previous eras).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply protection effects.&lt;/b&gt; Abilities, Tools and
-Stadiums may reduce, nullify or redirect damage.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply final damage.&lt;/b&gt; Place damage counters on the defending
-Pokémon.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Resolve secondary effects.&lt;/b&gt; The attack text may apply
-special conditions, draw cards, discard Energy, move damage,
-etc. Resolve in the listed order.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Check for KO.&lt;/b&gt; If the accumulated damage equals or exceeds
-the Pokémon's HP, the defender is knocked out: it goes to the discard pile
-along with everything attached (Energies, Tools, evolutions).
-The attacker takes 1 Prize Card (or 2 for ex/V/VMAX/VSTAR/EX).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;必要なエネルギーを確認する。&lt;/b&gt;各ワザは必要なエネルギーの
+マークを記しています。バトルポケモンには、対応するエネルギーが
+ついている必要があります（むしょくエネルギーはどのタイプでも受け付けます）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ワザを宣言する。&lt;/b&gt;どのワザを使うか宣言します。対象を
+指定します（デフォルト: 相手のバトルポケモン）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;基本ダメージを計算する。&lt;/b&gt;ワザの名前の右にある数字が
+基本ダメージです。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;弱点を適用する。&lt;/b&gt;攻撃側のタイプが防御側の弱点と一致する
+場合、ダメージは&lt;b&gt;かけ算&lt;/b&gt;されます（SV時代: ×2。それ以前の時代:
+時期に応じて +20 や +30）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;抵抗力を適用する。&lt;/b&gt;攻撃側のタイプが防御側の抵抗力と
+一致する場合、ダメージは30（SV時代）または20〜30（それ以前の時代）
+&lt;b&gt;減ります&lt;/b&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;軽減効果を適用する。&lt;/b&gt;特性、どうぐ、スタジアムは、
+ダメージを減らしたり、無効にしたり、向きを変えたりできます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;最終ダメージを適用する。&lt;/b&gt;防御側のポケモンにダメージ
+カウンターを置きます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;追加効果を処理する。&lt;/b&gt;ワザのテキストは、特殊状態を与えたり、
+カードを引いたり、エネルギーをトラッシュしたり、ダメージを移動したり
+します。記された順に処理します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;きぜつ（KO）を確認する。&lt;/b&gt;累積ダメージがポケモンのHP以上に
+なると、防御側はきぜつします: ついていたすべて（エネルギー、どうぐ、
+進化）とともにトラッシュに行きます。
+攻撃側はサイドを1枚（ex/V/VMAX/VSTAR/EXなら2枚）取ります。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Weakness/resistance table (SV era)&lt;/h3&gt;
+&lt;h3&gt;弱点／抵抗力の表（SV時代）&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Typical weakness&lt;/th&gt;&lt;th&gt;Typical resistance&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;Water&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Water&lt;/td&gt;&lt;td&gt;Lightning&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Lightning&lt;/td&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;td&gt;Darkness / Psychic&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Darkness&lt;/td&gt;&lt;td&gt;Fighting / Grass&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Dragon&lt;/td&gt;&lt;td&gt;(varies by card)&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Colorless&lt;/td&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fairy&lt;br&gt;&lt;i&gt;(discontinued 2020)&lt;/i&gt;&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;td&gt;Darkness&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;タイプ&lt;/th&gt;&lt;th&gt;典型的な弱点&lt;/th&gt;&lt;th&gt;典型的な抵抗力&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;くさ&lt;/td&gt;&lt;td&gt;ほのお&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ほのお&lt;/td&gt;&lt;td&gt;みず&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;みず&lt;/td&gt;&lt;td&gt;でんき&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;でんき&lt;/td&gt;&lt;td&gt;かくとう&lt;/td&gt;&lt;td&gt;はがね&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;td&gt;あく／エスパー&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;かくとう&lt;/td&gt;&lt;td&gt;エスパー&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;あく&lt;/td&gt;&lt;td&gt;かくとう／くさ&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;はがね&lt;/td&gt;&lt;td&gt;ほのお&lt;/td&gt;&lt;td&gt;くさ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ドラゴン&lt;/td&gt;&lt;td&gt;（カードによる）&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;むしょく&lt;/td&gt;&lt;td&gt;かくとう&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;フェアリー&lt;br&gt;&lt;i&gt;（2020年廃止）&lt;/i&gt;&lt;/td&gt;&lt;td&gt;はがね&lt;/td&gt;&lt;td&gt;あく&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;i&gt;The Fairy type was discontinued in 2020 (Sword &amp;amp; Shield era).
-Pokémon that were once Fairy were reclassified as Psychic in the current
-Standard. Fairy cards remain in the Expanded format.&lt;/i&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;フェアリータイプは2020年（ソード&amp;amp;シールド時代）に廃止されました。
+以前フェアリーだったポケモンは、現行スタンダードでエスパーに
+再分類されました。フェアリーのカードはエクストラフォーマットで残ります。&lt;/i&gt;&lt;/p&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Self damage:&lt;/b&gt; Confusion (on tails) inflicts 30 damage
-on the Pokémon itself, ignoring weakness and resistance.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Direct damage to the Bench:&lt;/b&gt; "Spread" and "Snipe" attacks apply
-weakness and resistance normally.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Multiple reduction effects:&lt;/b&gt; apply cumulatively,
-but minimum damage is 0 (not negative).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Ability that changes type:&lt;/b&gt; recalculate weakness/resistance
-against the newly declared type.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;自分自身へのダメージ:&lt;/b&gt; こんらん（裏が出たとき）は、弱点と抵抗力を
+無視して、自分のポケモンに30ダメージを与えます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチへの直接ダメージ:&lt;/b&gt;「ばらまき」や「ねらいうち」のワザは、
+弱点と抵抗力を通常どおり適用します。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;複数の軽減効果:&lt;/b&gt; 累積で適用されますが、最小ダメージは0
+です（マイナスにはなりません）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;タイプを変える特性:&lt;/b&gt; 宣言された新しいタイプに対して
+弱点／抵抗力を計算し直します。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;トラブルシューティング&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The attack does not have enough Energy attached.&lt;/td&gt;&lt;td&gt;The attack is invalid. Choose another attack or pass the phase.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The defender is a Pokémon ex/V/VMAX/VSTAR.&lt;/td&gt;&lt;td&gt;The KO grants 2 Prize Cards instead of 1.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The final damage calculates as a negative value.&lt;/td&gt;&lt;td&gt;The damage applied is 0.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;もし&lt;/th&gt;&lt;th&gt;その場合&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ワザに必要なエネルギーが足りない。&lt;/td&gt;&lt;td&gt;そのワザは無効です。ほかのワザを選ぶか、その段階を飛ばします。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;防御側がex/V/VMAX/VSTARのポケモン。&lt;/td&gt;&lt;td&gt;きぜつでサイドを1枚ではなく2枚与えます。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;最終ダメージがマイナスの値になる。&lt;/td&gt;&lt;td&gt;適用されるダメージは0です。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Special Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;特殊状態&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;基本エネルギーと特殊エネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;にげると必要なエネルギー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;用語集&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Trocar de Pokémon — Recuo 🔄&lt;/h2&gt;
@@ -5069,32 +5201,32 @@ pagar nada! ✨&lt;/p&gt;
 pode recuar! Use cartas como Switch ou espere passar.&lt;/li&gt;
 &lt;li&gt;Se o Banco está vazio, não tem como recuar.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Switch Pokémon — Retreat 🔄&lt;/h2&gt;
+        <translation>&lt;h2&gt;ポケモンを交代する — にげる 🔄&lt;/h2&gt;
 
-&lt;h3&gt;What is retreat?&lt;/h3&gt;
-&lt;p&gt;Retreat is swapping your Active Pokémon for another on the Bench. Useful when
-your Active is hurt or at a disadvantage!&lt;/p&gt;
+&lt;h3&gt;にげるって何？&lt;/h3&gt;
+&lt;p&gt;「にげる」は、バトルポケモンをベンチのポケモンと交代することです。
+バトルポケモンが傷ついていたり不利だったりするときに便利！&lt;/p&gt;
 
-&lt;h3&gt;How to retreat&lt;/h3&gt;
+&lt;h3&gt;にげ方&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;Look at the &lt;b&gt;retreat cost&lt;/b&gt; in the corner of the card (Energy symbols).&lt;/li&gt;
-&lt;li&gt;Discard the amount of Energy the cost asks for. 💧&lt;/li&gt;
-&lt;li&gt;The Active Pokémon goes to the Bench. 🪑&lt;/li&gt;
-&lt;li&gt;Choose 1 Pokémon from the Bench to become the new Active. 💪&lt;/li&gt;
-&lt;li&gt;🎉 &lt;b&gt;BONUS:&lt;/b&gt; retreat heals all special conditions
-(Asleep, Confused, Burned, Poisoned, Paralyzed)!&lt;/li&gt;
+&lt;li&gt;カードのすみにある&lt;b&gt;にげるための必要エネルギー&lt;/b&gt;（エネルギーのマーク）を見ます。&lt;/li&gt;
+&lt;li&gt;必要なだけエネルギーをトラッシュします。 💧&lt;/li&gt;
+&lt;li&gt;バトルポケモンはベンチに行きます。 🪑&lt;/li&gt;
+&lt;li&gt;ベンチからポケモンを1匹選んで新しいバトルポケモンにします。 💪&lt;/li&gt;
+&lt;li&gt;🎉 &lt;b&gt;ボーナス:&lt;/b&gt; にげるとすべての特殊状態が回復します
+（ねむり、こんらん、やけど、どく、マヒ）！&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Free retreat&lt;/h3&gt;
-&lt;p&gt;Some Pokémon have a retreat cost of &lt;b&gt;zero&lt;/b&gt; — you switch
-without paying anything! ✨&lt;/p&gt;
+&lt;h3&gt;タダでにげる&lt;/h3&gt;
+&lt;p&gt;にげるための必要エネルギーが&lt;b&gt;0&lt;/b&gt;のポケモンもいます — 何も
+払わずに交代できます！ ✨&lt;/p&gt;
 
-&lt;h3&gt;⚠ Attention&lt;/h3&gt;
+&lt;h3&gt;⚠ 注意&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;You can only retreat &lt;b&gt;1 time per turn&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;If the Pokémon is &lt;b&gt;Paralyzed&lt;/b&gt; or &lt;b&gt;Asleep&lt;/b&gt;, it cannot
-retreat! Use cards like Switch or wait it out.&lt;/li&gt;
-&lt;li&gt;If the Bench is empty, there is no way to retreat.&lt;/li&gt;
+&lt;li&gt;にげられるのは&lt;b&gt;1ターンに1回&lt;/b&gt;だけ。&lt;/li&gt;
+&lt;li&gt;ポケモンが&lt;b&gt;マヒ&lt;/b&gt;や&lt;b&gt;ねむり&lt;/b&gt;のときは、にげられ
+ません！Switchのようなカードを使うか、過ぎるのを待ちましょう。&lt;/li&gt;
+&lt;li&gt;ベンチが空なら、にげる手段がありません。&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -5120,24 +5252,24 @@ tipos diferentes:&lt;/p&gt;
 
 &lt;h3&gt;💡 Truque&lt;/h3&gt;
 &lt;p&gt;Recuar e evoluir &lt;b&gt;curam todas as condições&lt;/b&gt;. Lembre disso! 🩹&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Special conditions 🤕&lt;/h2&gt;
+        <translation>&lt;h2&gt;特殊状態 🤕&lt;/h2&gt;
 
-&lt;h3&gt;What are they?&lt;/h3&gt;
-&lt;p&gt;Special conditions are "illnesses" that affect the Pokémon. There are 5
-different types:&lt;/p&gt;
+&lt;h3&gt;何のこと？&lt;/h3&gt;
+&lt;p&gt;特殊状態は、ポケモンにかかる「病気」のようなものです。5
+種類あります:&lt;/p&gt;
 
-&lt;h3&gt;The 5 conditions&lt;/h3&gt;
+&lt;h3&gt;5つの状態&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;th&gt;How to heal&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;💤 Asleep&lt;/td&gt;&lt;td&gt;The Pokémon cannot attack or retreat (it is sleeping!).&lt;/td&gt;&lt;td&gt;Flip a coin at the start of your turn. Heads → wakes up! 🌅&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;❓ Confused&lt;/td&gt;&lt;td&gt;When attacking, flip a coin. Tails → the attack fails and the Pokémon hurts itself!&lt;/td&gt;&lt;td&gt;Retreat or evolve. 🔄&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;⚡ Paralyzed&lt;/td&gt;&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;&lt;td&gt;Goes away by itself on the opponent's next turn.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;☠ Poisoned&lt;/td&gt;&lt;td&gt;The Pokémon takes 10 damage between turns.&lt;/td&gt;&lt;td&gt;Retreat or evolve.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;🔥 Burned&lt;/td&gt;&lt;td&gt;Flip a coin between turns. Tails → 20 damage. Heads → heals!&lt;/td&gt;&lt;td&gt;Retreat or evolve, or flip heads.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;状態&lt;/th&gt;&lt;th&gt;何が起こる&lt;/th&gt;&lt;th&gt;回復のしかた&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;💤 ねむり&lt;/td&gt;&lt;td&gt;ポケモンは攻撃もにげるもできません（眠っています！）。&lt;/td&gt;&lt;td&gt;自分のターンの最初にコインを投げます。表 → 起きる！ 🌅&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;❓ こんらん&lt;/td&gt;&lt;td&gt;攻撃するとき、コインを投げます。裏 → ワザは失敗し、ポケモンが傷つきます！&lt;/td&gt;&lt;td&gt;にげるか進化する。 🔄&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;⚡ マヒ&lt;/td&gt;&lt;td&gt;ポケモンは攻撃もにげるもできません。&lt;/td&gt;&lt;td&gt;相手の次のターンに自然と治ります。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;☠ どく&lt;/td&gt;&lt;td&gt;ポケモンはターン間に10ダメージを受けます。&lt;/td&gt;&lt;td&gt;にげるか進化する。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🔥 やけど&lt;/td&gt;&lt;td&gt;ターン間にコインを投げます。裏 → 20ダメージ。表 → 回復！&lt;/td&gt;&lt;td&gt;にげるか進化する、またはコインで表を出す。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;💡 Trick&lt;/h3&gt;
-&lt;p&gt;Retreating and evolving &lt;b&gt;heal all conditions&lt;/b&gt;. Remember that! 🩹&lt;/p&gt;</translation>
+&lt;h3&gt;💡 ワザ&lt;/h3&gt;
+&lt;p&gt;にげると進化は&lt;b&gt;すべての状態を回復&lt;/b&gt;します。覚えておこう！ 🩹&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Cartas de Treinador</source>
@@ -5170,31 +5302,31 @@ different types:&lt;/p&gt;
 &lt;li&gt;Só &lt;b&gt;1 ACE SPEC no deck inteiro&lt;/b&gt;!&lt;/li&gt;
 &lt;li&gt;Quem joga primeiro não usa Apoiador no primeiro turno.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Trainer Cards 🎓&lt;/h2&gt;
+        <translation>&lt;h2&gt;トレーナーズカード 🎓&lt;/h2&gt;
 
-&lt;h3&gt;5 different types&lt;/h3&gt;
+&lt;h3&gt;5つの種類&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;📦 &lt;b&gt;Item&lt;/b&gt;&lt;/td&gt;&lt;td&gt;You can play as many as you want per turn!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;👤 &lt;b&gt;Supporter&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Only &lt;b&gt;1 per turn&lt;/b&gt;. Usually has a very strong effect.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;🏟 &lt;b&gt;Stadium&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stays on the table and affects both players. Only 1 at a time.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;🧰 &lt;b&gt;Tool&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attached to a Pokémon. 1 Tool per Pokémon.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;⭐ &lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Special card. You can only have &lt;b&gt;1&lt;/b&gt; in the whole deck!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;種類&lt;/th&gt;&lt;th&gt;何ができる&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;📦 &lt;b&gt;グッズ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;1ターンに何枚でも使えます！&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;👤 &lt;b&gt;サポート&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;1ターンに1枚&lt;/b&gt;だけ。とても強い効果が多いです。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🏟 &lt;b&gt;スタジアム&lt;/b&gt;&lt;/td&gt;&lt;td&gt;場に残り、2人のプレイヤーに影響します。1度に1枚だけ。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🧰 &lt;b&gt;どうぐ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ポケモンにつけます。ポケモン1匹につきどうぐ1つ。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;⭐ &lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/td&gt;&lt;td&gt;特別なカード。デッキ全体に&lt;b&gt;1枚&lt;/b&gt;しか入れられません！&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;h3&gt;使い方&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;Take the card from your hand.&lt;/li&gt;
-&lt;li&gt;Show it to the opponent and say what it does.&lt;/li&gt;
-&lt;li&gt;Resolve the effect.&lt;/li&gt;
-&lt;li&gt;Goes to the discard pile (Stadium and Tool stay on the table).&lt;/li&gt;
+&lt;li&gt;手札からカードを取ります。&lt;/li&gt;
+&lt;li&gt;相手に見せて、何をするか言います。&lt;/li&gt;
+&lt;li&gt;効果を処理します。&lt;/li&gt;
+&lt;li&gt;トラッシュに行きます（スタジアムとどうぐは場に残ります）。&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚠ Watch out!&lt;/h3&gt;
+&lt;h3&gt;⚠ 気をつけて！&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Only &lt;b&gt;1 Supporter per turn&lt;/b&gt;! Do not forget.&lt;/li&gt;
-&lt;li&gt;Only &lt;b&gt;1 ACE SPEC in the whole deck&lt;/b&gt;!&lt;/li&gt;
-&lt;li&gt;Whoever plays first does not use Supporter on the first turn.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;サポートは1ターンに1枚だけ&lt;/b&gt;！忘れないで。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ACE SPECはデッキ全体に1枚だけ&lt;/b&gt;！&lt;/li&gt;
+&lt;li&gt;先攻のプレイヤーは最初のターンにサポートを使いません。&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -5235,42 +5367,42 @@ deixe colocar mais)&lt;/li&gt;
 &lt;li&gt;Se o Pokémon for nocauteado, as Energias vão para o descarte
 junto.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Energy 🔋&lt;/h2&gt;
+        <translation>&lt;h2&gt;エネルギー 🔋&lt;/h2&gt;
 
-&lt;h3&gt;What is it for?&lt;/h3&gt;
-&lt;p&gt;Energy is what makes your Pokémon attack! Each attack requires a
-specific number and type of Energy.&lt;/p&gt;
+&lt;h3&gt;何に使う？&lt;/h3&gt;
+&lt;p&gt;エネルギーは、ポケモンが攻撃するためのもの！各ワザには、
+必要なエネルギーの数とタイプが決まっています。&lt;/p&gt;
 
-&lt;h3&gt;2 types of Energy&lt;/h3&gt;
+&lt;h3&gt;2種類のエネルギー&lt;/h3&gt;
 
-&lt;h4&gt;🌿 Basic Energy&lt;/h4&gt;
+&lt;h4&gt;🌿 基本エネルギー&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;Simple cards, they just provide energy.&lt;/li&gt;
-&lt;li&gt;9 types: Grass 🌿, Fire 🔥, Water 💧, Lightning ⚡, Psychic 🔮,
-Fighting 👊, Darkness 🌑, Metal ⚙, Dragon 🐉.&lt;/li&gt;
-&lt;li&gt;✨ &lt;b&gt;You can have as many as you want in the deck!&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;シンプルなカードで、エネルギーを出すだけ。&lt;/li&gt;
+&lt;li&gt;9タイプ: くさ 🌿、ほのお 🔥、みず 💧、でんき ⚡、エスパー 🔮、
+かくとう 👊、あく 🌑、はがね ⚙、ドラゴン 🐉。&lt;/li&gt;
+&lt;li&gt;✨ &lt;b&gt;デッキに好きなだけ入れられます！&lt;/b&gt;&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;⭐ Special Energy&lt;/h4&gt;
+&lt;h4&gt;⭐ 特殊エネルギー&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;Cards with bonus text (heal, shield, etc).&lt;/li&gt;
-&lt;li&gt;Work as energy + bonus.&lt;/li&gt;
-&lt;li&gt;⚠ Follows normal rule: &lt;b&gt;max 4 per name in deck&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;ボーナスのテキストがあるカード（回復、シールドなど）。&lt;/li&gt;
+&lt;li&gt;エネルギー + ボーナスとして働きます。&lt;/li&gt;
+&lt;li&gt;⚠ 通常のルールに従います: &lt;b&gt;デッキに同名4枚まで&lt;/b&gt;。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;h3&gt;使い方&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;On your turn, take 1 Energy from your hand.&lt;/li&gt;
-&lt;li&gt;Attach to any of your Pokémon (Active or on Bench).&lt;/li&gt;
-&lt;li&gt;When the Pokémon has enough Energy, it can attack!&lt;/li&gt;
+&lt;li&gt;自分のターンに、手札からエネルギーを1枚取ります。&lt;/li&gt;
+&lt;li&gt;自分のどれかのポケモン（バトル場またはベンチ）につけます。&lt;/li&gt;
+&lt;li&gt;ポケモンに十分なエネルギーがそろったら、攻撃できます！&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚠ Important&lt;/h3&gt;
+&lt;h3&gt;⚠ 大事なこと&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Only &lt;b&gt;1 Energy per turn&lt;/b&gt;! (unless a special card lets you
-play more)&lt;/li&gt;
-&lt;li&gt;If the Pokémon is knocked out, its Energies go to discard
-too.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;1ターンにエネルギー1枚だけ&lt;/b&gt;！（もっと置ける特別な
+カードがない限り）&lt;/li&gt;
+&lt;li&gt;ポケモンがきぜつすると、エネルギーも一緒にトラッシュに
+行きます。&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -5303,35 +5435,35 @@ ele perde na hora! Você ganha! 🎊&lt;/li&gt;
 &lt;h3&gt;💡 Estratégia&lt;/h3&gt;
 &lt;p&gt;Cuidado com Pokémon especiais — eles dão muitos prêmios para o
 oponente se forem nocauteados! ⚠&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;How to win! 🏆&lt;/h2&gt;
+        <translation>&lt;h2&gt;勝ち方！ 🏆&lt;/h2&gt;
 
-&lt;h3&gt;3 ways to win&lt;/h3&gt;
+&lt;h3&gt;3つの勝ち方&lt;/h3&gt;
 
 &lt;ol&gt;
-&lt;li&gt;🎁 &lt;b&gt;Take all the prizes&lt;/b&gt;&lt;br&gt;
-You start with 6 prize cards. Every time you knock out an opponent's
-Pokémon, you take 1 prize. If you knocked out a special Pokémon
-(ex, V, VMAX), you take 2 or 3! When you take them all = &lt;b&gt;VICTORY!&lt;/b&gt; 🥇&lt;/li&gt;
+&lt;li&gt;🎁 &lt;b&gt;すべてのサイドを取る&lt;/b&gt;&lt;br&gt;
+最初にサイドを6枚持って始めます。相手のポケモンをきぜつさせる
+たびにサイドを1枚取ります。特別なポケモン（ex、V、VMAX）を
+きぜつさせたら、2枚か3枚！全部取ったら = &lt;b&gt;勝ち！&lt;/b&gt; 🥇&lt;/li&gt;
 
-&lt;li&gt;👻 &lt;b&gt;Opponent runs out of Pokémon&lt;/b&gt;&lt;br&gt;
-If the opponent has no Pokémon left (neither Active nor on Bench),
-you win automatically! 🎉&lt;/li&gt;
+&lt;li&gt;👻 &lt;b&gt;相手のポケモンがいなくなる&lt;/b&gt;&lt;br&gt;
+相手にポケモンが1匹もいなくなったら（バトル場もベンチも）、
+自動で勝ちます！ 🎉&lt;/li&gt;
 
-&lt;li&gt;📭 &lt;b&gt;Opponent runs out of cards&lt;/b&gt;&lt;br&gt;
-If the opponent needs to draw a card but their deck is empty,
-they lose right away! You win! 🎊&lt;/li&gt;
+&lt;li&gt;📭 &lt;b&gt;相手のカードがなくなる&lt;/b&gt;&lt;br&gt;
+相手がカードを引かないといけないのにデッキが空なら、
+その場で負けです！あなたの勝ち！ 🎊&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;How many prizes is each Pokémon worth?&lt;/h3&gt;
+&lt;h3&gt;各ポケモンはサイド何枚分？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Regular Pokémon = &lt;b&gt;1 prize&lt;/b&gt; 🎁&lt;/li&gt;
-&lt;li&gt;Pokémon ex / V / VSTAR / GX = &lt;b&gt;2 prizes&lt;/b&gt; 🎁🎁&lt;/li&gt;
-&lt;li&gt;Pokémon VMAX = &lt;b&gt;3 prizes&lt;/b&gt; 🎁🎁🎁&lt;/li&gt;
+&lt;li&gt;ふつうのポケモン = &lt;b&gt;サイド1枚&lt;/b&gt; 🎁&lt;/li&gt;
+&lt;li&gt;ex / V / VSTAR / GX のポケモン = &lt;b&gt;サイド2枚&lt;/b&gt; 🎁🎁&lt;/li&gt;
+&lt;li&gt;VMAXのポケモン = &lt;b&gt;サイド3枚&lt;/b&gt; 🎁🎁🎁&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Strategy&lt;/h3&gt;
-&lt;p&gt;Be careful with special Pokémon — they give lots of prizes to the
-opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
+&lt;h3&gt;💡 戦略&lt;/h3&gt;
+&lt;p&gt;特別なポケモンに気をつけて — きぜつすると相手にたくさんの
+サイドを与えてしまいます！ ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks 🗂&lt;/h2&gt;
@@ -5353,25 +5485,25 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
 &lt;h3&gt;💡 Bom saber&lt;/h3&gt;
 &lt;p&gt;Tudo que você faz é salvo automaticamente! Não precisa apertar
 "Salvar". 💾✨&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Decks 🗂&lt;/h2&gt;
+        <translation>&lt;h2&gt;デッキ 🗂&lt;/h2&gt;
 
-&lt;h3&gt;What is a deck?&lt;/h3&gt;
-&lt;p&gt;A deck is the set of 60 cards you use to play! 🃏&lt;/p&gt;
+&lt;h3&gt;デッキって何？&lt;/h3&gt;
+&lt;p&gt;デッキは、遊ぶときに使う60枚のカードのまとまり！ 🃏&lt;/p&gt;
 
-&lt;h3&gt;What is in this area&lt;/h3&gt;
+&lt;h3&gt;このエリアにあるもの&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📋 &lt;b&gt;Deck list&lt;/b&gt; — all your saved decks&lt;/li&gt;
-&lt;li&gt;🛠 &lt;b&gt;Builder&lt;/b&gt; — build and edit deck&lt;/li&gt;
-&lt;li&gt;📐 &lt;b&gt;Rules&lt;/b&gt; — what can and cannot be in a deck&lt;/li&gt;
-&lt;li&gt;🎯 &lt;b&gt;Custom size&lt;/b&gt; — for smaller deck (training)&lt;/li&gt;
-&lt;li&gt;🌟 &lt;b&gt;Synergy&lt;/b&gt; — suggestions of cards that combine&lt;/li&gt;
-&lt;li&gt;📥 &lt;b&gt;Import&lt;/b&gt; — bring deck from elsewhere&lt;/li&gt;
-&lt;li&gt;📤 &lt;b&gt;Export&lt;/b&gt; — generate PDF or text to share&lt;/li&gt;
+&lt;li&gt;📋 &lt;b&gt;デッキ一覧&lt;/b&gt; — 保存したすべてのデッキ&lt;/li&gt;
+&lt;li&gt;🛠 &lt;b&gt;ビルダー&lt;/b&gt; — デッキを組んで編集&lt;/li&gt;
+&lt;li&gt;📐 &lt;b&gt;ルール&lt;/b&gt; — デッキでできること・できないこと&lt;/li&gt;
+&lt;li&gt;🎯 &lt;b&gt;カスタムの枚数&lt;/b&gt; — 小さめのデッキ（練習）向け&lt;/li&gt;
+&lt;li&gt;🌟 &lt;b&gt;シナジー&lt;/b&gt; — 相性のよいカードの提案&lt;/li&gt;
+&lt;li&gt;📥 &lt;b&gt;インポート&lt;/b&gt; — ほかからデッキを取り込む&lt;/li&gt;
+&lt;li&gt;📤 &lt;b&gt;エクスポート&lt;/b&gt; — 共有用にPDFやテキストを作る&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Good to know&lt;/h3&gt;
-&lt;p&gt;Everything you do is saved automatically! No need to press
-"Save". 💾✨&lt;/p&gt;</translation>
+&lt;h3&gt;💡 知っておくとよいこと&lt;/h3&gt;
+&lt;p&gt;やったことはすべて自動で保存されます！「保存」を押す
+必要はありません。 💾✨&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Lista de decks</source>
@@ -5379,7 +5511,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Lista de decks&lt;/h2&gt;&lt;p&gt;Na aba &lt;b&gt;Decks&lt;/b&gt; você vê todos os seus decks em uma lista. 📜&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Novo deck&lt;/b&gt;: cria um vazio&lt;/li&gt;&lt;li&gt;&lt;b&gt;Duplicar&lt;/b&gt;: faz uma cópia&lt;/li&gt;&lt;li&gt;&lt;b&gt;Excluir&lt;/b&gt;: apaga (cuidado!)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Exportar&lt;/b&gt;: copia em texto&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Deck list&lt;/h2&gt;&lt;p&gt;In the &lt;b&gt;Decks&lt;/b&gt; tab you can see all your decks in a list. 📜&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;New deck&lt;/b&gt;: creates an empty one&lt;/li&gt;&lt;li&gt;&lt;b&gt;Duplicate&lt;/b&gt;: makes a copy&lt;/li&gt;&lt;li&gt;&lt;b&gt;Delete&lt;/b&gt;: removes (careful!)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Export&lt;/b&gt;: copies as text&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;デッキ一覧&lt;/h2&gt;&lt;p&gt;&lt;b&gt;デッキ&lt;/b&gt;タブで、自分のすべてのデッキを一覧で見られます。 📜&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;新しいデッキ&lt;/b&gt;: 空のものを作る&lt;/li&gt;&lt;li&gt;&lt;b&gt;複製&lt;/b&gt;: コピーを作る&lt;/li&gt;&lt;li&gt;&lt;b&gt;削除&lt;/b&gt;: 消す（注意！）&lt;/li&gt;&lt;li&gt;&lt;b&gt;エクスポート&lt;/b&gt;: テキストでコピーする&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Montador de decks</source>
@@ -5387,7 +5519,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Montando seu deck&lt;/h2&gt;&lt;p&gt;Procure cartas e clique no &lt;b&gt;+&lt;/b&gt; para adicionar. Aparece uma janelinha perguntando quantas cópias (1, 2, 3 ou 4). 🎯&lt;/p&gt;&lt;p&gt;O &lt;b&gt;cabeçalho&lt;/b&gt; em cima mostra: 'Deck válido' (verde) ou 'Faltam X cartas' (amarelo) ou 'Erro' (vermelho).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Building your deck&lt;/h2&gt;&lt;p&gt;Search for cards and click &lt;b&gt;+&lt;/b&gt; to add. A small window appears asking how many copies (1, 2, 3 or 4). 🎯&lt;/p&gt;&lt;p&gt;The &lt;b&gt;header&lt;/b&gt; at the top shows: 'Valid deck' (green) or 'Missing X cards' (yellow) or 'Error' (red).&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;デッキを組む&lt;/h2&gt;&lt;p&gt;カードを探して&lt;b&gt;+&lt;/b&gt;をクリックして追加します。何枚（1、2、3、4枚）か尋ねる小さなウィンドウが出ます。 🎯&lt;/p&gt;&lt;p&gt;上の&lt;b&gt;ヘッダー&lt;/b&gt;に表示されます: 「デッキ有効」（緑）、「あとX枚」（黄）、または「エラー」（赤）。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Regras de construção</source>
@@ -5418,30 +5550,30 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
 &lt;/div&gt;
 
 &lt;p&gt;💡 &lt;b&gt;Dica:&lt;/b&gt; sempre olhe o nome na linha de cima da carta. Se o nome for igualzinho, é a mesma carta para a regra.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Rules for building a deck&lt;/h2&gt;
+        <translation>&lt;h2&gt;デッキを組むルール&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;📏 Total: &lt;b&gt;60 cards&lt;/b&gt; (official)&lt;/li&gt;
-&lt;li&gt;🔢 Maximum &lt;b&gt;4 copies&lt;/b&gt; of the same card (by &lt;b&gt;name&lt;/b&gt;)&lt;/li&gt;
-&lt;li&gt;⭐ Basic Energy: unlimited copies&lt;/li&gt;
-&lt;li&gt;🎴 Only &lt;b&gt;1 ACE SPEC card&lt;/b&gt; per deck&lt;/li&gt;
+&lt;li&gt;📏 合計: &lt;b&gt;60枚&lt;/b&gt;（公式）&lt;/li&gt;
+&lt;li&gt;🔢 同じカードは&lt;b&gt;4枚まで&lt;/b&gt;（&lt;b&gt;名前&lt;/b&gt;で）&lt;/li&gt;
+&lt;li&gt;⭐ 基本エネルギー: 枚数は無制限&lt;/li&gt;
+&lt;li&gt;🎴 ACE SPECはデッキに&lt;b&gt;1枚&lt;/b&gt;だけ&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;⚠ Pay attention to the 4-copy rule!&lt;/h3&gt;
-&lt;p&gt;This rule confuses many people. What matters is the &lt;b&gt;name written on the card&lt;/b&gt;, not the artwork or the card number.&lt;/p&gt;
+&lt;h3&gt;⚠ 4枚ルールに注意！&lt;/h3&gt;
+&lt;p&gt;このルールは多くの人を混乱させます。大事なのは&lt;b&gt;カードに書かれた名前&lt;/b&gt;であって、絵柄でもカードの番号でもありません。&lt;/p&gt;
 
 &lt;div style="background:#fdecea;padding:10px;border-left:4px solid #da4453;margin:10px 0;"&gt;
-&lt;p&gt;&lt;b&gt;❌ NOT ALLOWED&lt;/b&gt; — 5 cards with the same name:&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;❌ ダメ&lt;/b&gt; — 同じ名前のカード5枚:&lt;/p&gt;
 &lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_1.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_3.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_4.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_5.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;Even though the artworks are different, all of them are called &lt;b&gt;"Charizard ex"&lt;/b&gt;. For the rule, they are the &lt;b&gt;same card&lt;/b&gt;! Maximum is 4. 🚫&lt;/p&gt;
+&lt;p&gt;絵柄が違っても、すべて&lt;b&gt;「Charizard ex」&lt;/b&gt;という名前です。ルールでは&lt;b&gt;同じカード&lt;/b&gt;です！最大は4枚。 🚫&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div style="background:#e8f5e9;padding:10px;border-left:4px solid #27ae60;margin:10px 0;"&gt;
-&lt;p&gt;&lt;b&gt;✅ ALLOWED&lt;/b&gt; — 5 cards of the same character but with &lt;b&gt;different names&lt;/b&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;✅ OK&lt;/b&gt; — 同じキャラクターだけど&lt;b&gt;名前が違う&lt;/b&gt;カード5枚:&lt;/p&gt;
 &lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_base.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_v.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard V&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vmax.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VMAX&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vstar.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VSTAR&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;All show the Charizard character, but the &lt;b&gt;name written&lt;/b&gt; is different. Each one can have up to 4 copies — total of up to 20 Charizards in the deck! 🔥&lt;/p&gt;
+&lt;p&gt;すべてリザードンのキャラクターですが、&lt;b&gt;書かれた名前&lt;/b&gt;が違います。それぞれ4枚まで入れられます — デッキに最大20匹のリザードン！ 🔥&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;p&gt;💡 &lt;b&gt;Tip:&lt;/b&gt; always look at the name on the top line of the card. If the name is exactly the same, it is the same card for the rule.&lt;/p&gt;</translation>
+&lt;p&gt;💡 &lt;b&gt;ヒント:&lt;/b&gt; いつもカードの一番上の行にある名前を見ましょう。名前がまったく同じなら、ルールでは同じカードです。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Regras de construção do deck&lt;/h2&gt;
@@ -5499,61 +5631,61 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
 
 &lt;h3&gt;Como o aplicativo te ajuda&lt;/h3&gt;
 &lt;p&gt;Toda vez que você adiciona ou remove uma carta no Montador de Decks, o aplicativo recalcula automaticamente todas essas regras. Se algo estiver fora do padrão, uma indicação visual aparece (texto vermelho, ou ícone de alerta) e a mensagem específica aponta exatamente o que está errado. Você não precisa contar cartas na mão — o aplicativo faz isso para você em tempo real.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Deck construction rules&lt;/h2&gt;
-&lt;p&gt;When you finish building a deck, the application automatically checks whether it follows all official rules. If something is wrong, a message appears for you to fix.&lt;/p&gt;
+        <translation>&lt;h2&gt;デッキの構築ルール&lt;/h2&gt;
+&lt;p&gt;デッキを組み終えると、アプリはそれが公式のすべてのルールに従っているかを自動でチェックします。何か間違っていれば、修正できるようにメッセージが表示されます。&lt;/p&gt;
 
-&lt;h3&gt;The 4 main rules&lt;/h3&gt;
+&lt;h3&gt;4つの主なルール&lt;/h3&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
 &lt;tr style="background:#eff0f1;"&gt;
-&lt;th&gt;Rule&lt;/th&gt;
-&lt;th&gt;Message shown if violated&lt;/th&gt;
+&lt;th&gt;ルール&lt;/th&gt;
+&lt;th&gt;違反した場合に表示されるメッセージ&lt;/th&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Total cards in the deck&lt;/b&gt;&lt;br&gt;Official Standard: 60 cards. You can customize for casual formats (see "Custom target size").&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Missing X cards"&lt;/i&gt; or &lt;i&gt;"Excess of X cards"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;デッキの合計枚数&lt;/b&gt;&lt;br&gt;公式の基準: 60枚。カジュアルなフォーマット向けにカスタマイズできます（「カスタムの目標枚数」を参照）。&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;「あとX枚」&lt;/i&gt;または&lt;i&gt;「X枚超過」&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Maximum 4 copies per card name&lt;/b&gt;&lt;br&gt;Except Basic Energies, which can be unlimited.&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Limit of 4 copies exceeded for [card name]"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;カード名ごとに最大4枚&lt;/b&gt;&lt;br&gt;基本エネルギーは例外で、無制限にできます。&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;「［カード名］の4枚の上限を超えています」&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Maximum 1 ACE SPEC card in the deck&lt;/b&gt;&lt;br&gt;ACE SPEC are very rare and powerful cards.&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Limit of 1 ACE SPEC card per deck exceeded"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;デッキにACE SPECは最大1枚&lt;/b&gt;&lt;br&gt;ACE SPECは非常にレアで強力なカードです。&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;「デッキにACE SPECは1枚までの上限を超えています」&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Regulation Marks compatible with the format&lt;/b&gt;&lt;br&gt;In Standard, only the current marks are valid. In Expanded, more are valid.&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Card [name] is outside the current regulation"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;フォーマットに合うレギュレーションマーク&lt;/b&gt;&lt;br&gt;スタンダードでは現行のマークだけが有効。エクストラではもっと多く有効です。&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;「カード［名前］は現行のレギュレーション外です」&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;⚠ The 4-copy rule is the most confusing — pay attention!&lt;/h3&gt;
+&lt;h3&gt;⚠ 4枚ルールが最も紛らわしい — 注意！&lt;/h3&gt;
 
-&lt;p&gt;The criterion of the rule is the &lt;b&gt;name written on the card&lt;/b&gt; — exactly as it appears on the name line. &lt;b&gt;It does not matter&lt;/b&gt; the artwork (illustration), the expansion it came from, the number, the release year, or any other visual detail. If two cards have the exact same written name, they count as the &lt;b&gt;same card&lt;/b&gt; for this rule.&lt;/p&gt;
+&lt;p&gt;このルールの基準は&lt;b&gt;カードに書かれた名前&lt;/b&gt;です — 名前の行に表示されるとおりです。アート（イラスト）、出典の拡張、番号、発売年、その他の見た目の細部は&lt;b&gt;関係ありません&lt;/b&gt;。2枚のカードの名前がまったく同じなら、このルールでは&lt;b&gt;同じカード&lt;/b&gt;として数えます。&lt;/p&gt;
 
-&lt;p&gt;Let's see real examples using the iconic Charizard:&lt;/p&gt;
+&lt;p&gt;象徴的なリザードンを使った実例で見てみましょう:&lt;/p&gt;
 
 &lt;div style="background:#fdecea;padding:12px;border-left:5px solid #da4453;margin:12px 0;"&gt;
-&lt;p&gt;&lt;b&gt;❌ Invalid combination (5 cards, all called "Charizard ex"):&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;❌ 無効な組み合わせ（すべて「Charizard ex」という名前の5枚）:&lt;/b&gt;&lt;/p&gt;
 &lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_1.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(FireRed &amp;amp; LeafGreen)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Obsidian Flames)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_3.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Pokémon 151)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_4.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Paldean Fates)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_5.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Promo SVP)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;Although each one has a different illustration, number and expansion, the &lt;b&gt;name written&lt;/b&gt; is exactly the same: "Charizard ex". For the rule, they are &lt;b&gt;5 copies of the same card&lt;/b&gt;. The application will flag an error because the limit is 4. You would have to remove one for the deck to be valid.&lt;/p&gt;
+&lt;p&gt;それぞれイラスト、番号、拡張が違っても、&lt;b&gt;書かれた名前&lt;/b&gt;はまったく同じ「Charizard ex」です。ルールでは&lt;b&gt;同じカードの5枚&lt;/b&gt;です。上限は4枚なので、アプリはエラーを指摘します。デッキを有効にするには1枚減らす必要があります。&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div style="background:#e8f5e9;padding:12px;border-left:5px solid #27ae60;margin:12px 0;"&gt;
-&lt;p&gt;&lt;b&gt;✅ Valid combination (5 cards, same character but different names):&lt;/b&gt;&lt;/p&gt;
-&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_base.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(common Pokémon)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_v.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard V&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vmax.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VMAX&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vstar.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VSTAR&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;All represent the Charizard character, but each one has a &lt;b&gt;distinct name&lt;/b&gt; (the suffix "ex", "V", "VMAX", "VSTAR" is part of the name). For the rule, they are &lt;b&gt;5 different cards&lt;/b&gt;, and each can have up to 4 copies — total of 20 different Charizards in the deck, all valid!&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;✅ 有効な組み合わせ（同じキャラクターだが名前が違う5枚）:&lt;/b&gt;&lt;/p&gt;
+&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_base.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(ふつうのポケモン)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_v.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard V&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vmax.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VMAX&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vstar.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VSTAR&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;すべてリザードンのキャラクターを表していますが、それぞれ&lt;b&gt;異なる名前&lt;/b&gt;を持っています（接尾辞の「ex」「V」「VMAX」「VSTAR」は名前の一部です）。ルールでは&lt;b&gt;5枚の異なるカード&lt;/b&gt;であり、それぞれ4枚まで入れられます — デッキに合計20匹の異なるリザードンが入り、すべて有効です！&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;h3&gt;Why does this rule exist?&lt;/h3&gt;
-&lt;p&gt;The Pokémon TCG wants you to use &lt;b&gt;variety&lt;/b&gt; instead of stacking the same card. If there were no limit, everyone would play 60 copies of the same powerful card. The 4 copies guarantee strategic diversity and keep the game interesting.&lt;/p&gt;
+&lt;h3&gt;なぜこのルールがあるのか？&lt;/h3&gt;
+&lt;p&gt;ポケモンカードゲームは、同じカードを積み重ねるのではなく&lt;b&gt;多様性&lt;/b&gt;を使ってほしいと考えています。上限がなければ、みんなが同じ強力なカードを60枚使うでしょう。4枚の上限が戦略の多様性を保証し、ゲームを面白く保ちます。&lt;/p&gt;
 
-&lt;h3&gt;Exception: Basic Energies&lt;/h3&gt;
-&lt;p&gt;Basic Energies (Grass, Fire, Water, Lightning, Psychic, Fighting, Darkness, Metal, Fairy, Dragon, Colorless Energy) &lt;b&gt;have no limit&lt;/b&gt;. You can put 20 Fire Energies in your deck if you want — it does not violate anything.&lt;/p&gt;
-&lt;p&gt;Caution: this only applies to &lt;b&gt;Basic&lt;/b&gt; Energies. &lt;b&gt;Special&lt;/b&gt; Energies (such as Double Colorless Energy, Capture Energy, etc.) follow the normal rule of maximum 4.&lt;/p&gt;
+&lt;h3&gt;例外: 基本エネルギー&lt;/h3&gt;
+&lt;p&gt;基本エネルギー（くさ、ほのお、みず、でんき、エスパー、かくとう、あく、はがね、フェアリー、ドラゴン、むしょくの各エネルギー）には&lt;b&gt;上限がありません&lt;/b&gt;。好きならほのおエネルギーを20枚デッキに入れられます — 何も違反しません。&lt;/p&gt;
+&lt;p&gt;注意: これは&lt;b&gt;基本&lt;/b&gt;エネルギーにだけ当てはまります。&lt;b&gt;特殊&lt;/b&gt;エネルギー（ダブル無色エネルギー、キャプチャーエネルギーなど）は、最大4枚という通常のルールに従います。&lt;/p&gt;
 
-&lt;h3&gt;How the application helps you&lt;/h3&gt;
-&lt;p&gt;Whenever you add or remove a card in the Deck Builder, the application automatically recalculates all these rules. If something is out of standard, a visual indication appears (red text, or alert icon) and the specific message points exactly what is wrong. You don't need to count cards by hand — the application does it for you in real time.&lt;/p&gt;</translation>
+&lt;h3&gt;アプリがどう手助けするか&lt;/h3&gt;
+&lt;p&gt;デッキビルダーでカードを追加・削除するたびに、アプリはこれらすべてのルールを自動で計算し直します。何かが基準を外れていれば、視覚的な表示（赤い文字や警告アイコン）が現れ、具体的なメッセージが何が間違っているかを正確に指摘します。手でカードを数える必要はありません — アプリがリアルタイムで代わりにやってくれます。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Tamanho-alvo personalizado</source>
@@ -5561,7 +5693,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks menores&lt;/h2&gt;&lt;p&gt;Decks oficiais têm 60 cartas. Mas você pode fazer um deck menor (ex.: &lt;b&gt;30 cartas&lt;/b&gt;) para brincar com criança! 👶&lt;/p&gt;&lt;p&gt;Mude o número no topo do montador. Vai aparecer um aviso confirmando.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Smaller decks&lt;/h2&gt;&lt;p&gt;Official decks have 60 cards. But you can make a smaller deck (e.g., &lt;b&gt;30 cards&lt;/b&gt;) to play with kids! 👶&lt;/p&gt;&lt;p&gt;Change the number at the top of the builder. A confirmation notice will appear.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;小さめのデッキ&lt;/h2&gt;&lt;p&gt;公式のデッキは60枚です。でも、子どもと遊ぶために小さめのデッキ（例: &lt;b&gt;30枚&lt;/b&gt;）を作れます！ 👶&lt;/p&gt;&lt;p&gt;ビルダーの上の数字を変えます。確認のメッセージが出ます。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Sinergia (pivôs, pontuação)</source>
@@ -5573,7 +5705,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Importar deck&lt;/h2&gt;&lt;p&gt;Já tem um deck escrito num site? Cole aqui! 📋&lt;/p&gt;&lt;p&gt;O app aceita 2 formatos:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📝 &lt;b&gt;PTCGL&lt;/b&gt; (texto que vem do jogo digital oficial)&lt;/li&gt;&lt;li&gt;🔗 &lt;b&gt;URL do Limitless&lt;/b&gt; (link de torneio)&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Import deck&lt;/h2&gt;&lt;p&gt;Already have a deck written on a website? Paste it here! 📋&lt;/p&gt;&lt;p&gt;The app accepts 2 formats:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📝 &lt;b&gt;PTCGL&lt;/b&gt; (text from the official digital game)&lt;/li&gt;&lt;li&gt;🔗 &lt;b&gt;Limitless URL&lt;/b&gt; (tournament link)&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;デッキをインポート&lt;/h2&gt;&lt;p&gt;もうサイトにデッキを書いてある？ここに貼り付けて！ 📋&lt;/p&gt;&lt;p&gt;アプリは2つの形式に対応しています:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📝 &lt;b&gt;PTCGL&lt;/b&gt;（公式のデジタルゲームから出るテキスト）&lt;/li&gt;&lt;li&gt;🔗 &lt;b&gt;LimitlessのURL&lt;/b&gt;（大会のリンク）&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Exportar (PTCGL / Decklist em PDF)</source>
@@ -5581,7 +5713,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Exportar deck&lt;/h2&gt;&lt;p&gt;Quer mostrar seu deck para um amigo? 🎁&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📋 &lt;b&gt;PTCGL&lt;/b&gt;: copia o texto para colar em qualquer lugar&lt;/li&gt;&lt;li&gt;📄 &lt;b&gt;Decklist em PDF&lt;/b&gt;: gera um arquivo bonitinho estilo torneio!&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Export deck&lt;/h2&gt;&lt;p&gt;Want to show your deck to a friend? 🎁&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📋 &lt;b&gt;PTCGL&lt;/b&gt;: copies the text to paste anywhere&lt;/li&gt;&lt;li&gt;📄 &lt;b&gt;Decklist in PDF&lt;/b&gt;: generates a neat tournament-style file!&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;デッキをエクスポート&lt;/h2&gt;&lt;p&gt;友達にデッキを見せたい？ 🎁&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📋 &lt;b&gt;PTCGL&lt;/b&gt;: どこにでも貼り付けられるようテキストをコピー&lt;/li&gt;&lt;li&gt;📄 &lt;b&gt;PDFのデッキリスト&lt;/b&gt;: 大会風のきれいなファイルを作る！&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Pokémon VGC (em breve)</source>
@@ -5638,32 +5770,32 @@ você atualiza aqui. 🔄&lt;/p&gt;
 &lt;h3&gt;💡 Dica&lt;/h3&gt;
 &lt;p&gt;Tudo é salvo no seu computador. Ninguém mais vê suas
 configurações! 🔒&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Settings ⚙&lt;/h2&gt;
+        <translation>&lt;h2&gt;設定 ⚙&lt;/h2&gt;
 
-&lt;h3&gt;What can you change?&lt;/h3&gt;
+&lt;h3&gt;何を変えられる？&lt;/h3&gt;
 
-&lt;h4&gt;🎨 Appearance&lt;/h4&gt;
+&lt;h4&gt;🎨 見た目&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;☀ Light&lt;/li&gt;
-&lt;li&gt;🌙 Dark&lt;/li&gt;
-&lt;li&gt;🔄 Automatic (follows your computer)&lt;/li&gt;
+&lt;li&gt;☀ ライト&lt;/li&gt;
+&lt;li&gt;🌙 ダーク&lt;/li&gt;
+&lt;li&gt;🔄 自動（コンピュータに合わせる）&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;🌐 Language&lt;/h4&gt;
-&lt;p&gt;Choose the app language from 7 options! When you change it, the
-app needs to restart — it is quick!&lt;/p&gt;
+&lt;h4&gt;🌐 言語&lt;/h4&gt;
+&lt;p&gt;アプリの言語を7つの選択肢から選べます！切り替えると、
+アプリは再起動が必要です — すぐ終わります！&lt;/p&gt;
 
-&lt;h4&gt;🔑 Limitless TCG key&lt;/h4&gt;
-&lt;p&gt;If you have a special key from the Limitless site, you can put it
-here to get more queries. It is not required!&lt;/p&gt;
+&lt;h4&gt;🔑 Limitless TCGのキー&lt;/h4&gt;
+&lt;p&gt;Limitlessサイトの特別なキーを持っているなら、もっと
+参照できるようにここに入れられます。必須ではありません！&lt;/p&gt;
 
-&lt;h4&gt;📅 Standard Rotation&lt;/h4&gt;
-&lt;p&gt;Says which is the current valid card mark in tournament. When it
-changes, you update it here. 🔄&lt;/p&gt;
+&lt;h4&gt;📅 スタンダードローテーション&lt;/h4&gt;
+&lt;p&gt;大会で有効な現行のカードのマークを示します。変わったら、
+ここで更新します。 🔄&lt;/p&gt;
 
-&lt;h3&gt;💡 Tip&lt;/h3&gt;
-&lt;p&gt;Everything is saved on your computer. No one else sees your
-settings! 🔒&lt;/p&gt;</translation>
+&lt;h3&gt;💡 ヒント&lt;/h3&gt;
+&lt;p&gt;すべてコンピュータに保存されます。ほかの誰もあなたの
+設定を見られません！ 🔒&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Créditos e licenças ©&lt;/h2&gt;
@@ -5703,39 +5835,39 @@ não é vendido. 💝&lt;/p&gt;
 &lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
 &lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Credits and licenses ©&lt;/h2&gt;
+        <translation>&lt;h2&gt;クレジットとライセンス ©&lt;/h2&gt;
 
-&lt;h3&gt;Who made it?&lt;/h3&gt;
-&lt;p&gt;This app was made by &lt;b&gt;DragonDRV&lt;/b&gt; with the help of
-&lt;b&gt;Claude Code&lt;/b&gt; (an artificial intelligence)! 🤖&lt;/p&gt;
+&lt;h3&gt;誰が作った？&lt;/h3&gt;
+&lt;p&gt;このアプリは、&lt;b&gt;Claude Code&lt;/b&gt;（人工知能）の助けを借りて
+&lt;b&gt;DragonDRV&lt;/b&gt;が作りました！ 🤖&lt;/p&gt;
 
-&lt;h3&gt;Technologies used&lt;/h3&gt;
+&lt;h3&gt;使った技術&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — to make the interface pretty&lt;/li&gt;
-&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — to keep your keys safe&lt;/li&gt;
-&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — to save your decks on the computer&lt;/li&gt;
+&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — きれいなインターフェースを作るため&lt;/li&gt;
+&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — キーを安全に保管するため&lt;/li&gt;
+&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — デッキをコンピュータに保存するため&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Where do the cards come from?&lt;/h3&gt;
+&lt;h3&gt;カードはどこから来る？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — public site with over 18,000 cards!&lt;/li&gt;
-&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — official tournament site&lt;/li&gt;
+&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — 18,000枚以上のカードがある公開サイト！&lt;/li&gt;
+&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — 公式大会のサイト&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Pokémon ❤&lt;/h3&gt;
-&lt;p&gt;All Pokémon, attack names and card images belong
-to &lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;This app is made by fans &lt;b&gt;for fans&lt;/b&gt;! It is not official and
-is not sold. 💝&lt;/p&gt;
+&lt;h3&gt;ポケモン ❤&lt;/h3&gt;
+&lt;p&gt;すべてのポケモン、ワザの名前、カードの画像は
+&lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt; に帰属します。&lt;/p&gt;
+&lt;p&gt;このアプリは、ファンが&lt;b&gt;ファンのために&lt;/b&gt;作ったものです！公式ではなく、
+販売もされていません。 💝&lt;/p&gt;
 
-&lt;h3&gt;Can I use it?&lt;/h3&gt;
+&lt;h3&gt;使ってもいい？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;✅ Can use at home, for free!&lt;/li&gt;
-&lt;li&gt;✅ Can use for study/learning!&lt;/li&gt;
-&lt;li&gt;❌ Cannot sell!&lt;/li&gt;
+&lt;li&gt;✅ 家で、無料で使える！&lt;/li&gt;
+&lt;li&gt;✅ 勉強・学習のために使える！&lt;/li&gt;
+&lt;li&gt;❌ 売ってはダメ！&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Want to talk to the creator?&lt;/h3&gt;
+&lt;h3&gt;作った人と話したい？&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
 &lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
@@ -5807,66 +5939,64 @@ você troca.&lt;/li&gt;
 
 &lt;p&gt;💡 Sempre que você ver uma palavra que não entende, volte aqui!&lt;/p&gt;
 </source>
-        <translation>&lt;h2&gt;Glossary 📚&lt;/h2&gt;
+        <translation>&lt;h2&gt;用語集 📚&lt;/h2&gt;
 
-&lt;p&gt;Meaning of the tricky little words that appear on the cards and
-in this app!&lt;/p&gt;
+&lt;p&gt;カードやこのアプリに出てくる難しい言葉の意味！&lt;/p&gt;
 
 &lt;h3&gt;A - B&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;ACE SPEC ⭐&lt;/b&gt;: special card. Only 1 in the whole deck!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Asleep 💤&lt;/b&gt;: the Pokémon is sleeping. Cannot attack.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Supporter 👤&lt;/b&gt;: Trainer type. Only 1 per turn!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Attack ⚔&lt;/b&gt;: the hit the Pokémon deals to the opponent.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Active 💪&lt;/b&gt;: the Pokémon that is fighting now.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Bench 🪑&lt;/b&gt;: up to 5 Pokémon waiting their turn.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Basic 🥚&lt;/b&gt;: the first stage of a Pokémon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ACE SPEC ⭐&lt;/b&gt;: 特別なカード。デッキ全体に1枚だけ！&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ねむり 💤&lt;/b&gt;: ポケモンが眠ります。攻撃できません。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;サポート 👤&lt;/b&gt;: トレーナーズの一種。1ターンに1枚だけ！&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ワザ ⚔&lt;/b&gt;: ポケモンが相手に与える攻撃。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;バトルポケモン 💪&lt;/b&gt;: いま戦っているポケモン。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ベンチ 🪑&lt;/b&gt;: 出番を待っている最大5匹のポケモン。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;たね 🥚&lt;/b&gt;: ポケモンの最初の段階。&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;C - E&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Prize Card 🎁&lt;/b&gt;: 6 cards set aside at the start. You
-take 1 each time you knock out a Pokémon!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Confused ❓&lt;/b&gt;: may attack wrong and hurt itself!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Deck 🃏&lt;/b&gt;: the 60 cards you use to play.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Energy 🔋&lt;/b&gt;: what makes attacks work.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Poisoned ☠&lt;/b&gt;: the Pokémon takes damage between turns.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stadium 🏟&lt;/b&gt;: Trainer card type that stays on the
-table.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Expanded 📜&lt;/b&gt;: format with older cards.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution 🌱➡🌳&lt;/b&gt;: the Pokémon getting stronger!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;ex ✨&lt;/b&gt;: special and powerful Pokémon (SV era).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;サイド 🎁&lt;/b&gt;: 最初に分けて置く6枚のカード。ポケモンを
+きぜつさせるたびに1枚取ります！&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;こんらん ❓&lt;/b&gt;: 攻撃を外して自分が傷つくことも！&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;デッキ 🃏&lt;/b&gt;: 遊ぶときに使う60枚のカード。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;エネルギー 🔋&lt;/b&gt;: ワザを使えるようにするもの。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;どく ☠&lt;/b&gt;: ポケモンがターン間にダメージを受けます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;スタジアム 🏟&lt;/b&gt;: 場に残るトレーナーズカードの一種。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;エクストラ 📜&lt;/b&gt;: もっと古いカードが使えるフォーマット。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;進化 🌱➡🌳&lt;/b&gt;: ポケモンが強くなること！&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ex ✨&lt;/b&gt;: 特別で強力なポケモン（SV時代）。&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;F - I&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Stage 1 / Stage 2 🐾👑&lt;/b&gt;: the other evolution stages.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tool 🧰&lt;/b&gt;: attaches to a Pokémon to give bonus.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Weakness 💔&lt;/b&gt;: type that deals more damage to you.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;HP ❤&lt;/b&gt;: Pokémon hit points.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Item 📦&lt;/b&gt;: Trainer type. Play as many as you want!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;1進化 / 2進化 🐾👑&lt;/b&gt;: ほかの進化の段階。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;どうぐ 🧰&lt;/b&gt;: ボーナスのためにポケモンにつけます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;弱点 💔&lt;/b&gt;: あなたに多くダメージを与えるタイプ。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;HP ❤&lt;/b&gt;: ポケモンの体力。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;グッズ 📦&lt;/b&gt;: トレーナーズの一種。何枚でも使えます！&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;L - P&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Mulligan 🔄&lt;/b&gt;: when no Basic Pokémon comes in hand and
-you swap.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Knockout 💥&lt;/b&gt;: when the Pokémon "dies" in the game.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Standard ⭐&lt;/b&gt;: format with newer cards.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Paralyzed ⚡&lt;/b&gt;: the Pokémon freezes!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;マリガン 🔄&lt;/b&gt;: 手札にたねポケモンが来なくて
+引き直すこと。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;きぜつ 💥&lt;/b&gt;: ポケモンがゲームで「やられる」こと。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;スタンダード ⭐&lt;/b&gt;: もっと新しいカードのフォーマット。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;マヒ ⚡&lt;/b&gt;: ポケモンが動けなくなる！&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Q - V&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Burned 🔥&lt;/b&gt;: the Pokémon takes damage between turns.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Rare Candy 🍬&lt;/b&gt;: skips Stage 1 and evolves straight to Stage 2!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Retreat 🔄&lt;/b&gt;: switching the Active Pokémon for one from the Bench.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Synergy 🌟&lt;/b&gt;: cards that combine well together.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Trainer 🎓&lt;/b&gt;: cards that are not Pokémon nor Energy.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;V / VMAX / VSTAR ⭐&lt;/b&gt;: special Pokémon types.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;やけど 🔥&lt;/b&gt;: ポケモンがターン間にダメージを受けます。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ふしぎなアメ 🍬&lt;/b&gt;: 1進化をとばして2進化へ直接進化！&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;にげる 🔄&lt;/b&gt;: バトルポケモンをベンチのものと交代する。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;シナジー 🌟&lt;/b&gt;: 一緒に相性のよいカード。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;トレーナーズ 🎓&lt;/b&gt;: ポケモンでもエネルギーでもないカード。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;V / VMAX / VSTAR ⭐&lt;/b&gt;: 特別なポケモンの種類。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;💡 Whenever you see a word you do not understand, come back here!&lt;/p&gt;
+&lt;p&gt;💡 分からない言葉を見たら、いつでもここに戻りましょう！&lt;/p&gt;
 </translation>
     </message>
     <message>
@@ -6091,225 +6221,222 @@ nocauteado.&lt;/dd&gt;
 ataque/habilidade VSTAR exclusiva (1 vez por jogo).&lt;/dd&gt;
 &lt;/dl&gt;
 </source>
-        <translation>&lt;h2&gt;Glossary&lt;/h2&gt;
+        <translation>&lt;h2&gt;用語集&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Alphabetical list of canonical terms of the Pokémon TCG and the application.
-Whenever a term appears in &lt;i&gt;italic&lt;/i&gt; or bold in
-another Help node, its full definition is here.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;ポケモンカードゲームとアプリの正式な用語のアルファベット順一覧です。
+ヘルプのほかのノードで、ある用語が&lt;i&gt;イタリック&lt;/i&gt;や太字で
+しるしづけられている場合、その完全な定義はここにあります。&lt;/p&gt;
 
 &lt;h3&gt;A&lt;/h3&gt;
 &lt;dl&gt;
 &lt;dt&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Item card subtype. Strict limit of 1 copy per
-deck (overrides the general rule of maximum 4). Reintroduced in 2024
-(Paldean Fates expansion). Each new expansion adds 1-2 new
-ACE SPEC cards. Gold seal and "ACE SPEC" text below the name visually
-identify them.&lt;/dd&gt;
+&lt;dd&gt;グッズカードの特別なサブタイプ。デッキに1枚までの厳格な上限
+（最大4枚という一般ルールを上書き）。2024年（拡張パルデアの仲間たち）
+に再導入。各新拡張で1〜2枚の新しいACE SPECが追加されます。金色の
+セルと名前の下の「ACE SPEC」の表記で見分けられます。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Asleep&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. The Pokémon cannot attack or retreat. Cure: flip
-a coin at the start of your own turn (heads → wakes up).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ねむり&lt;/b&gt; (Asleep)&lt;/dt&gt;
+&lt;dd&gt;特殊状態。ポケモンは攻撃もにげるもできません。回復: 自分の
+ターンの最初にコインを投げる（表 → 起きる）。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Supporter&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. Strict limit: 1 per turn. Cannot be
-played by Player 1 on the first turn of the game.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;サポート&lt;/b&gt; (Supporter)&lt;/dt&gt;
+&lt;dd&gt;トレーナーズのサブタイプ。厳格な上限: 1ターンに1枚。先攻
+プレイヤーはゲームの最初のターンに使えません。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Attack&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Action that the Active Pokémon executes against the opponent, provided that
-the Energy requirements are paid. Each attack lists cost in
-Energy symbols, base damage and secondary effects.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ワザ&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;必要なエネルギーが支払われている限り、バトルポケモンが相手に
+対して使う行動。各ワザは、エネルギーのマークによるコスト、基本ダメージ、
+追加効果を記しています。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Active&lt;/b&gt; (Active Pokémon)&lt;/dt&gt;
-&lt;dd&gt;The only Pokémon in combat position. Receives direct attacks.
-Each player keeps exactly 1 Active Pokémon during the match.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;バトル場&lt;/b&gt; (バトルポケモン)&lt;/dt&gt;
+&lt;dd&gt;戦闘の位置にある唯一のポケモン。直接ワザを受けます。
+各プレイヤーは対戦中、ちょうど1匹のバトルポケモンを保ちます。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;B&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Bench&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Reserve zone where the non-Active Pokémon stay. Maximum
-capacity: 5 Pokémon.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ベンチ&lt;/b&gt; (Bench)&lt;/dt&gt;
+&lt;dd&gt;非バトルのポケモンが置かれる控えのゾーン。最大
+容量: 5匹。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Basic&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Initial stage of a Pokémon. The only stage playable directly
-from hand to the Bench or Active position.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;たね&lt;/b&gt; (Basic)&lt;/dt&gt;
+&lt;dd&gt;ポケモンの最初の段階。手札からベンチやバトル場へ直接
+出せる唯一の段階です。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;C&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Local cache&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Local database of the application that stores cards
-viewed for 7 days. Allows instant reopening without
-internet.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ローカルキャッシュ&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;閲覧したカードを7日間保存するアプリのローカル
+データベース。インターネットなしで即座に再表示できます。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Prize Card&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;1 of the 6 (or 4 or 3) cards set aside at the start of the match.
-Taken by the player at each opponent's knockout.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;サイド&lt;/b&gt; (Prize Card)&lt;/dt&gt;
+&lt;dd&gt;対戦の最初に分けて置く6枚（または4枚や3枚）のカードの1枚。
+相手をきぜつさせるたびにプレイヤーが取ります。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Confused&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. When attacking, flip a coin; tails → the attack
-fails and the Pokémon takes 30 damage to itself.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;こんらん&lt;/b&gt; (Confused)&lt;/dt&gt;
+&lt;dd&gt;特殊状態。攻撃するときコインを投げ、裏 → ワザは
+失敗し、ポケモンは自分自身に30ダメージを受けます。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;D&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Deck&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Set of cards used in a match. Official size: 60 cards.
-Casual sizes supported: 30 or 40 cards.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;デッキ&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;対戦で使うカードのまとまり。公式の枚数: 60枚。
+対応するカジュアルな枚数: 30枚または40枚。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Deckbuilder&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Application screen where you edit a deck (add/remove
-cards, validate, export).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;デッキビルダー&lt;/b&gt; (Deckbuilder)&lt;/dt&gt;
+&lt;dd&gt;デッキを編集する（カードの追加／削除、検証、エクスポート）
+アプリの画面。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;E&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Basic Energy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Energy card with no effect text. 9 elemental types.
-Unlimited in the deck.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;基本エネルギー&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;効果テキストのないエネルギーカード。9つのエレメンタルタイプ。
+デッキに無制限。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Special Energy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Energy card with additional effect. Follows the rule of maximum 4
-copies per canonical name.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;特殊エネルギー&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;追加の効果を持つエネルギーカード。同じ正式名は最大4枚
+までのルールに従います。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Poisoned&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. Takes 10 damage per poison marker
-between turns.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;どく&lt;/b&gt; (Poisoned)&lt;/dt&gt;
+&lt;dd&gt;特殊状態。ターン間にどくマーカー1個ごとに10ダメージを
+受けます。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Stadium&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. Stays in play. Only 1 Stadium in
-play at a time (replacement discards the previous one).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;スタジアム&lt;/b&gt; (Stadium)&lt;/dt&gt;
+&lt;dd&gt;トレーナーズのサブタイプ。場に残ります。場に出せる
+スタジアムは1度に1枚だけ（置き換えると前のものをトラッシュ）。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Expanded&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Competitive format that accepts regulation marks D onward
-(Sword &amp;amp; Shield era). Larger card pool than Standard.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;エクストラ&lt;/b&gt; (Expanded)&lt;/dt&gt;
+&lt;dd&gt;レギュレーションマークD以降（ソード&amp;amp;シールド時代）を
+受け付ける競技フォーマット。スタンダードより大きいカードプール。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Evolution&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Transformation of a Basic Pokémon into Stage 1, or Stage 1 into Stage 2.
-Cures all special conditions on evolution.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;進化&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;たねポケモンを1進化へ、または1進化を2進化へ変化させること。
+進化するとすべての特殊状態を回復します。&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;ex&lt;/b&gt; (Pokémon ex)&lt;/dt&gt;
-&lt;dd&gt;Modern subtype (SV era) with lowercase letters. Grants 2 Prize
-Cards to the opponent when knocked out.&lt;/dd&gt;
+&lt;dd&gt;小文字の現代のサブタイプ（SV時代）。きぜつすると相手に
+サイド2枚を与えます。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;F&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Stage 1 / Stage 2&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Evolutionary stages. Stage 1 evolves from Basic; Stage 2 evolves from
-Stage 1.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;1進化 / 2進化&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;進化の段階。1進化はたねから、2進化は1進化から
+進化します。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Pokémon Tool&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. Attaches to a Pokémon (1 per Pokémon).
-Stays in play.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ポケモンのどうぐ&lt;/b&gt; (Pokémon Tool)&lt;/dt&gt;
+&lt;dd&gt;トレーナーズのサブタイプ。ポケモンにつけます（ポケモン1匹につき1つ）。
+場に残ります。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Format&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Set of tournament rules. Standard: current cards.
-Expanded: older cards. GLC: singleton format with
-type restrictions.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;フォーマット&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;大会のルールのまとまり。スタンダード: 現行のカード。
+エクストラ: もっと古いカード。GLC: タイプの制限を持つ
+シングルトンフォーマット。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Weakness&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Elemental type that multiplies the damage received by the Pokémon
-(SV era: ×2; previous eras: +20 or +30 fixed).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;弱点&lt;/b&gt; (Weakness)&lt;/dt&gt;
+&lt;dd&gt;ポケモンが受けるダメージをかけ算するエレメンタルタイプ
+（SV時代: ×2。それ以前の時代: +20 や +30 固定）。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;G - I&lt;/h3&gt;
 &lt;dl&gt;
 &lt;dt&gt;&lt;b&gt;HP&lt;/b&gt; (Hit Points)&lt;/dt&gt;
-&lt;dd&gt;Pokémon's life points. When accumulated damage equals or
-exceeds HP, knockout occurs.&lt;/dd&gt;
+&lt;dd&gt;ポケモンの体力。累積ダメージがHP以上になると、
+きぜつが起こります。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Item&lt;/b&gt; (Goods)&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. No limit per turn.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;グッズ&lt;/b&gt; (Goods)&lt;/dt&gt;
+&lt;dd&gt;トレーナーズのサブタイプ。1ターンの上限なし。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;L - M&lt;/h3&gt;
 &lt;dl&gt;
 &lt;dt&gt;&lt;b&gt;Limitless TCG&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Official site for competitive tournament coverage
-(play.limitlesstcg.com). Source of competitive deck data
-used by the Synergy panel.&lt;/dd&gt;
+&lt;dd&gt;競技大会の公式カバレッジのサイト
+（play.limitlesstcg.com）。シナジーパネルが使う競技デッキ
+データのソース。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Mulligan&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Redraw procedure when not having a Basic Pokémon in the initial
-hand. The opponent draws 1 extra card per declared mulligan.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;マリガン&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;初手にたねポケモンがいないときの引き直しの手順。
+宣言したマリガンごとに相手がカードを1枚多く引きます。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;N - P&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Knockout&lt;/b&gt; (KO)&lt;/dt&gt;
-&lt;dd&gt;State in which accumulated damage equals or exceeds the Pokémon's HP.
-A knocked-out Pokémon goes to the discard pile with everything attached.
-Grants prizes to the opponent.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;きぜつ&lt;/b&gt; (KO, Knockout)&lt;/dt&gt;
+&lt;dd&gt;累積ダメージがポケモンのHP以上になった状態。
+きぜつしたポケモンは、ついたすべてとともにトラッシュに行きます。
+相手にサイドを与えます。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Standard&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Main competitive format. Accepts only cards with the current
-regulation mark (from April 2025: G, H, I).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;スタンダード&lt;/b&gt; (Standard)&lt;/dt&gt;
+&lt;dd&gt;主要な競技フォーマット。現行のレギュレーションマーク
+のカードのみを受け付けます（2025年4月以降: G、H、I）。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Paralyzed&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. The Pokémon cannot attack or retreat. Cures
-automatically at the end of the opponent's next turn.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;マヒ&lt;/b&gt; (Paralyzed)&lt;/dt&gt;
+&lt;dd&gt;特殊状態。ポケモンは攻撃もにげるもできません。相手の
+次のターンの終わりに自動で回復します。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Pivot (of Synergy)&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Card marked with checkbox in the Deckbuilder for synergy
-analysis. Limit of 3 pivots per query.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ピボット（シナジーの）&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;シナジー分析のためにデッキビルダーでチェックボックスで
+しるしづけたカード。1回の参照につき3つまでの上限。&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;PTCGL&lt;/b&gt; (Pokémon TCG Live)&lt;/dt&gt;
-&lt;dd&gt;Official application of The Pokémon Company for online play.
-Deck export format recognized by the application.&lt;/dd&gt;
+&lt;dd&gt;The Pokémon Companyのオンライン対戦用の公式アプリ。
+アプリが認識するデッキのエクスポート形式。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;Q - R&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Burned&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. Flip a coin between turns; tails → 20
-damage. Heads → cured.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;やけど&lt;/b&gt; (Burned)&lt;/dt&gt;
+&lt;dd&gt;特殊状態。ターン間にコインを投げ、裏 → 20
+ダメージ。表 → 回復。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Rare Candy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Item card that allows skipping Stage 1 and evolving Basic
-directly to Stage 2.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;ふしぎなアメ&lt;/b&gt; (Rare Candy)&lt;/dt&gt;
+&lt;dd&gt;1進化をとばして、たねから直接2進化へ進化させる
+グッズカード。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Retreat&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Voluntary action of swapping the Active Pokémon for one from the Bench.
-Energy cost shown in the lower right corner of the card.
-Cures all special conditions.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;にげる&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;バトルポケモンをベンチのものと交代する自分の意思の行動。
+必要なエネルギーはカードの右下に示されます。
+すべての特殊状態を回復します。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Regulation Mark&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Letter from A to Z printed on modern cards (Sword &amp;amp; Shield
-onward). Identifies in which era the card was released and in which
-formats it is valid.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;レギュレーションマーク&lt;/b&gt; (Marca de Regulação)&lt;/dt&gt;
+&lt;dd&gt;現代のカード（ソード&amp;amp;シールド以降）に印刷されたAからZの
+文字。そのカードがどの時代に発売され、どのフォーマットで
+有効かを示します。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Resistance&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Elemental type that reduces the damage received by the Pokémon (SV era:
--30; previous eras: -20 or -30 fixed).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;抵抗力&lt;/b&gt; (Resistance)&lt;/dt&gt;
+&lt;dd&gt;ポケモンが受けるダメージを減らすエレメンタルタイプ（SV時代:
+-30。それ以前の時代: -20 や -30 固定）。&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;S - V&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Synergy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Score calculated by the application that measures how a card
-combines with your pivots, based on frequency in competitive
-decks.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;シナジー&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;競技デッキでの頻度に基づき、あるカードがあなたのピボットと
+どれだけ相性がよいかを測る、アプリが計算するスコア。&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;Standard&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Main competitive format (see above).&lt;/dd&gt;
+&lt;dd&gt;「スタンダード」を参照。&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Trainer&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Card category that represents strategic actions. Subdivided
-into Item, Supporter, Stadium, Pokémon Tool and ACE SPEC.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;トレーナーズ&lt;/b&gt; (Trainer)&lt;/dt&gt;
+&lt;dd&gt;戦略的な行動を表すカードのカテゴリ。グッズ、サポート、
+スタジアム、ポケモンのどうぐ、ACE SPECに細分化されます。&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;V&lt;/b&gt; (Pokémon V)&lt;/dt&gt;
-&lt;dd&gt;Subtype of the Sword &amp;amp; Shield era. Always Basic. Grants 2
-Prize Cards when knocked out.&lt;/dd&gt;
+&lt;dd&gt;ソード&amp;amp;シールド時代のサブタイプ。常にたね。きぜつすると
+サイド2枚を与えます。&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;VMAX&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Evolution of Pokémon V. Grants 3 Prize Cards when
-knocked out.&lt;/dd&gt;
+&lt;dd&gt;ポケモンVの進化。きぜつするとサイド3枚を
+与えます。&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;VSTAR&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Alternative evolution of Pokémon V. Grants 2 Prize Cards +
-exclusive VSTAR attack/ability (1 time per game).&lt;/dd&gt;
+&lt;dd&gt;ポケモンVの別の進化。サイド2枚 + 専用のVSTARワザ／特性
+（ゲーム中1回）を与えます。&lt;/dd&gt;
 &lt;/dl&gt;</translation>
     </message>
     <message>
@@ -6349,38 +6476,38 @@ exemplo: &lt;b&gt;Crystal Charizard&lt;/b&gt; podia ser &lt;img src="qrc:/tipos/
 &lt;h3&gt;💡 Curiosidade&lt;/h3&gt;
 &lt;p&gt;Hoje em dia todo Pokémon no TCG tem &lt;b&gt;só 1 tipo&lt;/b&gt;. As cartas
 multi-tipo são lembranças do passado! 📜&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Old cards with 2 types! 🎭&lt;/h2&gt;
+        <translation>&lt;h2&gt;2タイプの昔のカード！ 🎭&lt;/h2&gt;
 
-&lt;h3&gt;Did cards with 2 types really exist?&lt;/h3&gt;
-&lt;p&gt;Yes! Long ago (between 2001 and 2007), there were 3 categories of
-special cards that could have &lt;b&gt;more than 1 type&lt;/b&gt; or a type
-different from expected:&lt;/p&gt;
+&lt;h3&gt;本当に2タイプのカードがあったの？&lt;/h3&gt;
+&lt;p&gt;あったよ！ずっと昔（2001年から2007年）、&lt;b&gt;2タイプ以上&lt;/b&gt;や
+想定とは違うタイプを持てる特別なカードのカテゴリが3つ
+ありました:&lt;/p&gt;
 
-&lt;h3&gt;1. Shining Pokémon ✨ (2001)&lt;/h3&gt;
-&lt;p&gt;Shiny cards with alternate-colored Pokémon. Some used 2 types in
-the attack! For example: &lt;b&gt;Shining Charizard&lt;/b&gt; needed
-&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness Energy to attack!&lt;/p&gt;
+&lt;h3&gt;1. Shining Pokémon ✨ (2001年)&lt;/h3&gt;
+&lt;p&gt;色違いのポケモンの輝くカード。ワザに2タイプを使うものも！
+たとえば: &lt;b&gt;Shining Charizard&lt;/b&gt;は攻撃に
+&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; あくのエネルギーが必要でした！&lt;/p&gt;
 
-&lt;h3&gt;2. Crystal Pokémon 💎 (2002-2003)&lt;/h3&gt;
-&lt;p&gt;Cards that changed type depending on the attached Energy! For
-example: &lt;b&gt;Crystal Charizard&lt;/b&gt; could be &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire, &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning or
-&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water — you chose!&lt;/p&gt;
+&lt;h3&gt;2. Crystal Pokémon 💎 (2002-2003年)&lt;/h3&gt;
+&lt;p&gt;ついたエネルギーによってタイプが変わるカード！たとえば:
+&lt;b&gt;Crystal Charizard&lt;/b&gt;は &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのお、&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんき、
+&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; みずになれて — あなたが選べました！&lt;/p&gt;
 
-&lt;h3&gt;3. Delta Species δ (2006-2007)&lt;/h3&gt;
-&lt;p&gt;Pokémon with a type &lt;b&gt;different from normal&lt;/b&gt;. For example:
-&lt;b&gt;Charizard δ&lt;/b&gt; was &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning instead of &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire!&lt;/p&gt;
+&lt;h3&gt;3. Delta Species δ (2006-2007年)&lt;/h3&gt;
+&lt;p&gt;&lt;b&gt;ふつうとは違う&lt;/b&gt;タイプのポケモン。たとえば:
+&lt;b&gt;Charizard δ&lt;/b&gt;は &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; ほのおではなく &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; でんきでした！&lt;/p&gt;
 
-&lt;h3&gt;Can I use these cards today?&lt;/h3&gt;
+&lt;h3&gt;これらのカードは今使える？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;❌ &lt;b&gt;Standard (tournament):&lt;/b&gt; No!&lt;/li&gt;
-&lt;li&gt;❌ &lt;b&gt;Expanded:&lt;/b&gt; No!&lt;/li&gt;
-&lt;li&gt;✅ &lt;b&gt;Collection:&lt;/b&gt; Yes! They are worth a lot of money! 💰&lt;/li&gt;
-&lt;li&gt;✅ &lt;b&gt;Playing with friends:&lt;/b&gt; Sure! 🎉&lt;/li&gt;
+&lt;li&gt;❌ &lt;b&gt;スタンダード（大会）:&lt;/b&gt; ダメ！&lt;/li&gt;
+&lt;li&gt;❌ &lt;b&gt;エクストラ:&lt;/b&gt; ダメ！&lt;/li&gt;
+&lt;li&gt;✅ &lt;b&gt;コレクション:&lt;/b&gt; いいよ！すごく高い！ 💰&lt;/li&gt;
+&lt;li&gt;✅ &lt;b&gt;友達と遊ぶとき:&lt;/b&gt; できる！ 🎉&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Trivia&lt;/h3&gt;
-&lt;p&gt;Today every Pokémon in the TCG has &lt;b&gt;only 1 type&lt;/b&gt;. Multi-type
-cards are memories of the past! 📜&lt;/p&gt;</translation>
+&lt;h3&gt;💡 豆知識&lt;/h3&gt;
+&lt;p&gt;今は、TCGのどのポケモンも&lt;b&gt;1タイプだけ&lt;/b&gt;です。マルチタイプの
+カードは過去の思い出です！ 📜&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Apêndice: histórico de alterações de regras (1996 → atual)</source>
@@ -6424,42 +6551,42 @@ depois 10, 11, e agora são 10 (Fada saiu).&lt;/li&gt;
 &lt;li&gt;🆕 Em 2025/2026, a marca &lt;b&gt;J&lt;/b&gt; deve entrar no Padrão.&lt;/li&gt;
 &lt;li&gt;❓ Quem sabe o tipo Fada não volta um dia? Ainda não tem aviso!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: rules history 📜&lt;/h2&gt;
+        <translation>&lt;h2&gt;付録: ルールの歴史 📜&lt;/h2&gt;
 
-&lt;h3&gt;How the game changed over time&lt;/h3&gt;
+&lt;h3&gt;ゲームが時代とともにどう変わったか&lt;/h3&gt;
 
-&lt;p&gt;Look how cool — the Pokémon TCG changed A LOT since 1996! 🤯&lt;/p&gt;
+&lt;p&gt;すごいよ — ポケモンカードゲームは1996年からとても変わったんだ！ 🤯&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Year&lt;/th&gt;&lt;th&gt;What changed&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996&lt;/b&gt; 🇯🇵&lt;/td&gt;&lt;td&gt;The game is launched in Japan!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;1999&lt;/b&gt; 🌎&lt;/td&gt;&lt;td&gt;Reaches the rest of the world. 7 types at the start.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2000&lt;/td&gt;&lt;td&gt;Added &lt;b&gt;Darkness&lt;/b&gt; 🌑 and &lt;b&gt;Metal&lt;/b&gt; ⚙ types.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2003&lt;/td&gt;&lt;td&gt;&lt;b&gt;EX&lt;/b&gt; cards appear (stronger, give 2 prizes)!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Added &lt;b&gt;Dragon&lt;/b&gt; 🐉 type.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;Added &lt;b&gt;Fairy&lt;/b&gt; 🧚 type and Mega Evolutions.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;&lt;b&gt;GX&lt;/b&gt; cards appear (with special attack).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Fairy&lt;/b&gt; type removed 😢. &lt;b&gt;V&lt;/b&gt; and &lt;b&gt;VMAX&lt;/b&gt; cards appear!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;&lt;b&gt;VSTAR&lt;/b&gt; cards arrive!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Scarlet &amp;amp; Violet&lt;/b&gt; era begins. &lt;b&gt;ex&lt;/b&gt; cards (with small letters) replace V.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt; returns after 11 years!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026 (current!)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;🎉 &lt;b&gt;Current rules&lt;/b&gt;: marks H, I, J valid in Standard. 60-card decks. 6 prizes. ACE SPEC = 1 per deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;年&lt;/th&gt;&lt;th&gt;何が変わった&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996年&lt;/b&gt; 🇯🇵&lt;/td&gt;&lt;td&gt;日本でゲームが発売！&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;1999年&lt;/b&gt; 🌎&lt;/td&gt;&lt;td&gt;世界のほかの地域へ。最初は7タイプ。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2000年&lt;/td&gt;&lt;td&gt;&lt;b&gt;あく&lt;/b&gt; 🌑 と &lt;b&gt;はがね&lt;/b&gt; ⚙ タイプを追加。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2003年&lt;/td&gt;&lt;td&gt;&lt;b&gt;EX&lt;/b&gt;のカードが登場（強くて、サイド2枚）！&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2011年&lt;/td&gt;&lt;td&gt;&lt;b&gt;ドラゴン&lt;/b&gt; 🐉 タイプを追加。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014年&lt;/td&gt;&lt;td&gt;&lt;b&gt;フェアリー&lt;/b&gt; 🧚 タイプとメガシンカを追加。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017年&lt;/td&gt;&lt;td&gt;&lt;b&gt;GX&lt;/b&gt;のカード（特別なワザつき）が登場。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020年&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;フェアリー&lt;/b&gt;タイプを廃止 😢。&lt;b&gt;V&lt;/b&gt;と&lt;b&gt;VMAX&lt;/b&gt;のカードが登場！&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2021年&lt;/td&gt;&lt;td&gt;&lt;b&gt;VSTAR&lt;/b&gt;のカードが登場！&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023年&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;スカーレット&amp;amp;バイオレット&lt;/b&gt;時代が始まる。&lt;b&gt;ex&lt;/b&gt;（小さな文字）のカードがVに代わる。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024年&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;が11年ぶりに復活！&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026年（現在！）&lt;/b&gt;&lt;/td&gt;&lt;td&gt;🎉 &lt;b&gt;現行のルール&lt;/b&gt;: マークG、H、Iがスタンダードで有効。60枚のデッキ。サイド6枚。ACE SPEC = デッキに1枚。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Important changes&lt;/h3&gt;
+&lt;h3&gt;大事な変化&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📐 In 2003, the game split Trainer into &lt;b&gt;Item&lt;/b&gt;, &lt;b&gt;Supporter&lt;/b&gt;
-and &lt;b&gt;Stadium&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;⚠ In 2020, whoever plays first &lt;b&gt;stopped being able to attack&lt;/b&gt; on the
-first turn!&lt;/li&gt;
-&lt;li&gt;🔋 How many types? Changed over time: started with 7, became 9,
-then 10, 11, and now there are 10 (Fairy left).&lt;/li&gt;
+&lt;li&gt;📐 2003年に、トレーナーズが&lt;b&gt;グッズ&lt;/b&gt;、&lt;b&gt;サポート&lt;/b&gt;、
+&lt;b&gt;スタジアム&lt;/b&gt;に分かれました。&lt;/li&gt;
+&lt;li&gt;⚠ 2020年に、先攻のプレイヤーは最初のターンに&lt;b&gt;攻撃できなく&lt;/b&gt;
+なりました！&lt;/li&gt;
+&lt;li&gt;🔋 タイプはいくつ？時代とともに変わりました: 7から始まり、9になり、
+その後10、11、そして今は10です（フェアリーが外れました）。&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;What is coming next?&lt;/h3&gt;
+&lt;h3&gt;これからどうなる？&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🆕 In 2025/2026, the &lt;b&gt;J&lt;/b&gt; mark should enter Standard.&lt;/li&gt;
-&lt;li&gt;❓ Who knows if Fairy type will return one day? No announcement yet!&lt;/li&gt;
+&lt;li&gt;🆕 2025/2026年に、マーク&lt;b&gt;J&lt;/b&gt;がスタンダードに入るはずです。&lt;/li&gt;
+&lt;li&gt;❓ いつかフェアリータイプが戻るかも？まだお知らせはありません！&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -6540,79 +6667,79 @@ Ao reinstalar o aplicativo, as preferências precisam ser reconfiguradas.&lt;/p&
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://atalhos"&gt;Atalhos de teclado&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://creditos"&gt;Créditos e licenças&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Settings&lt;/h2&gt;
+        <translation>&lt;h2&gt;設定&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;The Settings window centralizes all application preferences.
-Access: &lt;i&gt;File → Settings&lt;/i&gt; menu or the corresponding shortcut.
-It is organized into thematic groups.&lt;/p&gt;
+&lt;h3&gt;概要&lt;/h3&gt;
+&lt;p&gt;設定のウィンドウには、アプリのすべての環境設定が集まっています。
+アクセス: メニュー &lt;i&gt;ファイル → 設定&lt;/i&gt; または対応する
+ショートカット。テーマ別のグループに整理されています。&lt;/p&gt;
 
-&lt;h3&gt;Available groups&lt;/h3&gt;
+&lt;h3&gt;利用できるグループ&lt;/h3&gt;
 
-&lt;h4&gt;1. Public data sources&lt;/h4&gt;
-&lt;p&gt;The application queries two public Pokémon card databases:
-&lt;b&gt;TCGdex&lt;/b&gt; (primary) and &lt;b&gt;Scrydex&lt;/b&gt; (alternative).
-Both are free and require no registration. This section is purely
-informational.&lt;/p&gt;
+&lt;h4&gt;1. 公開データソース&lt;/h4&gt;
+&lt;p&gt;アプリは、2つの公開されたポケモンカードのデータベースを
+参照します: &lt;b&gt;TCGdex&lt;/b&gt;（主）と&lt;b&gt;Scrydex&lt;/b&gt;（代替）。
+どちらも無料で、登録は不要です。このセクションは
+情報のみです。&lt;/p&gt;
 
-&lt;h4&gt;2. Limitless TCG (optional key)&lt;/h4&gt;
-&lt;p&gt;Limitless TCG is the main competitive tournament site. An
-API key issued by the site raises the query limit and enables
-access to tournament decks. The key is stored with strong
-encryption on the local computer; the application never transmits the key to
-external servers except Limitless itself.&lt;/p&gt;
-&lt;p&gt;Without the key: the application operates with a smaller query limit. Core
-features remain available.&lt;/p&gt;
+&lt;h4&gt;2. Limitless TCG（任意のキー）&lt;/h4&gt;
+&lt;p&gt;Limitless TCGは、競技大会の主要なサイトです。サイトが
+発行するAPIキーは、参照の上限を引き上げ、大会のデッキへの
+アクセスを有効にします。キーはローカルのコンピュータに強力な
+暗号化で保存され、Limitless自身を除き、アプリがキーを外部の
+サーバーに送ることは決してありません。&lt;/p&gt;
+&lt;p&gt;キーがない場合: アプリはより小さい参照の上限で動作します。
+主要な機能は引き続き利用できます。&lt;/p&gt;
 
-&lt;h4&gt;3. Appearance&lt;/h4&gt;
-&lt;p&gt;3 visual theme modes:&lt;/p&gt;
+&lt;h4&gt;3. 見た目&lt;/h4&gt;
+&lt;p&gt;3つの視覚テーマのモード:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Light&lt;/b&gt; — light colors (white background).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Dark&lt;/b&gt; — dark colors (graphite background).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Automatic&lt;/b&gt; — follows the operating system setting.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ライト&lt;/b&gt; — 明るい色（白い背景）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ダーク&lt;/b&gt; — 暗い色（グラファイトの背景）。&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;自動&lt;/b&gt; — オペレーティングシステムの設定に従います。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The change applies immediately without restarting the application.&lt;/p&gt;
+&lt;p&gt;変更はアプリを再起動せずすぐに反映されます。&lt;/p&gt;
 
-&lt;h4&gt;4. Language (F31)&lt;/h4&gt;
-&lt;p&gt;7 localization options:&lt;/p&gt;
+&lt;h4&gt;4. 言語 (F31)&lt;/h4&gt;
+&lt;p&gt;7つのローカライズの選択肢:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Auto&lt;/b&gt; — follows the operating system language (default on
-first use).&lt;/li&gt;
-&lt;li&gt;Português (Brasil)&lt;/li&gt;
-&lt;li&gt;English (International)&lt;/li&gt;
-&lt;li&gt;日本語 (Japanese)&lt;/li&gt;
-&lt;li&gt;Deutsch (German)&lt;/li&gt;
-&lt;li&gt;Français (French)&lt;/li&gt;
-&lt;li&gt;Español (Latin America)&lt;/li&gt;
-&lt;li&gt;Español (Spain)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;自動&lt;/b&gt; — オペレーティングシステムの言語に従います
+（初回利用時のデフォルト）。&lt;/li&gt;
+&lt;li&gt;Português (Brasil)（ポルトガル語・ブラジル）&lt;/li&gt;
+&lt;li&gt;English (International)（英語・国際）&lt;/li&gt;
+&lt;li&gt;日本語&lt;/li&gt;
+&lt;li&gt;Deutsch（ドイツ語）&lt;/li&gt;
+&lt;li&gt;Français（フランス語）&lt;/li&gt;
+&lt;li&gt;Español (Latinoamérica)（スペイン語・ラテンアメリカ）&lt;/li&gt;
+&lt;li&gt;Español (España)（スペイン語・スペイン）&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;b&gt;Changing language requires restarting the application.&lt;/b&gt; A window
-pre-translated into the chosen language confirms the restart.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;言語の切り替えにはアプリの再起動が必要です。&lt;/b&gt;選んだ言語に
+あらかじめ翻訳されたウィンドウが、再起動を確認します。&lt;/p&gt;
 
-&lt;h4&gt;5. Standard regulation (F37)&lt;/h4&gt;
-&lt;p&gt;Defines the current regulation mark and how many previous marks
-remain valid in the Standard format. Examples:&lt;/p&gt;
+&lt;h4&gt;5. スタンダードレギュレーション (F37)&lt;/h4&gt;
+&lt;p&gt;現行のレギュレーションマークと、スタンダードフォーマットで
+有効なまま残る過去のマークの数を定めます。例:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Current mark = "I", previous = 2 → valid window: G, H, I.&lt;/li&gt;
-&lt;li&gt;Current mark = "J", previous = 2 → valid window: H, I, J.&lt;/li&gt;
+&lt;li&gt;現行マーク = 「I」、過去 = 2 → 有効な範囲: G、H、I。&lt;/li&gt;
+&lt;li&gt;現行マーク = 「J」、過去 = 2 → 有効な範囲: H、I、J。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The calculation is automatic and propagates to the advanced search filter
-and to the deck validator. When a new mark arrives (e.g., "K"
-in 2026), simply change this field — all filters adjust.&lt;/p&gt;
+&lt;p&gt;計算は自動で、高度な検索のフィルターとデッキの検証機能に
+反映されます。新しいマーク（例: 2026年の「K」）が入るときは、
+このフィールドを変えるだけで — すべてのフィルターが調整されます。&lt;/p&gt;
 
-&lt;h3&gt;Persistence&lt;/h3&gt;
-&lt;p&gt;All settings are saved locally. There is no cloud.
-On reinstall, preferences need to be reconfigured.&lt;/p&gt;
+&lt;h3&gt;永続化&lt;/h3&gt;
+&lt;p&gt;すべての設定はローカルに保存されます。クラウドはありません。
+アプリを再インストールすると、環境設定は再設定する必要があります。&lt;/p&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;例外的なケース&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Operating system language is not supported by the application.&lt;/td&gt;&lt;td&gt;Auto resolves to "Español (Latin America)" if the system is in the Spanish family; otherwise, Português (Brasil).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Invalid Limitless key.&lt;/td&gt;&lt;td&gt;An error message appears when trying to use a feature that requires the key. Public access remains available.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Regulation mark outside A-Z.&lt;/td&gt;&lt;td&gt;The field is highlighted in red. The previous value remains in effect.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;もし&lt;/th&gt;&lt;th&gt;その場合&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;オペレーティングシステムの言語がアプリで対応されていない。&lt;/td&gt;&lt;td&gt;システムがスペイン語系なら自動で「Español (Latinoamérica)」に、そうでなければ「Português (Brasil)」になります。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Limitlessのキーが無効。&lt;/td&gt;&lt;td&gt;キーが必要な機能を使おうとするとエラーメッセージが出ます。公開アクセスは引き続き利用できます。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;レギュレーションマークがA-Z外。&lt;/td&gt;&lt;td&gt;フィールドが赤く強調されます。前の値が使われたままになります。&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://atalhos"&gt;Keyboard shortcuts&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://creditos"&gt;Credits and licenses&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;関連項目&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://atalhos"&gt;キーボードショートカット&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://creditos"&gt;クレジットとライセンス&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Créditos e licenças</source>

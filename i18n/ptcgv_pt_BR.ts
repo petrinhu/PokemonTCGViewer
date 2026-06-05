@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR">
 <context>
+    <name>AbaDecks</name>
+    <message>
+        <source>O deck importado tem regras violadas:
+
+• </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>
+
+Deseja salvar mesmo assim?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deck com violações</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <source>Em construção, aguarde a versão 2.0</source>
@@ -78,6 +97,30 @@
         <source>+ Adicionar a deck</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Deck não encontrado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>O deck selecionado não pôde ser localizado.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limite atingido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de &quot;%1&quot; no deck &quot;%2&quot; (somando mecânicas ex/V/VMAX/VSTAR/GX).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Adicionada</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; adicionada ao deck &quot;%2&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>apresentacao::AbaDeckbuilder</name>
@@ -94,11 +137,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Exportado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lista do deck copiada para a área de transferência.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Salvar PDF…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Deletar deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck &quot;%1&quot;? Esta ação não pode ser desfeita.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -124,7 +179,57 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Confirmar tamanho</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decks oficiais sempre têm 60 cartas. Confirma o uso de %1 carta(s) como alvo deste deck?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sinergia ▶</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limite de %1 cartas atingido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>O deck já tem %1 carta(s). O alvo configurado é %2. Adicionar mesmo assim?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limite de 4 atingido</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de &quot;%1&quot; no deck. A regra oficial do Pokémon TCG limita a 4 cartas com mesmo nome (mecânicas como ex / V / VMAX / GX são nomes distintos e não compartilham o limite).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limite de 1 carta ACE SPEC por deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; é uma carta ACE SPEC. O deck já contém &quot;%2&quot;. A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC por deck — remova &quot;%2&quot; antes de adicionar &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Erro ao salvar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Não foi possível salvar o arquivo em:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PDF salvo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decklist salvo em:
+%1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -160,11 +265,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Erro de import</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Linha %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Exportar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deletar deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck &quot;%1&quot;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exportado</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lista do deck &quot;%1&quot; copiada para a área de transferência.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -716,6 +845,14 @@ Com chave aprovada: limite elevado + endpoint /decks disponível.</source>
     </message>
     <message>
         <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seleção vazia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selecione um deck ou crie um novo antes de confirmar.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

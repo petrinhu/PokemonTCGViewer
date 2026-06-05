@@ -1,6 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="en">
 <extra-human-reviewed>false</extra-human-reviewed><extra-translation-source>llm:claude-opus-4-7</extra-translation-source><context>
+    <name>AbaDecks</name>
+    <message>
+        <source>O deck importado tem regras violadas:
+
+• </source>
+        <translation>The imported deck has rule violations:
+
+• </translation>
+    </message>
+    <message>
+        <source>
+
+Deseja salvar mesmo assim?</source>
+        <translation>
+
+Do you want to save anyway?</translation>
+    </message>
+    <message>
+        <source>Deck com violações</source>
+        <translation>Deck with violations</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <source>Em construção, aguarde a versão 2.0</source>
@@ -77,6 +100,30 @@
         <source>+ Adicionar a deck</source>
         <translation>+ Add to deck</translation>
     </message>
+    <message>
+        <source>Deck não encontrado</source>
+        <translation>Deck not found</translation>
+    </message>
+    <message>
+        <source>O deck selecionado não pôde ser localizado.</source>
+        <translation>The selected deck could not be located.</translation>
+    </message>
+    <message>
+        <source>Limite atingido</source>
+        <translation>Limit reached</translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de "%1" no deck "%2" (somando mecânicas ex/V/VMAX/VSTAR/GX).</source>
+        <translation>There are already 4 copies of "%1" in the deck "%2" (counting ex/V/VMAX/VSTAR/GX mechanics together).</translation>
+    </message>
+    <message>
+        <source>Adicionada</source>
+        <translation>Added</translation>
+    </message>
+    <message>
+        <source>"%1" adicionada ao deck "%2".</source>
+        <translation>"%1" added to the deck "%2".</translation>
+    </message>
 </context>
 <context>
     <name>apresentacao::AbaDeckbuilder</name>
@@ -93,12 +140,24 @@
         <translation>Copy PTCGL</translation>
     </message>
     <message>
+        <source>Exportado</source>
+        <translation>Exported</translation>
+    </message>
+    <message>
+        <source>Lista do deck copiada para a área de transferência.</source>
+        <translation>Deck list copied to the clipboard.</translation>
+    </message>
+    <message>
         <source>Salvar PDF…</source>
         <translation>Save PDF…</translation>
     </message>
     <message>
         <source>Deletar deck</source>
         <translation>Delete deck</translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck "%1"? Esta ação não pode ser desfeita.</source>
+        <translation>Are you sure you want to delete the deck "%1"? This action cannot be undone.</translation>
     </message>
     <message>
         <source>Deletar selecionadas</source>
@@ -125,8 +184,60 @@
         <translation>Deck target size (official default: 60)</translation>
     </message>
     <message>
+        <source>Confirmar tamanho</source>
+        <translation>Confirm size</translation>
+    </message>
+    <message>
+        <source>Decks oficiais sempre têm 60 cartas. Confirma o uso de %1 carta(s) como alvo deste deck?</source>
+        <translation>Official decks always have 60 cards. Confirm using %1 card(s) as the target for this deck?</translation>
+    </message>
+    <message>
         <source>Sinergia ▶</source>
         <translation>Synergy ▶</translation>
+    </message>
+    <message>
+        <source>Limite de %1 cartas atingido</source>
+        <translation>Limit of %1 cards reached</translation>
+    </message>
+    <message>
+        <source>O deck já tem %1 carta(s). O alvo configurado é %2. Adicionar mesmo assim?</source>
+        <translation>The deck already has %1 card(s). The configured target is %2. Add anyway?</translation>
+    </message>
+    <message>
+        <source>Limite de 4 atingido</source>
+        <translation>Limit of 4 reached</translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de "%1" no deck. A regra oficial do Pokémon TCG limita a 4 cartas com mesmo nome (mecânicas como ex / V / VMAX / GX são nomes distintos e não compartilham o limite).</source>
+        <translation>There are already 4 copies of "%1" in the deck. The official Pokémon TCG rule limits you to 4 cards with the same name (mechanics such as ex / V / VMAX / GX are distinct names and do not share the limit).</translation>
+    </message>
+    <message>
+        <source>Limite de 1 carta ACE SPEC por deck</source>
+        <translation>Limit of 1 ACE SPEC card per deck</translation>
+    </message>
+    <message>
+        <source>"%1" é uma carta ACE SPEC. O deck já contém "%2". A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC por deck — remova "%2" antes de adicionar "%1".</source>
+        <translation>"%1" is an ACE SPEC card. The deck already contains "%2". The official Pokémon TCG rule allows only 1 ACE SPEC per deck — remove "%2" before adding "%1".</translation>
+    </message>
+    <message>
+        <source>Erro ao salvar</source>
+        <translation>Error saving</translation>
+    </message>
+    <message>
+        <source>Não foi possível salvar o arquivo em:
+%1</source>
+        <translation>Could not save the file to:
+%1</translation>
+    </message>
+    <message>
+        <source>PDF salvo</source>
+        <translation>PDF saved</translation>
+    </message>
+    <message>
+        <source>Decklist salvo em:
+%1</source>
+        <translation>Decklist saved to:
+%1</translation>
     </message>
 </context>
 <context>
@@ -161,12 +272,36 @@
         <translation>The pasted text is too large (maximum 64 KB).</translation>
     </message>
     <message>
+        <source>Erro de import</source>
+        <translation>Import error</translation>
+    </message>
+    <message>
+        <source>Linha %1: %2</source>
+        <translation>Line %1: %2</translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation>Duplicate</translation>
     </message>
     <message>
         <source>Exportar</source>
         <translation>Export</translation>
+    </message>
+    <message>
+        <source>Deletar deck</source>
+        <translation>Delete deck</translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck "%1"?</source>
+        <translation>Are you sure you want to delete the deck "%1"?</translation>
+    </message>
+    <message>
+        <source>Exportado</source>
+        <translation>Exported</translation>
+    </message>
+    <message>
+        <source>Lista do deck "%1" copiada para a área de transferência.</source>
+        <translation>Deck list for "%1" copied to the clipboard.</translation>
     </message>
 </context>
 <context>
@@ -719,6 +854,14 @@ With approved key: raised limit + /decks endpoint available.</translation>
     <message>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <source>Seleção vazia</source>
+        <translation>Empty selection</translation>
+    </message>
+    <message>
+        <source>Selecione um deck ou crie um novo antes de confirmar.</source>
+        <translation>Select a deck or create a new one before confirming.</translation>
     </message>
 </context>
 <context>

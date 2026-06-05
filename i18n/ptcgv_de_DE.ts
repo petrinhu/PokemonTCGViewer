@@ -1,6 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="de_DE">
 <extra-human-reviewed>false</extra-human-reviewed><extra-translation-source>llm:claude-opus-4-7</extra-translation-source><context>
+    <name>AbaDecks</name>
+    <message>
+        <source>O deck importado tem regras violadas:
+
+• </source>
+        <translation>Der importierte Deck verletzt Regeln:
+
+• </translation>
+    </message>
+    <message>
+        <source>
+
+Deseja salvar mesmo assim?</source>
+        <translation>
+
+Trotzdem speichern?</translation>
+    </message>
+    <message>
+        <source>Deck com violações</source>
+        <translation>Deck mit Regelverstoßen</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
         <source>Em construção, aguarde a versão 2.0</source>
@@ -77,6 +100,30 @@
         <source>+ Adicionar a deck</source>
         <translation>+ Zum Deck hinzufügen</translation>
     </message>
+    <message>
+        <source>Deck não encontrado</source>
+        <translation>Deck nicht gefunden</translation>
+    </message>
+    <message>
+        <source>O deck selecionado não pôde ser localizado.</source>
+        <translation>Der ausgewählte Deck konnte nicht gefunden werden.</translation>
+    </message>
+    <message>
+        <source>Limite atingido</source>
+        <translation>Limit erreicht</translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de "%1" no deck "%2" (somando mecânicas ex/V/VMAX/VSTAR/GX).</source>
+        <translation>Es gibt bereits 4 Exemplare von "%1" im Deck "%2" (Mechaniken ex/V/VMAX/VSTAR/GX zusammengezählt).</translation>
+    </message>
+    <message>
+        <source>Adicionada</source>
+        <translation>Hinzugefügt</translation>
+    </message>
+    <message>
+        <source>"%1" adicionada ao deck "%2".</source>
+        <translation>"%1" wurde dem Deck "%2" hinzugefügt.</translation>
+    </message>
 </context>
 <context>
     <name>apresentacao::AbaDeckbuilder</name>
@@ -93,12 +140,24 @@
         <translation>PTCGL kopieren</translation>
     </message>
     <message>
+        <source>Exportado</source>
+        <translation>Exportiert</translation>
+    </message>
+    <message>
+        <source>Lista do deck copiada para a área de transferência.</source>
+        <translation>Deckliste in die Zwischenablage kopiert.</translation>
+    </message>
+    <message>
         <source>Salvar PDF…</source>
         <translation>PDF speichern…</translation>
     </message>
     <message>
         <source>Deletar deck</source>
         <translation>Deck löschen</translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck "%1"? Esta ação não pode ser desfeita.</source>
+        <translation>Soll der Deck "%1" wirklich gelöscht werden? Dies kann nicht rückgängig gemacht werden.</translation>
     </message>
     <message>
         <source>Deletar selecionadas</source>
@@ -125,8 +184,60 @@
         <translation>Ziel-Deckgröße (offizieller Standard: 60)</translation>
     </message>
     <message>
+        <source>Confirmar tamanho</source>
+        <translation>Größe bestätigen</translation>
+    </message>
+    <message>
+        <source>Decks oficiais sempre têm 60 cartas. Confirma o uso de %1 carta(s) como alvo deste deck?</source>
+        <translation>Offizielle Decks haben immer 60 Karten. %1 Karte(n) als Ziel für diesen Deck bestätigen?</translation>
+    </message>
+    <message>
         <source>Sinergia ▶</source>
         <translation>Synergie ▶</translation>
+    </message>
+    <message>
+        <source>Limite de %1 cartas atingido</source>
+        <translation>Limit von %1 Karten erreicht</translation>
+    </message>
+    <message>
+        <source>O deck já tem %1 carta(s). O alvo configurado é %2. Adicionar mesmo assim?</source>
+        <translation>Der Deck hat bereits %1 Karte(n). Das eingestellte Ziel ist %2. Trotzdem hinzufügen?</translation>
+    </message>
+    <message>
+        <source>Limite de 4 atingido</source>
+        <translation>Limit von 4 erreicht</translation>
+    </message>
+    <message>
+        <source>Já há 4 cópias de "%1" no deck. A regra oficial do Pokémon TCG limita a 4 cartas com mesmo nome (mecânicas como ex / V / VMAX / GX são nomes distintos e não compartilham o limite).</source>
+        <translation>Es gibt bereits 4 Exemplare von "%1" im Deck. Die offizielle Pokémon-TCG-Regel begrenzt auf 4 Karten mit gleichem Namen (Mechaniken wie ex / V / VMAX / GX sind eigene Namen und teilen das Limit nicht).</translation>
+    </message>
+    <message>
+        <source>Limite de 1 carta ACE SPEC por deck</source>
+        <translation>Limit von 1 ACE-SPEC-Karte pro Deck</translation>
+    </message>
+    <message>
+        <source>"%1" é uma carta ACE SPEC. O deck já contém "%2". A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC por deck — remova "%2" antes de adicionar "%1".</source>
+        <translation>"%1" ist eine ACE-SPEC-Karte. Der Deck enthält bereits "%2". Die offizielle Pokémon-TCG-Regel erlaubt nur 1 ACE SPEC pro Deck — entferne "%2", bevor du "%1" hinzufügst.</translation>
+    </message>
+    <message>
+        <source>Erro ao salvar</source>
+        <translation>Fehler beim Speichern</translation>
+    </message>
+    <message>
+        <source>Não foi possível salvar o arquivo em:
+%1</source>
+        <translation>Die Datei konnte nicht gespeichert werden unter:
+%1</translation>
+    </message>
+    <message>
+        <source>PDF salvo</source>
+        <translation>PDF gespeichert</translation>
+    </message>
+    <message>
+        <source>Decklist salvo em:
+%1</source>
+        <translation>Deckliste gespeichert unter:
+%1</translation>
     </message>
 </context>
 <context>
@@ -161,12 +272,36 @@
         <translation>Der eingefügte Text ist zu groß (maximal 64 KB).</translation>
     </message>
     <message>
+        <source>Erro de import</source>
+        <translation>Importfehler</translation>
+    </message>
+    <message>
+        <source>Linha %1: %2</source>
+        <translation>Zeile %1: %2</translation>
+    </message>
+    <message>
         <source>Duplicar</source>
         <translation>Duplizieren</translation>
     </message>
     <message>
         <source>Exportar</source>
         <translation>Exportieren</translation>
+    </message>
+    <message>
+        <source>Deletar deck</source>
+        <translation>Deck löschen</translation>
+    </message>
+    <message>
+        <source>Tem certeza que quer deletar o deck "%1"?</source>
+        <translation>Soll der Deck "%1" wirklich gelöscht werden?</translation>
+    </message>
+    <message>
+        <source>Exportado</source>
+        <translation>Exportiert</translation>
+    </message>
+    <message>
+        <source>Lista do deck "%1" copiada para a área de transferência.</source>
+        <translation>Deckliste von "%1" in die Zwischenablage kopiert.</translation>
     </message>
 </context>
 <context>
@@ -296,7 +431,7 @@
     </message>
     <message>
         <source>Esta seção cobrirá os fundamentos do Pokémon VGC (Video Game Championships) — o formato competitivo oficial de batalhas em videogame da Pokémon Company. Diferente do TCG (que usa cartas físicas), o VGC é jogado nos jogos principais (Scarlet/Violet, futuras gerações) em duplas 4×4 com regras específicas.</source>
-        <translation>This section will cover the fundamentals of Pokémon VGC (Video Game Championships) — the official competitive format from The Pokémon Company. Unlike the TCG (which uses physical cards), VGC is played in main-series games (Scarlet/Violet, future generations) in 4×4 doubles with specific rules.</translation>
+        <translation>Dieser Abschnitt behandelt die Grundlagen des Pokémon VGC (Video Game Championships) — das offizielle kompetitive Videospiel-Kampfformat der Pokémon Company. Anders als das TCG (das physische Karten nutzt) wird VGC in den Hauptspielen (Karmesin/Purpur, künftige Generationen) in 4×4-Doppelkämpfen mit eigenen Regeln gespielt.</translation>
     </message>
     <message>
         <source>Regras de torneio</source>
@@ -304,7 +439,7 @@
     </message>
     <message>
         <source>Detalhes do formato vigente: duplas 4 vs 4 (Doubles), banimentos da Restricted/Banned List, Terastal e Tera Type, Item Clause, Species Clause, mecânicas de Open Team Sheet, tempo por turno, formato Best-of-3 das fases finais.</source>
-        <translation>Details of the current format: 4 vs 4 doubles, Restricted/Banned List bans, Terastal and Tera Type, Item Clause, Species Clause, Open Team Sheet mechanics, time per turn, Best-of-3 format for finals.</translation>
+        <translation>Details zum aktuellen Format: Doppelkämpfe 4 gegen 4 (Doubles), Sperren der Restricted/Banned List, Terakristallisierung und Tera-Typ, Item Clause, Species Clause, Open-Team-Sheet-Mechanik, Zeit pro Zug, Best-of-3-Format in den Endphasen.</translation>
     </message>
     <message>
         <source>Construção de equipe</source>
@@ -312,7 +447,7 @@
     </message>
     <message>
         <source>Ferramentas para montar equipes competitivas: distribuição de EVs (Effort Values) e IVs (Individual Values), escolha de Naturezas, Habilidades e Itens, Movimentos e cobertura de tipos, validação contra a Restricted List atual.</source>
-        <translation>Tools to build competitive teams: EV (Effort Values) and IV (Individual Values) distribution, Nature selection, Abilities and Items, Moves and type coverage, validation against the current Restricted List.</translation>
+        <translation>Werkzeuge zum Zusammenstellen kompetitiver Teams: Verteilung von EVs (Effort Values) und IVs (Individual Values), Wahl von Wesen, Fähigkeiten und Items, Attacken und Typenabdeckung, Prüfung gegen die aktuelle Restricted List.</translation>
     </message>
     <message>
         <source>Estratégias e papéis</source>
@@ -320,7 +455,7 @@
     </message>
     <message>
         <source>Conceitos táticos: arquétipos (Trick Room, Sun, Rain, Tailwind, Hyper Offense), papéis (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), previsões e mind games, calculadora de dano integrada, replays comentados.</source>
-        <translation>Tactical concepts: archetypes (Trick Room, Sun, Rain, Tailwind, Hyper Offense), roles (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), predictions and mind games, integrated damage calculator, commented replays.</translation>
+        <translation>Taktische Konzepte: Archetypen (Trick Room, Sun, Rain, Tailwind, Hyper Offense), Rollen (Lead, Pivot, Setup Sweeper, Wallbreaker, Support, Redirect), Vorhersagen und Mindgames, integrierter Schadensrechner, kommentierte Replays.</translation>
     </message>
     <message>
         <source>Recursos do app para VGC</source>
@@ -328,7 +463,7 @@
     </message>
     <message>
         <source>Funcionalidades planejadas: importação de equipes do PokéPaste/Pokémon Showdown, exportação no formato oficial, biblioteca de equipes salvas, integração com Smogon Damage Calculator, lista de torneios e resultados, ranking de meta.</source>
-        <translation>Planned features: team import from PokéPaste/Pokémon Showdown, export in official format, saved teams library, integration with Smogon Damage Calculator, tournament list and results, meta ranking.</translation>
+        <translation>Geplante Funktionen: Import von Teams aus PokéPaste/Pokémon Showdown, Export im offiziellen Format, Bibliothek gespeicherter Teams, Anbindung an den Smogon Damage Calculator, Turnier- und Ergebnisliste, Meta-Ranking.</translation>
     </message>
 </context>
 <context>
@@ -719,6 +854,14 @@ Mit genehmigtem Schlüssel: erhöhtes Limit + /decks-Endpunkt verfügbar.</trans
     <message>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <source>Seleção vazia</source>
+        <translation>Leere Auswahl</translation>
+    </message>
+    <message>
+        <source>Selecione um deck ou crie um novo antes de confirmar.</source>
+        <translation>Wähle einen Deck aus oder erstelle einen neuen, bevor du bestätigst.</translation>
     </message>
 </context>
 <context>
@@ -1115,7 +1258,7 @@ Diese Aktion kann NICHT rückgängig gemacht werden.</translation>
     </message>
     <message>
         <source>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Versão:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, com Deckbuilder, importação/exportação, sinergia baseada em torneios e validação de regras de construção.&lt;/p&gt;&lt;h3&gt;Estado atual&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Tema:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Idioma:&lt;/b&gt; pt-br &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Tecnologias&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Linguagem/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistência:&lt;/b&gt; SQLite (Domínio público)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Criptografia:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tipografia:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tema:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Regras &amp;amp; dados&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Regras:&lt;/b&gt; oficiais de &lt;a href='https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/'&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; com chave gratuita obtida de &lt;a href='https://dev.pokemontcg.io'&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resultados de torneios:&lt;/b&gt; &lt;a href='https://limitlesstcg.com'&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Equipe&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ideia, autoria, design principal, arquitetura, vibe coding básico, stack, mid/back/fundação:&lt;/b&gt; &lt;a href='https://github.com/DragonDRV'&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;UI/UX frontend principal, vibe coding avançado, tokens do Claude Code:&lt;/b&gt; Petrus (pai do DragonDRV ali...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Recursos visuais&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ícone do app:&lt;/b&gt; &lt;a href='https://blog.google/products/gemini/updated-image-editing-model/'&gt;Nano Banana&lt;/a&gt; (modelo de imagem do Google Gemini, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ícones dos botões:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pós-processamento:&lt;/b&gt; &lt;a href='https://www.remove.bg'&gt;remove.bg&lt;/a&gt; (remoção de fundo)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Site:&lt;/b&gt; &lt;a href='https://claude.com/claude-code'&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repositório &amp;amp; licença&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repositório:&lt;/b&gt; &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer'&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Licença:&lt;/b&gt; &lt;a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — uso pessoal e educacional permitido, uso comercial proibido.&lt;/p&gt;&lt;h3&gt;Contato &amp;amp; reportes (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'&gt;Codeberg Issues (label i18n)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Reportes de tradução: por favor escreva em &lt;b&gt;português&lt;/b&gt; ou &lt;b&gt;inglês internacional&lt;/b&gt; — são os idiomas que o mantenedor lê com fluência.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Por favor não me processem, não tenho dinheiro e não ganho nada com isso, só gastei uns 15 milhões de tokens (isso não é brincadeira!) da Anthropic, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Version:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Desktop application for browsing and searching Pokémon TCG cards, with Deckbuilder, import/export, tournament-based synergy and deck-construction rule validation.&lt;/p&gt;&lt;h3&gt;Current state&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Theme:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Language:&lt;/b&gt; en &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Technologies&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Language/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistence:&lt;/b&gt; SQLite (Public domain)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Cryptography:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Typography:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Theme:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Rules &amp;amp; data&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Rules:&lt;/b&gt; official from &lt;a href='https://www.pokemon.com/us/pokemon-tcg/'&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; with free key from &lt;a href='https://dev.pokemontcg.io'&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tournament results:&lt;/b&gt; &lt;a href='https://limitlesstcg.com'&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Team&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Idea, authorship, main design, architecture, basic vibe coding, stack, mid/back/foundation:&lt;/b&gt; &lt;a href='https://github.com/DragonDRV'&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;Main UI/UX frontend, advanced vibe coding, Claude Code tokens:&lt;/b&gt; Petrus (DragonDRV's dad over there...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Visual assets&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;App icon:&lt;/b&gt; &lt;a href='https://blog.google/products/gemini/updated-image-editing-model/'&gt;Nano Banana&lt;/a&gt; (Google Gemini image model, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Button icons:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Post-processing:&lt;/b&gt; &lt;a href='https://www.remove.bg'&gt;remove.bg&lt;/a&gt; (background removal)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Site:&lt;/b&gt; &lt;a href='https://claude.com/claude-code'&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repository &amp;amp; license&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repository:&lt;/b&gt; &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer'&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;License:&lt;/b&gt; &lt;a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — personal and educational use permitted, commercial use prohibited.&lt;/p&gt;&lt;h3&gt;Contact &amp;amp; reports (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'&gt;Codeberg Issues (i18n label)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Translation reports: please write in &lt;b&gt;Portuguese&lt;/b&gt; or &lt;b&gt;international English&lt;/b&gt; — those are the languages the maintainer reads fluently.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon and related trademarks belong to The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Please don't sue me, I have no money and gain nothing from this, I just spent some 15 million tokens (no joke!) from Anthropic, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Version:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Desktop-Anwendung zum Ansehen und Suchen von Pokémon-TCG-Karten, mit Deckbuilder, Import/Export, turnierbasierter Synergie und Prüfung der Deckbau-Regeln.&lt;/p&gt;&lt;h3&gt;Aktueller Status&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Design:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Sprache:&lt;/b&gt; Deutsch &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Technologien&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Sprache/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistenz:&lt;/b&gt; SQLite (gemeinfrei)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Kryptografie:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Typografie:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Design:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Regeln &amp;amp; Daten&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Regeln:&lt;/b&gt; offiziell von &lt;a href='https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/'&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; mit kostenlosem Schlüssel von &lt;a href='https://dev.pokemontcg.io'&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Turnierergebnisse:&lt;/b&gt; &lt;a href='https://limitlesstcg.com'&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Team&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Idee, Urheberschaft, Hauptdesign, Architektur, einfaches Vibe Coding, Stack, Mid/Back/Foundation:&lt;/b&gt; &lt;a href='https://github.com/DragonDRV'&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;UI/UX-Frontend (Hauptarbeit), fortgeschrittenes Vibe Coding, Claude-Code-Tokens:&lt;/b&gt; Petrus (der Vater von DragonDRV da...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Visuelle Ressourcen&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;App-Symbol:&lt;/b&gt; &lt;a href='https://blog.google/products/gemini/updated-image-editing-model/'&gt;Nano Banana&lt;/a&gt; (Bildmodell von Google Gemini, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Symbole der Schaltflächen:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Nachbearbeitung:&lt;/b&gt; &lt;a href='https://www.remove.bg'&gt;remove.bg&lt;/a&gt; (Hintergrundentfernung)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Website:&lt;/b&gt; &lt;a href='https://claude.com/claude-code'&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repository &amp;amp; Lizenz&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repository:&lt;/b&gt; &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer'&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Lizenz:&lt;/b&gt; &lt;a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — persönliche und schulische Nutzung erlaubt, kommerzielle Nutzung verboten.&lt;/p&gt;&lt;h3&gt;Kontakt &amp;amp; Meldungen (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href='https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n'&gt;Codeberg Issues (Label i18n)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Übersetzungsmeldungen: bitte auf &lt;b&gt;Portugiesisch&lt;/b&gt; oder &lt;b&gt;internationalem Englisch&lt;/b&gt; schreiben — das sind die Sprachen, die der Betreuer fließend liest.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon und seine Marken gehören The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Bitte verklagt mich nicht, ich habe kein Geld und verdiene nichts damit, ich habe nur etwa 15 Millionen Tokens (kein Scherz!) von Anthropic verbraucht, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>🔄 Verificar atualizações</source>
@@ -1314,34 +1457,34 @@ cumprir uma das condições de vitória descritas em "Como vencer".&lt;/p&gt;
 GLC), consulte a página oficial em &lt;i&gt;pokemon.com&lt;/i&gt; da sua região.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;Como começar uma partida&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;Como vencer&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Official Pokémon TCG rules&lt;/h2&gt;
+        <translation>&lt;h2&gt;Offizielle Regeln des Pokémon TCG&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;The &lt;i&gt;Pokémon Trading Card Game&lt;/i&gt; is a card game for 2 players
-published by The Pokémon Company International. Each player builds a
-60-card deck and plays alternating turns. Whoever fulfills one of the
-victory conditions described in "How to win" wins.&lt;/p&gt;
+&lt;p&gt;Das &lt;i&gt;Pokémon Trading Card Game&lt;/i&gt; ist ein Kartenspiel für 2 Spieler,
+herausgegeben von The Pokémon Company International. Jeder Spieler baut einen
+Deck aus 60 Karten und trägt Partien in abwechselnden Zügen aus. Es gewinnt, wer
+eine der Siegbedingungen aus "Wie man gewinnt" erfüllt.&lt;/p&gt;
 
-&lt;h3&gt;Structure of this section&lt;/h3&gt;
-&lt;p&gt;This section covers the fundamental rules across 11 sub-topics:&lt;/p&gt;
+&lt;h3&gt;Aufbau dieses Abschnitts&lt;/h3&gt;
+&lt;p&gt;Dieser Abschnitt behandelt die Grundregeln, verteilt auf 11 Unterthemen:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;How to start a match&lt;/b&gt; — initial setup.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Active Pokémon and Bench&lt;/b&gt; — in-play positioning.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Turn phases&lt;/b&gt; — ordered sequence of actions.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Attack, damage, weakness and resistance&lt;/b&gt; — combat.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Retreat and Energy cost&lt;/b&gt; — switching the Active.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Special conditions&lt;/b&gt; — status effects (5 types).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Trainer cards&lt;/b&gt; — Items, Supporters, Stadiums, Tools.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution&lt;/b&gt; — turning Basic into Stage 1 and 2.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Basic vs special Energy&lt;/b&gt; — combat resources.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;How to win&lt;/b&gt; — end-of-match conditions.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Eine Partie beginnen&lt;/b&gt; — der erste Aufbau.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Aktives Pokémon und Bank&lt;/b&gt; — Aufstellung im Spiel.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Zugphasen&lt;/b&gt; — geordnete Abfolge der Aktionen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/b&gt; — Kampf.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Rückzug und Energiekosten&lt;/b&gt; — Wechsel des aktiven Pokémon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Spezielle Zustände&lt;/b&gt; — Statuseffekte (5 Arten).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Trainerkarten&lt;/b&gt; — Items, Unterstützer, Stadien, Ausrüstungen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Entwicklung&lt;/b&gt; — Verwandlung von Basis-Pokémon zu Stufe 1 und 2.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Basis- vs. Spezial-Energie&lt;/b&gt; — Kampfressourcen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Wie man gewinnt&lt;/b&gt; — Bedingungen für das Partieende.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Reference source&lt;/h3&gt;
-&lt;p&gt;For the full competitive ruleset (Standard, Expanded and GLC formats),
-consult the official page at &lt;i&gt;pokemon.com&lt;/i&gt; for your region.&lt;/p&gt;
+&lt;h3&gt;Referenzquelle&lt;/h3&gt;
+&lt;p&gt;Für das vollständige Turnierreglement (Formate Standard, Erweitert und
+GLC) siehe die offizielle Seite auf &lt;i&gt;pokemon.com&lt;/i&gt; deiner Region.&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;How to start a match&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;How to win&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;Eine Partie beginnen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;Wie man gewinnt&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Como começar uma partida</source>
@@ -1397,54 +1540,54 @@ faz um &lt;b&gt;mulligan&lt;/b&gt;:&lt;/p&gt;
 &lt;li&gt;Quem joga primeiro &lt;b&gt;não pode usar carta de Apoiador&lt;/b&gt; no primeiro turno.&lt;/li&gt;
 &lt;li&gt;Pokémon que acabou de chegar &lt;b&gt;não pode evoluir&lt;/b&gt; ainda — espera o próximo turno!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;How to start playing 🎬&lt;/h2&gt;
+        <translation>&lt;h2&gt;Wie man zu spielen beginnt 🎬&lt;/h2&gt;
 
-&lt;h3&gt;What you need&lt;/h3&gt;
+&lt;h3&gt;Was du brauchst&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;2 decks of 60 cards (1 per player) 🃏&lt;/li&gt;
-&lt;li&gt;1 coin 🪙&lt;/li&gt;
-&lt;li&gt;Markers to track damage ❤&lt;/li&gt;
+&lt;li&gt;2 Decks à 60 Karten (1 pro Spieler) 🃏&lt;/li&gt;
+&lt;li&gt;1 Münze 🪙&lt;/li&gt;
+&lt;li&gt;Marker zum Festhalten von Schaden ❤&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Step by step&lt;/h3&gt;
+&lt;h3&gt;Schritt für Schritt&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Shuffle&lt;/b&gt; your deck.&lt;/li&gt;
-&lt;li&gt;Flip a &lt;b&gt;coin&lt;/b&gt;. Whoever wins chooses to go first!&lt;/li&gt;
-&lt;li&gt;Each one &lt;b&gt;draws 7 cards&lt;/b&gt;. ✋&lt;/li&gt;
-&lt;li&gt;Place &lt;b&gt;1 Basic Pokémon&lt;/b&gt; as Active (in front). 💪&lt;/li&gt;
-&lt;li&gt;You can place up to &lt;b&gt;5 Pokémon&lt;/b&gt; on the Bench (behind). 🪑&lt;/li&gt;
-&lt;li&gt;Set aside &lt;b&gt;6 prize cards&lt;/b&gt;. 🎁&lt;/li&gt;
-&lt;li&gt;You both flip everything face up and the game begins! 🎉&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Mische&lt;/b&gt; deinen Deck.&lt;/li&gt;
+&lt;li&gt;Werft eine &lt;b&gt;Münze&lt;/b&gt;. Wer gewinnt, entscheidet, ob er zuerst spielt!&lt;/li&gt;
+&lt;li&gt;Jeder &lt;b&gt;zieht 7 Karten&lt;/b&gt;. ✋&lt;/li&gt;
+&lt;li&gt;Lege &lt;b&gt;1 Basis-Pokémon&lt;/b&gt; als aktives Pokémon aus (nach vorne). 💪&lt;/li&gt;
+&lt;li&gt;Du darfst bis zu &lt;b&gt;5 Pokémon&lt;/b&gt; auf die Bank legen (nach hinten). 🪑&lt;/li&gt;
+&lt;li&gt;Lege &lt;b&gt;6 Karten&lt;/b&gt; als Preis beiseite. 🎁&lt;/li&gt;
+&lt;li&gt;Ihr deckt alles auf und das Spiel beginnt! 🎉&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;No Pokémon came? Mulligan!&lt;/h3&gt;
-&lt;p&gt;If your 7-card hand has no Basic Pokémon, you take a
-&lt;b&gt;mulligan&lt;/b&gt;:&lt;/p&gt;
+&lt;h3&gt;Kein Pokémon dabei? Mulligan!&lt;/h3&gt;
+&lt;p&gt;Wenn in deiner Hand aus 7 Karten kein Basis-Pokémon ist, machst du
+einen &lt;b&gt;Mulligan&lt;/b&gt;:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Show the 7 cards to the opponent.&lt;/li&gt;
-&lt;li&gt;Shuffle everything back into the deck.&lt;/li&gt;
-&lt;li&gt;Draw 7 cards again.&lt;/li&gt;
-&lt;li&gt;If still no Basic, take another mulligan and repeat!&lt;/li&gt;
-&lt;li&gt;When a Basic finally comes, the game starts normally.&lt;/li&gt;
+&lt;li&gt;Zeige dem Gegner die 7 Karten.&lt;/li&gt;
+&lt;li&gt;Mische alles zurück in den Deck.&lt;/li&gt;
+&lt;li&gt;Ziehe erneut 7 Karten.&lt;/li&gt;
+&lt;li&gt;Kommt wieder kein Basis-Pokémon, machst du noch einen Mulligan und wiederholst!&lt;/li&gt;
+&lt;li&gt;Sobald endlich ein Basis-Pokémon kommt, beginnt das Spiel normal.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Consolation prize for the opponent 🍬&lt;/h3&gt;
-&lt;p&gt;For &lt;b&gt;each&lt;/b&gt; mulligan you take, the opponent draws
-&lt;b&gt;1 extra card&lt;/b&gt;! It accumulates:&lt;/p&gt;
+&lt;h3&gt;Trostpreis für den Gegner 🍬&lt;/h3&gt;
+&lt;p&gt;Für &lt;b&gt;jeden&lt;/b&gt; Mulligan, den du machst, erhält der Gegner
+&lt;b&gt;1 zusätzliche Karte&lt;/b&gt;! Das summiert sich:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;1 mulligan = opponent draws 1 extra card&lt;/li&gt;
-&lt;li&gt;2 mulligans = opponent draws 2 extra cards&lt;/li&gt;
-&lt;li&gt;3 mulligans = opponent draws 3 extra cards&lt;/li&gt;
-&lt;li&gt;...and so on!&lt;/li&gt;
+&lt;li&gt;1 Mulligan = Gegner zieht 1 Extrakarte&lt;/li&gt;
+&lt;li&gt;2 Mulligans = Gegner zieht 2 Extrakarten&lt;/li&gt;
+&lt;li&gt;3 Mulligans = Gegner zieht 3 Extrakarten&lt;/li&gt;
+&lt;li&gt;...und so weiter!&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;💡 That is why it is good to have &lt;b&gt;several Basic Pokémon&lt;/b&gt; in the deck — about
-8 to 12 — to reduce mulligan chances!&lt;/p&gt;
+&lt;p&gt;💡 Deshalb ist es gut, &lt;b&gt;mehrere Basis-Pokémon&lt;/b&gt; im Deck zu haben — etwa
+8 bis 12 — um die Mulligan-Chancen zu senken!&lt;/p&gt;
 
-&lt;h3&gt;⚠ Important first turn rules&lt;/h3&gt;
+&lt;h3&gt;⚠ Wichtige Regeln zum ersten Zug&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;cannot attack&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;cannot play a Supporter card&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;A Pokémon that just arrived &lt;b&gt;cannot evolve&lt;/b&gt; yet — wait for next turn!&lt;/li&gt;
+&lt;li&gt;Wer zuerst spielt, &lt;b&gt;darf im ersten Zug nicht angreifen&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Wer zuerst spielt, &lt;b&gt;darf im ersten Zug keine Unterstützer-Karte spielen&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Ein gerade ins Spiel gebrachtes Pokémon &lt;b&gt;kann sich noch nicht entwickeln&lt;/b&gt; — warte bis zum nächsten Zug!&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -1537,95 +1680,94 @@ evolução madura).&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Pokémon Ativo e Banco&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Fases do turno&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolução&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;How to start a match&lt;/h2&gt;
+        <translation>&lt;h2&gt;Eine Partie beginnen&lt;/h2&gt;
 
-&lt;h3&gt;Prerequisites&lt;/h3&gt;
+&lt;h3&gt;Voraussetzungen&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;2 official decks of 60 cards each (1 per player).&lt;/li&gt;
-&lt;li&gt;1 standard coin (heads/tails) or a 6-sided die.&lt;/li&gt;
-&lt;li&gt;1 set of damage counters (10 and 50 points) per player.&lt;/li&gt;
-&lt;li&gt;1 Active Pokémon marker (optional, standard GX/V/VMAX of the era).&lt;/li&gt;
+&lt;li&gt;2 offizielle Decks à 60 Karten (1 pro Spieler).&lt;/li&gt;
+&lt;li&gt;1 normale Münze (Kopf/Zahl) oder ein sechsseitiger Würfel.&lt;/li&gt;
+&lt;li&gt;1 Satz Schadensmarker (10 und 50 Punkte) pro Spieler.&lt;/li&gt;
+&lt;li&gt;1 Marker für das aktive Pokémon (optional, üblich GX/V/VMAX der Ära).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Opening procedure (algorithm)&lt;/h3&gt;
+&lt;h3&gt;Eröffnungsablauf (Algorithmus)&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Shuffle&lt;/b&gt; your 60-card deck. Present it to the opponent for an optional
-cut.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Determine the starting player&lt;/b&gt; via coin flip. The winner decides
-to play first or second.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Draw 7 cards&lt;/b&gt; as the opening hand.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Check for a Basic Pokémon&lt;/b&gt; in your hand:
+&lt;li&gt;&lt;b&gt;Mische&lt;/b&gt; deinen Deck aus 60 Karten. Lege ihn dem Gegner zum optionalen
+Abheben vor.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Bestimme den Startspieler&lt;/b&gt; per Münzwurf. Der Gewinner entscheidet,
+ob er zuerst oder als Zweiter spielt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ziehe 7 Karten&lt;/b&gt; als Starthand.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Prüfe, ob ein Basis-Pokémon&lt;/b&gt; in der Hand ist:
   &lt;ul&gt;
-  &lt;li&gt;If at least 1 Basic Pokémon is present, place 1 as the &lt;b&gt;Active
-  Pokémon&lt;/b&gt; (facing the opponent, face down).&lt;/li&gt;
-  &lt;li&gt;If no Basic Pokémon is in hand, declare a &lt;b&gt;mulligan&lt;/b&gt;
-  (redraw procedure).&lt;/li&gt;
+  &lt;li&gt;Ist mindestens 1 Basis-Pokémon vorhanden, lege 1 als &lt;b&gt;aktives
+  Pokémon&lt;/b&gt; aus (zum Gegner gerichtet, verdeckt).&lt;/li&gt;
+  &lt;li&gt;Ist kein Basis-Pokémon in der Hand, erkläre einen &lt;b&gt;Mulligan&lt;/b&gt;
+  (Wiederzieh-Verfahren).&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Optionally place up to 5 Basic Pokémon on the Bench&lt;/b&gt;, face
-down.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Set aside 6 cards from the top of the deck&lt;/b&gt; as &lt;b&gt;Prize
-Cards&lt;/b&gt;, face down, positioned to your left.&lt;/li&gt;
-&lt;li&gt;When both players finish setup, flip the Active Pokémon and those on the
-Bench face up simultaneously.&lt;/li&gt;
-&lt;li&gt;The starting player begins the first turn.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Lege optional bis zu 5 Basis-Pokémon auf die Bank&lt;/b&gt;, verdeckt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Lege die obersten 6 Karten des Decks&lt;/b&gt; als &lt;b&gt;Preiskarten&lt;/b&gt;
+beiseite, verdeckt, links von dir.&lt;/li&gt;
+&lt;li&gt;Wenn beide Spieler den Aufbau beendet haben, deckt das aktive Pokémon und die
+Bank-Pokémon gleichzeitig auf.&lt;/li&gt;
+&lt;li&gt;Der Startspieler beginnt den ersten Zug.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Mulligan procedure&lt;/h3&gt;
-&lt;p&gt;When the initial 7-card hand contains no Basic Pokémon, the
-player declares a &lt;b&gt;mulligan&lt;/b&gt; and executes this procedure:&lt;/p&gt;
+&lt;h3&gt;Mulligan-Verfahren&lt;/h3&gt;
+&lt;p&gt;Wenn die Starthand aus 7 Karten kein Basis-Pokémon enthält, erklärt der
+Spieler einen &lt;b&gt;Mulligan&lt;/b&gt; und führt dieses Verfahren aus:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Reveal all 7 cards in hand to the opponent to confirm the
-absence of a Basic.&lt;/li&gt;
-&lt;li&gt;Shuffle the 7 cards back into the deck.&lt;/li&gt;
-&lt;li&gt;Draw 7 new cards.&lt;/li&gt;
-&lt;li&gt;Check again: if the new hand also has no Basic, declare
-another mulligan and repeat from step 1.&lt;/li&gt;
-&lt;li&gt;When the hand finally contains at least 1 Basic Pokémon, proceed
-with normal setup (place the Basic as Active, etc.).&lt;/li&gt;
+&lt;li&gt;Decke alle 7 Handkarten dem Gegner auf, um das Fehlen eines
+Basis-Pokémon zu bestätigen.&lt;/li&gt;
+&lt;li&gt;Mische die 7 Karten zurück in den Deck.&lt;/li&gt;
+&lt;li&gt;Ziehe 7 neue Karten.&lt;/li&gt;
+&lt;li&gt;Prüfe erneut: Enthält auch die neue Hand kein Basis-Pokémon, erkläre
+einen weiteren Mulligan und wiederhole ab Schritt 1.&lt;/li&gt;
+&lt;li&gt;Sobald die Hand mindestens 1 Basis-Pokémon enthält, fahre mit dem
+normalen Aufbau fort (lege das Basis-Pokémon als aktives aus usw.).&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Compensation to the opponent (cumulative)&lt;/h3&gt;
-&lt;p&gt;For each declared mulligan, the opponent gains the right to draw
-&lt;b&gt;1 additional card&lt;/b&gt; at the end of the procedure. Additional
-cards are cumulative:&lt;/p&gt;
+&lt;h3&gt;Ausgleich für den Gegner (kumulativ)&lt;/h3&gt;
+&lt;p&gt;Für jeden erklärten Mulligan erhält der Gegner das Recht, am Ende des
+Verfahrens &lt;b&gt;1 zusätzliche Karte&lt;/b&gt; zu ziehen. Die zusätzlichen Karten
+summieren sich:&lt;/p&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Mulligans declared&lt;/th&gt;&lt;th&gt;Extra cards the opponent draws&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1 card&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;2 cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;3 cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;N&lt;/td&gt;&lt;td&gt;N cards&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Erklärte Mulligans&lt;/th&gt;&lt;th&gt;Extrakarten, die der Gegner zieht&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1 Karte&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;2 Karten&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;3 Karten&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;N&lt;/td&gt;&lt;td&gt;N Karten&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
-&lt;p&gt;The opponent decides whether or not to accept the extra cards (may decline
-in tournaments to avoid late deck-out). There is no maximum limit of
-consecutive mulligans. In extreme cases (8+ mulligans), the opponent
-keeps the option of declining part or all of the compensation.&lt;/p&gt;
+&lt;p&gt;Der Gegner entscheidet, ob er die Extrakarten annimmt (im Turnier kann er
+verzichten, um spätes Deck-Out zu vermeiden). Es gibt kein Höchstmaß an
+aufeinanderfolgenden Mulligans. In Extremfällen (8+ Mulligans) behält der Gegner
+die Option, einen Teil oder den gesamten Ausgleich abzulehnen.&lt;/p&gt;
 
-&lt;h3&gt;Practical example&lt;/h3&gt;
-&lt;p&gt;Case: player A starts with a 7-card hand without a Basic (mulligan 1),
-shuffles, draws 7 new ones, still no Basic (mulligan 2), shuffles,
-draws 7 new ones, now has 1 Basic. Result: 2 mulligans declared.
-Player B (opponent) gains 2 extra cards at the end of setup,
-totaling an opening hand of 9 cards.&lt;/p&gt;
+&lt;h3&gt;Praktisches Beispiel&lt;/h3&gt;
+&lt;p&gt;Fall: Spieler A beginnt mit einer Hand aus 7 Karten ohne Basis-Pokémon (Mulligan 1),
+mischt, zieht 7 neue, weiterhin ohne Basis-Pokémon (Mulligan 2), mischt,
+zieht 7 neue und hat nun 1 Basis-Pokémon. Ergebnis: 2 erklärte Mulligans.
+Spieler B (Gegner) erhält am Ende des Aufbaus 2 zusätzliche Karten,
+insgesamt also eine Starthand von 9 Karten.&lt;/p&gt;
 
-&lt;h3&gt;First turn restrictions&lt;/h3&gt;
+&lt;h3&gt;Einschränkungen im ersten Zug&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Player 1 &lt;b&gt;cannot attack&lt;/b&gt; on the first turn (rule
-introduced in 2020).&lt;/li&gt;
-&lt;li&gt;Player 1 &lt;b&gt;cannot play a Supporter&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;A freshly played Pokémon cannot evolve on the same turn (mature evolution
-rule).&lt;/li&gt;
+&lt;li&gt;Spieler 1 &lt;b&gt;darf im ersten Zug nicht angreifen&lt;/b&gt; (Regel
+eingeführt 2020).&lt;/li&gt;
+&lt;li&gt;Spieler 1 &lt;b&gt;darf im ersten Zug keinen Unterstützer spielen&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Ein gerade gespieltes Pokémon kann sich nicht im selben Zug entwickeln
+(Regel zur reifen Entwicklung).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;Problembehebung&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The deck contains fewer than 60 cards.&lt;/td&gt;&lt;td&gt;The deck is invalid. Add cards until it reaches 60.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The deck contains zero Basic Pokémon.&lt;/td&gt;&lt;td&gt;The deck is invalid. Add at least 1 Basic Pokémon (recommended: 8 to 12).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;3+ consecutive mulligans by the same player.&lt;/td&gt;&lt;td&gt;The opponent accumulates 3+ extra cards. Consider revising the proportion of Basics in the deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Wenn&lt;/th&gt;&lt;th&gt;Dann&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Der Deck enthält weniger als 60 Karten.&lt;/td&gt;&lt;td&gt;Der Deck ist ungültig. Füge Karten hinzu, bis 60 erreicht sind.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Der Deck enthält kein Basis-Pokémon.&lt;/td&gt;&lt;td&gt;Der Deck ist ungültig. Füge mindestens 1 Basis-Pokémon hinzu (empfohlen: 8 bis 12).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3+ aufeinanderfolgende Mulligans desselben Spielers.&lt;/td&gt;&lt;td&gt;Der Gegner sammelt 3+ Extrakarten. Überprüfe den Anteil an Basis-Pokémon im Deck.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Active Pokémon and Bench&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Turn phases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolution&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Aktives Pokémon und Bank&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Zugphasen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Entwicklung&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Pokémon Ativo e Banco</source>
@@ -1673,46 +1815,47 @@ normalmente.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;Como vencer&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Active Pokémon and Bench&lt;/h2&gt;
+        <translation>&lt;h2&gt;Aktives Pokémon und Bank&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;In play, a player keeps Pokémon in two distinct zones:&lt;/p&gt;
+&lt;p&gt;Im Spiel hält ein Spieler Pokémon in zwei getrennten Zonen:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Active position&lt;/b&gt; (1 required Pokémon): the Pokémon that attacks,
-receives direct attacks and whose fall concedes a prize to the opponent.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Bench&lt;/b&gt; (up to 5 Pokémon): reserve zone. Bench Pokémon do not
-attack nor receive direct damage, except by specific effects of
-attacks or abilities that indicate "Bench damage".&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Aktive Position&lt;/b&gt; (1 Pokémon verpflichtend): das Pokémon, das angreift,
+direkte Angriffe erhält und dessen Fall dem Gegner einen Preis gewährt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Bank&lt;/b&gt; (bis zu 5 Pokémon): Reservezone. Pokémon auf der Bank greifen
+weder an noch erhalten sie direkten Schaden, außer durch besondere Effekte von
+Attacken oder Fähigkeiten, die "Schaden auf die Bank" angeben.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Detailed mechanics&lt;/h3&gt;
+&lt;h3&gt;Detaillierte Mechanik&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;The Active Pokémon is the only valid target for most attacks.&lt;/li&gt;
-&lt;li&gt;The Bench accepts at most 5 Pokémon at the same time. If the limit is
-reached, the player cannot play more Basics from the bench until space opens.&lt;/li&gt;
-&lt;li&gt;When the Active Pokémon is knocked out (KO), the player chooses a
-Bench Pokémon to promote to the Active position immediately.&lt;/li&gt;
-&lt;li&gt;If the player has no Pokémon on the Bench and the Active is knocked out,
-the player &lt;b&gt;loses&lt;/b&gt; the match (condition "No Pokémon in play").&lt;/li&gt;
-&lt;li&gt;Basic Pokémon can be played to the Bench directly from hand at any
-time during the main phase of the turn.&lt;/li&gt;
-&lt;li&gt;Energies and Tools attached to the Pokémon stay with it
-when promoted from Bench to Active.&lt;/li&gt;
+&lt;li&gt;Das aktive Pokémon ist das einzige gültige Ziel der meisten Attacken.&lt;/li&gt;
+&lt;li&gt;Die Bank fasst höchstens 5 Pokémon gleichzeitig. Ist das Limit
+erreicht, spielt der Spieler keine weiteren Basis-Pokémon auf die Bank, bis Platz frei wird.&lt;/li&gt;
+&lt;li&gt;Wird das aktive Pokémon besiegt (KO), wählt der Spieler ein
+Pokémon von der Bank, um es sofort in die aktive Position zu befördern.&lt;/li&gt;
+&lt;li&gt;Hat der Spieler keine Pokémon auf der Bank und das aktive wird besiegt,
+&lt;b&gt;verliert&lt;/b&gt; er die Partie (Bedingung "Keine Pokémon im Spiel").&lt;/li&gt;
+&lt;li&gt;Basis-Pokémon können jederzeit während der Hauptphase des Zuges direkt aus
+der Hand auf die Bank gespielt werden.&lt;/li&gt;
+&lt;li&gt;An ein Pokémon angelegte Energien und Ausrüstungen bleiben bei ihm,
+wenn es von der Bank zum aktiven Pokémon befördert wird.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Retreat:&lt;/b&gt; voluntarily switching the Active Pokémon costs Energy
-(see "Retreat and Energy cost").&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Forced promotion:&lt;/b&gt; some attacks (e.g., &lt;i&gt;Boss's Orders&lt;/i&gt;)
-force the opponent to switch their Active for one from the Bench you choose.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Passive abilities on the Bench:&lt;/b&gt; certain abilities
-(&lt;i&gt;Ability&lt;/i&gt;) activate even from the Bench. Always check the card text.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Bench damage:&lt;/b&gt; attacks like "Spread Damage" or "Snipe Damage"
-spread damage to Bench Pokémon. Weakness and resistance apply normally.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Rückzug:&lt;/b&gt; das aktive Pokémon freiwillig zu wechseln kostet Energie
+(siehe "Rückzug und Energiekosten").&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Erzwungene Beförderung:&lt;/b&gt; manche Attacken (z. B. &lt;i&gt;Boss's Orders&lt;/i&gt;)
+zwingen den Gegner, sein aktives Pokémon gegen ein von dir gewähltes von der Bank zu tauschen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Passive Fähigkeiten auf der Bank:&lt;/b&gt; bestimmte Fähigkeiten
+(&lt;i&gt;Ability&lt;/i&gt;) wirken auch von der Bank aus. Prüfe stets den Kartentext.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schaden auf die Bank:&lt;/b&gt; Attacken wie "Spread Damage" oder "Snipe Damage"
+verteilen Schaden auf Pokémon der Bank. Schwäche und Resistenz gelten
+dabei normal.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;How to win&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Rückzug und Energiekosten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.vencer"&gt;Wie man gewinnt&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Fases do turno</source>
@@ -1778,65 +1921,65 @@ efeitos secundários, condições especiais aplicadas e checagem de KO.&lt;/li&g
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.trainer"&gt;Cartas de Treinador&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Turn phases&lt;/h2&gt;
+        <translation>&lt;h2&gt;Zugphasen&lt;/h2&gt;
 
-&lt;h3&gt;Prerequisites&lt;/h3&gt;
-&lt;p&gt;The active player has at least 1 Active Pokémon in play. Otherwise,
-the match ends due to the "No Pokémon in play" condition.&lt;/p&gt;
+&lt;h3&gt;Voraussetzungen&lt;/h3&gt;
+&lt;p&gt;Der Spieler am Zug hat mindestens 1 aktives Pokémon im Spiel. Andernfalls
+endet die Partie durch die Bedingung "Keine Pokémon im Spiel".&lt;/p&gt;
 
-&lt;h3&gt;Ordered turn sequence&lt;/h3&gt;
+&lt;h3&gt;Geordnete Zugabfolge&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Start of turn — automatic effects.&lt;/b&gt; Resolve abilities
-and continuous effects marked "at the start of your turn". Apply
-special conditions that take effect between turns (Poisoned, Burned).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Mandatory draw.&lt;/b&gt; Draw 1 card from the top of the deck. If the
-deck is empty, the match ends (immediate loss by
-"No cards in deck").&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Main phase&lt;/b&gt; (actions in free order, repeatable unless
-stated otherwise):
+&lt;li&gt;&lt;b&gt;Zugbeginn — automatische Effekte.&lt;/b&gt; Löse Fähigkeiten
+und Dauereffekte aus, die mit "zu Beginn deines Zuges" markiert sind. Wende
+spezielle Zustände an, die zwischen den Zügen Schaden verursachen (Vergiftet, Verbrennung).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pflichtzug.&lt;/b&gt; Ziehe 1 Karte vom Deck. Ist der
+Deck leer, endet die Partie (sofortige Niederlage durch
+"Keine Karten im Deck").&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Hauptphase&lt;/b&gt; (Aktionen in beliebiger Reihenfolge, wiederholbar, sofern
+nicht anders angegeben):
 &lt;ol&gt;
-&lt;li&gt;Play Basic Pokémon from your hand to the Bench (up to filling 5 slots).&lt;/li&gt;
-&lt;li&gt;Evolve Pokémon in play (Basic → Stage 1, Stage 1 → Stage 2). Each
-Pokémon evolves at most 1 time per turn.&lt;/li&gt;
-&lt;li&gt;Attach 1 Energy (strict limit of 1 per turn, except for special
-effects).&lt;/li&gt;
-&lt;li&gt;Play as many &lt;b&gt;Item&lt;/b&gt; cards as you wish (no limit).&lt;/li&gt;
-&lt;li&gt;Play 1 &lt;b&gt;Supporter&lt;/b&gt; card (limit of 1 per turn).&lt;/li&gt;
-&lt;li&gt;Play 1 &lt;b&gt;Stadium&lt;/b&gt; card (replaces the Stadium in play, if
-any).&lt;/li&gt;
-&lt;li&gt;Attach 1 &lt;b&gt;Pokémon Tool&lt;/b&gt; per Pokémon (no total limit).&lt;/li&gt;
-&lt;li&gt;Activate available abilities of Pokémon in play according to card
-text.&lt;/li&gt;
-&lt;li&gt;Retreat the Active Pokémon, switching it for one from the Bench (Energy cost
-described in "Retreat").&lt;/li&gt;
+&lt;li&gt;Basis-Pokémon aus der Hand auf die Bank spielen (bis 5 Plätze gefüllt sind).&lt;/li&gt;
+&lt;li&gt;Pokémon im Spiel entwickeln (Basis → Stufe 1, Stufe 1 → Stufe 2). Jedes
+Pokémon entwickelt sich höchstens 1 Mal pro Zug.&lt;/li&gt;
+&lt;li&gt;1 Energie anlegen (striktes Limit von 1 pro Zug, außer durch besondere
+Effekte).&lt;/li&gt;
+&lt;li&gt;Beliebig viele &lt;b&gt;Item&lt;/b&gt;-Karten spielen (kein Limit).&lt;/li&gt;
+&lt;li&gt;1 &lt;b&gt;Unterstützer&lt;/b&gt;-Karte spielen (Limit 1 pro Zug).&lt;/li&gt;
+&lt;li&gt;1 &lt;b&gt;Stadion&lt;/b&gt;-Karte spielen (ersetzt ein Stadion im Spiel, falls
+vorhanden).&lt;/li&gt;
+&lt;li&gt;1 &lt;b&gt;Pokémon-Ausrüstung&lt;/b&gt; pro Pokémon anlegen (kein Gesamtlimit).&lt;/li&gt;
+&lt;li&gt;Verfügbare Fähigkeiten der Pokémon im Spiel gemäß Kartentext
+aktivieren.&lt;/li&gt;
+&lt;li&gt;Aktives Pokémon zurückziehen und gegen eines von der Bank tauschen (Energiekosten
+beschrieben in "Rückzug").&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Attack phase (optional).&lt;/b&gt; The Active Pokémon executes 1 attack,
-provided the Energy requirements are paid. Resolve damage,
-secondary effects, special conditions applied and KO check.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;End of turn — final effects.&lt;/b&gt; Apply effects marked
-"at the end of your turn". Cards marked with duration
-"until the end of the next turn" decrement counter.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pass the turn to the opponent.&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Angriffsphase (optional).&lt;/b&gt; Das aktive Pokémon führt 1 Attacke aus,
+sofern die Energiekosten bezahlt sind. Löse Schaden,
+Nebeneffekte, angewandte spezielle Zustände und die KO-Prüfung auf.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Zugende — Schlusseffekte.&lt;/b&gt; Wende Effekte an, die mit
+"am Ende deines Zuges" markiert sind. Karten mit der Dauer
+"bis zum Ende des nächsten Zuges" verringern ihren Zähler.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Übergib den Zug an den Gegner.&lt;/b&gt;&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;First turn restrictions&lt;/h3&gt;
+&lt;h3&gt;Einschränkungen im ersten Spielzug&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Restriction&lt;/th&gt;&lt;th&gt;Applies to&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cannot attack.&lt;/td&gt;&lt;td&gt;Player 1 only, first turn.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cannot play Supporter.&lt;/td&gt;&lt;td&gt;Player 1 only, first turn.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cannot evolve a freshly played Pokémon.&lt;/td&gt;&lt;td&gt;Both players, always.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Einschränkung&lt;/th&gt;&lt;th&gt;Gilt für&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Nicht angreifen.&lt;/td&gt;&lt;td&gt;Nur Spieler 1, erster Zug.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Keinen Unterstützer spielen.&lt;/td&gt;&lt;td&gt;Nur Spieler 1, erster Zug.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Gerade gespieltes Pokémon nicht entwickeln.&lt;/td&gt;&lt;td&gt;Beide Spieler, immer.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;Problembehebung&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The mandatory draw empties the deck.&lt;/td&gt;&lt;td&gt;The player loses the match.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;You forget the mandatory draw.&lt;/td&gt;&lt;td&gt;Resolve immediately upon noticing, before other actions.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;You play 2 Supporters in the same turn.&lt;/td&gt;&lt;td&gt;Reverse the second play. Each turn allows only 1 Supporter.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Wenn&lt;/th&gt;&lt;th&gt;Dann&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Der Pflichtzug leert den Deck.&lt;/td&gt;&lt;td&gt;Der Spieler verliert die Partie.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Der Pflichtzug wird vergessen.&lt;/td&gt;&lt;td&gt;Sofort beim Bemerken nachholen, vor anderen Aktionen.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2 Unterstützer im selben Zug gespielt.&lt;/td&gt;&lt;td&gt;Mache den zweiten Zug rückgängig. Pro Zug ist nur 1 Unterstützer erlaubt.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.trainer"&gt;Trainer Cards&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.trainer"&gt;Trainerkarten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Rückzug und Energiekosten&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Ataque, dano, fraqueza e resistência</source>
@@ -1903,62 +2046,62 @@ não pagam custo nem contam como recuo voluntário.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Condições especiais&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Pokémon Ativo e Banco&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Retreat and Energy cost&lt;/h2&gt;
+        <translation>&lt;h2&gt;Rückzug und Energiekosten&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Retreat is the voluntary action of removing the Active Pokémon
-from combat, switching it for one from the Bench. The retreat cost is
-shown in the lower right corner of each Pokémon card, in
-Colorless Energy symbols.&lt;/p&gt;
+&lt;p&gt;Rückzug ist die freiwillige Aktion, das aktive Pokémon aus dem Kampf zu
+nehmen und gegen ein anderes von der Bank zu tauschen. Die Rückzugskosten stehen
+unten rechts auf jeder Pokémon-Karte, in Symbolen für
+farblose Energie.&lt;/p&gt;
 
-&lt;h3&gt;Detailed mechanics&lt;/h3&gt;
+&lt;h3&gt;Detaillierte Mechanik&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Check eligibility.&lt;/b&gt; Retreat is available during the
-main phase of the player's turn. Each turn allows at most
-1 voluntary retreat.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Check Bench availability.&lt;/b&gt; Retreat requires at least
-1 Pokémon on the Bench to take the Active position.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pay the cost.&lt;/b&gt; Discard from the Energy attached to the Active
-Pokémon the number of Energies indicated by the cost. Energies of any type
-satisfy the Colorless cost.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Switch positions.&lt;/b&gt; Move the Active Pokémon to the Bench with
-all remaining Energy, damage counters, special conditions,
-Tools and evolutions.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Promote from the Bench.&lt;/b&gt; Choose 1 Pokémon from the Bench and move it to
-the Active position. All Energy, Tools and counters come with it.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Cure special conditions.&lt;/b&gt; Retreating &lt;b&gt;cures all special
-conditions&lt;/b&gt; (Asleep, Confused, Paralyzed, Poisoned, Burned)
-on the retreated Pokémon. Damage counters remain.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Berechtigung prüfen.&lt;/b&gt; Der Rückzug ist während der
+Hauptphase des eigenen Zuges möglich. Pro Zug ist höchstens
+1 freiwilliger Rückzug erlaubt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Bank-Verfügbarkeit prüfen.&lt;/b&gt; Der Rückzug erfordert mindestens
+1 Pokémon auf der Bank, um die aktive Position einzunehmen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Kosten bezahlen.&lt;/b&gt; Wirf so viele der am aktiven Pokémon angelegten
+Energien ab, wie die Kosten angeben. Energien jeder Art
+erfüllen die Kosten für farblose Energie.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Position wechseln.&lt;/b&gt; Bewege das aktive Pokémon mit der gesamten
+restlichen Energie, Schadensmarkern, speziellen Zuständen,
+Ausrüstungen und Entwicklungen auf die Bank.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Von der Bank befördern.&lt;/b&gt; Wähle 1 Pokémon von der Bank und bewege es
+in die aktive Position. Alle Energien, Ausrüstungen und Marker kommen mit.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Spezielle Zustände heilen.&lt;/b&gt; Der Rückzug &lt;b&gt;heilt alle speziellen
+Zustände&lt;/b&gt; (Schlaf, Verwirrt, Paralyse, Vergiftet, Verbrennung)
+des zurückgezogenen Pokémon. Schadensmarker bleiben.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Zero cost (Free Retreat)&lt;/h3&gt;
-&lt;p&gt;Pokémon with retreat cost "0" do not pay Energy. The retreat is
-instant and still cures special conditions.&lt;/p&gt;
+&lt;h3&gt;Nullkosten (Freier Rückzug)&lt;/h3&gt;
+&lt;p&gt;Pokémon mit Rückzugskosten "0" zahlen keine Energie. Der Rückzug ist
+sofort und heilt weiterhin spezielle Zustände.&lt;/p&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Paralysis blocks retreat:&lt;/b&gt; a Paralyzed Pokémon cannot retreat
-voluntarily. Wait for the paralysis to be cured (at the end of the opponent's next
-turn).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Sleep blocks retreat:&lt;/b&gt; an Asleep Pokémon cannot retreat.
-Cured by flipping heads at the start of your own turn.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Cards that reduce cost:&lt;/b&gt; effects like &lt;i&gt;Switch&lt;/i&gt;,
-&lt;i&gt;Escape Rope&lt;/i&gt;, &lt;i&gt;Energy Switch&lt;/i&gt; or specific Tools
-may allow swaps without paying retreat cost (considered
-"switches", not "retreats").&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Forced switches:&lt;/b&gt; opponent's effects that remove your Active
-do not pay cost nor count as a voluntary retreat.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Paralyse blockiert Rückzug:&lt;/b&gt; Ein paralysiertes Pokémon zieht sich
+nicht freiwillig zurück. Warte, bis die Paralyse geheilt ist (am Ende des nächsten
+gegnerischen Zuges).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schlaf blockiert Rückzug:&lt;/b&gt; Ein schlafendes Pokémon zieht sich nicht zurück.
+Heilung durch Kopf beim Münzwurf zu Beginn des eigenen Zuges.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Karten, die Kosten senken:&lt;/b&gt; Effekte wie &lt;i&gt;Switch&lt;/i&gt;,
+&lt;i&gt;Escape Rope&lt;/i&gt;, &lt;i&gt;Energy Switch&lt;/i&gt; oder bestimmte Ausrüstungen
+können Wechsel ohne Rückzugskosten erlauben (gelten als
+"Wechsel", nicht als "Rückzüge").&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Erzwungene Wechsel:&lt;/b&gt; Effekte des Gegners, die dein aktives Pokémon
+herausnehmen, kosten nichts und gelten nicht als freiwilliger Rückzug.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;Problembehebung&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Active Pokémon is Paralyzed.&lt;/td&gt;&lt;td&gt;Retreat is blocked. Use a card such as &lt;i&gt;Switch&lt;/i&gt; to swap without retreating.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Bench is empty.&lt;/td&gt;&lt;td&gt;Retreat is blocked. With no alternative, keep the Active Pokémon in play.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Energy attached does not cover the retreat cost.&lt;/td&gt;&lt;td&gt;Voluntary retreat is invalid. Use a switch card or wait for more Energy.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Wenn&lt;/th&gt;&lt;th&gt;Dann&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Das aktive Pokémon ist paralysiert.&lt;/td&gt;&lt;td&gt;Der Rückzug ist blockiert. Nutze eine Karte wie &lt;i&gt;Switch&lt;/i&gt;, um ohne Rückzug zu wechseln.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Die Bank ist leer.&lt;/td&gt;&lt;td&gt;Der Rückzug ist blockiert. Ohne Alternative bleibt das aktive Pokémon im Spiel.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Die angelegte Energie deckt die Rückzugskosten nicht.&lt;/td&gt;&lt;td&gt;Der freiwillige Rückzug ist ungültig. Nutze eine Wechselkarte oder warte auf mehr Energie.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Special Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Active Pokémon and Bench&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Spezielle Zustände&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Aktives Pokémon und Bank&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Condições especiais (status)&lt;/h2&gt;
@@ -2022,67 +2165,67 @@ Deckbuilder e na Aba Carta:&lt;/p&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolução&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Special Conditions (status)&lt;/h2&gt;
+        <translation>&lt;h2&gt;Spezielle Zustände (Status)&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Special Conditions are persistent effects applied to the Active
-Pokémon (rarely to the Bench). They mark the Pokémon with negative effects
-that remain until cured. The TCG recognizes &lt;b&gt;5 conditions&lt;/b&gt;:
-Asleep, Confused, Paralyzed, Poisoned and Burned.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Spezielle Zustände sind anhaltende Effekte, die auf das aktive
+Pokémon wirken (selten auf die Bank). Sie versehen das Pokémon mit negativen Effekten, die
+bestehen bleiben, bis sie geheilt werden. Das TCG kennt &lt;b&gt;5 Zustände&lt;/b&gt;:
+Schlaf, Verwirrt, Paralyse, Vergiftet und Verbrennung.&lt;/p&gt;
 
-&lt;h3&gt;Condition table&lt;/h3&gt;
+&lt;h3&gt;Zustandstabelle&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;Effect&lt;/th&gt;&lt;th&gt;Cure&lt;/th&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Zustand&lt;/th&gt;&lt;th&gt;Effekt&lt;/th&gt;&lt;th&gt;Heilung&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Asleep&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;
-&lt;td&gt;At the start of your own turn, flip a coin. Heads: cured. Tails: stays asleep.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Schlaf&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Das Pokémon greift weder an noch zieht es sich zurück.&lt;/td&gt;
+&lt;td&gt;Wirf zu Beginn des eigenen Zuges eine Münze. Kopf: geheilt. Zahl: bleibt schlafend.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Confused&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;When declaring an attack, flip a coin. Tails: the attack fails and the Pokémon takes 30 damage to itself (no weakness/resistance).&lt;/td&gt;
-&lt;td&gt;Retreat, evolution, or specific card effect cures.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Verwirrt&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Beim Angriff eine Münze werfen. Zahl: Attacke schlägt fehl und das Pokémon erhält 30 Schaden bei sich selbst (ohne Schwäche/Resistenz).&lt;/td&gt;
+&lt;td&gt;Rückzug, Entwicklung oder ein bestimmter Karteneffekt heilt.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Paralyzed&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;
-&lt;td&gt;Cures automatically at the end of the opponent's next turn.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Paralyse&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Das Pokémon greift weder an noch zieht es sich zurück.&lt;/td&gt;
+&lt;td&gt;Heilt automatisch am Ende des nächsten gegnerischen Zuges.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Poisoned&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;Between turns, the Pokémon takes 10 damage per poison marker.&lt;/td&gt;
-&lt;td&gt;Retreat, evolution, or card effect. Persists indefinitely otherwise.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Vergiftet&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Zwischen den Zügen erhält das Pokémon 10 Schaden pro Giftmarker.&lt;/td&gt;
+&lt;td&gt;Rückzug, Entwicklung oder Karteneffekt. Bleibt unbegrenzt bestehen.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Burned&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;Between turns, flip a coin. Tails: 20 damage. Heads: cured.&lt;/td&gt;
-&lt;td&gt;Cure by coin (above), retreat, evolution or specific effect.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Verbrennung&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Zwischen den Zügen eine Münze werfen. Zahl: 20 Schaden. Kopf: geheilt.&lt;/td&gt;
+&lt;td&gt;Heilung per Münze (oben), Rückzug, Entwicklung oder bestimmter Effekt.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;System messages&lt;/h3&gt;
-&lt;p&gt;The application displays Special Condition icons over the card in
-the Deckbuilder and Card tab:&lt;/p&gt;
+&lt;h3&gt;Systemmeldungen&lt;/h3&gt;
+&lt;p&gt;Die Anwendung zeigt Symbole für spezielle Zustände über der Karte im
+Deckbuilder und im Karten-Tab:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;💤 Asleep&lt;/li&gt;
-&lt;li&gt;❓ Confused&lt;/li&gt;
-&lt;li&gt;⚡ Paralyzed&lt;/li&gt;
-&lt;li&gt;☠ Poisoned&lt;/li&gt;
-&lt;li&gt;🔥 Burned&lt;/li&gt;
+&lt;li&gt;💤 Schlaf&lt;/li&gt;
+&lt;li&gt;❓ Verwirrt&lt;/li&gt;
+&lt;li&gt;⚡ Paralyse&lt;/li&gt;
+&lt;li&gt;☠ Vergiftet&lt;/li&gt;
+&lt;li&gt;🔥 Verbrennung&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Edge cases (interactions)&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle (Wechselwirkungen)&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Combination&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Asleep + new condition that replaces (Paralyzed, Confused, Burned).&lt;/td&gt;&lt;td&gt;Only the new condition remains. Asleep is cured.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Confused + Paralyzed.&lt;/td&gt;&lt;td&gt;Only Paralyzed remains (condition mutation rule).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Poisoned + Burned.&lt;/td&gt;&lt;td&gt;They coexist. Apply both effects between turns.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Retreat of an affected Pokémon.&lt;/td&gt;&lt;td&gt;Cures all conditions on the retreated Pokémon.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Evolution of an affected Pokémon.&lt;/td&gt;&lt;td&gt;Cures all conditions.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pokémon knocked out while affected.&lt;/td&gt;&lt;td&gt;The KO is resolved normally. Damage counters and conditions do not persist after KO.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Kombination&lt;/th&gt;&lt;th&gt;Ergebnis&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Schlaf + neuer Zustand, der ihn ersetzt (Paralyse, Verwirrt, Verbrennung).&lt;/td&gt;&lt;td&gt;Nur der neue Zustand bleibt. Schlaf heilt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Verwirrt + Paralyse.&lt;/td&gt;&lt;td&gt;Nur Paralyse bleibt (Regel zur Zustandsänderung).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Vergiftet + Verbrennung.&lt;/td&gt;&lt;td&gt;Koexistieren. Wende beide Effekte zwischen den Zügen an.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rückzug eines Pokémon mit Zustand.&lt;/td&gt;&lt;td&gt;Heilt alle Zustände des zurückgezogenen Pokémon.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Entwicklung eines Pokémon mit Zustand.&lt;/td&gt;&lt;td&gt;Heilt alle Zustände.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pokémon wird während eines Zustands besiegt.&lt;/td&gt;&lt;td&gt;Das KO wird normal aufgelöst. Schadensmarker und Zustände bestehen nach dem KO nicht fort.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Evolution&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Rückzug und Energiekosten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.evolucao"&gt;Entwicklung&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Cartas de Treinador (Trainer Cards)&lt;/h2&gt;
@@ -2167,88 +2310,87 @@ históricas em formato Expandido.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Fases do turno&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Trainer Cards&lt;/h2&gt;
+        <translation>&lt;h2&gt;Trainerkarten (Trainer Cards)&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Trainer Cards represent strategic actions taken by the player.
-They are divided into 5 subtypes with distinct usage rules. Trainers
-remain in the discard pile after use, except Stadiums and
-Tools (which stay in play until replaced or discarded).&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Trainerkarten stellen strategische Aktionen des Spielers dar.
+Sie gliedern sich in 5 Untertypen mit eigenen Nutzungsregeln. Trainerkarten
+liegen nach Gebrauch im Ablagestapel, außer Stadien und
+Ausrüstungen (die im Spiel bleiben, bis sie ersetzt oder abgeworfen werden).&lt;/p&gt;
 
-&lt;h3&gt;Subtype table&lt;/h3&gt;
+&lt;h3&gt;Tabelle der Untertypen&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Subtype&lt;/th&gt;&lt;th&gt;Limit/turn&lt;/th&gt;&lt;th&gt;Persistence&lt;/th&gt;&lt;th&gt;Example&lt;/th&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Untertyp&lt;/th&gt;&lt;th&gt;Limit/Zug&lt;/th&gt;&lt;th&gt;Verbleib&lt;/th&gt;&lt;th&gt;Beispiel&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;b&gt;Item&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;No limit&lt;/td&gt;
-&lt;td&gt;Goes to discard after use&lt;/td&gt;
+&lt;td&gt;Kein Limit&lt;/td&gt;
+&lt;td&gt;Nach Gebrauch in die Ablage&lt;/td&gt;
 &lt;td&gt;Nest Ball, Ultra Ball, Energy Search&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Supporter&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;1 per turn&lt;/td&gt;
-&lt;td&gt;Goes to discard after use&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Unterstützer&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;1 pro Zug&lt;/td&gt;
+&lt;td&gt;Nach Gebrauch in die Ablage&lt;/td&gt;
 &lt;td&gt;Iono, Boss's Orders, Professor's Research&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Stadium&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;1 per turn&lt;/td&gt;
-&lt;td&gt;Stays in play until replaced by a new Stadium or by a discard effect&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Stadion&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;1 pro Zug&lt;/td&gt;
+&lt;td&gt;Bleibt im Spiel, bis es durch ein neues Stadion oder einen Ablege-Effekt ersetzt wird&lt;/td&gt;
 &lt;td&gt;Path to the Peak, Town Store&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Pokémon Tool&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;No total limit (1 per Pokémon)&lt;/td&gt;
-&lt;td&gt;Attached to a Pokémon, persists in play&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Pokémon-Ausrüstung&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Kein Gesamtlimit (1 pro Pokémon)&lt;/td&gt;
+&lt;td&gt;An ein Pokémon angelegt, bleibt im Spiel&lt;/td&gt;
 &lt;td&gt;Defiance Band, Forest Seal Stone&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;&lt;br&gt;(Item subtype)&lt;/td&gt;
-&lt;td&gt;No limit per turn (but &lt;b&gt;1 per deck&lt;/b&gt;)&lt;/td&gt;
-&lt;td&gt;Goes to discard after use&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;&lt;br&gt;(Untertyp von Item)&lt;/td&gt;
+&lt;td&gt;Kein Limit pro Zug (aber &lt;b&gt;1 pro Deck&lt;/b&gt;)&lt;/td&gt;
+&lt;td&gt;Nach Gebrauch in die Ablage&lt;/td&gt;
 &lt;td&gt;Master Ball, Hero's Cape, Maximum Belt&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Usage mechanics&lt;/h3&gt;
+&lt;h3&gt;Nutzungsmechanik&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Item:&lt;/b&gt; play it from your hand and resolve the effect immediately. An Item
-does not use a Pokémon as cost (unless the text specifies).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Supporter:&lt;/b&gt; play it from your hand. Only 1 Supporter per turn.
-Strict restriction for Player 1: zero Supporters on the first turn of the
-game.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stadium:&lt;/b&gt; play it from your hand into the central area of the play space. If a
-Stadium is already in play (yours or the opponent's), the previous one is
-discarded. The Stadium effect applies to both players
-simultaneously.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pokémon Tool:&lt;/b&gt; attach it to a Pokémon in play (Active or
-Bench). 1 Tool per Pokémon. It stays with the Pokémon until an effect
-removes it. If the Pokémon is knocked out, the Tool goes to the discard pile
-along with it.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;ACE SPEC:&lt;/b&gt; follows all Item rules. Additionally,
-the entire deck contains &lt;b&gt;at most 1 ACE SPEC&lt;/b&gt;. The application
-validator checks this rule automatically.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Item:&lt;/b&gt; aus der Hand spielen und den Effekt sofort auflösen. Ein Item
+verwendet kein Pokémon als Kosten (außer der Text gibt es an).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Unterstützer:&lt;/b&gt; aus der Hand spielen. Nur 1 Unterstützer pro Zug.
+Strikte Einschränkung für Spieler 1: null Unterstützer im ersten Zug des
+Spiels.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stadion:&lt;/b&gt; aus der Hand in die Tischmitte spielen. Liegt bereits
+ein Stadion im Spiel (eigenes oder des Gegners), wird das vorherige
+abgeworfen. Der Stadion-Effekt gilt für beide Spieler
+gleichzeitig.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pokémon-Ausrüstung:&lt;/b&gt; an ein Pokémon im Spiel anlegen (aktiv oder
+Bank). 1 Ausrüstung pro Pokémon. Bleibt beim Pokémon, bis ein Effekt sie
+entfernt. Wird das Pokémon besiegt, geht die Ausrüstung mit in die Ablage.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ACE SPEC:&lt;/b&gt; folgt allen Item-Regeln. Zusätzlich enthält
+der gesamte Deck &lt;b&gt;höchstens 1 ACE SPEC&lt;/b&gt;. Der Validator der
+Anwendung prüft diese Regel automatisch.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;System messages (validator)&lt;/h3&gt;
+&lt;h3&gt;Systemmeldungen (Validator)&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;th&gt;Message&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deck contains 2 or more ACE SPEC.&lt;/td&gt;&lt;td&gt;"Limit of 1 ACE SPEC card per deck exceeded"&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Trainer outside the current Standard regulation.&lt;/td&gt;&lt;td&gt;"Card [name] is outside the current regulation"&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Szenario&lt;/th&gt;&lt;th&gt;Meldung&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deck enthält 2 oder mehr ACE SPEC.&lt;/td&gt;&lt;td&gt;"Limit von 1 ACE-SPEC-Karte pro Deck überschritten"&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Trainerkarte außerhalb der aktuellen Standard-Regulierung.&lt;/td&gt;&lt;td&gt;"Karte [Name] liegt außerhalb der aktuellen Regulierung"&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Stadium that discards itself:&lt;/b&gt; some Stadiums have continuous effect
-+ self-destruction under specific condition (rare).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tools that change owner:&lt;/b&gt; via effects like Pokémon swap,
-the Tool follows the Pokémon, not the player.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;ACE SPEC in a previous era:&lt;/b&gt; a category reintroduced in 2024
-(Paldean Fates). Old ACE SPEC cards (2013-2014) follow historical
-rules in Expanded format.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stadion, das sich selbst abwirft:&lt;/b&gt; manche Stadien haben einen
+Dauereffekt + Selbstzerstörung unter bestimmter Bedingung (selten).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ausrüstungen, die den Besitzer wechseln:&lt;/b&gt; durch Effekte wie
+Pokémon-Wechsel folgt die Ausrüstung dem Pokémon, nicht dem Spieler.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ACE SPEC in früheren Ären:&lt;/b&gt; Kategorie 2024 wieder eingeführt
+(Paldean Fates). Alte ACE-SPEC-Karten (2013-2014) folgen historischen
+Regeln im Format Erweitert.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Turn phases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Zugphasen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Evolução</source>
@@ -2289,39 +2431,39 @@ de Básico para Fase 2! 🚀&lt;/p&gt;
 &lt;li&gt;Cada Pokémon só evolui &lt;b&gt;1 vez por turno&lt;/b&gt;.&lt;/li&gt;
 &lt;li&gt;Quem joga primeiro &lt;b&gt;não pode evoluir no primeiro turno&lt;/b&gt;.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Evolution 🌱➡🔥&lt;/h2&gt;
+        <translation>&lt;h2&gt;Entwicklung 🌱➡🔥&lt;/h2&gt;
 
-&lt;h3&gt;What is evolving?&lt;/h3&gt;
-&lt;p&gt;Evolving is your Pokémon becoming stronger and changing form!
-Charmander becomes Charmeleon becomes Charizard! 🐲&lt;/p&gt;
+&lt;h3&gt;Was bedeutet Entwickeln?&lt;/h3&gt;
+&lt;p&gt;Entwickeln heißt, dass dein Pokémon stärker wird und seine Form ändert!
+Glumanda wird zu Glutexo wird zu Glurak! 🐲&lt;/p&gt;
 
-&lt;h3&gt;The 3 stages&lt;/h3&gt;
+&lt;h3&gt;Die 3 Stufen&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🥚 &lt;b&gt;Basic&lt;/b&gt; — played straight from hand to Bench.&lt;/li&gt;
-&lt;li&gt;🐾 &lt;b&gt;Stage 1&lt;/b&gt; — placed on top of a Basic.&lt;/li&gt;
-&lt;li&gt;👑 &lt;b&gt;Stage 2&lt;/b&gt; — placed on top of a Stage 1.&lt;/li&gt;
+&lt;li&gt;🥚 &lt;b&gt;Basis&lt;/b&gt; — direkt aus der Hand auf die Bank gespielt.&lt;/li&gt;
+&lt;li&gt;🐾 &lt;b&gt;Stufe 1&lt;/b&gt; — auf ein Basis-Pokémon gelegt.&lt;/li&gt;
+&lt;li&gt;👑 &lt;b&gt;Stufe 2&lt;/b&gt; — auf eine Stufe 1 gelegt.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Evolution line — Charizard!&lt;/h3&gt;
-&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmander 🥚&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmeleon 🐾&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard 🔥&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;h3&gt;Entwicklungsreihe — Glurak!&lt;/h3&gt;
+&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Glumanda 🥚&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Glutexo 🐾&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Glurak 🔥&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 
-&lt;h3&gt;How to evolve&lt;/h3&gt;
+&lt;h3&gt;Wie man entwickelt&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;The Pokémon must be in play since last turn (cannot have just
-arrived).&lt;/li&gt;
-&lt;li&gt;Play the evolution on top of it.&lt;/li&gt;
-&lt;li&gt;🎉 Energies and Tools stay attached!&lt;/li&gt;
-&lt;li&gt;🩹 &lt;b&gt;BONUS:&lt;/b&gt; evolving heals all special conditions!&lt;/li&gt;
+&lt;li&gt;Das Pokémon muss seit dem letzten Zug im Spiel sein (es darf nicht
+gerade angekommen sein).&lt;/li&gt;
+&lt;li&gt;Lege die Entwicklung darauf.&lt;/li&gt;
+&lt;li&gt;🎉 Die Energien und Ausrüstungen bleiben angelegt!&lt;/li&gt;
+&lt;li&gt;🩹 &lt;b&gt;BONUS:&lt;/b&gt; Entwickeln heilt alle speziellen Zustände!&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚡ Quick trick — Rare Candy&lt;/h3&gt;
-&lt;p&gt;The &lt;b&gt;Rare Candy&lt;/b&gt; card lets you skip Stage 1 and go straight
-from Basic to Stage 2! 🚀&lt;/p&gt;
+&lt;h3&gt;⚡ Schneller Trick — Rare Candy&lt;/h3&gt;
+&lt;p&gt;Die Karte &lt;b&gt;Rare Candy&lt;/b&gt; lässt dich Stufe 1 überspringen und direkt
+von Basis zu Stufe 2 entwickeln! 🚀&lt;/p&gt;
 
-&lt;h3&gt;⚠ Remember&lt;/h3&gt;
+&lt;h3&gt;⚠ Denk daran&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Each Pokémon evolves only &lt;b&gt;1 time per turn&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;cannot evolve on the first turn&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Jedes Pokémon entwickelt sich nur &lt;b&gt;1 Mal pro Zug&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Wer zuerst spielt, &lt;b&gt;darf sich im ersten Zug nicht entwickeln&lt;/b&gt;.&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -2399,80 +2541,80 @@ Charizard VMAX evolui apenas de Charizard V.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Condições especiais&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Evolution&lt;/h2&gt;
+        <translation>&lt;h2&gt;Entwicklung&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Evolution is the transformation of a Pokémon in play into a more
-powerful version of the same character. There are 3 stages in the standard
-evolutionary line:&lt;/p&gt;
+&lt;p&gt;Entwicklung ist die Verwandlung eines Pokémon im Spiel in eine
+stärkere Version desselben Charakters. Es gibt 3 Stufen in der
+normalen Entwicklungsreihe:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Basic&lt;/b&gt;: starting point. The only stage playable
-directly from hand to the Bench.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stage 1&lt;/b&gt;: evolves from a specific Basic.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stage 2&lt;/b&gt;: evolves from a specific Stage 1.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Basis&lt;/b&gt;: Ausgangspunkt. Die einzige Stufe, die direkt
+aus der Hand auf die Bank gespielt werden kann.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stufe 1&lt;/b&gt;: entwickelt sich aus einem bestimmten Basis-Pokémon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stufe 2&lt;/b&gt;: entwickelt sich aus einer bestimmten Stufe 1.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Detailed mechanics&lt;/h3&gt;
+&lt;h3&gt;Detaillierte Mechanik&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;The evolution card explicitly names the Pokémon it evolves from
-(text: "Evolves from [Name]").&lt;/li&gt;
-&lt;li&gt;Play the evolution onto the named Pokémon (Active or Bench). The
-new card goes on top; the previous one stays underneath.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Each Pokémon evolves at most 1 time per turn&lt;/b&gt;. To go from
-Basic to Stage 2 takes a minimum of 2 turns (Basic → Stage 1 turn N,
-Stage 1 → Stage 2 turn N+1), except via Rare Candy.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;"Mature evolution" restriction:&lt;/b&gt; a freshly played Pokémon (in
-the same turn) does not evolve. Wait for the next turn.&lt;/li&gt;
-&lt;li&gt;Player 1 does not evolve on the first turn of the game.&lt;/li&gt;
-&lt;li&gt;HP, attached Energies, Tools and damage counters persist
-through evolution.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution cures all special conditions&lt;/b&gt; on the
-evolved Pokémon.&lt;/li&gt;
-&lt;li&gt;Abilities and attacks of the evolution replace those of the previous form
-(use the top card).&lt;/li&gt;
+&lt;li&gt;Die Entwicklungskarte nennt ausdrücklich das Pokémon, aus dem sie sich entwickelt
+(Text: "Entwickelt sich aus [Name]").&lt;/li&gt;
+&lt;li&gt;Lege die Entwicklung auf das genannte Pokémon (aktiv oder Bank). Die
+neue Karte kommt oben drauf; die vorherige bleibt darunter.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Jedes Pokémon entwickelt sich höchstens 1 Mal pro Zug&lt;/b&gt;. Von
+Basis bis Stufe 2 dauert es mindestens 2 Züge (Basis → Stufe 1 in Zug N,
+Stufe 1 → Stufe 2 in Zug N+1), außer per Rare Candy.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Regel zur "reifen Entwicklung":&lt;/b&gt; ein gerade gespieltes Pokémon (im
+selben Zug) entwickelt sich nicht. Warte bis zum nächsten Zug.&lt;/li&gt;
+&lt;li&gt;Spieler 1 entwickelt sich nicht im ersten Zug des Spiels.&lt;/li&gt;
+&lt;li&gt;KP, angelegte Energien, Ausrüstungen und Schadensmarker bleiben
+beim Entwickeln bestehen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Entwicklung heilt alle speziellen Zustände&lt;/b&gt; des
+entwickelten Pokémon.&lt;/li&gt;
+&lt;li&gt;Fähigkeiten und Attacken der Entwicklung ersetzen die der vorherigen
+Form (es gilt die oberste Karte).&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Sample evolutionary line&lt;/h3&gt;
-&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmander&lt;br&gt;(Basic)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmeleon&lt;br&gt;(Stage 1)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(Stage 2)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;Charmander is Basic (played from hand). On the next turn after Charmander
-is in play, you play Charmeleon onto it. On the following turn, you play
-Charizard onto Charmeleon.&lt;/p&gt;
+&lt;h3&gt;Beispiel-Entwicklungsreihe&lt;/h3&gt;
+&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmander.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmander&lt;br&gt;(Basis)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_charmeleon.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charmeleon&lt;br&gt;(Stufe 1)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_evolucao.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(Stufe 2)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;Charmander ist Basis (aus der Hand gespielt). Im Zug nachdem Charmander
+im Spiel ist, wird Charmeleon darauf gelegt. Im folgenden Zug wird
+Charizard auf Charmeleon gelegt.&lt;/p&gt;
 
-&lt;h3&gt;Shortcut via Rare Candy&lt;/h3&gt;
-&lt;p&gt;The Item card &lt;i&gt;Rare Candy&lt;/i&gt; allows skipping Stage 1 and evolving
-directly from Basic → Stage 2. It applies even to a Pokémon that played
-Basic on the same turn (but not on Player 1's first turn).&lt;/p&gt;
+&lt;h3&gt;Abkürzung per Rare Candy&lt;/h3&gt;
+&lt;p&gt;Die Item-Karte &lt;i&gt;Rare Candy&lt;/i&gt; erlaubt es, Stufe 1 zu überspringen und
+direkt Basis → Stufe 2 zu entwickeln. Gilt sogar für Pokémon, die das
+Basis-Pokémon im selben Zug gespielt haben (aber nicht im ersten Zug von Spieler 1).&lt;/p&gt;
 
-&lt;h3&gt;Modern variants (subtypes)&lt;/h3&gt;
+&lt;h3&gt;Moderne Varianten (Untertypen)&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Subtype&lt;/th&gt;&lt;th&gt;Typical stage&lt;/th&gt;&lt;th&gt;Prizes awarded&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;EX (modern SV era: lowercase "ex")&lt;/td&gt;&lt;td&gt;Basic, Stage 1 or Stage 2&lt;/td&gt;&lt;td&gt;2 Prize Cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;Basic&lt;/td&gt;&lt;td&gt;2 Prize Cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;VMAX&lt;/td&gt;&lt;td&gt;Evolves from V&lt;/td&gt;&lt;td&gt;3 Prize Cards&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;VSTAR&lt;/td&gt;&lt;td&gt;Evolves from V&lt;/td&gt;&lt;td&gt;2 Prize Cards + VSTAR attack/ability (1 time per game)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;GX (previous era)&lt;/td&gt;&lt;td&gt;Basic or Stage&lt;/td&gt;&lt;td&gt;2 Prize Cards&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Untertyp&lt;/th&gt;&lt;th&gt;Typische Stufe&lt;/th&gt;&lt;th&gt;Gewährte Preise&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;EX (moderne SV-Ära: "ex" klein)&lt;/td&gt;&lt;td&gt;Basis, Stufe 1 oder Stufe 2&lt;/td&gt;&lt;td&gt;2 Preiskarten&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;V&lt;/td&gt;&lt;td&gt;Basis&lt;/td&gt;&lt;td&gt;2 Preiskarten&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VMAX&lt;/td&gt;&lt;td&gt;Entwickelt sich aus V&lt;/td&gt;&lt;td&gt;3 Preiskarten&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VSTAR&lt;/td&gt;&lt;td&gt;Entwickelt sich aus V&lt;/td&gt;&lt;td&gt;2 Preiskarten + VSTAR-Attacke/-Fähigkeit (1 Mal pro Spiel)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GX (frühere Ära)&lt;/td&gt;&lt;td&gt;Basis oder Stufe&lt;/td&gt;&lt;td&gt;2 Preiskarten&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Return to hand:&lt;/b&gt; effects like &lt;i&gt;Boss's Orders&lt;/i&gt; do not
-undo evolution. But cards that return Pokémon to hand (&lt;i&gt;Switch
-Cart&lt;/i&gt;) take all evolutions with them.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution on Player 1 turn 1:&lt;/b&gt; prohibited. Wait for turn 2.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pokémon ex/V does not evolve from a common Pokémon:&lt;/b&gt; the evolutionary
-relationship respects the subtype. E.g.: Charizard ex evolves from Charmeleon (any);
-Charizard VMAX evolves only from Charizard V.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Rückkehr auf die Hand:&lt;/b&gt; Effekte wie &lt;i&gt;Boss's Orders&lt;/i&gt; machen
+keine Entwicklung rückgängig. Aber Karten, die Pokémon auf die Hand zurücknehmen (&lt;i&gt;Switch
+Cart&lt;/i&gt;), nehmen alle Entwicklungen mit.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Entwicklung bei Spieler 1, Zug 1:&lt;/b&gt; verboten. Warte bis Zug 2.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ex-/V-Pokémon entwickelt sich nicht aus einem gewöhnlichen Pokémon:&lt;/b&gt; die Entwicklungsbeziehung
+beachtet den Untertyp. Z. B.: Charizard ex entwickelt sich aus Charmeleon (beliebig);
+Charizard VMAX entwickelt sich nur aus Charizard V.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;Problembehebung&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The Pokémon does not have the correct predecessor in play.&lt;/td&gt;&lt;td&gt;The evolution is invalid. Wait or redirect strategy.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Basic Pokémon played on the same turn.&lt;/td&gt;&lt;td&gt;Evolution blocked. Wait for the next turn (or use Rare Candy if applicable).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tries to evolve 2× on the same turn (same Pokémon).&lt;/td&gt;&lt;td&gt;The second evolution is invalid. Strict limit of 1 evolution per Pokémon per turn.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Wenn&lt;/th&gt;&lt;th&gt;Dann&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Das Pokémon hat nicht den richtigen Vorgänger im Spiel.&lt;/td&gt;&lt;td&gt;Die Entwicklung ist ungültig. Warte oder ändere die Strategie.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Basis-Pokémon im selben Zug gespielt.&lt;/td&gt;&lt;td&gt;Entwicklung blockiert. Warte bis zum nächsten Zug (oder nutze Rare Candy, falls möglich).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Versuch, 2× im selben Zug zu entwickeln (dasselbe Pokémon).&lt;/td&gt;&lt;td&gt;Die zweite Entwicklung ist ungültig. Striktes Limit von 1 Entwicklung pro Pokémon pro Zug.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Special Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Spezielle Zustände&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Energia básica vs especial</source>
@@ -2566,93 +2708,93 @@ verifique o texto da carta.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Energy: basic vs special&lt;/h2&gt;
+        <translation>&lt;h2&gt;Energie: Basis vs. Spezial&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Energy is the resource needed to execute attacks. Each attack
-lists the required Energy symbols in its cost. The player
-attaches &lt;b&gt;1 Energy from hand per turn&lt;/b&gt; to a Pokémon in play
-(Active or Bench), unless special effects apply.&lt;/p&gt;
+&lt;p&gt;Energie ist die Ressource, die zum Ausführen von Attacken nötig ist. Jede Attacke
+listet die erforderlichen Energiesymbole in ihren Kosten. Der Spieler
+legt &lt;b&gt;1 Energie aus der Hand pro Zug&lt;/b&gt; an ein Pokémon im Spiel an
+(aktiv oder Bank), außer durch besondere Effekte.&lt;/p&gt;
 
-&lt;h3&gt;Energy types&lt;/h3&gt;
+&lt;h3&gt;Energiearten&lt;/h3&gt;
 
-&lt;h4&gt;Elemental types throughout TCG history&lt;/h4&gt;
-&lt;p&gt;11 types in total. The first 8 have a corresponding Basic Energy
-card and are active in the current Standard:&lt;/p&gt;
+&lt;h4&gt;Elementartypen im Lauf der TCG-Geschichte&lt;/h4&gt;
+&lt;p&gt;Insgesamt 11 Typen. Die ersten 8 haben eine entsprechende
+Basis-Energiekarte und sind im aktuellen Standard aktiv:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🌿 &lt;b&gt;Grass&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;🔥 &lt;b&gt;Fire&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;💧 &lt;b&gt;Water&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;⚡ &lt;b&gt;Lightning&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;🔮 &lt;b&gt;Psychic&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;👊 &lt;b&gt;Fighting&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;🌑 &lt;b&gt;Darkness&lt;/b&gt; — active in current Standard.&lt;/li&gt;
-&lt;li&gt;⚙ &lt;b&gt;Metal&lt;/b&gt; — active in current Standard.&lt;/li&gt;
+&lt;li&gt;🌿 &lt;b&gt;Pflanze&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;🔥 &lt;b&gt;Feuer&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;💧 &lt;b&gt;Wasser&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;⚡ &lt;b&gt;Elektro&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;🔮 &lt;b&gt;Psycho&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;👊 &lt;b&gt;Kampf&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;🌑 &lt;b&gt;Finsternis&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
+&lt;li&gt;⚙ &lt;b&gt;Metall&lt;/b&gt; — im aktuellen Standard aktiv.&lt;/li&gt;
 &lt;li&gt;&lt;img src="qrc:/tipos/Colorless.png" width="20" height="20" /&gt;
-&lt;b&gt;Colorless&lt;/b&gt; — neutral category. Pokémon like Eevee, Snorlax,
-Pidgey, Rattata, Meowth and Furret belong to this category in the TCG.
-&lt;b&gt;There is no Basic Colorless Energy card&lt;/b&gt; — the neutral
-symbol in attack cost is satisfied by any type of Energy
-attached (basic or special).&lt;/li&gt;
-&lt;li&gt;🧚 &lt;b&gt;Fairy&lt;/b&gt; — &lt;b&gt;discontinued in 2020&lt;/b&gt; (Sword &amp;amp;
-Shield era). Existing Fairy cards remain playable in Expanded
-format. Pokémon previously of Fairy type (Sylveon, Gardevoir, Mr. Mime,
-Clefairy) were reclassified as Psychic in the current Standard.&lt;/li&gt;
-&lt;li&gt;🐉 &lt;b&gt;Dragon&lt;/b&gt; — no corresponding Basic Energy card.
-Dragon Pokémon attacks require combinations of other Energies
-(typically 2 or 3 different types).&lt;/li&gt;
+&lt;b&gt;Farblos&lt;/b&gt; — neutrale Kategorie. Pokémon wie Evoli, Relaxo,
+Taubsi, Rattfratz, Mauzi und Wiesenior gehören im TCG zu dieser Kategorie.
+&lt;b&gt;Es gibt keine farblose Basis-Energiekarte&lt;/b&gt; — das neutrale
+Symbol in den Angriffskosten wird durch jede angelegte Energie
+erfüllt (Basis oder Spezial).&lt;/li&gt;
+&lt;li&gt;🧚 &lt;b&gt;Fee&lt;/b&gt; — &lt;b&gt;2020 eingestellt&lt;/b&gt; (Ära Sword &amp;amp;
+Shield). Bestehende Fee-Karten bleiben im Format
+Erweitert spielbar. Pokémon, die zuvor vom Typ Fee waren (Feelinara, Guardevoir, Pantimos,
+Piepi), wurden im aktuellen Standard als Psycho neu eingestuft.&lt;/li&gt;
+&lt;li&gt;🐉 &lt;b&gt;Drache&lt;/b&gt; — ohne entsprechende Basis-Energiekarte.
+Attacken von Drachen-Pokémon erfordern Kombinationen anderer Energien
+(typischerweise 2 oder 3 verschiedene Typen).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;&lt;b&gt;Characteristic:&lt;/b&gt; no effect text. Provides only 1 unit
-of Energy of the corresponding type. &lt;b&gt;May be included in unlimited
-quantity&lt;/b&gt; in the deck.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Eigenschaft:&lt;/b&gt; ohne Effekttext. Liefert nur 1 Einheit
+Energie des entsprechenden Typs. &lt;b&gt;Kann in unbegrenzter Menge&lt;/b&gt;
+in den Deck aufgenommen werden.&lt;/p&gt;
 
-&lt;h4&gt;Special Energy&lt;/h4&gt;
-&lt;p&gt;Energy cards with additional effect text. Provides energy +
-bonus (heal, shield, extra damage, type change, etc.). Follows the normal
-rule of &lt;b&gt;maximum 4 copies per canonical name&lt;/b&gt; in the deck.&lt;/p&gt;
+&lt;h4&gt;Spezial-Energie&lt;/h4&gt;
+&lt;p&gt;Energiekarten mit zusätzlichem Effekttext. Liefern Energie +
+Bonus (Heilung, Schild, Zusatzschaden, Typänderung usw.). Folgen der
+normalen Regel von &lt;b&gt;höchstens 4 Exemplaren pro kanonischem Namen&lt;/b&gt; im Deck.&lt;/p&gt;
 
-&lt;p&gt;Common examples:&lt;/p&gt;
+&lt;p&gt;Häufige Beispiele:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;i&gt;Double Turbo Energy&lt;/i&gt; (provides 2 Colorless + reduces damage by 20)&lt;/li&gt;
-&lt;li&gt;&lt;i&gt;Capture Energy&lt;/i&gt; (searches for a Basic when attached)&lt;/li&gt;
-&lt;li&gt;&lt;i&gt;Reversal Energy&lt;/i&gt; (provides combination if Pokémon has 3+ damage
-counters)&lt;/li&gt;
-&lt;li&gt;&lt;i&gt;Jet Energy&lt;/i&gt; (provides 1 Colorless + allows switching the Active Pokémon)&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Double Turbo Energy&lt;/i&gt; (liefert 2 Farblos + senkt Schaden um 20)&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Capture Energy&lt;/i&gt; (sucht beim Anlegen ein Basis-Pokémon)&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Reversal Energy&lt;/i&gt; (liefert eine Kombination, wenn das Pokémon 3+ Schadensmarker
+hat)&lt;/li&gt;
+&lt;li&gt;&lt;i&gt;Jet Energy&lt;/i&gt; (liefert 1 Farblos + erlaubt, das aktive Pokémon zu wechseln)&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Colorless Energy&lt;/h3&gt;
-&lt;p&gt;⭐ symbol in attack cost. Accepts &lt;b&gt;any type&lt;/b&gt; of Energy
-(basic or special). There is no "Basic Colorless Energy" card — the
-Colorless symbol is always satisfied by other Energies.&lt;/p&gt;
+&lt;h3&gt;Farblose Energie&lt;/h3&gt;
+&lt;p&gt;Symbol ⭐ in den Angriffskosten. Akzeptiert &lt;b&gt;jede Art&lt;/b&gt; von Energie
+(Basis oder Spezial). Es gibt keine Karte "farblose Basis-Energie" — das
+Farblos-Symbol wird immer durch andere Energien erfüllt.&lt;/p&gt;
 
-&lt;h3&gt;Attachment per turn&lt;/h3&gt;
+&lt;h3&gt;Anlegen pro Zug&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Rule&lt;/th&gt;&lt;th&gt;Detail&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Limit per turn&lt;/td&gt;&lt;td&gt;1 Energy attached from hand.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Effects that add attachments&lt;/td&gt;&lt;td&gt;Specific abilities (e.g., Magnezone &lt;i&gt;Magnetic Charge&lt;/i&gt;) or cards like &lt;i&gt;Energy Switch&lt;/i&gt; allow moving Energies already in play without using the turn's attachment.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Attached Energy does not return to hand by choice&lt;/td&gt;&lt;td&gt;Only specific effects (forced discard, return) take Energy off Pokémon in play.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Regel&lt;/th&gt;&lt;th&gt;Detail&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Limit pro Zug&lt;/td&gt;&lt;td&gt;1 aus der Hand angelegte Energie.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Effekte, die weitere Anlagen erlauben&lt;/td&gt;&lt;td&gt;Bestimmte Fähigkeiten (z. B. Magnezone &lt;i&gt;Magnetic Charge&lt;/i&gt;) oder Karten wie &lt;i&gt;Energy Switch&lt;/i&gt; erlauben, bereits im Spiel befindliche Energien zu bewegen, ohne das Anlegen des Zuges zu verbrauchen.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Angelegte Energie kehrt nicht freiwillig auf die Hand zurück&lt;/td&gt;&lt;td&gt;Nur bestimmte Effekte (erzwungenes Abwerfen, Rückkehr) nehmen Energie von einem Pokémon im Spiel.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Forgetting to attach:&lt;/b&gt; the turn's attachment is optional. If
-not used, the opportunity is lost (does not accumulate).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Energy on a knocked-out Pokémon:&lt;/b&gt; goes to the discard pile along with
-the Pokémon.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Special Energy counts as which type?&lt;/b&gt; It counts as Colorless
-for generic costs, or as the type declared in the text. Always
-check the card text.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Anlegen vergessen:&lt;/b&gt; das Anlegen des Zuges ist freiwillig. Wird
+es nicht genutzt, verfällt die Gelegenheit des Zuges (sie summiert sich nicht).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Energie an einem besiegten Pokémon:&lt;/b&gt; geht mit
+dem Pokémon in die Ablage.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Als welcher Typ zählt Spezial-Energie?&lt;/b&gt; Sie zählt als Farblos
+für allgemeine Kosten oder als der im Text angegebene Typ. Prüfe stets
+den Kartentext.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Validator messages&lt;/h3&gt;
+&lt;h3&gt;Validator-Meldungen&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deck with 30 Basic Fire Energies.&lt;/td&gt;&lt;td&gt;Valid. Basic Energies have no limit.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deck with 5 copies of &lt;i&gt;Double Turbo Energy&lt;/i&gt;.&lt;/td&gt;&lt;td&gt;Invalid. Special Energy follows the limit of 4 per name.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Szenario&lt;/th&gt;&lt;th&gt;Ergebnis&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deck mit 30 Basis-Feuer-Energien.&lt;/td&gt;&lt;td&gt;Gültig. Basis-Energien haben kein Limit.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deck mit 5 Exemplaren von &lt;i&gt;Double Turbo Energy&lt;/i&gt;.&lt;/td&gt;&lt;td&gt;Ungültig. Spezial-Energie unterliegt dem Limit von 4 pro Name.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Rückzug und Energiekosten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Como vencer</source>
@@ -2718,65 +2860,65 @@ jogador da vez se ambos cumpriram exatamente "Sem Pokémon em jogo").&lt;/li&gt;
 momento. Não há penalidade.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Fases do turno&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Pokémon Ativo e Banco&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;How to win the match&lt;/h2&gt;
+        <translation>&lt;h2&gt;Wie man die Partie gewinnt&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;The match ends when one of the 3 win conditions is met.
-There is no turn limit for natural ending; in official tournaments,
-there is a timed limit (50 minutes + 3 extra turns).&lt;/p&gt;
+&lt;p&gt;Die Partie endet, wenn eine der 3 Siegbedingungen erfüllt ist.
+Für das natürliche Ende gibt es kein Zuglimit; im offiziellen Turnier
+gilt ein zeitliches Limit (50 Minuten + 3 Zusatzzüge).&lt;/p&gt;
 
-&lt;h3&gt;Win conditions&lt;/h3&gt;
+&lt;h3&gt;Siegbedingungen&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th&gt;Who wins&lt;/th&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Bedingung&lt;/th&gt;&lt;th&gt;Beschreibung&lt;/th&gt;&lt;th&gt;Wer gewinnt&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Take all Prize Cards&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;Collect the 6 (or 4 or 3) initial Prize Cards by knocking out the opponent's Pokémon.&lt;/td&gt;
-&lt;td&gt;Player who collected all prizes.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Alle Preiskarten nehmen&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Die 6 (oder 4 oder 3) anfänglichen Preiskarten durch Besiegen gegnerischer Pokémon einsammeln.&lt;/td&gt;
+&lt;td&gt;Spieler, der alle Preise eingesammelt hat.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;No Pokémon in play&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The opponent has no Active Pokémon nor any on the Bench after a knockout.&lt;/td&gt;
-&lt;td&gt;Opposing player.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Keine Pokémon im Spiel&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Der Gegner hat nach einem KO weder ein aktives Pokémon noch eines auf der Bank.&lt;/td&gt;
+&lt;td&gt;Der gegnerische Spieler.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;No cards in deck&lt;/b&gt;&lt;/td&gt;
-&lt;td&gt;The opponent is unable to draw a card during the mandatory draw phase (empty deck).&lt;/td&gt;
-&lt;td&gt;Opposing player.&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Keine Karten im Deck&lt;/b&gt;&lt;/td&gt;
+&lt;td&gt;Der Gegner kann in seiner Pflichtziehphase keine Karte ziehen (leerer Deck).&lt;/td&gt;
+&lt;td&gt;Der gegnerische Spieler.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Prizes awarded per knockout&lt;/h3&gt;
+&lt;h3&gt;Preise pro KO&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type of Pokémon knocked out&lt;/th&gt;&lt;th&gt;Prizes awarded&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Common Pokémon (Basic, Stage 1, Stage 2 with no special subtype)&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pokémon ex / V / VSTAR / GX / EX (previous era)&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Art des besiegten Pokémon&lt;/th&gt;&lt;th&gt;Gewährte Preise&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Gewöhnliches Pokémon (Basis, Stufe 1, Stufe 2 ohne besonderen Untertyp)&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pokémon ex / V / VSTAR / GX / EX (frühere Ära)&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Pokémon VMAX&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Prize size in alternative formats&lt;/h3&gt;
+&lt;h3&gt;Preisanzahl in alternativen Formaten&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Standard Format (60 cards):&lt;/b&gt; 6 prizes.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Reduced Format (40 cards, casual):&lt;/b&gt; 4 prizes.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Beginner Format (30 cards):&lt;/b&gt; 3 prizes.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Standard-Format (60 Karten):&lt;/b&gt; 6 Preise.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Reduziertes Format (40 Karten, casual):&lt;/b&gt; 4 Preise.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Einsteiger-Format (30 Karten):&lt;/b&gt; 3 Preise.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Special cases (simultaneous KO)&lt;/h3&gt;
-&lt;p&gt;When both players knock out Pokémon in the same event (e.g., damage
-from Confusion defeats the Active Pokémon + an attack defeats the opponent):&lt;/p&gt;
+&lt;h3&gt;Sonderfälle (gleichzeitiges KO)&lt;/h3&gt;
+&lt;p&gt;Wenn beide Spieler im selben Ereignis Pokémon besiegen (z. B.
+Verwirrungsschaden besiegt das eigene aktive Pokémon + eine Attacke besiegt den Gegner):&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;Resolve the KO caused by the player whose turn it is first.&lt;/li&gt;
-&lt;li&gt;If the active player wins the match, they win (even if the opponent
-also had a condition met).&lt;/li&gt;
-&lt;li&gt;If both met conditions simultaneously and the active player did not
-win, fall back on the rule's tiebreaker (SV era: victory awarded to the
-active player if both met exactly "No Pokémon in play").&lt;/li&gt;
+&lt;li&gt;Löse das KO des Spielers am Zug zuerst auf.&lt;/li&gt;
+&lt;li&gt;Gewinnt der Spieler am Zug die Partie, gewinnt er (auch wenn der Gegner
+ebenfalls eine Bedingung erfüllt hätte).&lt;/li&gt;
+&lt;li&gt;Erfüllen beide gleichzeitig Bedingungen und der Spieler am Zug hat nicht
+gewonnen, greife auf die Entscheidungsregel zurück (SV-Ära: Sieg wird dem
+Spieler am Zug zugesprochen, wenn beide exakt "Keine Pokémon im Spiel" erfüllen).&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Victory by concession&lt;/h3&gt;
-&lt;p&gt;In tournaments, any player can concede the match at any
-moment. There is no penalty.&lt;/p&gt;
+&lt;h3&gt;Sieg durch Aufgabe&lt;/h3&gt;
+&lt;p&gt;Im Turnier kann jeder Spieler die Partie jederzeit aufgeben. Es gibt
+keine Strafe.&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Turn phases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Active Pokémon and Bench&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.fases"&gt;Zugphasen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ativo_banco"&gt;Aktives Pokémon und Bank&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Pesquisar cartas</source>
@@ -2784,7 +2926,7 @@ moment. There is no penalty.&lt;/p&gt;
     </message>
     <message>
         <source>&lt;h2&gt;Buscar cartas&lt;/h2&gt;&lt;p&gt;Na aba &lt;b&gt;Pesquisa&lt;/b&gt;, digite o nome do Pokémon que você quer ver. Pikachu, Charizard, Mewtwo... 🔎&lt;/p&gt;&lt;p&gt;Use os botões coloridos para filtrar por tipo: EX, GX, V, e mais!&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Search cards&lt;/h2&gt;&lt;p&gt;In the &lt;b&gt;Search&lt;/b&gt; tab, type the name of the Pokémon you want to see. Pikachu, Charizard, Mewtwo... 🔎&lt;/p&gt;&lt;p&gt;Use the colored buttons to filter by type: EX, GX, V, and more!&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Karten suchen&lt;/h2&gt;&lt;p&gt;Gib im Tab &lt;b&gt;Suche&lt;/b&gt; den Namen des Pokémon ein, das du sehen willst. Pikachu, Glurak, Mewtu... 🔎&lt;/p&gt;&lt;p&gt;Nutze die farbigen Schaltflächen, um nach Typ zu filtern: EX, GX, V und mehr!&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Pesquisar cartas&lt;/h2&gt;
@@ -2803,22 +2945,22 @@ moment. There is no penalty.&lt;/p&gt;
 &lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — só cartas com PV entre 100 e 200&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Quando uma busca está em andamento, o botão &lt;b&gt;Stop&lt;/b&gt; fica disponível para interrompê-la (útil em redes lentas).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Search cards&lt;/h2&gt;
-&lt;p&gt;The search area is where you look for cards to see details or add to a deck. The canonical name (without accent, in English) is the most reliable way to find the right card.&lt;/p&gt;
+        <translation>&lt;h2&gt;Karten suchen&lt;/h2&gt;
+&lt;p&gt;Der Suchbereich ist der Ort, an dem du nach Karten suchst, um Details zu sehen oder sie einem Deck hinzuzufügen. Der kanonische Name (ohne Akzente, auf Englisch) ist am zuverlässigsten, um die richtige Karte zu finden.&lt;/p&gt;
 
-&lt;h3&gt;How it works&lt;/h3&gt;
-&lt;p&gt;The top bar accepts free text — type the name of a Pokémon, Trainer, Item or Energy and press &lt;b&gt;Enter&lt;/b&gt; or click &lt;b&gt;Search&lt;/b&gt;. The app queries an official card database via the internet and shows the results in a visual grid.&lt;/p&gt;
-&lt;p&gt;Next to the search are &lt;b&gt;filter chips&lt;/b&gt; (small buttons): EX, Mega, GX, V, VMAX, Single Prizer. Click one to show only cards of that type. You can combine several at the same time.&lt;/p&gt;
+&lt;h3&gt;Wie es funktioniert&lt;/h3&gt;
+&lt;p&gt;Die obere Leiste akzeptiert freien Text — gib den Namen eines Pokémon, Trainers, Items oder einer Energie ein und drücke &lt;b&gt;Enter&lt;/b&gt; oder klicke auf &lt;b&gt;Suchen&lt;/b&gt;. Die Anwendung fragt über das Internet eine offizielle Kartendatenbank ab und zeigt die Ergebnisse in einem visuellen Raster.&lt;/p&gt;
+&lt;p&gt;Neben der Suche gibt es &lt;b&gt;Filter-Chips&lt;/b&gt; (kleine Schaltflächen): EX, Mega, GX, V, VMAX, Single Prizer. Klicke einen an, um nur Karten dieses Typs anzuzeigen. Du kannst mehrere zugleich kombinieren.&lt;/p&gt;
 
-&lt;h3&gt;Advanced operators&lt;/h3&gt;
-&lt;p&gt;The search bar accepts a special syntax to refine results. See the "Advanced search" section for full details.&lt;/p&gt;
-&lt;p&gt;Quick examples:&lt;/p&gt;
+&lt;h3&gt;Erweiterte Operatoren&lt;/h3&gt;
+&lt;p&gt;Die Suchleiste akzeptiert eine spezielle Syntax zum Verfeinern der Ergebnisse. Siehe den Abschnitt "Erweiterte Suche" für vollständige Details.&lt;/p&gt;
+&lt;p&gt;Schnelle Beispiele:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;name:Pikachu&lt;/code&gt; — only cards with name containing "Pikachu"&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;set.id:sv1&lt;/code&gt; — only cards from "Scarlet &amp;amp; Violet base" set&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — only cards with HP between 100 and 200&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;name:Pikachu&lt;/code&gt; — nur Karten, deren Name "Pikachu" enthält&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;set.id:sv1&lt;/code&gt; — nur Karten der Erweiterung "Scarlet &amp;amp; Violet base"&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt; — nur Karten mit KP zwischen 100 und 200&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;When a search is in progress, the &lt;b&gt;Stop&lt;/b&gt; button is available to interrupt it (useful on slow networks).&lt;/p&gt;</translation>
+&lt;p&gt;Während eine Suche läuft, ist die Schaltfläche &lt;b&gt;Stop&lt;/b&gt; verfügbar, um sie abzubrechen (nützlich in langsamen Netzen).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Busca avançada&lt;/h2&gt;
@@ -2845,30 +2987,30 @@ moment. There is no penalty.&lt;/p&gt;
 &lt;li&gt;&lt;b&gt;campo:valor&lt;/b&gt; — filtra por campo específico (name, hp, types, set.id, supertype, subtypes, regulationMark)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Se a sintaxe estiver errada, a busca pode não retornar nada — verifique aspas e parênteses.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Advanced search&lt;/h2&gt;
-&lt;p&gt;Beyond typing a simple name, you can use a syntax that allows combining criteria. This syntax is the same used by search databases worldwide — worth learning if you search for cards frequently.&lt;/p&gt;
+        <translation>&lt;h2&gt;Erweiterte Suche&lt;/h2&gt;
+&lt;p&gt;Außer einen einfachen Namen einzugeben, kannst du eine Syntax nutzen, die das Kombinieren von Kriterien erlaubt. Diese Syntax ist dieselbe, die Suchdatenbanken weltweit verwenden — es lohnt sich, sie zu lernen, wenn du häufig nach Karten suchst.&lt;/p&gt;
 
-&lt;h3&gt;Practical examples&lt;/h3&gt;
+&lt;h3&gt;Praktische Beispiele&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;What you want&lt;/th&gt;&lt;th&gt;How to type&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Pikachu from any set&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Pikachu&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard ex (exact text)&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:"Charizard ex"&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cards from the "Twilight Masquerade" set&lt;/td&gt;&lt;td&gt;&lt;code&gt;set.id:sv6&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cards with HP between 100 and 200&lt;/td&gt;&lt;td&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fire-type Pokémon&lt;/td&gt;&lt;td&gt;&lt;code&gt;types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard AND Fire type&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard AND types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard OR Blastoise&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard OR name:Blastoise&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Not Pokémon (only Trainer/Energy)&lt;/td&gt;&lt;td&gt;&lt;code&gt;NOT supertype:Pokémon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Was du willst&lt;/th&gt;&lt;th&gt;Wie du es eingibst&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pikachu aus jeder Erweiterung&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Pikachu&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard ex (exakter Text)&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:"Charizard ex"&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Karten der Erweiterung "Twilight Masquerade"&lt;/td&gt;&lt;td&gt;&lt;code&gt;set.id:sv6&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Karten mit KP zwischen 100 und 200&lt;/td&gt;&lt;td&gt;&lt;code&gt;hp:[100 TO 200]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pokémon vom Typ Feuer&lt;/td&gt;&lt;td&gt;&lt;code&gt;types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard UND vom Typ Feuer&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard AND types:Fire&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard ODER Blastoise&lt;/td&gt;&lt;td&gt;&lt;code&gt;name:Charizard OR name:Blastoise&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kein Pokémon (nur Trainer/Energie)&lt;/td&gt;&lt;td&gt;&lt;code&gt;NOT supertype:Pokémon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Available operators&lt;/h3&gt;
+&lt;h3&gt;Verfügbare Operatoren&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;AND, OR, NOT&lt;/b&gt; — logical combinations (always uppercase)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;"exact phrase"&lt;/b&gt; — double quotes for literal text&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;[N TO M]&lt;/b&gt; — numeric range&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;field:value&lt;/b&gt; — filter by specific field (name, hp, types, set.id, supertype, subtypes, regulationMark)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;AND, OR, NOT&lt;/b&gt; — logische Kombinationen (immer in Großbuchstaben)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;"exakte Phrase"&lt;/b&gt; — doppelte Anführungszeichen für wörtlichen Text&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;[N TO M]&lt;/b&gt; — Zahlenbereich&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;feld:wert&lt;/b&gt; — filtert nach bestimmtem Feld (name, hp, types, set.id, supertype, subtypes, regulationMark)&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;If the syntax is wrong, the search may return nothing — check quotes and parentheses.&lt;/p&gt;</translation>
+&lt;p&gt;Ist die Syntax falsch, liefert die Suche eventuell nichts — prüfe Anführungszeichen und Klammern.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Aba Carta (detalhes)&lt;/h2&gt;
@@ -2883,18 +3025,18 @@ moment. There is no penalty.&lt;/p&gt;
 &lt;h3&gt;Cache local&lt;/h3&gt;
 &lt;p&gt;As cartas que você visualiza ficam guardadas no seu computador (cache local) por 7 dias. Isso significa que se você abrir a mesma carta de novo, ela carrega instantaneamente sem usar internet. O cache é limpo automaticamente quando expira.&lt;/p&gt;
 &lt;p&gt;Você pode forçar limpeza do cache em &lt;b&gt;Configurações&lt;/b&gt; se precisar economizar espaço ou se uma carta foi atualizada e o app está mostrando dados antigos.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Card Tab (details)&lt;/h2&gt;
-&lt;p&gt;When clicking a card in the search grid, a dedicated tab opens with all the details of that card: high-resolution image, name, set, number, rarity, HP, type, attacks, abilities, weakness, resistance, retreat cost and regulation mark.&lt;/p&gt;
+        <translation>&lt;h2&gt;Karten-Tab (Details)&lt;/h2&gt;
+&lt;p&gt;Beim Klick auf eine Karte im Suchraster öffnet sich ein eigener Tab mit allen Details dieser Karte: hochauflösendes Bild, Name, Erweiterung, Nummer, Seltenheit, KP, Typ, Attacken, Fähigkeiten, Schwäche, Resistenz, Rückzugskosten und Regulierungszeichen.&lt;/p&gt;
 
-&lt;h3&gt;Available functions&lt;/h3&gt;
+&lt;h3&gt;Verfügbare Funktionen&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;+ Add to deck&lt;/b&gt;: opens a selector to choose which deck to add the card to. If you have no deck created, offers to create a new one.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tournament results&lt;/b&gt;: if the card was used in decks that won or placed well in recent tournaments (Limitless TCG), a list with direct link appears.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;+ Zu Deck hinzufügen&lt;/b&gt;: öffnet eine Auswahl, in welchem Deck die Karte hinzugefügt wird. Wenn du noch keinen Deck angelegt hast, wird angeboten, einen neuen zu erstellen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Turnierergebnisse&lt;/b&gt;: wurde die Karte in Decks verwendet, die in jüngsten Turnieren (Limitless TCG) gewonnen oder gut platziert waren, erscheint eine Liste mit Direktlink.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Local cache&lt;/h3&gt;
-&lt;p&gt;The cards you view are kept on your computer (local cache) for 7 days. This means if you open the same card again, it loads instantly without using the internet. The cache is cleaned automatically when it expires.&lt;/p&gt;
-&lt;p&gt;You can force cache cleanup in &lt;b&gt;Settings&lt;/b&gt; if you need to save space or if a card was updated and the app is showing old data.&lt;/p&gt;</translation>
+&lt;h3&gt;Lokaler Cache&lt;/h3&gt;
+&lt;p&gt;Die Karten, die du ansiehst, werden 7 Tage lang auf deinem Computer gespeichert (lokaler Cache). Das bedeutet: Öffnest du dieselbe Karte erneut, lädt sie sofort ohne Internet. Der Cache wird automatisch geleert, wenn er abläuft.&lt;/p&gt;
+&lt;p&gt;Du kannst das Leeren des Caches in den &lt;b&gt;Einstellungen&lt;/b&gt; erzwingen, wenn du Speicherplatz sparen willst oder eine Karte aktualisiert wurde und die App alte Daten anzeigt.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks — montagem e gerenciamento&lt;/h2&gt;
@@ -2924,33 +3066,33 @@ aplicativo. Sem necessidade de "Salvar" manual. A persistência é
 imediata após cada modificação.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Lista de decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Montador de decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Regras de Jogo (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Decks — building and management&lt;/h2&gt;
+        <translation>&lt;h2&gt;Decks — Bau und Verwaltung&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;A deck is an ordered set of cards the player uses in a
-match. Official Pokémon TCG requires exactly 60 cards. This
-section of the app covers all deck-related flows.&lt;/p&gt;
+&lt;p&gt;Ein Deck ist eine geordnete Sammlung von Karten, die der Spieler in einer
+Partie nutzt. Das offizielle Pokémon TCG verlangt genau 60 Karten. Dieser
+Abschnitt der Anwendung deckt alle deckbezogenen Abläufe ab.&lt;/p&gt;
 
-&lt;h3&gt;Structure of this section&lt;/h3&gt;
+&lt;h3&gt;Aufbau dieses Abschnitts&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Deck list&lt;/b&gt; — overview of saved decks.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Deck builder&lt;/b&gt; — main editing interface.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Construction rules&lt;/b&gt; — official restrictions validated
-automatically.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Custom target size&lt;/b&gt; — non-official formats
-(40, 30 cards).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Synergy&lt;/b&gt; — automated suggestions based on
-competitive statistics.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Import&lt;/b&gt; — bring decks from PTCGL or Limitless TCG.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Export&lt;/b&gt; — send to PTCGL (text) or registration PDF.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Deckliste&lt;/b&gt; — Übersicht über die gespeicherten Decks.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Deckbuilder&lt;/b&gt; — die zentrale Bearbeitungsoberfläche.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Deckbau-Regeln&lt;/b&gt; — offizielle Einschränkungen, automatisch
+geprüft.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Eigene Zielgröße&lt;/b&gt; — inoffizielle Formate
+(40, 30 Karten).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Synergie&lt;/b&gt; — automatisierte Vorschläge auf Basis
+kompetitiver Statistiken.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Importieren&lt;/b&gt; — Decks aus PTCGL oder Limitless TCG holen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Exportieren&lt;/b&gt; — nach PTCGL (Text) oder als Anmelde-PDF senden.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Persistence&lt;/h3&gt;
-&lt;p&gt;Decks are saved automatically in the app's local database.
-No manual "Save" needed. Persistence is immediate after every
-modification.&lt;/p&gt;
+&lt;h3&gt;Persistenz&lt;/h3&gt;
+&lt;p&gt;Decks werden automatisch in der lokalen Datenbank der
+Anwendung gespeichert. Kein manuelles "Speichern" nötig. Die Persistenz ist
+sofort nach jeder Änderung wirksam.&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Deck list&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Deck builder&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Game Rules (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.hub"&gt;Deckliste&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.deckbuilder"&gt;Deckbuilder&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Spielregeln (TCG)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Lista de decks&lt;/h2&gt;
@@ -2971,24 +3113,24 @@ modification.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;p&gt;Os decks ficam salvos no seu computador. Você pode ter quantos quiser. Se exportar para PDF, gera uma folha de papel com todas as cartas (útil para mostrar em torneio).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Deck list&lt;/h2&gt;
-&lt;p&gt;The "Decks" tab shows all decks you have created or imported. Each deck appears with:&lt;/p&gt;
+        <translation>&lt;h2&gt;Deckliste&lt;/h2&gt;
+&lt;p&gt;Der Tab "Decks" zeigt alle Decks, die du erstellt oder importiert hast. Jeder Deck erscheint mit:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Name (you define on creation)&lt;/li&gt;
-&lt;li&gt;Total cards (60 official, or custom)&lt;/li&gt;
-&lt;li&gt;Format detected automatically (Standard, Expanded, or Casual)&lt;/li&gt;
+&lt;li&gt;Name (legst du beim Erstellen fest)&lt;/li&gt;
+&lt;li&gt;Gesamtkarten (60 offiziell oder eigene Zahl)&lt;/li&gt;
+&lt;li&gt;Automatisch erkanntes Format (Standard, Erweitert oder Casual)&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Available actions&lt;/h3&gt;
+&lt;h3&gt;Verfügbare Aktionen&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;+ New deck&lt;/b&gt;: creates an empty deck. Asks for the name.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Import text&lt;/b&gt;: paste a list in PTCGL format (from official Pokémon TCG Live) or a Limitless TCG link.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Click on a deck&lt;/b&gt;: opens the Deck Builder for editing.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Right-click on a deck&lt;/b&gt;: menu with Duplicate, Export, Delete.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Select and Delete&lt;/b&gt;: removes the deck. Asks for confirmation because deletion is permanent.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;+ Neuer Deck&lt;/b&gt;: erstellt einen leeren Deck. Fragt nach dem Namen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Text importieren&lt;/b&gt;: füge eine Liste im PTCGL-Format (aus dem offiziellen Pokémon TCG Live) oder von einem Limitless-TCG-Link ein.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Klick auf einen Deck&lt;/b&gt;: öffnet den Deckbuilder zur Bearbeitung.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Rechtsklick auf einen Deck&lt;/b&gt;: Menü mit Duplizieren, Exportieren, Löschen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Auswählen und Löschen&lt;/b&gt;: entfernt den Deck. Verlangt eine Bestätigung, da das Löschen endgültig ist.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;Decks are saved on your computer. You can have as many as you want. If you export to PDF, it generates a paper sheet with all the cards (useful to show at a tournament).&lt;/p&gt;</translation>
+&lt;p&gt;Die Decks bleiben auf deinem Computer gespeichert. Du kannst beliebig viele haben. Beim Export als PDF entsteht ein Blatt mit allen Karten (nützlich, um es im Turnier vorzuzeigen).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Montador de decks&lt;/h2&gt;
@@ -3014,29 +3156,29 @@ modification.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;p&gt;Tudo é salvo automaticamente no seu computador a cada mudança — não precisa apertar "Salvar".&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Deck builder&lt;/h2&gt;
-&lt;p&gt;This is the main deck editing screen. It has three areas:&lt;/p&gt;
+        <translation>&lt;h2&gt;Deckbuilder&lt;/h2&gt;
+&lt;p&gt;Das ist der zentrale Bildschirm zum Bearbeiten eines Decks. Er hat drei Bereiche:&lt;/p&gt;
 
-&lt;h3&gt;Left — List of cards in the deck&lt;/h3&gt;
-&lt;p&gt;Shows each card in the deck with the number of copies. + and − buttons to adjust the count.&lt;/p&gt;
-&lt;p&gt;There are also two checkbox columns on each row: the first marks the card as a "pivot" for Synergy analysis (see Synergy section). The second, when added (under construction), will mark for batch deletion.&lt;/p&gt;
+&lt;h3&gt;Links — Kartenliste im Deck&lt;/h3&gt;
+&lt;p&gt;Zeigt jede Karte des Decks mit der Anzahl der Exemplare. Schaltflächen + und − zum Anpassen der Anzahl.&lt;/p&gt;
+&lt;p&gt;In jeder Zeile gibt es außerdem zwei Kontrollkästchen-Spalten: die erste markiert die Karte als "Pivot" für die Synergie-Analyse (siehe Abschnitt Synergie). Die zweite markiert, sobald sie kommt (in Arbeit), für die Stapellöschung.&lt;/p&gt;
 
-&lt;h3&gt;Center — Quick search panel&lt;/h3&gt;
-&lt;p&gt;A smaller search bar to find cards and add them directly to the deck without leaving the screen. Same syntax as the main search.&lt;/p&gt;
+&lt;h3&gt;Mitte — Schnellsuche-Panel&lt;/h3&gt;
+&lt;p&gt;Eine kleinere Suchleiste, um Karten zu finden und direkt zum Deck hinzuzufügen, ohne den Bildschirm zu verlassen. Gleiche Syntax wie die Hauptsuche.&lt;/p&gt;
 
-&lt;h3&gt;Right — Synergy panel&lt;/h3&gt;
-&lt;p&gt;Card suggestions that combine with your deck appear here. See the dedicated section for more details.&lt;/p&gt;
+&lt;h3&gt;Rechts — Synergie-Panel&lt;/h3&gt;
+&lt;p&gt;Hier erscheinen Vorschläge für Karten, die zu deinem Deck passen. Siehe den eigenen Abschnitt für mehr Details.&lt;/p&gt;
 
-&lt;h3&gt;Deck header&lt;/h3&gt;
+&lt;h3&gt;Deck-Kopfzeile&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Name&lt;/b&gt;: editable (click and type)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Player&lt;/b&gt;: optional, appears on the export PDF&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Validity&lt;/b&gt;: colored indicator — green when the deck is valid, red when it violates a rule&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Export&lt;/b&gt;: menu with PTCGL (text) and PDF&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Delete deck&lt;/b&gt;: removes the entire deck (asks for confirmation)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Name&lt;/b&gt;: bearbeitbar (klicken und tippen)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Spieler&lt;/b&gt;: optional, erscheint im Export-PDF&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Gültigkeit&lt;/b&gt;: farbige Anzeige — grün, wenn der Deck gültig ist, rot, wenn er eine Regel verletzt&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Exportieren&lt;/b&gt;: Menü mit PTCGL (Text) und PDF&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Deck löschen&lt;/b&gt;: entfernt den gesamten Deck (verlangt Bestätigung)&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;Everything is saved automatically on your computer with every change — no need to press "Save".&lt;/p&gt;</translation>
+&lt;p&gt;Alles wird bei jeder Änderung automatisch auf deinem Computer gespeichert — du musst nicht "Speichern" drücken.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Tamanho-alvo personalizado&lt;/h2&gt;
@@ -3054,21 +3196,21 @@ modification.&lt;/p&gt;
 &lt;h3&gt;Validação&lt;/h3&gt;
 &lt;p&gt;Todas as outras regras continuam valendo (máximo 4 cópias por nome, 1 ACE SPEC, marcas de regulação). Apenas a contagem total de cartas é ajustada para o seu valor.&lt;/p&gt;
 &lt;p&gt;O tamanho-alvo é por deck — você pode ter um deck de 60 cartas (oficial) e outro de 40 cartas (treino) coexistindo na sua lista.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Custom target size&lt;/h2&gt;
-&lt;p&gt;The official Pokémon TCG uses decks of exactly 60 cards. The app respects this standard, but lets you customize the deck target size for other formats:&lt;/p&gt;
+        <translation>&lt;h2&gt;Eigene Zielgröße&lt;/h2&gt;
+&lt;p&gt;Das offizielle Pokémon TCG nutzt Decks aus genau 60 Karten. Die Anwendung respektiert diesen Standard, erlaubt aber, die Zielgröße des Decks für andere Formate anzupassen:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;40 cards&lt;/b&gt; — child/beginner format (introductory rule)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;30 cards&lt;/b&gt; — casual format among friends&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;60 cards&lt;/b&gt; — official standard (default)&lt;/li&gt;
-&lt;li&gt;Other values — any number &amp;gt; 0&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;40 Karten&lt;/b&gt; — Kinder-/Einsteigerformat (Einführungsregel)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;30 Karten&lt;/b&gt; — Casual-Format unter Freunden&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;60 Karten&lt;/b&gt; — offizieller Standard (Voreinstellung)&lt;/li&gt;
+&lt;li&gt;Andere Werte — jede Zahl &amp;gt; 0&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How to change&lt;/h3&gt;
-&lt;p&gt;In the Deck Builder, edit the "Target size" field in the header. If you set a value different from 60, the app shows a message asking: "Official decks always have 60 cards. Confirm using N cards as the target for this deck?". Confirm if intentional.&lt;/p&gt;
+&lt;h3&gt;Wie man es ändert&lt;/h3&gt;
+&lt;p&gt;Bearbeite im Deckbuilder das Feld "Zielgröße" in der Kopfzeile. Gibst du einen anderen Wert als 60 ein, zeigt die Anwendung eine Nachfrage: "Offizielle Decks haben immer 60 Karten. N Karten als Ziel für diesen Deck bestätigen?". Bestätige, wenn es Absicht ist.&lt;/p&gt;
 
-&lt;h3&gt;Validation&lt;/h3&gt;
-&lt;p&gt;All other rules remain valid (maximum 4 copies per name, 1 ACE SPEC, regulation marks). Only the total card count is adjusted to your value.&lt;/p&gt;
-&lt;p&gt;Target size is per deck — you can have a 60-card deck (official) and a 40-card deck (training) coexisting in your list.&lt;/p&gt;</translation>
+&lt;h3&gt;Prüfung&lt;/h3&gt;
+&lt;p&gt;Alle anderen Regeln gelten weiterhin (höchstens 4 Exemplare pro Name, 1 ACE SPEC, Regulierungszeichen). Nur die Gesamtkartenzahl wird auf deinen Wert angepasst.&lt;/p&gt;
+&lt;p&gt;Die Zielgröße gilt pro Deck — du kannst einen Deck mit 60 Karten (offiziell) und einen mit 40 Karten (Training) zugleich in deiner Liste haben.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Sinergia (sugestões de cartas)&lt;/h2&gt;
@@ -3090,25 +3232,25 @@ modification.&lt;/p&gt;
 
 &lt;h3&gt;Limite de pivôs&lt;/h3&gt;
 &lt;p&gt;Marcar mais de 3 pivôs não é permitido — o aplicativo desabilita o botão de sugerir nesse caso. A razão: combinar muitas cartas reduz drasticamente a quantidade de decks similares e a sugestão fica pouco útil.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Synergy (card suggestions)&lt;/h2&gt;
-&lt;p&gt;The Synergy panel analyzes what you already have in the deck and suggests additional cards that combine well. It queries a database of real competitive decks to discover which cards tend to appear together.&lt;/p&gt;
+        <translation>&lt;h2&gt;Synergie (Kartenvorschläge)&lt;/h2&gt;
+&lt;p&gt;Das Synergie-Panel analysiert, was du bereits im Deck hast, und schlägt zusätzliche Karten vor, die gut passen. Es fragt eine Datenbank echter kompetitiver Decks ab, um herauszufinden, welche Karten häufig zusammen auftreten.&lt;/p&gt;
 
-&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;h3&gt;Wie man es nutzt&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;In the Deck Builder, mark one or more cards as a &lt;b&gt;pivot&lt;/b&gt; using the first checkbox column in the list (up to 3 pivots).&lt;/li&gt;
-&lt;li&gt;Click &lt;b&gt;Suggest cards&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;The right panel shows a list ordered by synergy score (most relevant to least).&lt;/li&gt;
-&lt;li&gt;Click a suggestion to see the card details. If you like it, add it to the deck.&lt;/li&gt;
+&lt;li&gt;Markiere im Deckbuilder eine oder mehrere Karten als &lt;b&gt;Pivot&lt;/b&gt; über die erste Kontrollkästchen-Spalte der Liste (bis zu 3 Pivots).&lt;/li&gt;
+&lt;li&gt;Klicke auf &lt;b&gt;Karten vorschlagen&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Das rechte Panel zeigt eine nach Synergie-Punktzahl sortierte Liste (vom relevantesten zum am wenigsten relevanten).&lt;/li&gt;
+&lt;li&gt;Klicke auf einen Vorschlag, um die Kartendetails zu sehen. Gefällt er dir, füge ihn dem Deck hinzu.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;How the score is computed&lt;/h3&gt;
-&lt;p&gt;For each candidate card, the app counts how many competitive decks contain both your pivots and the candidate. The higher the frequency, the higher the score. Cards appearing in almost all decks with your pivots get a high score — they are "must-have".&lt;/p&gt;
+&lt;h3&gt;Wie die Punktzahl berechnet wird&lt;/h3&gt;
+&lt;p&gt;Für jede Kandidatenkarte zählt die Anwendung, wie viele kompetitive Decks sowohl deine Pivots als auch die Kandidatin enthalten. Je höher die Häufigkeit, desto höher die Punktzahl. Karten, die in fast allen Decks mit deinen Pivots vorkommen, haben eine hohe Punktzahl — sie sind "Must-have".&lt;/p&gt;
 
-&lt;h3&gt;Format filter&lt;/h3&gt;
-&lt;p&gt;You can choose whether to want suggestions from Standard format (current tournament-valid cards) or any format. Use the selector at the top of the panel.&lt;/p&gt;
+&lt;h3&gt;Formatfilter&lt;/h3&gt;
+&lt;p&gt;Du kannst wählen, ob du Vorschläge aus dem Standard-Format (aktuelle, im Turnier gültige Karten) oder aus jedem Format willst. Nutze die Auswahl oben im Panel.&lt;/p&gt;
 
-&lt;h3&gt;Pivot limit&lt;/h3&gt;
-&lt;p&gt;Marking more than 3 pivots is not allowed — the app disables the suggest button in that case. The reason: combining many cards drastically reduces the number of similar decks and the suggestion becomes not useful.&lt;/p&gt;</translation>
+&lt;h3&gt;Pivot-Limit&lt;/h3&gt;
+&lt;p&gt;Mehr als 3 Pivots zu markieren ist nicht erlaubt — die Anwendung deaktiviert in diesem Fall die Vorschlagsschaltfläche. Der Grund: zu viele Karten zu kombinieren verringert die Zahl ähnlicher Decks drastisch und der Vorschlag wird wenig nützlich.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Importar deck (texto PTCGL ou link Limitless)&lt;/h2&gt;
@@ -3140,11 +3282,11 @@ Energia: 18
 &lt;h3&gt;Validação após importação&lt;/h3&gt;
 &lt;p&gt;Importações &lt;b&gt;não passam pela validação automática&lt;/b&gt; antes de adicionar (porque vêm de fora). Se houver violação (5 Meowth canônicos por exemplo), uma mensagem aparece pedindo para você confirmar ou cancelar a importação.&lt;/p&gt;
 &lt;p&gt;Após importar, o deck aparece na sua lista normalmente. Você pode editar, validar e exportar como qualquer deck criado do zero.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Import deck (PTCGL text or Limitless link)&lt;/h2&gt;
-&lt;p&gt;You can bring decks from other sources into the app. Two formats are supported:&lt;/p&gt;
+        <translation>&lt;h2&gt;Deck importieren (PTCGL-Text oder Limitless-Link)&lt;/h2&gt;
+&lt;p&gt;Du kannst Decks aus anderen Quellen in die Anwendung holen. Es werden zwei Formate unterstützt:&lt;/p&gt;
 
-&lt;h3&gt;1. Text in PTCGL format&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG Live (PTCGL) — the official Pokémon Company app — exports decks as plain text. Example:&lt;/p&gt;
+&lt;h3&gt;1. Text im PTCGL-Format&lt;/h3&gt;
+&lt;p&gt;Pokémon TCG Live (PTCGL) — die offizielle App der Pokémon Company — exportiert Decks als einfachen Text. Beispiel:&lt;/p&gt;
 &lt;pre style="background:#1B1E20;color:#EFF0F1;padding:8px;font-size:11px;"&gt;
 Pokémon: 12
 4 Charizard ex OBF 125
@@ -3152,23 +3294,23 @@ Pokémon: 12
 2 Pidgeot ex OBF 164
 4 Charmander OBF 26
 
-Trainer: 30
+Treinador: 30
 4 Iono PAL 185
 4 Boss's Orders BRS 132
 ...
 
-Energy: 18
+Energia: 18
 14 Fire Energy
 4 Fighting Energy
 &lt;/pre&gt;
-&lt;p&gt;Paste that text into the import window. The app identifies each card, queries the API and adds it to the deck.&lt;/p&gt;
+&lt;p&gt;Füge diesen Text in das Importfenster ein. Die Anwendung erkennt jede Karte, sucht sie über die API und fügt sie dem Deck hinzu.&lt;/p&gt;
 
-&lt;h3&gt;2. Limitless TCG link&lt;/h3&gt;
-&lt;p&gt;Limitless TCG is the main competitive tournament site. Every published deck has a unique URL, e.g., &lt;code&gt;play.limitlesstcg.com/decks/123456&lt;/code&gt;. Paste that URL and the app fetches the full deck automatically.&lt;/p&gt;
+&lt;h3&gt;2. Limitless-TCG-Link&lt;/h3&gt;
+&lt;p&gt;Limitless TCG ist die wichtigste Website für kompetitive Turniere. Jeder veröffentlichte Deck hat eine eindeutige URL, z. B.: &lt;code&gt;play.limitlesstcg.com/decks/123456&lt;/code&gt;. Füge diese URL ein und die Anwendung holt den vollständigen Deck automatisch.&lt;/p&gt;
 
-&lt;h3&gt;Validation after import&lt;/h3&gt;
-&lt;p&gt;Imports &lt;b&gt;do not go through automatic validation&lt;/b&gt; before adding (because they come from outside). If there is a violation (5 canonical Meowth for example), a message appears asking you to confirm or cancel the import.&lt;/p&gt;
-&lt;p&gt;After importing, the deck appears in your list normally. You can edit, validate and export it like any deck created from scratch.&lt;/p&gt;</translation>
+&lt;h3&gt;Prüfung nach dem Import&lt;/h3&gt;
+&lt;p&gt;Importe &lt;b&gt;durchlaufen vor dem Hinzufügen keine automatische Prüfung&lt;/b&gt; (weil sie von außen kommen). Liegt ein Verstoß vor (z. B. 5 kanonische Mauzi), erscheint eine Meldung, die dich bittet, den Import zu bestätigen oder abzubrechen.&lt;/p&gt;
+&lt;p&gt;Nach dem Import erscheint der Deck normal in deiner Liste. Du kannst ihn bearbeiten, prüfen und exportieren wie jeden von Grund auf erstellten Deck.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Exportar deck (PTCGL ou PDF)&lt;/h2&gt;
@@ -3200,35 +3342,35 @@ Pokémon: 12
 
 &lt;h3&gt;Quando exportar fica desabilitado&lt;/h3&gt;
 &lt;p&gt;O botão Exportar PDF fica cinza se o deck estiver vazio ou inválido. Corrija as violações primeiro (use a tela de Validação para identificar).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Export deck (PTCGL or PDF)&lt;/h2&gt;
-&lt;p&gt;When your deck is ready, you can export it in two formats:&lt;/p&gt;
+        <translation>&lt;h2&gt;Deck exportieren (PTCGL oder PDF)&lt;/h2&gt;
+&lt;p&gt;Wenn dein Deck fertig ist, kannst du ihn in zwei Formaten exportieren:&lt;/p&gt;
 
-&lt;h3&gt;1. PTCGL (text to clipboard)&lt;/h3&gt;
-&lt;p&gt;Copies the deck in the same format the official Pokémon TCG Live uses. Useful for:&lt;/p&gt;
+&lt;h3&gt;1. PTCGL (Text in die Zwischenablage)&lt;/h3&gt;
+&lt;p&gt;Kopiert den Deck im selben Format, das das offizielle Pokémon TCG Live nutzt. Nützlich für:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Importing into PTCGL to play online&lt;/li&gt;
-&lt;li&gt;Sharing in forums or Discord&lt;/li&gt;
-&lt;li&gt;Posting on social media&lt;/li&gt;
+&lt;li&gt;Import in PTCGL zum Online-Spielen&lt;/li&gt;
+&lt;li&gt;Teilen in Foren oder Discord&lt;/li&gt;
+&lt;li&gt;Posten in sozialen Netzwerken&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;After copying, open any editor and paste — the text is in the format:&lt;/p&gt;
+&lt;p&gt;Nach dem Kopieren öffne einen beliebigen Editor und füge ein — der Text hat das Format:&lt;/p&gt;
 &lt;pre style="background:#1B1E20;color:#EFF0F1;padding:8px;font-size:11px;"&gt;
 Pokémon: 12
 4 Charizard ex OBF 125
 ...
 &lt;/pre&gt;
 
-&lt;h3&gt;2. PDF (registration sheet)&lt;/h3&gt;
-&lt;p&gt;Generates a PDF file with layout formatted for printing. Includes:&lt;/p&gt;
+&lt;h3&gt;2. PDF (Anmeldeblatt)&lt;/h3&gt;
+&lt;p&gt;Erzeugt eine PDF-Datei mit druckfertigem Layout. Enthält:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Deck name&lt;/li&gt;
-&lt;li&gt;Player name&lt;/li&gt;
-&lt;li&gt;Complete list of cards separated by category (Pokémon, Trainer, Energy)&lt;/li&gt;
-&lt;li&gt;Total per category and grand total&lt;/li&gt;
+&lt;li&gt;Deckname&lt;/li&gt;
+&lt;li&gt;Spielername&lt;/li&gt;
+&lt;li&gt;Vollständige Kartenliste, nach Kategorie getrennt (Pokémon, Trainer, Energie)&lt;/li&gt;
+&lt;li&gt;Summe je Kategorie und Gesamtsumme&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;This is the registration sheet used at official tournaments. Print it and bring it with your physical deck.&lt;/p&gt;
+&lt;p&gt;Das ist das Anmeldeblatt für offizielle Turniere. Drucke es und nimm es mit deinem physischen Deck mit.&lt;/p&gt;
 
-&lt;h3&gt;When export is disabled&lt;/h3&gt;
-&lt;p&gt;The Export PDF button turns grey if the deck is empty or invalid. Fix violations first (use the Validation screen to identify).&lt;/p&gt;</translation>
+&lt;h3&gt;Wann der Export deaktiviert ist&lt;/h3&gt;
+&lt;p&gt;Die Schaltfläche PDF exportieren ist grau, wenn der Deck leer oder ungültig ist. Behebe zuerst die Verstöße (nutze den Prüfungsbildschirm zur Identifizierung).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Atalhos de teclado ⌨&lt;/h2&gt;
@@ -3470,71 +3612,70 @@ de construção e estimativa de tokens consumidos.&lt;/p&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://boas_vindas"&gt;Boas-vindas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://configuracoes"&gt;Configurações&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Credits and licenses&lt;/h2&gt;
+        <translation>&lt;h2&gt;Credits und Lizenzen&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG Viewer is a fan application for fans, with no
-official affiliation with The Pokémon Company. This section lists all
-the technologies, data sources and contributions that make the
-application possible.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Pokémon TCG Viewer ist eine Fan-Anwendung für Fans, ohne
+offizielle Verbindung zu The Pokémon Company. Dieser Abschnitt listet alle
+Technologien, Datenquellen und Beiträge auf, die die
+Anwendung möglich machen.&lt;/p&gt;
 
-&lt;h3&gt;Technologies and libraries&lt;/h3&gt;
+&lt;h3&gt;Technologien und Bibliotheken&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Qt&lt;/b&gt; — cross-platform library for graphical interface.
-Site: qt.io&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;OpenSSL&lt;/b&gt; — cryptography for secure storage of API
-keys.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SQLite&lt;/b&gt; — local database (decks, card cache,
-settings).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Qt&lt;/b&gt; — plattformübergreifende Bibliothek für die grafische Oberfläche.
+Website: qt.io&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;OpenSSL&lt;/b&gt; — Kryptografie zur sicheren Speicherung von API-Schlüsseln.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;SQLite&lt;/b&gt; — lokale Datenbank (Decks, Karten-Cache,
+Einstellungen).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Card data sources&lt;/h3&gt;
+&lt;h3&gt;Kartendatenquellen&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;pokemontcg.io&lt;/b&gt; — public, free API with over 18,000
-Pokémon cards catalogued. Maintained by the community since 2016.
-Original images come from this API.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Limitless TCG&lt;/b&gt; — competitive tournament data. Site:
+&lt;li&gt;&lt;b&gt;pokemontcg.io&lt;/b&gt; — öffentliche, kostenlose API mit über 18.000
+katalogisierten Pokémon-Karten. Seit 2016 von der Community gepflegt.
+Die Originalbilder stammen aus dieser API.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Limitless TCG&lt;/b&gt; — Daten zu kompetitiven Turnieren. Website:
 play.limitlesstcg.com&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Pokémon content&lt;/h3&gt;
-&lt;p&gt;Pokémon and all associated trademarks (including Pokémon names,
-attack names, card illustrations, game mechanics) belong
-exclusively to:&lt;/p&gt;
+&lt;h3&gt;Pokémon-Inhalte&lt;/h3&gt;
+&lt;p&gt;Pokémon und alle zugehörigen Marken (einschließlich Pokémon-Namen,
+Attackennamen, Kartenillustrationen, Spielmechaniken) gehören
+ausschließlich:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;This application is unofficial and not affiliated with these
-companies. It is not for sale. All intellectual property displayed
-belongs to the respective rights holders.&lt;/p&gt;
+&lt;p&gt;Diese Anwendung ist inoffiziell und hat keine Verbindung zu diesen
+Unternehmen. Sie wird nicht verkauft. Alle gezeigten geistigen
+Eigentumsrechte gehören den jeweiligen Inhabern.&lt;/p&gt;
 
-&lt;h3&gt;Application license&lt;/h3&gt;
-&lt;p&gt;The source code of this application is distributed under the:&lt;/p&gt;
+&lt;h3&gt;Lizenz der Anwendung&lt;/h3&gt;
+&lt;p&gt;Der Quellcode dieser Anwendung wird unter folgender Lizenz verbreitet:&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;PolyForm Noncommercial License 1.0.0&lt;/b&gt;&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;✅ Personal use allowed.&lt;/li&gt;
-&lt;li&gt;✅ Educational use allowed.&lt;/li&gt;
-&lt;li&gt;❌ Commercial use prohibited.&lt;/li&gt;
-&lt;li&gt;✅ Modifications allowed (under the same license).&lt;/li&gt;
-&lt;li&gt;✅ Redistribution allowed (with credit retained).&lt;/li&gt;
+&lt;li&gt;✅ Persönliche Nutzung erlaubt.&lt;/li&gt;
+&lt;li&gt;✅ Schulische Nutzung erlaubt.&lt;/li&gt;
+&lt;li&gt;❌ Kommerzielle Nutzung verboten.&lt;/li&gt;
+&lt;li&gt;✅ Änderungen erlaubt (unter derselben Lizenz).&lt;/li&gt;
+&lt;li&gt;✅ Weiterverbreitung erlaubt (unter Beibehaltung der Urheberangabe).&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Full license text available in the repository
-(LICENSE file).&lt;/p&gt;
+&lt;p&gt;Der vollständige Lizenztext ist im Repository verfügbar
+(Datei LICENSE).&lt;/p&gt;
 
-&lt;h3&gt;Development&lt;/h3&gt;
-&lt;p&gt;Developed by &lt;b&gt;DragonDRV&lt;/b&gt; (petrinhu@yahoo.com.br) with
-assistance from &lt;b&gt;Claude Code&lt;/b&gt; (Anthropic) as a programming pair.
-See the &lt;i&gt;About…&lt;/i&gt; window for detailed information about the
-build process and estimated tokens consumed.&lt;/p&gt;
+&lt;h3&gt;Entwicklung&lt;/h3&gt;
+&lt;p&gt;Entwickelt von &lt;b&gt;DragonDRV&lt;/b&gt; (petrinhu@yahoo.com.br) mit
+Unterstützung von &lt;b&gt;Claude Code&lt;/b&gt; (Anthropic) als Programmierpartner.
+Siehe das Fenster &lt;i&gt;Über…&lt;/i&gt; für detaillierte Informationen zum Bauprozess
+und zur Schätzung der verbrauchten Tokens.&lt;/p&gt;
 
-&lt;h3&gt;Contact&lt;/h3&gt;
+&lt;h3&gt;Kontakt&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📧 Email: petrinhu@yahoo.com.br&lt;/li&gt;
+&lt;li&gt;📧 E-Mail: petrinhu@yahoo.com.br&lt;/li&gt;
 &lt;li&gt;🐉 Repository: codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
-&lt;li&gt;📝 Reports in pt-br or en-INTL.&lt;/li&gt;
+&lt;li&gt;📝 Meldungen auf pt-br oder en-INTL.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://boas_vindas"&gt;Welcome&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://configuracoes"&gt;Settings&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://boas_vindas"&gt;Willkommen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://configuracoes"&gt;Einstellungen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Apêndice: o tipo Fada 🧚&lt;/h2&gt;
@@ -3569,37 +3710,37 @@ build process and estimated tokens consumed.&lt;/p&gt;
 &lt;li&gt;✅ Em torneio Estendido: sim!&lt;/li&gt;
 &lt;li&gt;✅ Jogando com amigos: claro! 🎉&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: the Fairy type 🧚&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: der Typ Fee 🧚&lt;/h2&gt;
 
-&lt;h3&gt;What happened to Fairy?&lt;/h3&gt;
-&lt;p&gt;Fairy was a special type in the TCG between 2014 and 2020. It was
-&lt;b&gt;removed&lt;/b&gt; in 2020 when the Sword &amp;amp; Shield era began. 😢&lt;/p&gt;
+&lt;h3&gt;Was ist mit Fee passiert?&lt;/h3&gt;
+&lt;p&gt;Fee war zwischen 2014 und 2020 ein besonderer Typ im TCG. Er wurde
+&lt;b&gt;2020 entfernt&lt;/b&gt;, als die Ära Sword &amp;amp; Shield begann. 😢&lt;/p&gt;
 
-&lt;h3&gt;Where did the Fairy Pokémon go?&lt;/h3&gt;
-&lt;p&gt;Almost all became &lt;b&gt;Psychic&lt;/b&gt;! 🔮&lt;/p&gt;
+&lt;h3&gt;Wohin sind die Fee-Pokémon gegangen?&lt;/h3&gt;
+&lt;p&gt;Fast alle wurden zu &lt;b&gt;Psycho&lt;/b&gt;! 🔮&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Fairy era&lt;/th&gt;&lt;th&gt;Now is&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Clefairy / Clefable&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Jigglypuff / Wigglytuff&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sylveon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Gardevoir&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Togepi / Togekiss&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mr. Mime&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marill / Azumarill&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Whimsicott&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Klefki&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Koko&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Lele&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Carbink / Diancie&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Xerneas&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Legendary Fairy&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Ära Fee&lt;/th&gt;&lt;th&gt;Jetzt&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Piepi / Pixi&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pummeluff / Knuddeluff&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feelinara&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Guardevoir&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Togepi / Togekiss&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pantimos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Marill / Azumarill&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Elfun&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Clavion&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kapu-Riki&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kapu-Fala&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rocara / Diancie&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Xerneas&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fairy.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fee (legendär)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Can I use my old Fairy cards?&lt;/h3&gt;
+&lt;h3&gt;Darf ich meine alten Fee-Karten benutzen?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;❌ In Standard tournament: no.&lt;/li&gt;
-&lt;li&gt;✅ In Expanded tournament: yes!&lt;/li&gt;
-&lt;li&gt;✅ Playing with friends: of course! 🎉&lt;/li&gt;
+&lt;li&gt;❌ Im Standard-Turnier: nein.&lt;/li&gt;
+&lt;li&gt;✅ Im Erweitert-Turnier: ja!&lt;/li&gt;
+&lt;li&gt;✅ Beim Spielen mit Freunden: klar! 🎉&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -3697,100 +3838,99 @@ Psíquico (ou outro tipo da reclassificação) para encontrar versões
 modernas do mesmo personagem.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Apêndice: Pokémon de tipo duplo&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: Fairy type&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: Typ Fee (Fairy)&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;The elemental type &lt;b&gt;Fairy&lt;/b&gt; was introduced in the Pokémon TCG in
-&lt;b&gt;February 2014&lt;/b&gt; with the XY expansion (X &amp;amp; Y era) and
-&lt;b&gt;discontinued in February 2020&lt;/b&gt; with the start of the Sword
-&amp;amp; Shield era. For 6 years, it was the 11th elemental type of the TCG, with
-its own Basic Energy card and unique mechanics (strong against Darkness
-and Dragon; weak against Metal).&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Der Elementartyp &lt;b&gt;Fee&lt;/b&gt; wurde im Pokémon TCG im
+&lt;b&gt;Februar 2014&lt;/b&gt; mit der Erweiterung XY (Ära X &amp;amp; Y) eingeführt und
+&lt;b&gt;im Februar 2020&lt;/b&gt; mit dem Beginn der Ära Sword
+&amp;amp; Shield eingestellt. 6 Jahre lang war er der 11. Elementartyp des TCG, mit
+eigener Basis-Energiekarte und einzigartiger Mechanik (stark gegen Finsternis
+und Drache; schwach gegen Metall).&lt;/p&gt;
 
-&lt;h3&gt;Historical context in the TCG&lt;/h3&gt;
-&lt;p&gt;The Fairy type was introduced in the TCG in &lt;b&gt;February 2014&lt;/b&gt;
-with the XY expansion, accompanying the namesake era. The motivation was
-to broaden elemental combat diversity and to offer a strong strategic
-response against the Dragon type, then dominant in the
-metagame.&lt;/p&gt;
+&lt;h3&gt;Historischer Kontext im TCG&lt;/h3&gt;
+&lt;p&gt;Der Typ Fee wurde im &lt;b&gt;Februar 2014&lt;/b&gt;
+mit der Erweiterung XY ins TCG eingeführt, begleitend zur gleichnamigen Ära. Ziel war es,
+die Vielfalt der elementaren Kämpfe zu erweitern und eine starke strategische
+Antwort auf den damals im Meta dominierenden Typ Drache zu bieten.&lt;/p&gt;
 
-&lt;p&gt;In &lt;b&gt;February 2020&lt;/b&gt;, with the start of the Sword &amp;amp;
-Shield era, The Pokémon Company chose to &lt;b&gt;retire Fairy from the TCG&lt;/b&gt; to
-simplify the pool of active types in the competitive format and reduce
-the number of Energy combinations required. Pokémon previously of Fairy type
-were reclassified as shown in the table below.&lt;/p&gt;
+&lt;p&gt;Im &lt;b&gt;Februar 2020&lt;/b&gt;, mit dem Beginn der Ära Sword &amp;amp;
+Shield, entschied sich die Pokémon Company, &lt;b&gt;Fee aus dem TCG zu entfernen&lt;/b&gt;, um
+den Pool aktiver Typen im kompetitiven Format zu vereinfachen und
+die Zahl der erforderlichen Energiekombinationen zu verringern. Zuvor zum Typ Fee gehörende Pokémon
+wurden gemäß der Tabelle unten neu eingestuft.&lt;/p&gt;
 
-&lt;h3&gt;Current TCG status&lt;/h3&gt;
+&lt;h3&gt;Aktueller Status im TCG&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Standard:&lt;/b&gt; the Fairy type does not exist. Pokémon previously of Fairy type are
-reclassified (list below).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Expanded:&lt;/b&gt; old Fairy cards (XY through Sun &amp;amp; Moon)
-remain playable. The Basic Fairy Energy card remains in
-circulation.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;GLC and Casual:&lt;/b&gt; local rules apply.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Standard:&lt;/b&gt; der Typ Fee existiert nicht. Zuvor zum Typ Fee gehörende Pokémon sind
+neu eingestuft (Liste unten).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Erweitert:&lt;/b&gt; alte Fee-Karten (XY bis Sun &amp;amp; Moon)
+bleiben spielbar. Die Basis-Energiekarte Fee bleibt in
+Umlauf.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;GLC und Casual:&lt;/b&gt; es gelten lokale Regeln.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Reclassification of formerly Fairy Pokémon&lt;/h3&gt;
-&lt;p&gt;The vast majority of Pokémon that were Fairy were reclassified
-as &lt;b&gt;Psychic&lt;/b&gt; in the current Standard:&lt;/p&gt;
+&lt;h3&gt;Neueinstufung der zuvor zum Typ Fee gehörenden Pokémon&lt;/h3&gt;
+&lt;p&gt;Die allermeisten Pokémon, die Fee waren, wurden im aktuellen Standard
+als &lt;b&gt;Psycho&lt;/b&gt; neu eingestuft:&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Fairy type (2014-2020)&lt;/th&gt;&lt;th&gt;Current TCG type&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Clefairy / Clefable&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Jigglypuff / Wigglytuff&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Snubbull / Granbull&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Togepi / Togetic / Togekiss&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mr. Mime / Mr. Rime&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mime Jr.&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cleffa&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Igglybuff&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sylveon&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Gardevoir / Gallade&lt;/td&gt;&lt;td&gt;Fairy (XY/SuMo era)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mawile&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic (rarely Metal)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ralts / Kirlia&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marill / Azumarill / Azurill&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Whimsicott&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Cottonee / Whimsicott&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Klefki&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Carbink&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Fighting (Rock type)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Diancie&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Xerneas&lt;/td&gt;&lt;td&gt;Fairy (Legendary)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Koko&lt;/td&gt;&lt;td&gt;Fairy (SuMo era)&lt;/td&gt;&lt;td&gt;Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Lele&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Bulu&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tapu Fini&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Magearna&lt;/td&gt;&lt;td&gt;Fairy&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zacian&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Metal (Crowned) / Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zamazenta&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Metal (Crowned) / Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Hatenna / Hattrem / Hatterene&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Impidimp / Morgrem / Grimmsnarl&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Psychic (rarely Darkness)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Milcery / Alcremie&lt;/td&gt;&lt;td&gt;(SwSh onward)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Wyrdeer&lt;/td&gt;&lt;td&gt;(SV onward)&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Typ Fee (2014-2020)&lt;/th&gt;&lt;th&gt;Aktueller Typ im TCG&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Piepi / Pixi&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pummeluff / Knuddeluff&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Snubbull / Granbull&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Togepi / Togetic / Togekiss&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pantimos / Pantifrost&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mime Jr.&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pii&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fluffeluff&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feelinara&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Guardevoir / Galagladi&lt;/td&gt;&lt;td&gt;Fee (Ära XY/SuMo)&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flunkifer&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho (selten Metall)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Trasla / Kirlia&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Marill / Azumarill / Azurill&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Elfun&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Waumboll / Elfun&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Clavion&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rocara&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Kampf (Typ Gestein)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Diancie&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Xerneas&lt;/td&gt;&lt;td&gt;Fee (legendär)&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kapu-Riki&lt;/td&gt;&lt;td&gt;Fee (Ära SuMo)&lt;/td&gt;&lt;td&gt;Elektro&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kapu-Fala&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kapu-Toro&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kapu-Kime&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Magearna&lt;/td&gt;&lt;td&gt;Fee&lt;/td&gt;&lt;td&gt;Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Zacian&lt;/td&gt;&lt;td&gt;(ab SwSh)&lt;/td&gt;&lt;td&gt;Metall (gekrönt) / Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Zamazenta&lt;/td&gt;&lt;td&gt;(ab SwSh)&lt;/td&gt;&lt;td&gt;Metall (gekrönt) / Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Brombeli / Brommlash / Silembrim&lt;/td&gt;&lt;td&gt;(ab SwSh)&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Bähmon / Pelzebub / Olangaar&lt;/td&gt;&lt;td&gt;(ab SwSh)&lt;/td&gt;&lt;td&gt;Psycho (selten Finsternis)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Hokumil / Pokusan&lt;/td&gt;&lt;td&gt;(ab SwSh)&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Damhirplex&lt;/td&gt;&lt;td&gt;(ab SV)&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;p&gt;Dual-type Pokémon (e.g., Gardevoir Psychic+Fairy) typically
-kept only the Psychic type in the TCG after Fairy was removed.&lt;/p&gt;
+&lt;p&gt;Pokémon mit Doppeltyp (z. B. Guardevoir Psycho+Fee) behielten
+im TCG nach der Entfernung von Fee meist nur den Typ Psycho.&lt;/p&gt;
 
-&lt;h3&gt;Notable Fairy cards (Expanded format)&lt;/h3&gt;
+&lt;h3&gt;Bemerkenswerte Fee-Karten (Format Erweitert)&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Xerneas BREAK&lt;/b&gt; (XY Furious Fists, 2014) — first playable
-Legendary Fairy card.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Gardevoir EX&lt;/b&gt; (XY Primal Clash, 2015) — competitive pivot of the
-XY era.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Sylveon GX&lt;/b&gt; (SuMo Guardians Rising, 2017) — meta of the
-Sun &amp;amp; Moon era.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tapu Lele GX&lt;/b&gt; (Guardians Rising, 2017) — one of the most
-impactful cards of the Expanded format to date.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Xerneas BREAK&lt;/b&gt; (XY Furious Fists, 2014) — erste legendäre
+Fee-Karte, spielbar.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Gardevoir EX&lt;/b&gt; (XY Primal Clash, 2015) — kompetitiver Dreh- und Angelpunkt der
+XY-Ära.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Sylveon GX&lt;/b&gt; (SuMo Guardians Rising, 2017) — Meta der Ära
+Sun &amp;amp; Moon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Tapu Lele GX&lt;/b&gt; (Guardians Rising, 2017) — eine der bis heute
+einflussreichsten Karten des Formats Erweitert.&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;Mega Gardevoir EX&lt;/b&gt; (XY Primal Clash, 2015).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Why it matters for deck building&lt;/h3&gt;
-&lt;p&gt;Decks in &lt;b&gt;Expanded&lt;/b&gt; format still use Fairy cards
-strategically. In &lt;b&gt;current Standard&lt;/b&gt;, simply search for the
-Psychic type (or whichever type the reclassification gave) to find modern
-versions of the same character.&lt;/p&gt;
+&lt;h3&gt;Warum es für den Deckbau wichtig ist&lt;/h3&gt;
+&lt;p&gt;Decks im Format &lt;b&gt;Erweitert&lt;/b&gt; nutzen Fee-Karten weiterhin
+strategisch. Im &lt;b&gt;aktuellen Standard&lt;/b&gt; genügt es, nach dem Typ
+Psycho (oder einem anderen Typ der Neueinstufung) zu suchen, um moderne
+Versionen desselben Charakters zu finden.&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Appendix: Dual-type Pokémon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Anhang: Pokémon mit Doppeltyp&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Apêndice: cartas históricas com mais de 1 tipo no TCG</source>
@@ -3884,93 +4024,92 @@ verifique a expansão de origem (Aquapolis, Skyridge, EX Holon Phantoms,
 EX Crystal Guardians, etc.) e o ícone δ no nome quando aplicável.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Ataque, dano, fraqueza e resistência&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Apêndice: tipo Fada&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.historico_regras"&gt;Apêndice: histórico de regras&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: historical cards with more than 1 type in the TCG&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: historische Karten mit mehr als 1 Typ im TCG&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;The current Standard assigns exactly &lt;b&gt;1 elemental type&lt;/b&gt; to each
-card. However, throughout TCG history, three special categories
-allowed a single card to operate with multiple types:
-&lt;b&gt;Shining Pokémon&lt;/b&gt; (2001), &lt;b&gt;Crystal Pokémon&lt;/b&gt; (2002-2003) and
-&lt;b&gt;Delta Species&lt;/b&gt; (2006-2007). This section documents these categories
-and their status in the current TCG.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Der aktuelle Standard weist jeder Karte genau &lt;b&gt;1 Elementartyp&lt;/b&gt; zu.
+Im Lauf der TCG-Geschichte erlaubten jedoch drei besondere
+Kategorien, dass dieselbe Karte mit mehreren Typen agierte:
+&lt;b&gt;Shining Pokémon&lt;/b&gt; (2001), &lt;b&gt;Crystal Pokémon&lt;/b&gt; (2002-2003) und
+&lt;b&gt;Delta Species&lt;/b&gt; (2006-2007). Dieser Abschnitt dokumentiert diese Kategorien
+und ihren Status im aktuellen TCG.&lt;/p&gt;
 
 &lt;h3&gt;1. Shining Pokémon (Neo Revelation, 2001)&lt;/h3&gt;
-&lt;p&gt;Sub-category introduced in Neo Revelation. Shining cards
-showed the Pokémon with an &lt;b&gt;alternate color&lt;/b&gt; and an elemental type
-different from the expected. In several cases, the card displayed 2 types in the
-attack cost (e.g.: Shining Charizard used Fire + Darkness).&lt;/p&gt;
+&lt;p&gt;In Neo Revelation eingeführte Unterkategorie. Shining-Karten
+zeigten das Pokémon in &lt;b&gt;alternativer Farbe&lt;/b&gt; und mit einem anderen
+Elementartyp als erwartet. In mehreren Fällen wies die Karte 2 Typen in den
+Angriffskosten aus (z. B. nutzte Shining Charizard Feuer + Finsternis).&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Card&lt;/th&gt;&lt;th&gt;Type(s)&lt;/th&gt;&lt;th&gt;Current status&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Charizard&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (attack cost)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Magikarp&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Mewtwo&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Shining Steelix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Karte&lt;/th&gt;&lt;th&gt;Typ(en)&lt;/th&gt;&lt;th&gt;Aktueller Status&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Charizard&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis (Angriffskosten)&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Magikarp&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Mewtwo&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shining Steelix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;2. Crystal Pokémon (Aquapolis and Skyridge, 2002-2003)&lt;/h3&gt;
-&lt;p&gt;Special Holo Rare cards that &lt;b&gt;changed type&lt;/b&gt; based on the
-Energy attached. Each Crystal Pokémon had an ability called
-"Crystal Type" that allowed the player to declare the card as one of
-3 different elemental types.&lt;/p&gt;
+&lt;h3&gt;2. Crystal Pokémon (Aquapolis und Skyridge, 2002-2003)&lt;/h3&gt;
+&lt;p&gt;Besondere Holo-Rare-Karten, die je nach angelegter Energie &lt;b&gt;den Typ
+wechselten&lt;/b&gt;. Jedes Crystal Pokémon hatte eine Fähigkeit namens
+"Crystal Type", die dem Spieler erlaubte, die Karte als einen von
+3 verschiedenen Elementartypen zu deklarieren.&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Card&lt;/th&gt;&lt;th&gt;Selectable types&lt;/th&gt;&lt;th&gt;Current status&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Charizard (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Lugia (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning · &lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Ho-Oh (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Celebi (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Crystal Kabutops (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Karte&lt;/th&gt;&lt;th&gt;Wählbare Typen&lt;/th&gt;&lt;th&gt;Aktueller Status&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Charizard (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Lugia (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro · &lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Ho-Oh (Skyridge)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Celebi (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze · &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho · &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Crystal Kabutops (Aquapolis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf · &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;3. δ Species — Delta Species (EX Holon Phantoms to EX Power Keepers, 2006-2007)&lt;/h3&gt;
-&lt;p&gt;Subtype identified by the δ (delta) symbol next to the
-Pokémon's name. Delta Pokémon presented an elemental type &lt;b&gt;different
-from the traditional&lt;/b&gt; for the character (e.g.: Charizard δ was Lightning instead
-of Fire). Some δ Species cards had &lt;b&gt;2 simultaneous
-types&lt;/b&gt;, requiring Energy of both types for certain
-attacks.&lt;/p&gt;
+&lt;h3&gt;3. δ Species — Delta Species (EX Holon Phantoms bis EX Power Keepers, 2006-2007)&lt;/h3&gt;
+&lt;p&gt;Untertyp, gekennzeichnet durch das Symbol δ (Delta) neben dem Namen des
+Pokémon. Delta-Pokémon hatten einen Elementartyp, der &lt;b&gt;vom
+traditionellen abwich&lt;/b&gt; (z. B. war Charizard δ Elektro statt
+Feuer). Einige δ-Species-Karten hatten &lt;b&gt;2 gleichzeitige
+Typen&lt;/b&gt; und erforderten für bestimmte Attacken Energie beider Typen.&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Card&lt;/th&gt;&lt;th&gt;Type(s)&lt;/th&gt;&lt;th&gt;Current status&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard δ (Holon Phantoms)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning (instead of Fire)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (instead of Fire)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mewtwo δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal (instead of Psychic)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Dragonite δ EX (Delta Species)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal (dual attack cost)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Salamence δ EX&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Holon's Castform (several)&lt;/td&gt;&lt;td&gt;Variable (4 different versions)&lt;/td&gt;&lt;td&gt;Out of Standard and Expanded. Collectible.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Karte&lt;/th&gt;&lt;th&gt;Typ(en)&lt;/th&gt;&lt;th&gt;Aktueller Status&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard δ (Holon Phantoms)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro (statt Feuer)&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis (statt Feuer)&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mewtwo δ (Crystal Guardians)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall (statt Psycho)&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Dragonite δ EX (Delta Species)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall (dualer Angriffskosten)&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Salamence δ EX&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro + &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Holon's Castform (mehrere)&lt;/td&gt;&lt;td&gt;Variabel (4 verschiedene Versionen)&lt;/td&gt;&lt;td&gt;Außerhalb von Standard und Erweitert. Sammelobjekt.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Status in the current TCG&lt;/h3&gt;
-&lt;p&gt;None of the three categories above is playable in current Standard or
-Expanded. They all rotated out many years ago. They remain
-as collectible cards of high historical value in the vintage
-card market.&lt;/p&gt;
+&lt;h3&gt;Status im aktuellen TCG&lt;/h3&gt;
+&lt;p&gt;Keine der drei oben genannten Kategorien ist im aktuellen Standard oder
+Erweitert spielbar. Alle sind seit vielen Jahren aus der Rotation. Sie bleiben
+als Sammelkarten von hohem historischem Wert im Markt für
+Vintage-Karten.&lt;/p&gt;
 
-&lt;p&gt;The current Standard exclusively uses the model of &lt;b&gt;1 elemental
-type per card&lt;/b&gt;. There are no plans for the return of multi-type
-cards in modern eras.&lt;/p&gt;
+&lt;p&gt;Der aktuelle Standard nutzt ausschließlich das Modell von &lt;b&gt;1 Elementartyp
+pro Karte&lt;/b&gt;. Eine Rückkehr von Multi-Typ-Karten in den modernen
+Ären ist nicht absehbar.&lt;/p&gt;
 
-&lt;h3&gt;Modern equivalents (same characters, no multi-type)&lt;/h3&gt;
+&lt;h3&gt;Moderne Entsprechungen (gleiche Charaktere, ohne Multi-Typ)&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Character&lt;/th&gt;&lt;th&gt;Historical multi-type version&lt;/th&gt;&lt;th&gt;Current Standard version&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Charizard&lt;/td&gt;&lt;td&gt;Shining (Fire+Darkness), Crystal (3 types), Delta (Lightning/Darkness)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire (Charizard ex)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mewtwo&lt;/td&gt;&lt;td&gt;Shining (Psychic), Delta (Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic (Mewtwo ex)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Lugia&lt;/td&gt;&lt;td&gt;Crystal (Water/Lightning/Colorless)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless (Lugia VSTAR / ex)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ho-Oh&lt;/td&gt;&lt;td&gt;Crystal (Fire/Psychic/Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Celebi&lt;/td&gt;&lt;td&gt;Crystal (Grass/Psychic/Lightning)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Dragonite&lt;/td&gt;&lt;td&gt;Delta EX (Psychic+Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon (Dragonite ex/V)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Salamence&lt;/td&gt;&lt;td&gt;Delta EX (Lightning+Metal)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Charakter&lt;/th&gt;&lt;th&gt;Historische Multi-Typ-Version&lt;/th&gt;&lt;th&gt;Aktuelle Version im Standard&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Charizard&lt;/td&gt;&lt;td&gt;Shining (Feuer+Finsternis), Crystal (3 Typen), Delta (Elektro/Finsternis)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer (Charizard ex)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mewtwo&lt;/td&gt;&lt;td&gt;Shining (Psycho), Delta (Metall)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho (Mewtwo ex)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Lugia&lt;/td&gt;&lt;td&gt;Crystal (Wasser/Elektro/Farblos)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos (Lugia VSTAR / ex)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ho-Oh&lt;/td&gt;&lt;td&gt;Crystal (Feuer/Psycho/Metall)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Celebi&lt;/td&gt;&lt;td&gt;Crystal (Pflanze/Psycho/Elektro)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Dragonite&lt;/td&gt;&lt;td&gt;Delta EX (Psycho+Metall)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Drache (Dragonite ex/V)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Salamence&lt;/td&gt;&lt;td&gt;Delta EX (Elektro+Metall)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Drache&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;How to search historical versions in the application&lt;/h3&gt;
-&lt;p&gt;Historical versions (Shining/Crystal/δ) appear in the search results
-by character name. The type shown in the "Type" column reflects
-the main type printed on the card. To identify Crystal or Delta,
-check the originating expansion (Aquapolis, Skyridge, EX Holon Phantoms,
-EX Crystal Guardians, etc.) and the δ icon in the name when applicable.&lt;/p&gt;
+&lt;h3&gt;Wie man historische Versionen in der Anwendung sucht&lt;/h3&gt;
+&lt;p&gt;Historische Versionen (Shining/Crystal/δ) erscheinen in den
+Suchergebnissen zum Charakternamen. Der in der Spalte "Typ" angezeigte Typ spiegelt
+den auf der Karte aufgedruckten Haupttyp wider. Um Crystal oder Delta zu erkennen,
+prüfe die Ursprungserweiterung (Aquapolis, Skyridge, EX Holon Phantoms,
+EX Crystal Guardians usw.) und das δ-Symbol im Namen, wo zutreffend.&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attack, damage, weakness and resistance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Appendix: Fairy type&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.historico_regras"&gt;Appendix: rule history&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.ataque_dano"&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Anhang: Typ Fee&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.historico_regras"&gt;Anhang: Regel-Historie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Apêndice: histórico de alterações de regras do TCG&lt;/h2&gt;
@@ -4062,95 +4201,95 @@ oficial anunciado até a data desta documentação.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;Como começar uma partida&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Apêndice: tipo Fada&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: history of TCG rule changes&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: Historie der TCG-Regeländerungen&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Timeline of the main rule and mechanic changes of the
-Pokémon TCG since the 1996 release. The changes reflect
-balancing corrections, mechanic expansions and adaptation to the
-competitive market. Dates refer to Western publication
-(TPCi); the original Japanese release (Media Factory/Creatures)
-generally occurred months earlier.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Zeitachse der wichtigsten Regel- und Mechanikänderungen des
+Pokémon TCG seit dem Start 1996. Die Änderungen spiegeln
+Balancing-Korrekturen, die Erweiterung von Mechaniken und die Anpassung an den
+kompetitiven Markt wider. Die Daten beziehen sich auf die westliche Veröffentlichung
+(TPCi); der ursprüngliche japanische Release (Media Factory/Creatures)
+erfolgte meist Monate früher.&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Year&lt;/th&gt;&lt;th&gt;Era / expansion&lt;/th&gt;&lt;th&gt;Main change&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996 (Japan)&lt;/b&gt;&lt;br&gt;&lt;b&gt;1999 (US/EU)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Base Set&lt;/td&gt;&lt;td&gt;Original release. 102 cards. 60-card decks. 6 prizes. Types: Grass, Fire, Water, Lightning, Psychic, Fighting, Colorless.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2000&lt;/td&gt;&lt;td&gt;Neo Genesis&lt;/td&gt;&lt;td&gt;Introduction of &lt;b&gt;Darkness&lt;/b&gt; and &lt;b&gt;Metal&lt;/b&gt; types. "Baby" Pokémon (pre-evolutions).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2002&lt;/td&gt;&lt;td&gt;Aquapolis / Skyridge&lt;/td&gt;&lt;td&gt;"Crystal" cards — multi-type Pokémon. End of the WotC era.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2003&lt;/b&gt;&lt;/td&gt;&lt;td&gt;EX Ruby &amp;amp; Sapphire&lt;/td&gt;&lt;td&gt;Nintendo USA takes over publication. &lt;b&gt;EX&lt;/b&gt; subtype introduced (grants 2 prizes). Modern attributes such as Ability ruby.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2004&lt;/td&gt;&lt;td&gt;EX Sandstorm&lt;/td&gt;&lt;td&gt;"Pokémon-ex" mechanic as Basic or Stage. Special Energy standardized.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2007&lt;/td&gt;&lt;td&gt;Diamond &amp;amp; Pearl&lt;/td&gt;&lt;td&gt;Beginning of "Lv.X" usage (advanced levels). First Standard rotation formally codified.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2009&lt;/td&gt;&lt;td&gt;Platinum&lt;/td&gt;&lt;td&gt;"SP Pokémon" and "Lost Zone" introduced.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Black &amp;amp; White&lt;/td&gt;&lt;td&gt;&lt;b&gt;Dragon&lt;/b&gt; type introduced (no Basic Energy card). Supporter restriction to 1/turn reinforced. Prize limit kept at 6.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2013&lt;/td&gt;&lt;td&gt;Plasma Storm / Plasma Freeze&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt; category introduced (1 per deck) — first time.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;XY (X &amp;amp; Y)&lt;/td&gt;&lt;td&gt;&lt;b&gt;Fairy&lt;/b&gt; type introduced. "Mega Evolution" Pokémon with their own mechanics. Visual reset of card identity.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2015&lt;/td&gt;&lt;td&gt;XY Furious Fists&lt;/td&gt;&lt;td&gt;"Tag Team" mechanic announced (popularized in 2019).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;Sun &amp;amp; Moon&lt;/td&gt;&lt;td&gt;&lt;b&gt;GX&lt;/b&gt; subtype introduced (grants 2 prizes; GX attack limited to 1/game). "Unit" Energy for special costs.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2018&lt;/td&gt;&lt;td&gt;SuMo Crimson Invasion&lt;/td&gt;&lt;td&gt;Tag Team GX Pokémon (grants 3 prizes).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020 (February)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sword &amp;amp; Shield&lt;/td&gt;&lt;td&gt;&lt;b&gt;V&lt;/b&gt; and &lt;b&gt;VMAX&lt;/b&gt; subtypes introduced (V = 2 prizes; VMAX = 3 prizes). &lt;b&gt;Fairy type removed&lt;/b&gt;. Turn 1 restrictions: Player 1 cannot attack nor play a Supporter. Pokémon Tools standardized.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;SwSh Brilliant Stars&lt;/td&gt;&lt;td&gt;&lt;b&gt;VSTAR&lt;/b&gt; subtype introduced (evolves from V; grants 2 prizes + VSTAR attack/ability 1×/game).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;SwSh Lost Origin&lt;/td&gt;&lt;td&gt;"Lost Zone" reintroduced as a persistent zone.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023 (March)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Scarlet &amp;amp; Violet&lt;/td&gt;&lt;td&gt;Beginning of the SV era. Lowercase &lt;b&gt;ex&lt;/b&gt; subtype (similar to old EX, grants 2 prizes; simpler than V/VMAX). Regulation marks &lt;b&gt;G&lt;/b&gt;, &lt;b&gt;H&lt;/b&gt;, &lt;b&gt;I&lt;/b&gt;. &lt;b&gt;Tera Type&lt;/b&gt; mechanic introduced.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2024 (January)&lt;/td&gt;&lt;td&gt;Paldean Fates&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC reintroduced&lt;/b&gt; (after 11 years without). "Shiny" Pokémon cards.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2024 (May)&lt;/td&gt;&lt;td&gt;Twilight Masquerade&lt;/td&gt;&lt;td&gt;Mark &lt;b&gt;I&lt;/b&gt; becomes current. "Ancient/Future Pokémon" mechanic (related to Tera).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2025 (April)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standard Rotation&lt;/td&gt;&lt;td&gt;Marks D, E, F (SwSh era) leave Standard. Marks G, H, I remain. SwSh era available only in Expanded.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2025 (second half)&lt;/td&gt;&lt;td&gt;Surging Sparks&lt;/td&gt;&lt;td&gt;Mark &lt;b&gt;J&lt;/b&gt; enters Standard. Mark &lt;b&gt;G&lt;/b&gt; leaves on the next rotation. Window moves to H, I, J.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026 (current)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Current rules&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standard: marks &lt;b&gt;H, I, J&lt;/b&gt;. Valid subtypes: Basic, Stage 1, Stage 2, ex, V, VMAX, VSTAR. Deck size: 60 cards. Prizes: 6. ACE SPEC: 1 per deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Jahr&lt;/th&gt;&lt;th&gt;Ära / Erweiterung&lt;/th&gt;&lt;th&gt;Hauptänderung&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996 (Japan)&lt;/b&gt;&lt;br&gt;&lt;b&gt;1999 (USA/EU)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Base Set&lt;/td&gt;&lt;td&gt;Originaler Release. 102 Karten. Decks aus 60 Karten. 6 Preise. Typen: Pflanze, Feuer, Wasser, Elektro, Psycho, Kampf, Farblos.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2000&lt;/td&gt;&lt;td&gt;Neo Genesis&lt;/td&gt;&lt;td&gt;Einführung der Typen &lt;b&gt;Finsternis&lt;/b&gt; und &lt;b&gt;Metall&lt;/b&gt;. "Baby"-Pokémon (Vorentwicklungen).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2002&lt;/td&gt;&lt;td&gt;Aquapolis / Skyridge&lt;/td&gt;&lt;td&gt;"Crystal"-Karten — Multi-Typ-Pokémon. Ende der WotC-Ära.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2003&lt;/b&gt;&lt;/td&gt;&lt;td&gt;EX Ruby &amp;amp; Sapphire&lt;/td&gt;&lt;td&gt;Nintendo USA übernimmt die Veröffentlichung. Untertyp &lt;b&gt;EX&lt;/b&gt; eingeführt (gewährt 2 Preise). Moderne Attribute wie Poké-Power/Poké-Body.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2004&lt;/td&gt;&lt;td&gt;EX Sandstorm&lt;/td&gt;&lt;td&gt;Mechanik "Pokémon-ex" als Basis oder Stufe. Spezial-Energie standardisiert.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2007&lt;/td&gt;&lt;td&gt;Diamond &amp;amp; Pearl&lt;/td&gt;&lt;td&gt;Beginn der Nutzung von "Lv.X" (fortgeschrittene Stufen). Erste formal kodifizierte Standard-Rotation.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2009&lt;/td&gt;&lt;td&gt;Platinum&lt;/td&gt;&lt;td&gt;"SP Pokémon" und "Lost Zone" eingeführt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Black &amp;amp; White&lt;/td&gt;&lt;td&gt;Typ &lt;b&gt;Drache&lt;/b&gt; eingeführt (ohne Basis-Energiekarte). Unterstützer-Beschränkung auf 1/Zug verstärkt. Preislimit bei 6 belassen.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2013&lt;/td&gt;&lt;td&gt;Plasma Storm / Plasma Freeze&lt;/td&gt;&lt;td&gt;Kategorie &lt;b&gt;ACE SPEC&lt;/b&gt; eingeführt (1 pro Deck) — erstmals.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;XY (X &amp;amp; Y)&lt;/td&gt;&lt;td&gt;Typ &lt;b&gt;Fee&lt;/b&gt; eingeführt. "Mega-Entwicklung"-Pokémon mit eigener Mechanik. Visueller Reset der Kartenidentität.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2015&lt;/td&gt;&lt;td&gt;XY Furious Fists&lt;/td&gt;&lt;td&gt;Mechanik "Tag Team" angekündigt (2019 popularisiert).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;Sun &amp;amp; Moon&lt;/td&gt;&lt;td&gt;Untertyp &lt;b&gt;GX&lt;/b&gt; eingeführt (gewährt 2 Preise; GX-Attacke auf 1/Spiel begrenzt). "Unit"-Energie für besondere Kosten.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2018&lt;/td&gt;&lt;td&gt;SuMo Crimson Invasion&lt;/td&gt;&lt;td&gt;Tag-Team-GX-Pokémon (gewährt 3 Preise).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020 (Februar)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Sword &amp;amp; Shield&lt;/td&gt;&lt;td&gt;Untertypen &lt;b&gt;V&lt;/b&gt; und &lt;b&gt;VMAX&lt;/b&gt; eingeführt (V = 2 Preise; VMAX = 3 Preise). Typ &lt;b&gt;Fee entfernt&lt;/b&gt;. Einschränkungen in Zug 1: Spieler 1 darf weder angreifen noch einen Unterstützer spielen. Pokémon-Ausrüstungen standardisiert.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;SwSh Brilliant Stars&lt;/td&gt;&lt;td&gt;Untertyp &lt;b&gt;VSTAR&lt;/b&gt; eingeführt (entwickelt sich aus V; gewährt 2 Preise + VSTAR-Attacke/-Fähigkeit 1×/Spiel).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2022&lt;/td&gt;&lt;td&gt;SwSh Lost Origin&lt;/td&gt;&lt;td&gt;"Lost Zone" als dauerhafte Zone wieder eingeführt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023 (März)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Scarlet &amp;amp; Violet&lt;/td&gt;&lt;td&gt;Beginn der SV-Ära. Untertyp &lt;b&gt;ex&lt;/b&gt; in Kleinbuchstaben (ähnlich altem EX, gewährt 2 Preise; einfacher als V/VMAX). Regulierungszeichen &lt;b&gt;G&lt;/b&gt;, &lt;b&gt;H&lt;/b&gt;, &lt;b&gt;I&lt;/b&gt;. Mechanik &lt;b&gt;Tera-Typ&lt;/b&gt; eingeführt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024 (Januar)&lt;/td&gt;&lt;td&gt;Paldean Fates&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC wieder eingeführt&lt;/b&gt; (nach 11 Jahren ohne). "Shiny"-Pokémon-Karten.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024 (Mai)&lt;/td&gt;&lt;td&gt;Twilight Masquerade&lt;/td&gt;&lt;td&gt;Zeichen &lt;b&gt;I&lt;/b&gt; wird aktuell. Mechanik "Ancient/Future Pokémon" (mit Tera verbunden).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2025 (April)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standard-Rotation&lt;/td&gt;&lt;td&gt;Zeichen D, E, F (Ära SwSh) verlassen den Standard. Zeichen G, H, I bleiben. Ära SwSh nur noch im Erweitert verfügbar.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2025 (zweites Halbjahr)&lt;/td&gt;&lt;td&gt;Surging Sparks&lt;/td&gt;&lt;td&gt;Zeichen &lt;b&gt;J&lt;/b&gt; kommt in den Standard. Zeichen &lt;b&gt;G&lt;/b&gt; verlässt ihn in der folgenden Rotation. Das Fenster wechselt zu H, I, J.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026 (aktuell)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Aktuelle Regeln&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Standard: Zeichen &lt;b&gt;H, I, J&lt;/b&gt;. Gültige Untertypen: Basis, Stufe 1, Stufe 2, ex, V, VMAX, VSTAR. Deckgröße: 60 Karten. Preise: 6. ACE SPEC: 1 pro Deck.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Notable mechanical changes over time&lt;/h3&gt;
+&lt;h3&gt;Bemerkenswerte Mechanikänderungen im Lauf der Zeit&lt;/h3&gt;
 
-&lt;h4&gt;Weakness calculation&lt;/h4&gt;
+&lt;h4&gt;Schwächeberechnung&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;WotC era (1999-2003):&lt;/b&gt; +20 fixed.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;EX era (2003-2010):&lt;/b&gt; ×2 multiplier.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;BW/XY era (2011-2016):&lt;/b&gt; +20 or +30 fixed (varies).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SuMo+ era (2017-present):&lt;/b&gt; ×2 multiplier (SV: stable ×2).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;WotC-Ära (1999-2003):&lt;/b&gt; +20 fix.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;EX-Ära (2003-2010):&lt;/b&gt; ×2 Multiplikator.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;BW/XY-Ära (2011-2016):&lt;/b&gt; +20 oder +30 fix (variiert).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;SuMo+-Ära (2017-heute):&lt;/b&gt; ×2 Multiplikator (SV: ×2 stabil).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Supporter limit&lt;/h4&gt;
+&lt;h4&gt;Unterstützer-Limit&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;WotC era:&lt;/b&gt; no explicit limit; "Trainer" was the single type.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;EX era (2003):&lt;/b&gt; Trainer subdivided into Item, Supporter,
-Stadium. Supporter limited to 1/turn.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;BW era (2011):&lt;/b&gt; rule reinforced and codified.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;WotC-Ära:&lt;/b&gt; kein ausdrückliches Limit; "Trainer" als einziger Typ.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;EX-Ära (2003):&lt;/b&gt; Trainerkarte unterteilt in Item, Unterstützer,
+Stadion. Unterstützer auf 1/Zug begrenzt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;BW-Ära (2011):&lt;/b&gt; Regel verstärkt und kodifiziert.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;First turn restrictions&lt;/h4&gt;
+&lt;h4&gt;Einschränkungen im ersten Zug&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Pre-2020:&lt;/b&gt; Player 1 could attack and play a Supporter on the
-first turn (initial draw = 7 cards for both).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2020 onward (SwSh):&lt;/b&gt; Player 1 CANNOT attack nor play a
-Supporter on the first turn.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Vor 2020:&lt;/b&gt; Spieler 1 durfte im ersten Zug angreifen und einen Unterstützer
+spielen (Starthand = 7 Karten für beide).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ab 2020 (SwSh):&lt;/b&gt; Spieler 1 darf im ersten Zug weder angreifen noch einen
+Unterstützer spielen.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h4&gt;Mulligan&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;WotC era:&lt;/b&gt; no compensation to the opponent.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;EX era onward:&lt;/b&gt; opponent draws 1 extra card per
-declared mulligan (cumulative).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;WotC-Ära:&lt;/b&gt; kein Ausgleich für den Gegner.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ab EX-Ära:&lt;/b&gt; Gegner zieht 1 Extrakarte pro erklärtem
+Mulligan (kumulativ).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Active elemental types per era&lt;/h4&gt;
+&lt;h4&gt;Aktive Elementartypen je Ära&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;1996-1999:&lt;/b&gt; 7 types (Grass, Fire, Water, Lightning, Psychic,
-Fighting, Colorless).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2000-2010:&lt;/b&gt; 9 types (+ Darkness, Metal).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2011-2013:&lt;/b&gt; 10 types (+ Dragon).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2014-2019:&lt;/b&gt; 11 types (+ Fairy).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2020-present:&lt;/b&gt; 10 types (- Fairy).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;1996-1999:&lt;/b&gt; 7 Typen (Pflanze, Feuer, Wasser, Elektro, Psycho,
+Kampf, Farblos).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2000-2010:&lt;/b&gt; 9 Typen (+ Finsternis, Metall).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2011-2013:&lt;/b&gt; 10 Typen (+ Drache).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2014-2019:&lt;/b&gt; 11 Typen (+ Fee).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2020-heute:&lt;/b&gt; 10 Typen (- Fee).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Upcoming expected changes (informed speculation)&lt;/h3&gt;
+&lt;h3&gt;Voraussichtliche künftige Änderungen (informierte Spekulation)&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;2026 H2 (estimated):&lt;/b&gt; rotation that removes mark &lt;b&gt;H&lt;/b&gt;,
-keeping I, J and a new mark &lt;b&gt;K&lt;/b&gt;. Possible introduction of a new
-competitive subtype to succeed ex/V/VMAX/VSTAR.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;2026+ (speculative):&lt;/b&gt; Fairy type remains without official
-return announced as of the date of this documentation.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2026 H2 (geschätzt):&lt;/b&gt; Rotation, die Zeichen &lt;b&gt;H&lt;/b&gt; entfernt
+und I, J sowie das neue Zeichen &lt;b&gt;K&lt;/b&gt; behält. Mögliche Einführung eines neuen
+kompetitiven Untertyps als Nachfolger von ex/V/VMAX/VSTAR.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2026+ (spekulativ):&lt;/b&gt; der Typ Fee bleibt ohne offiziell
+angekündigte Rückkehr bis zum Datum dieser Dokumentation.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;How to start a match&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Appendix: Fairy type&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.comecar"&gt;Eine Partie beginnen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Anhang: Typ Fee&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Apêndice: formas regionais de Pokémon no TCG</source>
@@ -4194,43 +4333,43 @@ as versões! Olhe o nome completo da carta para escolher a certa. ✨&lt;/p&gt;
 &lt;p&gt;Você pode ter 4 cópias de cada forma diferente no mesmo deck!
 Por exemplo: 4 Vulpix normais + 4 Alolan Vulpix = 8 Vulpix no
 total! 🎉&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Appendix: regional forms 🗺&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: Regionalformen 🗺&lt;/h2&gt;
 
-&lt;h3&gt;What is a regional form?&lt;/h3&gt;
-&lt;p&gt;Some Pokémon have &lt;b&gt;different versions&lt;/b&gt; depending on the
-region where they appear. In the TCG, each version is a &lt;b&gt;separate
-card&lt;/b&gt; with a different name!&lt;/p&gt;
+&lt;h3&gt;Was ist eine Regionalform?&lt;/h3&gt;
+&lt;p&gt;Manche Pokémon haben &lt;b&gt;verschiedene Versionen&lt;/b&gt; je nach
+Region, in der sie auftauchen. Im TCG ist jede Version eine &lt;b&gt;eigene Karte&lt;/b&gt;
+mit anderem Namen!&lt;/p&gt;
 
-&lt;h3&gt;5 regional families&lt;/h3&gt;
+&lt;h3&gt;5 Regionalfamilien&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Alolan&lt;/b&gt; 🌴 — comes from the Sun &amp;amp; Moon era (2017)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Galarian&lt;/b&gt; 🏰 — comes from the Sword &amp;amp; Shield era (2020)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Hisuian&lt;/b&gt; 🗻 — comes from the Astral Radiance era (2022)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Paldean&lt;/b&gt; 🌶 — comes from the Scarlet &amp;amp; Violet era (2023)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Paradox&lt;/b&gt; ⏳ — ancient (Past) or futuristic (Future) forms&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Alola&lt;/b&gt; 🌴 — aus der Ära Sun &amp;amp; Moon (2017)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Galar&lt;/b&gt; 🏰 — aus der Ära Sword &amp;amp; Shield (2020)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Hisui&lt;/b&gt; 🗻 — aus der Ära Astral Radiance (2022)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Paldea&lt;/b&gt; 🌶 — aus der Ära Scarlet &amp;amp; Violet (2023)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Paradox&lt;/b&gt; ⏳ — uralte Formen (Past) oder futuristische (Future)&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Cool examples!&lt;/h3&gt;
+&lt;h3&gt;Coole Beispiele!&lt;/h3&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Normal form&lt;/th&gt;&lt;th&gt;Regional form&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Vulpix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;Alolan: &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Meowth&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;Alolan: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness · Galarian: &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marowak&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;Alolan: &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Slowpoke&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Galarian: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ponyta&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;Galarian: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Voltorb&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;Hisuian: &lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Growlithe&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;Hisuian: &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Wooper&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;Paldean: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Normalform&lt;/th&gt;&lt;th&gt;Regionalform&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Vulpix&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;Alola: &lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mauzi&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;Alola: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis · Galar: &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Knogga&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;td&gt;Alola: &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flegmon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;Galar: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ponita&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;Galar: &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Voltobal&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;td&gt;Hisui: &lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fukano&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;Hisui: &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Felino&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;Paldea: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;💡 Tip&lt;/h3&gt;
-&lt;p&gt;When searching by name (e.g., "Vulpix"), &lt;b&gt;all&lt;/b&gt; versions
-appear! Look at the full card name to pick the right one. ✨&lt;/p&gt;
+&lt;h3&gt;💡 Tipp&lt;/h3&gt;
+&lt;p&gt;Wenn du nach dem Namen suchst (Beispiel: "Vulpix"), erscheinen &lt;b&gt;alle&lt;/b&gt;
+Versionen! Schau auf den vollständigen Kartennamen, um die richtige zu wählen. ✨&lt;/p&gt;
 
-&lt;p&gt;You can have 4 copies of each different form in the same deck!
-For example: 4 normal Vulpix + 4 Alolan Vulpix = 8 Vulpix in
-total! 🎉&lt;/p&gt;</translation>
+&lt;p&gt;Du kannst von jeder verschiedenen Form 4 Exemplare im selben Deck haben!
+Zum Beispiel: 4 normale Vulpix + 4 Alola-Vulpix = 8 Vulpix
+insgesamt! 🎉&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Apêndice: formas regionais de Pokémon no TCG&lt;/h2&gt;
@@ -4358,130 +4497,131 @@ você pode ter 4 cópias de "Vulpix" (forma base) E 4 cópias de
 diferentes (Fogo + Água).&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Regras de construção&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Apêndice: Pokémon de tipo duplo&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Apêndice: tipo Fada&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: regional Pokémon forms in the TCG&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: Regionalformen von Pokémon im TCG&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Some Pokémon species have &lt;b&gt;regional forms&lt;/b&gt; — versions
-visually and typographically distinct from the original form. In the TCG,
-each regional form appears as a &lt;b&gt;separate card&lt;/b&gt;, with a modified
-name (region suffix) and potentially different elemental type. This section lists the 5 regional families recognized in the
-TCG as of the date of this documentation.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Manche Pokémon-Arten haben &lt;b&gt;Regionalformen&lt;/b&gt; — Versionen, die sich
+visuell und typografisch von der Originalform unterscheiden. Im TCG
+erscheint jede Regionalform als &lt;b&gt;eigene Karte&lt;/b&gt;, mit
+abgewandeltem Namen (Regionssuffix) und potenziell anderem Elementartyp.
+Dieser Abschnitt listet die 5 im TCG anerkannten Regionalfamilien bis
+zum Datum dieser Dokumentation auf.&lt;/p&gt;
 
-&lt;h3&gt;Recognized regional families&lt;/h3&gt;
+&lt;h3&gt;Anerkannte Regionalfamilien&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Family&lt;/th&gt;&lt;th&gt;Suffix in card name&lt;/th&gt;&lt;th&gt;Appeared in the TCG starting from&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Alolan&lt;/td&gt;&lt;td&gt;"Alolan [Pokémon]"&lt;/td&gt;&lt;td&gt;Sun &amp;amp; Moon era (2017)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Galarian&lt;/td&gt;&lt;td&gt;"Galarian [Pokémon]"&lt;/td&gt;&lt;td&gt;Sword &amp;amp; Shield era (2020)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Hisuian&lt;/td&gt;&lt;td&gt;"Hisuian [Pokémon]"&lt;/td&gt;&lt;td&gt;SwSh Astral Radiance era (2022)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Paldean&lt;/td&gt;&lt;td&gt;"Paldean [Pokémon]"&lt;/td&gt;&lt;td&gt;Scarlet &amp;amp; Violet era (2023)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Paradox&lt;/td&gt;&lt;td&gt;"Iron [...]" / ancient "[...]"&lt;/td&gt;&lt;td&gt;SV era (2023). Includes Iron Hands, Iron Bundle, Great Tusk, etc.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Familie&lt;/th&gt;&lt;th&gt;Suffix im Kartennamen&lt;/th&gt;&lt;th&gt;Im TCG erschienen ab&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Alola&lt;/td&gt;&lt;td&gt;"Alolan [Pokémon]"&lt;/td&gt;&lt;td&gt;Ära Sun &amp;amp; Moon (2017)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Galar&lt;/td&gt;&lt;td&gt;"Galarian [Pokémon]"&lt;/td&gt;&lt;td&gt;Ära Sword &amp;amp; Shield (2020)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Hisui&lt;/td&gt;&lt;td&gt;"Hisuian [Pokémon]"&lt;/td&gt;&lt;td&gt;Ära SwSh Astral Radiance (2022)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Paldea&lt;/td&gt;&lt;td&gt;"Paldean [Pokémon]"&lt;/td&gt;&lt;td&gt;Ära Scarlet &amp;amp; Violet (2023)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Paradox&lt;/td&gt;&lt;td&gt;"Iron [...]" / "[...]" uralt&lt;/td&gt;&lt;td&gt;Ära SV (2023). Umfasst Iron Hands, Iron Bundle, Great Tusk usw.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Examples: base form vs. regional form in the TCG&lt;/h3&gt;
+&lt;h3&gt;Beispiele: Basisform vs. Regionalform im TCG&lt;/h3&gt;
 
-&lt;h4&gt;Alolan family&lt;/h4&gt;
+&lt;h4&gt;Familie Alola&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Alolan form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Vulpix / Ninetales&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sandshrew / Sandslash&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Diglett / Dugtrio&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Meowth / Persian&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Geodude / Graveler / Golem&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Grimer / Muk&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (kept)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Exeggutor&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass (kept)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Marowak (evolved Cubone)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Raichu&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning (Alolan gains &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic in some TCG releases)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Basisform (TCG-Typ)&lt;/th&gt;&lt;th&gt;Alola-Form (TCG-Typ)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Vulpix / Vulnona&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sandan / Sandamer&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Digda / Digdri&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mauzi / Snobilikat&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kleinstein / Georok / Geowaz&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sleimok / Sleimok&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis (bleibt)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kokowei&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze (bleibt)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Knogga (entwickelt aus Tragosso)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Raichu&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro (Alola erhält in einigen TCG-Releases &lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho)&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Galarian family&lt;/h4&gt;
+&lt;h4&gt;Familie Galar&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Galarian form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Meowth (second regional form)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Ponyta / Rapidash&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Slowpoke / Slowbro / Slowking&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic (Slowking-Galarian: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Farfetch'd / Sirfetch'd&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Weezing&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Mr. Mime / Mr. Rime&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Articuno / Zapdos / Moltres (Galarian)&lt;/td&gt;&lt;td&gt;💧 / ⚡ / 🔥 originals&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic (Galarian Articuno) · &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting (Zapdos) · &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness (Moltres)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Corsola / Cursola&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Yamask / Cofagrigus&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zigzagoon / Linoone&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Darumaka / Darmanitan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water (Galarian) · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal (Galarian Zen Mode)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Stunfisk&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Basisform (TCG-Typ)&lt;/th&gt;&lt;th&gt;Galar-Form (TCG-Typ)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mauzi (zweite Regionalform)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ponita / Gallopa&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flegmon / Lahmus / Laschoking&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho (Laschoking-Galar: &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Porenta / Lauchzelot&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Smogmog&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pantimos / Pantifrost&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Arktos / Zapdos / Lavados (Galar)&lt;/td&gt;&lt;td&gt;💧 / ⚡ / 🔥 original&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho (Galar-Arktos) · &lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf (Zapdos) · &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis (Lavados)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Corasonn / Corasonn&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Makabaja / Echnatoll&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Zigzachs / Geradaks&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flampivian / Flampion&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser (Galar) · &lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall (Galar Zen-Modus)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flunschlik&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Hisuian family&lt;/h4&gt;
+&lt;h4&gt;Familie Hisui&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Hisuian form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Growlithe / Arcanine&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Voltorb / Electrode&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Typhlosion&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Qwilfish / Overqwil&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sneasel / Sneasler&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Samurott&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Lilligant&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Zorua / Zoroark&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Braviary&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sliggoo / Goodra&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Avalugg&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Decidueye&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Grass&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Basisform (TCG-Typ)&lt;/th&gt;&lt;th&gt;Hisui-Form (TCG-Typ)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fukano / Arkani&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Voltobal / Lektrobal&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Tornupto&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Baldorfish / Overquil&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sniebel / Snieboss&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Admurai&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Hibrana&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Zorua / Zoroark&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Washakwil&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sabbaione / Viscogon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Drache&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Arktilas&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Silvarro&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Grass.png" width="16" height="16" style="vertical-align:middle;" /&gt; Pflanze&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Paldean family&lt;/h4&gt;
+&lt;h4&gt;Familie Paldea&lt;/h4&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Base form (TCG type)&lt;/th&gt;&lt;th&gt;Paldean form (TCG type)&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tauros (Combat Breed)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tauros (Blaze Breed)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Tauros (Aqua Breed)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Colorless&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Wooper / Clodsire&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Pokémon&lt;/th&gt;&lt;th&gt;Basisform (TCG-Typ)&lt;/th&gt;&lt;th&gt;Paldea-Form (TCG-Typ)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Tauros (Kampf-Rasse)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Tauros (Flammen-Rasse)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Tauros (Wasser-Rasse)&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Colorless.png" width="16" height="16" style="vertical-align:middle;" /&gt; Farblos&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Felino / Schlapfel&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h4&gt;Paradox family (Past and Future)&lt;/h4&gt;
-&lt;p&gt;Paradox Pokémon are alternate versions of known species
-brought by the Tera mechanic. They appear in two strands:
-&lt;b&gt;Ancient/Past&lt;/b&gt; (prehistoric forms, e.g.: Great Tusk =
-ancestral Donphan) and &lt;b&gt;Future&lt;/b&gt; (futuristic robotic forms,
-e.g.: Iron Treads = futuristic Donphan).&lt;/p&gt;
+&lt;h4&gt;Familie Paradox (Past und Future)&lt;/h4&gt;
+&lt;p&gt;Paradox-Pokémon sind alternative Versionen bekannter Arten,
+die durch die Tera-Mechanik herbeigeführt werden. Sie treten in zwei Ausprägungen auf:
+&lt;b&gt;Ancient/Past&lt;/b&gt; (urzeitliche Formen, z. B. Great Tusk =
+ urzeitliches Donphan) und &lt;b&gt;Future&lt;/b&gt; (futuristische Roboterformen,
+z. B. Iron Treads = futuristisches Donphan).&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Paradox Pokémon&lt;/th&gt;&lt;th&gt;Equivalent original form&lt;/th&gt;&lt;th&gt;TCG type&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Great Tusk (Past)&lt;/td&gt;&lt;td&gt;Ancestral Donphan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Treads (Future)&lt;/td&gt;&lt;td&gt;Futuristic Donphan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Scream Tail (Past)&lt;/td&gt;&lt;td&gt;Ancestral Jigglypuff&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Bundle (Future)&lt;/td&gt;&lt;td&gt;Futuristic Delibird&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Brute Bonnet (Past)&lt;/td&gt;&lt;td&gt;Ancestral Amoonguss&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Hands (Future)&lt;/td&gt;&lt;td&gt;Futuristic Hariyama&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Flutter Mane (Past)&lt;/td&gt;&lt;td&gt;Ancestral Misdreavus&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psychic&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Jugulis (Future)&lt;/td&gt;&lt;td&gt;Futuristic Hydreigon&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Slither Wing (Past)&lt;/td&gt;&lt;td&gt;Ancestral Volcarona&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Moth (Future)&lt;/td&gt;&lt;td&gt;Futuristic Volcarona&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Sandy Shocks (Past)&lt;/td&gt;&lt;td&gt;Ancestral Magneton&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Thorns (Future)&lt;/td&gt;&lt;td&gt;Futuristic Tyranitar&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Roaring Moon (Past)&lt;/td&gt;&lt;td&gt;Ancestral Salamence&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Dragon&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Iron Valiant (Future)&lt;/td&gt;&lt;td&gt;Futuristic Gardevoir/Gallade&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fighting&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Paradox-Pokémon&lt;/th&gt;&lt;th&gt;Entsprechende Originalform&lt;/th&gt;&lt;th&gt;TCG-Typ&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Great Tusk (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Donphan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Treads (Future)&lt;/td&gt;&lt;td&gt;futuristisches Donphan&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Metal.png" width="16" height="16" style="vertical-align:middle;" /&gt; Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Scream Tail (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Pummeluff&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Bundle (Future)&lt;/td&gt;&lt;td&gt;futuristisches Botogel&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Brute Bonnet (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Aglopott&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Hands (Future)&lt;/td&gt;&lt;td&gt;futuristisches Hariyama&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Flutter Mane (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Traunfugil&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Psychic.png" width="16" height="16" style="vertical-align:middle;" /&gt; Psycho&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Jugulis (Future)&lt;/td&gt;&lt;td&gt;futuristisches Trikephalo&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Slither Wing (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Ramoth&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Moth (Future)&lt;/td&gt;&lt;td&gt;futuristisches Ramoth&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sandy Shocks (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Magneton&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Thorns (Future)&lt;/td&gt;&lt;td&gt;futuristisches Despotar&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roaring Moon (Past)&lt;/td&gt;&lt;td&gt;urzeitliches Brutalanda&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Dragon.png" width="16" height="16" style="vertical-align:middle;" /&gt; Drache&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Iron Valiant (Future)&lt;/td&gt;&lt;td&gt;futuristisches Guardevoir/Galagladi&lt;/td&gt;&lt;td&gt;&lt;img src="qrc:/tipos/Fighting.png" width="16" height="16" style="vertical-align:middle;" /&gt; Kampf&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;How to search regional forms in the application&lt;/h3&gt;
-&lt;p&gt;When searching by Pokémon name (e.g.: "Vulpix"), the application
-returns &lt;b&gt;all variants&lt;/b&gt; in the results. Identify the desired form
-by:&lt;/p&gt;
+&lt;h3&gt;Wie man Regionalformen in der Anwendung sucht&lt;/h3&gt;
+&lt;p&gt;Bei der Suche nach dem Pokémon-Namen (z. B. "Vulpix") liefert die Anwendung
+&lt;b&gt;alle Varianten&lt;/b&gt; in den Ergebnissen. Erkenne die gewünschte
+Form durch:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Suffix in the name:&lt;/b&gt; "Alolan Vulpix", "Galarian Slowking",
+&lt;li&gt;&lt;b&gt;Suffix im Namen:&lt;/b&gt; "Alolan Vulpix", "Galarian Slowking",
 "Hisuian Decidueye".&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Originating expansion:&lt;/b&gt; Alolan forms come from the Sun &amp;amp;
-Moon era; Galarian, Sword &amp;amp; Shield; Hisuian, SwSh Astral Radiance
-onward; Paldean and Paradox, Scarlet &amp;amp; Violet.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Card artwork:&lt;/b&gt; the illustration shows the specific form.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ursprungserweiterung:&lt;/b&gt; Alola-Formen stammen aus der Ära Sun &amp;amp;
+Moon; Galar aus Sword &amp;amp; Shield; Hisui aus SwSh Astral Radiance
+und später; Paldea und Paradox aus Scarlet &amp;amp; Violet.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Kartenkunst:&lt;/b&gt; die Illustration zeigt die jeweilige Form.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Implication for deck building&lt;/h3&gt;
-&lt;p&gt;Each regional form has a canonical name distinct from the base form. The
-rule of maximum 4 copies per canonical name applies separately:
-you can have 4 copies of "Vulpix" (base form) AND 4 copies of
-"Alolan Vulpix" in the same deck — totaling 8 Vulpix of different
-types (Fire + Water).&lt;/p&gt;
+&lt;h3&gt;Auswirkung auf den Deckbau&lt;/h3&gt;
+&lt;p&gt;Jede Regionalform hat einen vom Basisnamen verschiedenen kanonischen Namen. Die
+Regel von höchstens 4 Exemplaren pro kanonischem Namen gilt separat:
+du kannst 4 Exemplare von "Vulpix" (Basisform) UND 4 Exemplare von
+"Alolan Vulpix" im selben Deck haben — insgesamt also 8 Vulpix
+verschiedener Typen (Feuer + Wasser).&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Construction rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Appendix: Dual-type Pokémon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Appendix: Fairy type&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://decks.regras_construcao"&gt;Deckbau-Regeln&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.tipos_duplos"&gt;Anhang: Pokémon mit Doppeltyp&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://apendice.fada"&gt;Anhang: Typ Fee&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Barra de busca e chips de filtro</source>
@@ -4509,27 +4649,27 @@ types (Fire + Water).&lt;/p&gt;
 &lt;h3&gt;Truque útil&lt;/h3&gt;
 &lt;p&gt;💡 Pressione a tecla &lt;b&gt;F1&lt;/b&gt; em qualquer tela para abrir esta
 ajuda rapidinho!&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Hello! 👋&lt;/h2&gt;
-&lt;p&gt;Here you learn how to use the Pokémon card app. 🃏&lt;/p&gt;
+        <translation>&lt;h2&gt;Hallo! 👋&lt;/h2&gt;
+&lt;p&gt;Hier lernst du, die Pokémon-Karten-App zu benutzen. 🃏&lt;/p&gt;
 
-&lt;h3&gt;What you will find&lt;/h3&gt;
+&lt;h3&gt;Was du findest&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📖 &lt;b&gt;Game rules&lt;/b&gt; — how to play Pokémon TCG.&lt;/li&gt;
-&lt;li&gt;🔍 &lt;b&gt;Search cards&lt;/b&gt; — find your favorite cards.&lt;/li&gt;
-&lt;li&gt;🗂 &lt;b&gt;Decks&lt;/b&gt; — build and organize decks.&lt;/li&gt;
-&lt;li&gt;🎮 &lt;b&gt;Pokémon VGC&lt;/b&gt; — competitive format (coming soon!).&lt;/li&gt;
+&lt;li&gt;📖 &lt;b&gt;Spielregeln&lt;/b&gt; — wie man Pokémon TCG spielt.&lt;/li&gt;
+&lt;li&gt;🔍 &lt;b&gt;Karten suchen&lt;/b&gt; — deine Lieblingskarten finden.&lt;/li&gt;
+&lt;li&gt;🗂 &lt;b&gt;Decks&lt;/b&gt; — Decks bauen und ordnen.&lt;/li&gt;
+&lt;li&gt;🎮 &lt;b&gt;Pokémon VGC&lt;/b&gt; — kompetitives Format (bald!).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How to read this help&lt;/h3&gt;
-&lt;p&gt;At the top, choose between:&lt;/p&gt;
+&lt;h3&gt;Wie man diese Hilfe liest&lt;/h3&gt;
+&lt;p&gt;Wähle oben zwischen:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Child&lt;/b&gt; (this mode) — simple explanations with emojis.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Adult&lt;/b&gt; — detailed explanations for those who want more.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Kindlich&lt;/b&gt; (dieser Modus) — einfache Erklärungen mit Emojis.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Erwachsen&lt;/b&gt; — ausführliche Erklärungen für alle, die mehr wollen.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Useful tip&lt;/h3&gt;
-&lt;p&gt;💡 Press the &lt;b&gt;F1&lt;/b&gt; key on any screen to quickly open this
-help!&lt;/p&gt;</translation>
+&lt;h3&gt;Nützlicher Trick&lt;/h3&gt;
+&lt;p&gt;💡 Drücke auf jedem Bildschirm die Taste &lt;b&gt;F1&lt;/b&gt;, um diese
+Hilfe schnell zu öffnen!&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Bem-vindo ao Pokémon TCG Viewer&lt;/h2&gt;
@@ -4568,50 +4708,50 @@ edge cases e referências cruzadas.&lt;/li&gt;
 ajuda no contexto correspondente.&lt;/p&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Regras de Jogo (TCG)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks"&gt;Decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://pesquisar"&gt;Pesquisar cartas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Welcome to Pokémon TCG Viewer&lt;/h2&gt;
+        <translation>&lt;h2&gt;Willkommen beim Pokémon TCG Viewer&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG Viewer is a desktop app for browsing, building and
-validating &lt;i&gt;Pokémon Trading Card Game&lt;/i&gt; decks. It covers modern
-eras (Sword &amp;amp; Shield and Scarlet &amp;amp; Violet), with integration
-to official public sources for card data and tournament results.&lt;/p&gt;
+&lt;p&gt;Pokémon TCG Viewer ist eine Desktop-Anwendung zum Nachschlagen, Bauen und
+Prüfen von Decks des &lt;i&gt;Pokémon Trading Card Game&lt;/i&gt;. Sie deckt die
+modernen Ären ab (Sword &amp;amp; Shield und Scarlet &amp;amp; Violet), mit Anbindung an
+offizielle, öffentliche Quellen für Kartendaten und Turnierergebnisse.&lt;/p&gt;
 
-&lt;h3&gt;Structure of this help&lt;/h3&gt;
-&lt;p&gt;The help is split into 4 hierarchical areas, navigable via the tree
-on the left:&lt;/p&gt;
+&lt;h3&gt;Aufbau dieser Hilfe&lt;/h3&gt;
+&lt;p&gt;Die Hilfe gliedert sich in 4 hierarchische Bereiche, navigierbar über den Baum
+links:&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Game Rules (TCG)&lt;/b&gt; — fundamentals of the card game.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Search cards&lt;/b&gt; — query and filter flows.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Decks&lt;/b&gt; — creation, import, validation and export.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Pokémon VGC&lt;/b&gt; (Video Game Championships) — placeholder for
-the parallel competitive module (under development).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Spielregeln (TCG)&lt;/b&gt; — Grundlagen des Kartenspiels.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Karten suchen&lt;/b&gt; — Abläufe zum Nachschlagen und Filtern.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Decks&lt;/b&gt; — Erstellen, Importieren, Prüfen und Exportieren.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pokémon VGC&lt;/b&gt; (Video Game Championships) — reservierter Platz
+für das parallele kompetitive Modul (in Entwicklung).&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Auxiliary areas: &lt;b&gt;Settings&lt;/b&gt;, &lt;b&gt;Keyboard shortcuts&lt;/b&gt;,
-&lt;b&gt;Glossary&lt;/b&gt; and &lt;b&gt;Credits&lt;/b&gt;.&lt;/p&gt;
+&lt;p&gt;Zusatzbereiche: &lt;b&gt;Einstellungen&lt;/b&gt;, &lt;b&gt;Tastenkürzel&lt;/b&gt;,
+&lt;b&gt;Glossar&lt;/b&gt; und &lt;b&gt;Credits&lt;/b&gt;.&lt;/p&gt;
 
-&lt;h3&gt;Reading modes&lt;/h3&gt;
-&lt;p&gt;The &lt;b&gt;Child / Adult&lt;/b&gt; toggle at the top of this window switches the
-content depth:&lt;/p&gt;
+&lt;h3&gt;Lesemodi&lt;/h3&gt;
+&lt;p&gt;Der Umschalter &lt;b&gt;Kindlich / Erwachsen&lt;/b&gt; oben in diesem Fenster ändert die
+Tiefe des Inhalts:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Child:&lt;/b&gt; accessible language for children 6+, with visual examples
-and short sentences.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Adult:&lt;/b&gt; complete wiki-style documentation, with tables,
-edge cases and cross-references.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Kindlich:&lt;/b&gt; zugängliche Sprache für Kinder ab 6 Jahren,
+mit visuellen Beispielen und kurzen Sätzen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Erwachsen:&lt;/b&gt; vollständige Dokumentation im Wiki-Stil, mit Tabellen,
+Sonderfällen und Querverweisen.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Quick access&lt;/h3&gt;
-&lt;p&gt;Press &lt;b&gt;F1&lt;/b&gt; on any screen of the app to open this help in the
-corresponding context.&lt;/p&gt;
+&lt;h3&gt;Schnellzugriff&lt;/h3&gt;
+&lt;p&gt;Drücke auf jedem Bildschirm der Anwendung &lt;b&gt;F1&lt;/b&gt;, um diese
+Hilfe im passenden Kontext zu öffnen.&lt;/p&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Game Rules (TCG)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks"&gt;Decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://pesquisar"&gt;Search cards&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras"&gt;Spielregeln (TCG)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://decks"&gt;Decks&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://pesquisar"&gt;Karten suchen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Como buscar&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;Clique na aba &lt;b&gt;Pesquisa&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Digite o nome do Pokémon (ex.: pikachu).&lt;/li&gt;&lt;li&gt;Aperte &lt;b&gt;Enter&lt;/b&gt; ou clique em &lt;b&gt;Buscar&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Aparece um monte de cartas! 🎴&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Quer ver só os Pokémon-EX? Aperte o botãozinho &lt;b&gt;EX&lt;/b&gt; em cima.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;How to search&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;Click the &lt;b&gt;Search&lt;/b&gt; tab.&lt;/li&gt;&lt;li&gt;Type the name of the Pokémon (e.g., pikachu).&lt;/li&gt;&lt;li&gt;Press &lt;b&gt;Enter&lt;/b&gt; or click &lt;b&gt;Search&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;A bunch of cards appears! 🎴&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Want to see only Pokémon-EX? Press the little &lt;b&gt;EX&lt;/b&gt; button at the top.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Wie man sucht&lt;/h2&gt;&lt;ol&gt;&lt;li&gt;Klicke auf den Tab &lt;b&gt;Suche&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Gib den Namen des Pokémon ein (z. B. pikachu).&lt;/li&gt;&lt;li&gt;Drücke &lt;b&gt;Enter&lt;/b&gt; oder klicke auf &lt;b&gt;Suchen&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Es erscheinen viele Karten! 🎴&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Willst du nur die Pokémon-EX sehen? Drücke oben die kleine Schaltfläche &lt;b&gt;EX&lt;/b&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Barra de busca e chips de filtro&lt;/h2&gt;&lt;p&gt;Campo de texto livre + 6 chips alternáveis: &lt;b&gt;EX, Mega, GX, V, VMAX, Single Prizer&lt;/b&gt; (carta de 1 Prêmio). Os chips se combinam com a busca textual via filtro de subtipo:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;i&gt;Pikachu&lt;/i&gt; + EX = somente Pikachu-EX&lt;/li&gt;&lt;li&gt;Sem texto + Single Prizer = qualquer carta de 1 Prêmio&lt;/li&gt;&lt;li&gt;Cartas de Treinador e Energia passam por todos os chips de subtipo de Pokémon (não são excluídas)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;O resultado é paginado com carregamento preguiçoso das imagens via &lt;i&gt;QNetworkAccessManager&lt;/i&gt;.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Search bar and filter chips&lt;/h2&gt;&lt;p&gt;Free-text field + 6 togglable chips: &lt;b&gt;EX, Mega, GX, V, VMAX, Single Prizer&lt;/b&gt; (1-Prize card). The chips combine with the text search via subtype filter:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;i&gt;Pikachu&lt;/i&gt; + EX = only Pikachu-EX&lt;/li&gt;&lt;li&gt;No text + Single Prizer = any 1-Prize card&lt;/li&gt;&lt;li&gt;Trainer and Energy cards pass through all Pokémon subtype chips (not excluded)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Results are paginated with lazy image loading via the network manager.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Suchleiste und Filter-Chips&lt;/h2&gt;&lt;p&gt;Freitextfeld + 6 umschaltbare Chips: &lt;b&gt;EX, Mega, GX, V, VMAX, Single Prizer&lt;/b&gt; (Karte mit 1 Preis). Die Chips kombinieren sich mit der Textsuche über einen Untertyp-Filter:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;i&gt;Pikachu&lt;/i&gt; + EX = nur Pikachu-EX&lt;/li&gt;&lt;li&gt;Ohne Text + Single Prizer = jede Karte mit 1 Preis&lt;/li&gt;&lt;li&gt;Trainer- und Energiekarten passieren alle Pokémon-Untertyp-Chips (sie werden nicht ausgeschlossen)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Das Ergebnis ist paginiert, mit verzögertem Laden der Bilder über &lt;i&gt;QNetworkAccessManager&lt;/i&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Parar e recarregar a busca</source>
@@ -4619,11 +4759,11 @@ corresponding context.&lt;/p&gt;
     </message>
     <message>
         <source>&lt;h2&gt;Parar a busca&lt;/h2&gt;&lt;p&gt;Se a busca está demorando muito, aperte &lt;b&gt;Stop&lt;/b&gt; 🛑 para mostrar só o que já carregou.&lt;/p&gt;&lt;p&gt;Quer recomeçar? Aperte &lt;b&gt;↻&lt;/b&gt; para recarregar.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Stop the search&lt;/h2&gt;&lt;p&gt;If the search is taking too long, press &lt;b&gt;Stop&lt;/b&gt; 🛑 to show only what already loaded.&lt;/p&gt;&lt;p&gt;Want to start over? Press &lt;b&gt;↻&lt;/b&gt; to reload.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Suche anhalten&lt;/h2&gt;&lt;p&gt;Dauert die Suche zu lange, drücke &lt;b&gt;Stop&lt;/b&gt; 🛑, um nur das bereits Geladene anzuzeigen.&lt;/p&gt;&lt;p&gt;Neu beginnen? Drücke &lt;b&gt;↻&lt;/b&gt; zum Neuladen.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Parar e recarregar a busca&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Botão &lt;b&gt;Stop&lt;/b&gt;: aborta a requisição HTTP atual via &lt;i&gt;QNetworkReply::abort()&lt;/i&gt;; a grade renderiza apenas as imagens já baixadas.&lt;/li&gt;&lt;li&gt;Botão &lt;b&gt;↻&lt;/b&gt; (recarregar): limpa a grade e refaz a requisição com os mesmos filtros atuais.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;O botão &lt;b&gt;Buscar&lt;/b&gt; fica desabilitado enquanto há requisição em andamento (proteção contra clique duplo).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Stop and reload the search&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Stop&lt;/b&gt; button: aborts the current HTTP request via the underlying network library; the grid renders only the images already downloaded.&lt;/li&gt;&lt;li&gt;&lt;b&gt;↻&lt;/b&gt; button (reload): clears the grid and reissues the request with the same active filters.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The &lt;b&gt;Search&lt;/b&gt; button is disabled while a request is in progress (double-click protection).&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Suche anhalten und neu laden&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Schaltfläche &lt;b&gt;Stop&lt;/b&gt;: bricht die aktuelle HTTP-Anfrage über &lt;i&gt;QNetworkReply::abort()&lt;/i&gt; ab; das Raster zeigt nur die bereits heruntergeladenen Bilder.&lt;/li&gt;&lt;li&gt;Schaltfläche &lt;b&gt;↻&lt;/b&gt; (Neuladen): leert das Raster und stellt die Anfrage mit denselben aktuellen Filtern erneut.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Die Schaltfläche &lt;b&gt;Suchen&lt;/b&gt; ist deaktiviert, solange eine Anfrage läuft (Schutz gegen Doppelklick).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Busca avançada (Lucene)</source>
@@ -4635,7 +4775,7 @@ corresponding context.&lt;/p&gt;
     </message>
     <message>
         <source>&lt;h2&gt;Olhando uma carta&lt;/h2&gt;&lt;p&gt;Quando você clica numa carta na busca, abre uma janela com tudo sobre ela: 📋&lt;/p&gt;&lt;ul&gt;&lt;li&gt;HP (vida)&lt;/li&gt;&lt;li&gt;Tipo (fogo, água, etc.)&lt;/li&gt;&lt;li&gt;Ataques e quanto dano fazem&lt;/li&gt;&lt;li&gt;Habilidades&lt;/li&gt;&lt;li&gt;Fraqueza e Resistência&lt;/li&gt;&lt;li&gt;Quanto custa para recuar&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Looking at a card&lt;/h2&gt;&lt;p&gt;When you click a card in the search, a window opens with everything about it: 📋&lt;/p&gt;&lt;ul&gt;&lt;li&gt;HP (health)&lt;/li&gt;&lt;li&gt;Type (fire, water, etc.)&lt;/li&gt;&lt;li&gt;Attacks and how much damage they deal&lt;/li&gt;&lt;li&gt;Abilities&lt;/li&gt;&lt;li&gt;Weakness and Resistance&lt;/li&gt;&lt;li&gt;How much it costs to retreat&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;Eine Karte ansehen&lt;/h2&gt;&lt;p&gt;Wenn du in der Suche auf eine Karte klickst, öffnet sich ein Fenster mit allem darüber: 📋&lt;/p&gt;&lt;ul&gt;&lt;li&gt;KP (Leben)&lt;/li&gt;&lt;li&gt;Typ (Feuer, Wasser usw.)&lt;/li&gt;&lt;li&gt;Attacken und wie viel Schaden sie machen&lt;/li&gt;&lt;li&gt;Fähigkeiten&lt;/li&gt;&lt;li&gt;Schwäche und Resistenz&lt;/li&gt;&lt;li&gt;Wie viel der Rückzug kostet&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Decks</source>
@@ -4664,28 +4804,28 @@ corresponding context.&lt;/p&gt;
 
 &lt;p&gt;👉 Clique em qualquer item para aprender. Você também pode trocar
 para o modo Adulto para ler explicações com mais detalhes!&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;How to play Pokémon TCG 🎴&lt;/h2&gt;
+        <translation>&lt;h2&gt;Wie man Pokémon TCG spielt 🎴&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Pokémon TCG is a card game for &lt;b&gt;2 players&lt;/b&gt;. Each one:&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Pokémon TCG ist ein Kartenspiel für &lt;b&gt;2 Spieler&lt;/b&gt;. Jeder:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🃏 Builds a deck of &lt;b&gt;60 cards&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;⚔ Battles their Pokémon against the opponent's.&lt;/li&gt;
-&lt;li&gt;🏆 Tries to win by grabbing all &lt;b&gt;6 prize cards&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;🃏 Baut einen Deck aus &lt;b&gt;60 Karten&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;⚔ Kämpft mit seinen Pokémon gegen die des Gegners.&lt;/li&gt;
+&lt;li&gt;🏆 Versucht zu gewinnen, indem er alle &lt;b&gt;6 Preiskarten&lt;/b&gt; nimmt!&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;What you will learn here&lt;/h3&gt;
-&lt;p&gt;Each item on the left explains a part of the game:&lt;/p&gt;
+&lt;h3&gt;Was du hier lernst&lt;/h3&gt;
+&lt;p&gt;Jeder Punkt links erklärt einen Teil des Spiels:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;How to start a match&lt;/li&gt;
-&lt;li&gt;Where to place your Pokémon&lt;/li&gt;
-&lt;li&gt;How to attack&lt;/li&gt;
-&lt;li&gt;How to evolve&lt;/li&gt;
-&lt;li&gt;And much more!&lt;/li&gt;
+&lt;li&gt;Wie man eine Partie beginnt&lt;/li&gt;
+&lt;li&gt;Wo du deine Pokémon platzierst&lt;/li&gt;
+&lt;li&gt;Wie man angreift&lt;/li&gt;
+&lt;li&gt;Wie man entwickelt&lt;/li&gt;
+&lt;li&gt;Und vieles mehr!&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;👉 Click any item to learn. You can also switch to Adult mode to
-read more detailed explanations!&lt;/p&gt;</translation>
+&lt;p&gt;👉 Klicke auf einen beliebigen Punkt, um zu lernen. Du kannst auch in den
+Erwachsenenmodus wechseln, um ausführlichere Erklärungen zu lesen!&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Pokémon Ativo e Banco 💪🪑&lt;/h2&gt;
@@ -4715,32 +4855,32 @@ o novo Ativo. 🔋&lt;/li&gt;
 &lt;li&gt;Alguns ataques fazem dano nos Pokémon do Banco também — fique
 de olho!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Active Pokémon and Bench 💪🪑&lt;/h2&gt;
+        <translation>&lt;h2&gt;Aktives Pokémon und Bank 💪🪑&lt;/h2&gt;
 
-&lt;h3&gt;What is each one?&lt;/h3&gt;
+&lt;h3&gt;Was ist was?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;💪 &lt;b&gt;Active Pokémon&lt;/b&gt;: 1 Pokémon that is fighting now.&lt;/li&gt;
-&lt;li&gt;🪑 &lt;b&gt;Bench&lt;/b&gt;: up to 5 Pokémon waiting their turn.&lt;/li&gt;
+&lt;li&gt;💪 &lt;b&gt;Aktives Pokémon&lt;/b&gt;: 1 Pokémon, das gerade kämpft.&lt;/li&gt;
+&lt;li&gt;🪑 &lt;b&gt;Bank&lt;/b&gt;: bis zu 5 Pokémon, die auf ihren Einsatz warten.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How it works&lt;/h3&gt;
+&lt;h3&gt;Wie es funktioniert&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Only the Active Pokémon can attack. ⚔&lt;/li&gt;
-&lt;li&gt;The ones on the Bench stand by, ready to come in.&lt;/li&gt;
-&lt;li&gt;If the Active is defeated, you choose one from the Bench to become
-the new Active. 🔄&lt;/li&gt;
-&lt;li&gt;If you have no Pokémon left (neither Active nor Bench), you
-&lt;b&gt;lose&lt;/b&gt;! 😱&lt;/li&gt;
+&lt;li&gt;Nur das aktive Pokémon kann angreifen. ⚔&lt;/li&gt;
+&lt;li&gt;Die auf der Bank warten, bereit einzusteigen.&lt;/li&gt;
+&lt;li&gt;Wird das aktive besiegt, wählst du eines von der Bank, das zum
+neuen aktiven Pokémon wird. 🔄&lt;/li&gt;
+&lt;li&gt;Hast du gar kein Pokémon mehr (weder aktiv noch Bank),
+&lt;b&gt;verlierst&lt;/b&gt; du! 😱&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Important tricks&lt;/h3&gt;
+&lt;h3&gt;Wichtige Tricks&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;You can place Basic Pokémon on the Bench any time during your
-turn. ✨&lt;/li&gt;
-&lt;li&gt;Energies attached to the Pokémon go along with it if it becomes
-the new Active. 🔋&lt;/li&gt;
-&lt;li&gt;Some attacks deal damage to Pokémon on the Bench too — keep an
-eye out!&lt;/li&gt;
+&lt;li&gt;Du kannst in deinem Zug jederzeit Basis-Pokémon auf die Bank
+legen. ✨&lt;/li&gt;
+&lt;li&gt;Die an einem Pokémon angelegten Energien kommen mit, wenn es zum neuen
+aktiven Pokémon wird. 🔋&lt;/li&gt;
+&lt;li&gt;Manche Attacken machen auch Schaden an Pokémon der Bank — pass
+auf!&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -4780,41 +4920,41 @@ suficiente).&lt;/li&gt;
 &lt;li&gt;Se acabarem as cartas do seu deck na hora de comprar, você &lt;b&gt;perde&lt;/b&gt;! 📭&lt;/li&gt;
 &lt;li&gt;Só joga &lt;b&gt;1 Apoiador por turno&lt;/b&gt;. 1, não 2!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Turn phases ⏱&lt;/h2&gt;
+        <translation>&lt;h2&gt;Zugphasen ⏱&lt;/h2&gt;
 
-&lt;h3&gt;What happens each turn?&lt;/h3&gt;
-&lt;p&gt;On each turn you do things in order:&lt;/p&gt;
+&lt;h3&gt;Was passiert in jedem Zug?&lt;/h3&gt;
+&lt;p&gt;In jedem Zug machst du Dinge der Reihe nach:&lt;/p&gt;
 
 &lt;ol&gt;
-&lt;li&gt;🌅 &lt;b&gt;Turn starts&lt;/b&gt; — special effects happen.&lt;/li&gt;
-&lt;li&gt;📥 &lt;b&gt;Draw 1 card&lt;/b&gt; from the top of the deck. (Required!)&lt;/li&gt;
-&lt;li&gt;🎮 &lt;b&gt;Your turn to play:&lt;/b&gt;
+&lt;li&gt;🌅 &lt;b&gt;Zug beginnt&lt;/b&gt; — besondere Effekte treten ein.&lt;/li&gt;
+&lt;li&gt;📥 &lt;b&gt;Ziehe 1 Karte&lt;/b&gt; vom Deck. (Pflicht!)&lt;/li&gt;
+&lt;li&gt;🎮 &lt;b&gt;Du bist am Zug:&lt;/b&gt;
   &lt;ul&gt;
-  &lt;li&gt;Place Basic Pokémon on the Bench&lt;/li&gt;
-  &lt;li&gt;Evolve your Pokémon&lt;/li&gt;
-  &lt;li&gt;Attach &lt;b&gt;1 Energy&lt;/b&gt; to a Pokémon&lt;/li&gt;
-  &lt;li&gt;Play &lt;b&gt;Item&lt;/b&gt; cards (as many as you want!)&lt;/li&gt;
-  &lt;li&gt;Play &lt;b&gt;1 Supporter&lt;/b&gt; (only 1 per turn)&lt;/li&gt;
-  &lt;li&gt;Play &lt;b&gt;1 Stadium&lt;/b&gt; if you want&lt;/li&gt;
-  &lt;li&gt;Attach &lt;b&gt;Tools&lt;/b&gt; to Pokémon&lt;/li&gt;
-  &lt;li&gt;Retreat the Active if you want to switch&lt;/li&gt;
+  &lt;li&gt;Lege ein Basis-Pokémon auf die Bank&lt;/li&gt;
+  &lt;li&gt;Entwickle deine Pokémon&lt;/li&gt;
+  &lt;li&gt;Lege &lt;b&gt;1 Energie&lt;/b&gt; an ein Pokémon&lt;/li&gt;
+  &lt;li&gt;Spiele &lt;b&gt;Item&lt;/b&gt;-Karten (so viele du willst!)&lt;/li&gt;
+  &lt;li&gt;Spiele &lt;b&gt;1 Unterstützer&lt;/b&gt; (nur 1 pro Zug)&lt;/li&gt;
+  &lt;li&gt;Spiele &lt;b&gt;1 Stadion&lt;/b&gt;, wenn du willst&lt;/li&gt;
+  &lt;li&gt;Lege &lt;b&gt;Ausrüstungen&lt;/b&gt; an die Pokémon&lt;/li&gt;
+  &lt;li&gt;Ziehe das aktive zurück, wenn du wechseln willst&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;⚔ &lt;b&gt;Attack!&lt;/b&gt; The Active Pokémon makes 1 attack (if it has
-enough Energy).&lt;/li&gt;
-&lt;li&gt;🌙 &lt;b&gt;Turn ends&lt;/b&gt; — opponent's turn.&lt;/li&gt;
+&lt;li&gt;⚔ &lt;b&gt;Angreifen!&lt;/b&gt; Das aktive Pokémon führt 1 Attacke aus (wenn es genug
+Energie hat).&lt;/li&gt;
+&lt;li&gt;🌙 &lt;b&gt;Zug endet&lt;/b&gt; — der Gegner ist dran.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚠ First turn rules&lt;/h3&gt;
+&lt;h3&gt;⚠ Regeln des ersten Zuges&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;CANNOT attack&lt;/b&gt; on the first turn.&lt;/li&gt;
-&lt;li&gt;Whoever plays first &lt;b&gt;CANNOT use Supporter&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Wer zuerst spielt, &lt;b&gt;darf im ersten Zug NICHT angreifen&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Wer zuerst spielt, &lt;b&gt;darf KEINEN Unterstützer spielen&lt;/b&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Watch out!&lt;/h3&gt;
+&lt;h3&gt;💡 Achtung!&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;If your deck runs out of cards when drawing, you &lt;b&gt;lose&lt;/b&gt;! 📭&lt;/li&gt;
-&lt;li&gt;Only play &lt;b&gt;1 Supporter per turn&lt;/b&gt;. 1, not 2!&lt;/li&gt;
+&lt;li&gt;Sind beim Ziehen die Karten deines Decks aufgebraucht, &lt;b&gt;verlierst&lt;/b&gt; du! 📭&lt;/li&gt;
+&lt;li&gt;Spiele nur &lt;b&gt;1 Unterstützer pro Zug&lt;/b&gt;. 1, nicht 2!&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -4853,41 +4993,41 @@ de certo tipo.&lt;/li&gt;
 &lt;h3&gt;💡 Dica&lt;/h3&gt;
 &lt;p&gt;Olhe sempre a fraqueza do oponente — atacar com o tipo certo faz
 muito mais dano! 🎯&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Attack and deal damage! ⚔💥&lt;/h2&gt;
+        <translation>&lt;h2&gt;Angreifen und Schaden machen! ⚔💥&lt;/h2&gt;
 
-&lt;h3&gt;How to attack&lt;/h3&gt;
-&lt;p&gt;Each Pokémon has attacks on the card. To use an attack you need
-to have Energies attached to the Pokémon. 🔋&lt;/p&gt;
+&lt;h3&gt;Wie man angreift&lt;/h3&gt;
+&lt;p&gt;Jedes Pokémon hat Attacken auf der Karte. Um eine Attacke zu nutzen, brauchst
+du an das Pokémon angelegte Energien. 🔋&lt;/p&gt;
 
 &lt;ol&gt;
-&lt;li&gt;👀 Look at the attack on the card — how many Energies does it need?&lt;/li&gt;
-&lt;li&gt;✅ If you have those Energies attached, you can attack!&lt;/li&gt;
-&lt;li&gt;💥 The attack deals damage to the opponent's Active Pokémon.&lt;/li&gt;
-&lt;li&gt;📍 Place damage counters on the Pokémon that took the hit.&lt;/li&gt;
+&lt;li&gt;👀 Schau dir die Attacke auf der Karte an — wie viele Energien braucht sie?&lt;/li&gt;
+&lt;li&gt;✅ Hast du diese Energien angelegt, kannst du angreifen!&lt;/li&gt;
+&lt;li&gt;💥 Die Attacke macht Schaden am aktiven Pokémon des Gegners.&lt;/li&gt;
+&lt;li&gt;📍 Lege die Schadensmarker auf das Pokémon, das den Treffer abbekommen hat.&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Weakness and resistance&lt;/h3&gt;
-&lt;p&gt;Each Pokémon has a type (Fire, Water, Grass, etc). Some types
-deal more damage to others, some deal less:&lt;/p&gt;
+&lt;h3&gt;Schwäche und Resistenz&lt;/h3&gt;
+&lt;p&gt;Jedes Pokémon hat einen Typ (Feuer, Wasser, Pflanze usw.). Manche Typen
+machen mehr Schaden an anderen, andere weniger:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🔥 &lt;b&gt;Fire&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Grass&lt;/b&gt; (weakness)&lt;/li&gt;
-&lt;li&gt;💧 &lt;b&gt;Water&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Fire&lt;/b&gt;&lt;/li&gt;
-&lt;li&gt;⚡ &lt;b&gt;Lightning&lt;/b&gt; deals &lt;b&gt;extra&lt;/b&gt; damage to &lt;b&gt;Water&lt;/b&gt;&lt;/li&gt;
-&lt;li&gt;🛡 Some Pokémon have &lt;b&gt;resistance&lt;/b&gt; — they take &lt;b&gt;less&lt;/b&gt; damage
-from certain types.&lt;/li&gt;
+&lt;li&gt;🔥 &lt;b&gt;Feuer&lt;/b&gt; macht &lt;b&gt;zusätzlichen&lt;/b&gt; Schaden an &lt;b&gt;Pflanze&lt;/b&gt; (Schwäche)&lt;/li&gt;
+&lt;li&gt;💧 &lt;b&gt;Wasser&lt;/b&gt; macht &lt;b&gt;zusätzlichen&lt;/b&gt; Schaden an &lt;b&gt;Feuer&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;⚡ &lt;b&gt;Elektro&lt;/b&gt; macht &lt;b&gt;zusätzlichen&lt;/b&gt; Schaden an &lt;b&gt;Wasser&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;🛡 Manche Pokémon haben &lt;b&gt;Resistenz&lt;/b&gt; — sie nehmen &lt;b&gt;weniger&lt;/b&gt; Schaden
+von einem bestimmten Typ.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;When the Pokémon "dies" (KO)&lt;/h3&gt;
-&lt;p&gt;When damage equals or exceeds the Pokémon's HP, it is knocked out:&lt;/p&gt;
+&lt;h3&gt;Wenn das Pokémon "stirbt" (KO)&lt;/h3&gt;
+&lt;p&gt;Wenn der Schaden gleich oder größer als die KP des Pokémon ist, wird es besiegt:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;🪦 Goes to the discard pile with everything (Energies, Tools).&lt;/li&gt;
-&lt;li&gt;🏆 Whoever knocked it out takes &lt;b&gt;1 Prize Card&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;💎 If it was a special Pokémon (ex, V, VMAX, VSTAR), takes &lt;b&gt;2 Cards&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;🪦 Geht mit allem in den Ablagestapel (Energien, Ausrüstungen).&lt;/li&gt;
+&lt;li&gt;🏆 Wer besiegt hat, nimmt &lt;b&gt;1 Preiskarte&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;💎 War es ein besonderes Pokémon (ex, V, VMAX, VSTAR), nimmt er &lt;b&gt;2 Karten&lt;/b&gt;!&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Tip&lt;/h3&gt;
-&lt;p&gt;Always look at the opponent's weakness — attacking with the right type deals
-much more damage! 🎯&lt;/p&gt;</translation>
+&lt;h3&gt;💡 Tipp&lt;/h3&gt;
+&lt;p&gt;Schau immer auf die Schwäche des Gegners — mit dem richtigen Typ anzugreifen macht
+viel mehr Schaden! 🎯&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Ataque, dano, fraqueza e resistência&lt;/h2&gt;
@@ -4965,81 +5105,81 @@ contra o novo tipo declarado.&lt;/li&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Condições especiais&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energia básica vs especial&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Recuo e custo de Energia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossário&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Attack, damage, weakness and resistance&lt;/h2&gt;
+        <translation>&lt;h2&gt;Attacke, Schaden, Schwäche und Resistenz&lt;/h2&gt;
 
 &lt;h3&gt;Definition&lt;/h3&gt;
-&lt;p&gt;Combat is the primary interaction of the game. An Active Pokémon executes 1
-attack per turn, directed at the opponent's Active Pokémon, provided that
-all Energy requirements of the chosen attack are paid.&lt;/p&gt;
+&lt;p&gt;Der Kampf ist die zentrale Interaktion des Spiels. Ein aktives Pokémon führt 1
+Attacke pro Zug gegen das aktive Pokémon des Gegners aus, sofern
+alle Energiekosten der gewählten Attacke bezahlt sind.&lt;/p&gt;
 
-&lt;h3&gt;Detailed attack mechanics&lt;/h3&gt;
+&lt;h3&gt;Detaillierte Angriffsmechanik&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;b&gt;Check Energy cost.&lt;/b&gt; Each attack lists the required Energy
-symbols. The Active Pokémon must have, attached, Energies
-matching them (Colorless Energy accepts any type).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Declare the attack.&lt;/b&gt; Announce which attack you execute. Indicate the target
-(default: opponent's Active Pokémon).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Calculate base damage.&lt;/b&gt; The number to the right of the attack name is
-the base damage.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply weakness.&lt;/b&gt; If the attacker's type matches the
-defender's weakness, damage is &lt;b&gt;multiplied&lt;/b&gt; (SV era: ×2; previous
-eras: +20 or +30, depending on era).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply resistance.&lt;/b&gt; If the attacker's type matches the
-defender's resistance, damage is &lt;b&gt;reduced&lt;/b&gt; by 30 (SV era) or
-20-30 (previous eras).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply protection effects.&lt;/b&gt; Abilities, Tools and
-Stadiums may reduce, nullify or redirect damage.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apply final damage.&lt;/b&gt; Place damage counters on the defending
+&lt;li&gt;&lt;b&gt;Energiekosten prüfen.&lt;/b&gt; Jede Attacke listet die erforderlichen
+Energiesymbole. Das aktive Pokémon muss entsprechende angelegte
+Energien haben (farblose Energie akzeptiert jeden Typ).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Attacke ansagen.&lt;/b&gt; Kündige an, welche Attacke du ausführst. Bestimme das Ziel
+(Standard: aktives Pokémon des Gegners).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Grundschaden berechnen.&lt;/b&gt; Die Zahl rechts vom Attackennamen ist
+der Grundschaden.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schwäche anwenden.&lt;/b&gt; Stimmt der Typ des Angreifers mit der
+Schwäche des Verteidigers überein, wird der Schaden &lt;b&gt;multipliziert&lt;/b&gt; (SV-Ära: ×2; frühere
+Ären: +20 oder +30, je nach Epoche).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Resistenz anwenden.&lt;/b&gt; Stimmt der Typ des Angreifers mit der
+Resistenz des Verteidigers überein, wird der Schaden &lt;b&gt;reduziert&lt;/b&gt; um 30 (SV-Ära) oder
+20-30 (frühere Ären).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schutzeffekte anwenden.&lt;/b&gt; Fähigkeiten, Ausrüstungen und
+Stadien können Schaden reduzieren, aufheben oder umleiten.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Endschaden anwenden.&lt;/b&gt; Lege Schadensmarker auf das verteidigende
 Pokémon.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Resolve secondary effects.&lt;/b&gt; The attack text may apply
-special conditions, draw cards, discard Energy, move damage,
-etc. Resolve in the listed order.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Check for KO.&lt;/b&gt; If the accumulated damage equals or exceeds
-the Pokémon's HP, the defender is knocked out: it goes to the discard pile
-along with everything attached (Energies, Tools, evolutions).
-The attacker takes 1 Prize Card (or 2 for ex/V/VMAX/VSTAR/EX).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Nebeneffekte auflösen.&lt;/b&gt; Der Attackentext kann spezielle
+Zustände anwenden, Karten ziehen, Energie abwerfen, Schaden bewegen
+usw. Löse in der gelisteten Reihenfolge auf.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;KO prüfen.&lt;/b&gt; Erreicht oder übersteigt der angesammelte Schaden
+die KP des Pokémon, wird der Verteidiger besiegt: er geht in den Ablagestapel
+mit allem Angelegten (Energien, Ausrüstungen, Entwicklungen).
+Der Angreifer nimmt 1 Preiskarte (oder 2 für ex/V/VMAX/VSTAR/EX).&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Weakness/resistance table (SV era)&lt;/h3&gt;
+&lt;h3&gt;Tabelle der Schwächen/Resistenzen (SV-Ära)&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Typical weakness&lt;/th&gt;&lt;th&gt;Typical resistance&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;Water&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Water&lt;/td&gt;&lt;td&gt;Lightning&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Lightning&lt;/td&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;td&gt;Darkness / Psychic&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;td&gt;Psychic&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Darkness&lt;/td&gt;&lt;td&gt;Fighting / Grass&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;Grass&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Dragon&lt;/td&gt;&lt;td&gt;(varies by card)&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Colorless&lt;/td&gt;&lt;td&gt;Fighting&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fairy&lt;br&gt;&lt;i&gt;(discontinued 2020)&lt;/i&gt;&lt;/td&gt;&lt;td&gt;Metal&lt;/td&gt;&lt;td&gt;Darkness&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Typ&lt;/th&gt;&lt;th&gt;Typische Schwäche&lt;/th&gt;&lt;th&gt;Typische Resistenz&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pflanze&lt;/td&gt;&lt;td&gt;Feuer&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feuer&lt;/td&gt;&lt;td&gt;Wasser&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Wasser&lt;/td&gt;&lt;td&gt;Elektro&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Elektro&lt;/td&gt;&lt;td&gt;Kampf&lt;/td&gt;&lt;td&gt;Metall&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;td&gt;Finsternis / Psycho&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kampf&lt;/td&gt;&lt;td&gt;Psycho&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Finsternis&lt;/td&gt;&lt;td&gt;Kampf / Pflanze&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Metall&lt;/td&gt;&lt;td&gt;Feuer&lt;/td&gt;&lt;td&gt;Pflanze&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Drache&lt;/td&gt;&lt;td&gt;(variiert je Karte)&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Farblos&lt;/td&gt;&lt;td&gt;Kampf&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fee&lt;br&gt;&lt;i&gt;(eingestellt 2020)&lt;/i&gt;&lt;/td&gt;&lt;td&gt;Metall&lt;/td&gt;&lt;td&gt;Finsternis&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;i&gt;The Fairy type was discontinued in 2020 (Sword &amp;amp; Shield era).
-Pokémon that were once Fairy were reclassified as Psychic in the current
-Standard. Fairy cards remain in the Expanded format.&lt;/i&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Der Typ Fee wurde 2020 eingestellt (Ära Sword &amp;amp; Shield).
+Zuvor zum Typ Fee gehörende Pokémon wurden im aktuellen Standard als Psycho
+neu eingestuft. Fee-Karten bleiben im Format Erweitert.&lt;/i&gt;&lt;/p&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Self damage:&lt;/b&gt; Confusion (on tails) inflicts 30 damage
-on the Pokémon itself, ignoring weakness and resistance.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Direct damage to the Bench:&lt;/b&gt; "Spread" and "Snipe" attacks apply
-weakness and resistance normally.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Multiple reduction effects:&lt;/b&gt; apply cumulatively,
-but minimum damage is 0 (not negative).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Ability that changes type:&lt;/b&gt; recalculate weakness/resistance
-against the newly declared type.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schaden bei sich selbst:&lt;/b&gt; Verwirrung (bei Zahl) fügt 30 Schaden
+am eigenen Pokémon zu und ignoriert Schwäche und Resistenz.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Direkter Schaden auf die Bank:&lt;/b&gt; "Spread"- und "Snipe"-Attacken wenden
+Schwäche und Resistenz normal an.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Mehrere Reduktionseffekte:&lt;/b&gt; sie wirken kumulativ,
+aber der Mindestschaden ist 0 (nicht negativ).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Fähigkeit, die den Typ ändert:&lt;/b&gt; berechne Schwäche/Resistenz
+gegen den neu deklarierten Typ neu.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Troubleshooting&lt;/h3&gt;
+&lt;h3&gt;Problembehebung&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The attack does not have enough Energy attached.&lt;/td&gt;&lt;td&gt;The attack is invalid. Choose another attack or pass the phase.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The defender is a Pokémon ex/V/VMAX/VSTAR.&lt;/td&gt;&lt;td&gt;The KO grants 2 Prize Cards instead of 1.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;The final damage calculates as a negative value.&lt;/td&gt;&lt;td&gt;The damage applied is 0.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Wenn&lt;/th&gt;&lt;th&gt;Dann&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Die Attacke hat nicht genug angelegte Energie.&lt;/td&gt;&lt;td&gt;Die Attacke ist ungültig. Wähle eine andere Attacke oder gib die Phase auf.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Der Verteidiger ist ein ex-/V-/VMAX-/VSTAR-Pokémon.&lt;/td&gt;&lt;td&gt;Das KO gewährt 2 Preiskarten statt 1.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Der Endschaden ergibt einen negativen Wert.&lt;/td&gt;&lt;td&gt;Der angewandte Schaden ist 0.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Special Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Energy: basic vs special&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Retreat and Energy cost&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossary&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://regras.condicoes"&gt;Spezielle Zustände&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.energia"&gt;Basis- vs. Spezial-Energie&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://regras.recuo"&gt;Rückzug und Energiekosten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://glossario"&gt;Glossar&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Trocar de Pokémon — Recuo 🔄&lt;/h2&gt;
@@ -5069,32 +5209,32 @@ pagar nada! ✨&lt;/p&gt;
 pode recuar! Use cartas como Switch ou espere passar.&lt;/li&gt;
 &lt;li&gt;Se o Banco está vazio, não tem como recuar.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Switch Pokémon — Retreat 🔄&lt;/h2&gt;
+        <translation>&lt;h2&gt;Pokémon wechseln — Rückzug 🔄&lt;/h2&gt;
 
-&lt;h3&gt;What is retreat?&lt;/h3&gt;
-&lt;p&gt;Retreat is swapping your Active Pokémon for another on the Bench. Useful when
-your Active is hurt or at a disadvantage!&lt;/p&gt;
+&lt;h3&gt;Was ist Rückzug?&lt;/h3&gt;
+&lt;p&gt;Rückzug bedeutet, dein aktives Pokémon gegen ein anderes von der Bank zu tauschen. Nützlich, wenn
+dein aktives verletzt oder im Nachteil ist!&lt;/p&gt;
 
-&lt;h3&gt;How to retreat&lt;/h3&gt;
+&lt;h3&gt;Wie man sich zurückzieht&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;Look at the &lt;b&gt;retreat cost&lt;/b&gt; in the corner of the card (Energy symbols).&lt;/li&gt;
-&lt;li&gt;Discard the amount of Energy the cost asks for. 💧&lt;/li&gt;
-&lt;li&gt;The Active Pokémon goes to the Bench. 🪑&lt;/li&gt;
-&lt;li&gt;Choose 1 Pokémon from the Bench to become the new Active. 💪&lt;/li&gt;
-&lt;li&gt;🎉 &lt;b&gt;BONUS:&lt;/b&gt; retreat heals all special conditions
-(Asleep, Confused, Burned, Poisoned, Paralyzed)!&lt;/li&gt;
+&lt;li&gt;Schau dir die &lt;b&gt;Rückzugskosten&lt;/b&gt; in der Ecke der Karte an (Energiesymbole).&lt;/li&gt;
+&lt;li&gt;Wirf so viele Energien ab, wie die Kosten verlangen. 💧&lt;/li&gt;
+&lt;li&gt;Das aktive Pokémon geht auf die Bank. 🪑&lt;/li&gt;
+&lt;li&gt;Wähle 1 Pokémon von der Bank, das zum neuen aktiven wird. 💪&lt;/li&gt;
+&lt;li&gt;🎉 &lt;b&gt;BONUS:&lt;/b&gt; der Rückzug heilt alle speziellen Zustände
+(Schlaf, Verwirrt, Verbrennung, Vergiftet, Paralyse)!&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;Free retreat&lt;/h3&gt;
-&lt;p&gt;Some Pokémon have a retreat cost of &lt;b&gt;zero&lt;/b&gt; — you switch
-without paying anything! ✨&lt;/p&gt;
+&lt;h3&gt;Kostenloser Rückzug&lt;/h3&gt;
+&lt;p&gt;Manche Pokémon haben Rückzugskosten von &lt;b&gt;null&lt;/b&gt; — du wechselst, ohne
+etwas zu zahlen! ✨&lt;/p&gt;
 
-&lt;h3&gt;⚠ Attention&lt;/h3&gt;
+&lt;h3&gt;⚠ Achtung&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;You can only retreat &lt;b&gt;1 time per turn&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;If the Pokémon is &lt;b&gt;Paralyzed&lt;/b&gt; or &lt;b&gt;Asleep&lt;/b&gt;, it cannot
-retreat! Use cards like Switch or wait it out.&lt;/li&gt;
-&lt;li&gt;If the Bench is empty, there is no way to retreat.&lt;/li&gt;
+&lt;li&gt;Du kannst dich nur &lt;b&gt;1 Mal pro Zug&lt;/b&gt; zurückziehen.&lt;/li&gt;
+&lt;li&gt;Ist das Pokémon &lt;b&gt;paralysiert&lt;/b&gt; oder &lt;b&gt;schläft&lt;/b&gt;, kann es sich nicht
+zurückziehen! Nutze Karten wie Switch oder warte ab.&lt;/li&gt;
+&lt;li&gt;Ist die Bank leer, gibt es keine Möglichkeit zum Rückzug.&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -5120,24 +5260,24 @@ tipos diferentes:&lt;/p&gt;
 
 &lt;h3&gt;💡 Truque&lt;/h3&gt;
 &lt;p&gt;Recuar e evoluir &lt;b&gt;curam todas as condições&lt;/b&gt;. Lembre disso! 🩹&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Special conditions 🤕&lt;/h2&gt;
+        <translation>&lt;h2&gt;Spezielle Zustände 🤕&lt;/h2&gt;
 
-&lt;h3&gt;What are they?&lt;/h3&gt;
-&lt;p&gt;Special conditions are "illnesses" that affect the Pokémon. There are 5
-different types:&lt;/p&gt;
+&lt;h3&gt;Was sind das?&lt;/h3&gt;
+&lt;p&gt;Spezielle Zustände sind "Krankheiten", die das Pokémon betreffen. Es gibt 5
+verschiedene Arten:&lt;/p&gt;
 
-&lt;h3&gt;The 5 conditions&lt;/h3&gt;
+&lt;h3&gt;Die 5 Zustände&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Condition&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;th&gt;How to heal&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;💤 Asleep&lt;/td&gt;&lt;td&gt;The Pokémon cannot attack or retreat (it is sleeping!).&lt;/td&gt;&lt;td&gt;Flip a coin at the start of your turn. Heads → wakes up! 🌅&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;❓ Confused&lt;/td&gt;&lt;td&gt;When attacking, flip a coin. Tails → the attack fails and the Pokémon hurts itself!&lt;/td&gt;&lt;td&gt;Retreat or evolve. 🔄&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;⚡ Paralyzed&lt;/td&gt;&lt;td&gt;The Pokémon cannot attack or retreat.&lt;/td&gt;&lt;td&gt;Goes away by itself on the opponent's next turn.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;☠ Poisoned&lt;/td&gt;&lt;td&gt;The Pokémon takes 10 damage between turns.&lt;/td&gt;&lt;td&gt;Retreat or evolve.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;🔥 Burned&lt;/td&gt;&lt;td&gt;Flip a coin between turns. Tails → 20 damage. Heads → heals!&lt;/td&gt;&lt;td&gt;Retreat or evolve, or flip heads.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Zustand&lt;/th&gt;&lt;th&gt;Was es macht&lt;/th&gt;&lt;th&gt;Wie es heilt&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;💤 Schlaf&lt;/td&gt;&lt;td&gt;Das Pokémon kann weder angreifen noch sich zurückziehen (es schläft!).&lt;/td&gt;&lt;td&gt;Wirf zu Beginn deines Zuges eine Münze. Kopf → es wacht auf! 🌅&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;❓ Verwirrt&lt;/td&gt;&lt;td&gt;Beim Angriff eine Münze werfen. Zahl → die Attacke schlägt fehl und das Pokémon verletzt sich!&lt;/td&gt;&lt;td&gt;Zurückziehen oder entwickeln. 🔄&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;⚡ Paralyse&lt;/td&gt;&lt;td&gt;Das Pokémon kann weder angreifen noch sich zurückziehen.&lt;/td&gt;&lt;td&gt;Vergeht von selbst im nächsten Zug des Gegners.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;☠ Vergiftet&lt;/td&gt;&lt;td&gt;Das Pokémon nimmt 10 Schaden zwischen den Zügen.&lt;/td&gt;&lt;td&gt;Zurückziehen oder entwickeln.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🔥 Verbrennung&lt;/td&gt;&lt;td&gt;Wirf eine Münze zwischen den Zügen. Zahl → 20 Schaden. Kopf → geheilt!&lt;/td&gt;&lt;td&gt;Zurückziehen oder entwickeln, oder Kopf bei der Münze.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
 &lt;h3&gt;💡 Trick&lt;/h3&gt;
-&lt;p&gt;Retreating and evolving &lt;b&gt;heal all conditions&lt;/b&gt;. Remember that! 🩹&lt;/p&gt;</translation>
+&lt;p&gt;Zurückziehen und Entwickeln &lt;b&gt;heilen alle Zustände&lt;/b&gt;. Denk daran! 🩹&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Cartas de Treinador</source>
@@ -5170,31 +5310,31 @@ different types:&lt;/p&gt;
 &lt;li&gt;Só &lt;b&gt;1 ACE SPEC no deck inteiro&lt;/b&gt;!&lt;/li&gt;
 &lt;li&gt;Quem joga primeiro não usa Apoiador no primeiro turno.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Trainer Cards 🎓&lt;/h2&gt;
+        <translation>&lt;h2&gt;Trainerkarten 🎓&lt;/h2&gt;
 
-&lt;h3&gt;5 different types&lt;/h3&gt;
+&lt;h3&gt;5 verschiedene Arten&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;What it does&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;📦 &lt;b&gt;Item&lt;/b&gt;&lt;/td&gt;&lt;td&gt;You can play as many as you want per turn!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;👤 &lt;b&gt;Supporter&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Only &lt;b&gt;1 per turn&lt;/b&gt;. Usually has a very strong effect.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;🏟 &lt;b&gt;Stadium&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Stays on the table and affects both players. Only 1 at a time.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;🧰 &lt;b&gt;Tool&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Attached to a Pokémon. 1 Tool per Pokémon.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;⭐ &lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Special card. You can only have &lt;b&gt;1&lt;/b&gt; in the whole deck!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Art&lt;/th&gt;&lt;th&gt;Was sie macht&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;📦 &lt;b&gt;Item&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Du kannst beliebig viele pro Zug spielen!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;👤 &lt;b&gt;Unterstützer&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Nur &lt;b&gt;1 pro Zug&lt;/b&gt;. Hat meist einen sehr starken Effekt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🏟 &lt;b&gt;Stadion&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Bleibt auf dem Tisch und betrifft beide Spieler. Nur 1 zugleich.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;🧰 &lt;b&gt;Ausrüstung&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Wird an ein Pokémon angelegt. 1 Ausrüstung pro Pokémon.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;⭐ &lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Besondere Karte. Du darfst nur &lt;b&gt;1&lt;/b&gt; im ganzen Deck haben!&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;h3&gt;Wie man sie nutzt&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;Take the card from your hand.&lt;/li&gt;
-&lt;li&gt;Show it to the opponent and say what it does.&lt;/li&gt;
-&lt;li&gt;Resolve the effect.&lt;/li&gt;
-&lt;li&gt;Goes to the discard pile (Stadium and Tool stay on the table).&lt;/li&gt;
+&lt;li&gt;Nimm die Karte aus der Hand.&lt;/li&gt;
+&lt;li&gt;Zeige sie dem Gegner und sag, was sie macht.&lt;/li&gt;
+&lt;li&gt;Löse den Effekt auf.&lt;/li&gt;
+&lt;li&gt;Geht in den Ablagestapel (Stadion und Ausrüstung bleiben auf dem Tisch).&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚠ Watch out!&lt;/h3&gt;
+&lt;h3&gt;⚠ Achtung!&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Only &lt;b&gt;1 Supporter per turn&lt;/b&gt;! Do not forget.&lt;/li&gt;
-&lt;li&gt;Only &lt;b&gt;1 ACE SPEC in the whole deck&lt;/b&gt;!&lt;/li&gt;
-&lt;li&gt;Whoever plays first does not use Supporter on the first turn.&lt;/li&gt;
+&lt;li&gt;Nur &lt;b&gt;1 Unterstützer pro Zug&lt;/b&gt;! Nicht vergessen.&lt;/li&gt;
+&lt;li&gt;Nur &lt;b&gt;1 ACE SPEC im ganzen Deck&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;Wer zuerst spielt, nutzt im ersten Zug keinen Unterstützer.&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -5235,42 +5375,41 @@ deixe colocar mais)&lt;/li&gt;
 &lt;li&gt;Se o Pokémon for nocauteado, as Energias vão para o descarte
 junto.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Energy 🔋&lt;/h2&gt;
+        <translation>&lt;h2&gt;Energie 🔋&lt;/h2&gt;
 
-&lt;h3&gt;What is it for?&lt;/h3&gt;
-&lt;p&gt;Energy is what makes your Pokémon attack! Each attack requires a
-specific number and type of Energy.&lt;/p&gt;
+&lt;h3&gt;Wozu dient sie?&lt;/h3&gt;
+&lt;p&gt;Energie ist das, was deine Pokémon angreifen lässt! Jede Attacke verlangt eine
+bestimmte Anzahl und Art von Energie.&lt;/p&gt;
 
-&lt;h3&gt;2 types of Energy&lt;/h3&gt;
+&lt;h3&gt;2 Arten von Energie&lt;/h3&gt;
 
-&lt;h4&gt;🌿 Basic Energy&lt;/h4&gt;
+&lt;h4&gt;🌿 Basis-Energie&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;Simple cards, they just provide energy.&lt;/li&gt;
-&lt;li&gt;9 types: Grass 🌿, Fire 🔥, Water 💧, Lightning ⚡, Psychic 🔮,
-Fighting 👊, Darkness 🌑, Metal ⚙, Dragon 🐉.&lt;/li&gt;
-&lt;li&gt;✨ &lt;b&gt;You can have as many as you want in the deck!&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;Das sind einfache Karten, die nur Energie geben.&lt;/li&gt;
+&lt;li&gt;9 Typen: Pflanze 🌿, Feuer 🔥, Wasser 💧, Elektro ⚡, Psycho 🔮,
+Kampf 👊, Finsternis 🌑, Metall ⚙, Drache 🐉.&lt;/li&gt;
+&lt;li&gt;✨ &lt;b&gt;Du kannst beliebig viele im Deck haben!&lt;/b&gt;&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;⭐ Special Energy&lt;/h4&gt;
+&lt;h4&gt;⭐ Spezial-Energie&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;Cards with bonus text (heal, shield, etc).&lt;/li&gt;
-&lt;li&gt;Work as energy + bonus.&lt;/li&gt;
-&lt;li&gt;⚠ Follows normal rule: &lt;b&gt;max 4 per name in deck&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Das sind Karten mit Bonustext (Heilung, Schild usw.).&lt;/li&gt;
+&lt;li&gt;Sie wirken wie Energie + Bonus.&lt;/li&gt;
+&lt;li&gt;⚠ Folgt der normalen Regel: &lt;b&gt;höchstens 4 pro Name im Deck&lt;/b&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;How to use&lt;/h3&gt;
+&lt;h3&gt;Wie man sie nutzt&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;On your turn, take 1 Energy from your hand.&lt;/li&gt;
-&lt;li&gt;Attach to any of your Pokémon (Active or on Bench).&lt;/li&gt;
-&lt;li&gt;When the Pokémon has enough Energy, it can attack!&lt;/li&gt;
+&lt;li&gt;Nimm in deinem Zug 1 Energie aus der Hand.&lt;/li&gt;
+&lt;li&gt;Lege sie an ein beliebiges deiner Pokémon (aktiv oder Bank).&lt;/li&gt;
+&lt;li&gt;Wenn das Pokémon genug Energie hat, kann es angreifen!&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;⚠ Important&lt;/h3&gt;
+&lt;h3&gt;⚠ Wichtig&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Only &lt;b&gt;1 Energy per turn&lt;/b&gt;! (unless a special card lets you
-play more)&lt;/li&gt;
-&lt;li&gt;If the Pokémon is knocked out, its Energies go to discard
-too.&lt;/li&gt;
+&lt;li&gt;Nur &lt;b&gt;1 Energie pro Zug&lt;/b&gt;! (außer eine besondere Karte
+lässt mehr zu)&lt;/li&gt;
+&lt;li&gt;Wird das Pokémon besiegt, gehen die Energien mit in die Ablage.&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -5303,35 +5442,35 @@ ele perde na hora! Você ganha! 🎊&lt;/li&gt;
 &lt;h3&gt;💡 Estratégia&lt;/h3&gt;
 &lt;p&gt;Cuidado com Pokémon especiais — eles dão muitos prêmios para o
 oponente se forem nocauteados! ⚠&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;How to win! 🏆&lt;/h2&gt;
+        <translation>&lt;h2&gt;Wie man gewinnt! 🏆&lt;/h2&gt;
 
-&lt;h3&gt;3 ways to win&lt;/h3&gt;
+&lt;h3&gt;3 Wege zu gewinnen&lt;/h3&gt;
 
 &lt;ol&gt;
-&lt;li&gt;🎁 &lt;b&gt;Take all the prizes&lt;/b&gt;&lt;br&gt;
-You start with 6 prize cards. Every time you knock out an opponent's
-Pokémon, you take 1 prize. If you knocked out a special Pokémon
-(ex, V, VMAX), you take 2 or 3! When you take them all = &lt;b&gt;VICTORY!&lt;/b&gt; 🥇&lt;/li&gt;
+&lt;li&gt;🎁 &lt;b&gt;Alle Preise nehmen&lt;/b&gt;&lt;br&gt;
+Du beginnst mit 6 Preiskarten. Jedes Mal, wenn du ein
+Pokémon des Gegners besiegst, nimmst du 1 Preis. Hast du ein besonderes Pokémon
+besiegt (ex, V, VMAX), nimmst du 2 oder 3! Wenn du alle genommen hast = &lt;b&gt;SIEG!&lt;/b&gt; 🥇&lt;/li&gt;
 
-&lt;li&gt;👻 &lt;b&gt;Opponent runs out of Pokémon&lt;/b&gt;&lt;br&gt;
-If the opponent has no Pokémon left (neither Active nor on Bench),
-you win automatically! 🎉&lt;/li&gt;
+&lt;li&gt;👻 &lt;b&gt;Der Gegner hat keine Pokémon mehr&lt;/b&gt;&lt;br&gt;
+Hat der Gegner kein Pokémon mehr (weder aktiv noch auf der Bank),
+gewinnst du automatisch! 🎉&lt;/li&gt;
 
-&lt;li&gt;📭 &lt;b&gt;Opponent runs out of cards&lt;/b&gt;&lt;br&gt;
-If the opponent needs to draw a card but their deck is empty,
-they lose right away! You win! 🎊&lt;/li&gt;
+&lt;li&gt;📭 &lt;b&gt;Dem Gegner gehen die Karten aus&lt;/b&gt;&lt;br&gt;
+Muss der Gegner eine Karte ziehen, aber sein Deck ist leer,
+verliert er sofort! Du gewinnst! 🎊&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;h3&gt;How many prizes is each Pokémon worth?&lt;/h3&gt;
+&lt;h3&gt;Wie viele Preise ist jedes Pokémon wert?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Regular Pokémon = &lt;b&gt;1 prize&lt;/b&gt; 🎁&lt;/li&gt;
-&lt;li&gt;Pokémon ex / V / VSTAR / GX = &lt;b&gt;2 prizes&lt;/b&gt; 🎁🎁&lt;/li&gt;
-&lt;li&gt;Pokémon VMAX = &lt;b&gt;3 prizes&lt;/b&gt; 🎁🎁🎁&lt;/li&gt;
+&lt;li&gt;Gewöhnliches Pokémon = &lt;b&gt;1 Preis&lt;/b&gt; 🎁&lt;/li&gt;
+&lt;li&gt;Pokémon ex / V / VSTAR / GX = &lt;b&gt;2 Preise&lt;/b&gt; 🎁🎁&lt;/li&gt;
+&lt;li&gt;Pokémon VMAX = &lt;b&gt;3 Preise&lt;/b&gt; 🎁🎁🎁&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Strategy&lt;/h3&gt;
-&lt;p&gt;Be careful with special Pokémon — they give lots of prizes to the
-opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
+&lt;h3&gt;💡 Strategie&lt;/h3&gt;
+&lt;p&gt;Pass mit besonderen Pokémon auf — sie geben dem Gegner viele Preise,
+wenn sie besiegt werden! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks 🗂&lt;/h2&gt;
@@ -5355,23 +5494,23 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
 "Salvar". 💾✨&lt;/p&gt;</source>
         <translation>&lt;h2&gt;Decks 🗂&lt;/h2&gt;
 
-&lt;h3&gt;What is a deck?&lt;/h3&gt;
-&lt;p&gt;A deck is the set of 60 cards you use to play! 🃏&lt;/p&gt;
+&lt;h3&gt;Was ist ein Deck?&lt;/h3&gt;
+&lt;p&gt;Ein Deck ist die Sammlung von 60 Karten, die du zum Spielen nutzt! 🃏&lt;/p&gt;
 
-&lt;h3&gt;What is in this area&lt;/h3&gt;
+&lt;h3&gt;Was es in diesem Bereich gibt&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📋 &lt;b&gt;Deck list&lt;/b&gt; — all your saved decks&lt;/li&gt;
-&lt;li&gt;🛠 &lt;b&gt;Builder&lt;/b&gt; — build and edit deck&lt;/li&gt;
-&lt;li&gt;📐 &lt;b&gt;Rules&lt;/b&gt; — what can and cannot be in a deck&lt;/li&gt;
-&lt;li&gt;🎯 &lt;b&gt;Custom size&lt;/b&gt; — for smaller deck (training)&lt;/li&gt;
-&lt;li&gt;🌟 &lt;b&gt;Synergy&lt;/b&gt; — suggestions of cards that combine&lt;/li&gt;
-&lt;li&gt;📥 &lt;b&gt;Import&lt;/b&gt; — bring deck from elsewhere&lt;/li&gt;
-&lt;li&gt;📤 &lt;b&gt;Export&lt;/b&gt; — generate PDF or text to share&lt;/li&gt;
+&lt;li&gt;📋 &lt;b&gt;Deckliste&lt;/b&gt; — alle deine gespeicherten Decks&lt;/li&gt;
+&lt;li&gt;🛠 &lt;b&gt;Deckbuilder&lt;/b&gt; — Deck bauen und bearbeiten&lt;/li&gt;
+&lt;li&gt;📐 &lt;b&gt;Regeln&lt;/b&gt; — was in einem Deck geht und was nicht&lt;/li&gt;
+&lt;li&gt;🎯 &lt;b&gt;Eigene Größe&lt;/b&gt; — für einen kleineren Deck (Training)&lt;/li&gt;
+&lt;li&gt;🌟 &lt;b&gt;Synergie&lt;/b&gt; — Vorschläge für passende Karten&lt;/li&gt;
+&lt;li&gt;📥 &lt;b&gt;Importieren&lt;/b&gt; — einen Deck von woanders holen&lt;/li&gt;
+&lt;li&gt;📤 &lt;b&gt;Exportieren&lt;/b&gt; — PDF oder Text zum Teilen erzeugen&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Good to know&lt;/h3&gt;
-&lt;p&gt;Everything you do is saved automatically! No need to press
-"Save". 💾✨&lt;/p&gt;</translation>
+&lt;h3&gt;💡 Gut zu wissen&lt;/h3&gt;
+&lt;p&gt;Alles, was du machst, wird automatisch gespeichert! Du musst nicht
+"Speichern" drücken. 💾✨&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Lista de decks</source>
@@ -5379,7 +5518,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Lista de decks&lt;/h2&gt;&lt;p&gt;Na aba &lt;b&gt;Decks&lt;/b&gt; você vê todos os seus decks em uma lista. 📜&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Novo deck&lt;/b&gt;: cria um vazio&lt;/li&gt;&lt;li&gt;&lt;b&gt;Duplicar&lt;/b&gt;: faz uma cópia&lt;/li&gt;&lt;li&gt;&lt;b&gt;Excluir&lt;/b&gt;: apaga (cuidado!)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Exportar&lt;/b&gt;: copia em texto&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Deck list&lt;/h2&gt;&lt;p&gt;In the &lt;b&gt;Decks&lt;/b&gt; tab you can see all your decks in a list. 📜&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;New deck&lt;/b&gt;: creates an empty one&lt;/li&gt;&lt;li&gt;&lt;b&gt;Duplicate&lt;/b&gt;: makes a copy&lt;/li&gt;&lt;li&gt;&lt;b&gt;Delete&lt;/b&gt;: removes (careful!)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Export&lt;/b&gt;: copies as text&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;Deckliste&lt;/h2&gt;&lt;p&gt;Im Tab &lt;b&gt;Decks&lt;/b&gt; siehst du alle deine Decks in einer Liste. 📜&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Neuer Deck&lt;/b&gt;: erstellt einen leeren&lt;/li&gt;&lt;li&gt;&lt;b&gt;Duplizieren&lt;/b&gt;: macht eine Kopie&lt;/li&gt;&lt;li&gt;&lt;b&gt;Löschen&lt;/b&gt;: entfernt ihn (Vorsicht!)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Exportieren&lt;/b&gt;: kopiert als Text&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Montador de decks</source>
@@ -5387,7 +5526,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Montando seu deck&lt;/h2&gt;&lt;p&gt;Procure cartas e clique no &lt;b&gt;+&lt;/b&gt; para adicionar. Aparece uma janelinha perguntando quantas cópias (1, 2, 3 ou 4). 🎯&lt;/p&gt;&lt;p&gt;O &lt;b&gt;cabeçalho&lt;/b&gt; em cima mostra: 'Deck válido' (verde) ou 'Faltam X cartas' (amarelo) ou 'Erro' (vermelho).&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Building your deck&lt;/h2&gt;&lt;p&gt;Search for cards and click &lt;b&gt;+&lt;/b&gt; to add. A small window appears asking how many copies (1, 2, 3 or 4). 🎯&lt;/p&gt;&lt;p&gt;The &lt;b&gt;header&lt;/b&gt; at the top shows: 'Valid deck' (green) or 'Missing X cards' (yellow) or 'Error' (red).&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Deinen Deck bauen&lt;/h2&gt;&lt;p&gt;Suche Karten und klicke auf das &lt;b&gt;+&lt;/b&gt;, um hinzuzufügen. Es erscheint ein kleines Fenster, das nach der Anzahl der Exemplare fragt (1, 2, 3 oder 4). 🎯&lt;/p&gt;&lt;p&gt;Die &lt;b&gt;Kopfzeile&lt;/b&gt; oben zeigt: 'Deck gültig' (grün) oder 'Es fehlen X Karten' (gelb) oder 'Fehler' (rot).&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Regras de construção</source>
@@ -5418,30 +5557,30 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
 &lt;/div&gt;
 
 &lt;p&gt;💡 &lt;b&gt;Dica:&lt;/b&gt; sempre olhe o nome na linha de cima da carta. Se o nome for igualzinho, é a mesma carta para a regra.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Rules for building a deck&lt;/h2&gt;
+        <translation>&lt;h2&gt;Regeln zum Deckbau&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;📏 Total: &lt;b&gt;60 cards&lt;/b&gt; (official)&lt;/li&gt;
-&lt;li&gt;🔢 Maximum &lt;b&gt;4 copies&lt;/b&gt; of the same card (by &lt;b&gt;name&lt;/b&gt;)&lt;/li&gt;
-&lt;li&gt;⭐ Basic Energy: unlimited copies&lt;/li&gt;
-&lt;li&gt;🎴 Only &lt;b&gt;1 ACE SPEC card&lt;/b&gt; per deck&lt;/li&gt;
+&lt;li&gt;📏 Gesamt: &lt;b&gt;60 Karten&lt;/b&gt; (offiziell)&lt;/li&gt;
+&lt;li&gt;🔢 Höchstens &lt;b&gt;4 Exemplare&lt;/b&gt; derselben Karte (nach &lt;b&gt;Name&lt;/b&gt;)&lt;/li&gt;
+&lt;li&gt;⭐ Basis-Energien: unbegrenzte Exemplare&lt;/li&gt;
+&lt;li&gt;🎴 Nur &lt;b&gt;1 ACE-SPEC-Karte&lt;/b&gt; pro Deck&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;⚠ Pay attention to the 4-copy rule!&lt;/h3&gt;
-&lt;p&gt;This rule confuses many people. What matters is the &lt;b&gt;name written on the card&lt;/b&gt;, not the artwork or the card number.&lt;/p&gt;
+&lt;h3&gt;⚠ Achtung auf die 4-Exemplare-Regel!&lt;/h3&gt;
+&lt;p&gt;Diese Regel verwirrt viele. Wichtig ist der &lt;b&gt;auf der Karte geschriebene Name&lt;/b&gt;, nicht das Bild oder die Kartennummer.&lt;/p&gt;
 
 &lt;div style="background:#fdecea;padding:10px;border-left:4px solid #da4453;margin:10px 0;"&gt;
-&lt;p&gt;&lt;b&gt;❌ NOT ALLOWED&lt;/b&gt; — 5 cards with the same name:&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;❌ NICHT ERLAUBT&lt;/b&gt; — 5 Karten mit demselben Namen:&lt;/p&gt;
 &lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_1.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_3.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_4.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_5.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;Even though the artworks are different, all of them are called &lt;b&gt;"Charizard ex"&lt;/b&gt;. For the rule, they are the &lt;b&gt;same card&lt;/b&gt;! Maximum is 4. 🚫&lt;/p&gt;
+&lt;p&gt;Auch wenn die Bilder verschieden sind, heißen alle &lt;b&gt;"Charizard ex"&lt;/b&gt;. Für die Regel sind sie die &lt;b&gt;gleiche Karte&lt;/b&gt;! Höchstens 4. 🚫&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div style="background:#e8f5e9;padding:10px;border-left:4px solid #27ae60;margin:10px 0;"&gt;
-&lt;p&gt;&lt;b&gt;✅ ALLOWED&lt;/b&gt; — 5 cards of the same character but with &lt;b&gt;different names&lt;/b&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;✅ ERLAUBT&lt;/b&gt; — 5 Karten desselben Charakters, aber mit &lt;b&gt;verschiedenen Namen&lt;/b&gt;:&lt;/p&gt;
 &lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_base.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_v.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard V&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vmax.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VMAX&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vstar.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VSTAR&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;All show the Charizard character, but the &lt;b&gt;name written&lt;/b&gt; is different. Each one can have up to 4 copies — total of up to 20 Charizards in the deck! 🔥&lt;/p&gt;
+&lt;p&gt;Alle zeigen den Charakter Charizard, aber der &lt;b&gt;geschriebene Name&lt;/b&gt; ist verschieden. Jede darf bis zu 4 Exemplare haben — insgesamt bis zu 20 Charizards im Deck! 🔥&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;p&gt;💡 &lt;b&gt;Tip:&lt;/b&gt; always look at the name on the top line of the card. If the name is exactly the same, it is the same card for the rule.&lt;/p&gt;</translation>
+&lt;p&gt;💡 &lt;b&gt;Tipp:&lt;/b&gt; schau immer auf den Namen in der oberen Zeile der Karte. Ist der Name identisch, ist es für die Regel die gleiche Karte.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Regras de construção do deck&lt;/h2&gt;
@@ -5499,61 +5638,61 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
 
 &lt;h3&gt;Como o aplicativo te ajuda&lt;/h3&gt;
 &lt;p&gt;Toda vez que você adiciona ou remove uma carta no Montador de Decks, o aplicativo recalcula automaticamente todas essas regras. Se algo estiver fora do padrão, uma indicação visual aparece (texto vermelho, ou ícone de alerta) e a mensagem específica aponta exatamente o que está errado. Você não precisa contar cartas na mão — o aplicativo faz isso para você em tempo real.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Deck construction rules&lt;/h2&gt;
-&lt;p&gt;When you finish building a deck, the application automatically checks whether it follows all official rules. If something is wrong, a message appears for you to fix.&lt;/p&gt;
+        <translation>&lt;h2&gt;Deckbau-Regeln&lt;/h2&gt;
+&lt;p&gt;Wenn du einen Deck fertig gebaut hast, prüft die Anwendung automatisch, ob er alle offiziellen Regeln befolgt. Stimmt etwas nicht, erscheint eine Meldung zum Korrigieren.&lt;/p&gt;
 
-&lt;h3&gt;The 4 main rules&lt;/h3&gt;
+&lt;h3&gt;Die 4 Hauptregeln&lt;/h3&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
 &lt;tr style="background:#eff0f1;"&gt;
-&lt;th&gt;Rule&lt;/th&gt;
-&lt;th&gt;Message shown if violated&lt;/th&gt;
+&lt;th&gt;Regel&lt;/th&gt;
+&lt;th&gt;Angezeigte Meldung bei Verstoß&lt;/th&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Total cards in the deck&lt;/b&gt;&lt;br&gt;Official Standard: 60 cards. You can customize for casual formats (see "Custom target size").&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Missing X cards"&lt;/i&gt; or &lt;i&gt;"Excess of X cards"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Gesamtkartenzahl im Deck&lt;/b&gt;&lt;br&gt;Offizieller Standard: 60 Karten. Du kannst sie für Casual-Formate anpassen (siehe "Eigene Zielgröße").&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;"Es fehlen X Karten"&lt;/i&gt; oder &lt;i&gt;"X Karten zu viel"&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Maximum 4 copies per card name&lt;/b&gt;&lt;br&gt;Except Basic Energies, which can be unlimited.&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Limit of 4 copies exceeded for [card name]"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Höchstens 4 Exemplare pro Kartennamen&lt;/b&gt;&lt;br&gt;Ausgenommen Basis-Energien, die unbegrenzt sein können.&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;"Limit von 4 Exemplaren überschritten für [Kartenname]"&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Maximum 1 ACE SPEC card in the deck&lt;/b&gt;&lt;br&gt;ACE SPEC are very rare and powerful cards.&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Limit of 1 ACE SPEC card per deck exceeded"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Höchstens 1 ACE-SPEC-Karte im Deck&lt;/b&gt;&lt;br&gt;ACE SPEC sind extrem seltene und mächtige Karten.&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;"Limit von 1 ACE-SPEC-Karte pro Deck überschritten"&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;b&gt;Regulation Marks compatible with the format&lt;/b&gt;&lt;br&gt;In Standard, only the current marks are valid. In Expanded, more are valid.&lt;/td&gt;
-&lt;td&gt;&lt;i&gt;"Card [name] is outside the current regulation"&lt;/i&gt;&lt;/td&gt;
+&lt;td&gt;&lt;b&gt;Mit dem Format kompatible Regulierungszeichen&lt;/b&gt;&lt;br&gt;Im Standard gelten nur die aktuellen Zeichen. Im Erweitert gelten mehr.&lt;/td&gt;
+&lt;td&gt;&lt;i&gt;"Karte [Name] liegt außerhalb der aktuellen Regulierung"&lt;/i&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;⚠ The 4-copy rule is the most confusing — pay attention!&lt;/h3&gt;
+&lt;h3&gt;⚠ Die 4-Exemplare-Regel ist die verwirrendste — aufgepasst!&lt;/h3&gt;
 
-&lt;p&gt;The criterion of the rule is the &lt;b&gt;name written on the card&lt;/b&gt; — exactly as it appears on the name line. &lt;b&gt;It does not matter&lt;/b&gt; the artwork (illustration), the expansion it came from, the number, the release year, or any other visual detail. If two cards have the exact same written name, they count as the &lt;b&gt;same card&lt;/b&gt; for this rule.&lt;/p&gt;
+&lt;p&gt;Das Kriterium der Regel ist der &lt;b&gt;auf der Karte geschriebene Name&lt;/b&gt; — genau so, wie er in der Namenszeile steht. &lt;b&gt;Egal&lt;/b&gt; sind die Kunst (Illustration), die Erweiterung, aus der sie stammt, die Nummer, das Erscheinungsjahr oder jedes andere visuelle Detail. Haben zwei Karten denselben geschriebenen Namen, zählen sie für diese Regel als &lt;b&gt;gleiche Karte&lt;/b&gt;.&lt;/p&gt;
 
-&lt;p&gt;Let's see real examples using the iconic Charizard:&lt;/p&gt;
+&lt;p&gt;Sehen wir es uns mit echten Beispielen am ikonischen Charizard an:&lt;/p&gt;
 
 &lt;div style="background:#fdecea;padding:12px;border-left:5px solid #da4453;margin:12px 0;"&gt;
-&lt;p&gt;&lt;b&gt;❌ Invalid combination (5 cards, all called "Charizard ex"):&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;❌ Ungültige Kombination (5 Karten, alle "Charizard ex" genannt):&lt;/b&gt;&lt;/p&gt;
 &lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_1.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(FireRed &amp;amp; LeafGreen)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Obsidian Flames)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_3.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Pokémon 151)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_4.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Paldean Fates)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_5.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;br&gt;(Promo SVP)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;Although each one has a different illustration, number and expansion, the &lt;b&gt;name written&lt;/b&gt; is exactly the same: "Charizard ex". For the rule, they are &lt;b&gt;5 copies of the same card&lt;/b&gt;. The application will flag an error because the limit is 4. You would have to remove one for the deck to be valid.&lt;/p&gt;
+&lt;p&gt;Obwohl jede eine andere Illustration, Nummer und Erweiterung hat, ist der &lt;b&gt;geschriebene Name&lt;/b&gt; exakt gleich: "Charizard ex". Für die Regel sind das &lt;b&gt;5 Exemplare derselben Karte&lt;/b&gt;. Die Anwendung meldet einen Fehler, weil das Limit 4 ist. Du müsstest eine entfernen, damit der Deck gültig wird.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div style="background:#e8f5e9;padding:12px;border-left:5px solid #27ae60;margin:12px 0;"&gt;
-&lt;p&gt;&lt;b&gt;✅ Valid combination (5 cards, same character but different names):&lt;/b&gt;&lt;/p&gt;
-&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_base.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(common Pokémon)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_v.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard V&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vmax.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VMAX&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vstar.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VSTAR&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;p&gt;All represent the Charizard character, but each one has a &lt;b&gt;distinct name&lt;/b&gt; (the suffix "ex", "V", "VMAX", "VSTAR" is part of the name). For the rule, they are &lt;b&gt;5 different cards&lt;/b&gt;, and each can have up to 4 copies — total of 20 different Charizards in the deck, all valid!&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;✅ Gültige Kombination (5 Karten, gleicher Charakter, aber verschiedene Namen):&lt;/b&gt;&lt;/p&gt;
+&lt;table cellspacing="0" cellpadding="0" style="margin:8px auto;"&gt;&lt;tr&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_base.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard&lt;br&gt;(gewöhnliches Pokémon)&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_ex_2.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard ex&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_v.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard V&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vmax.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VMAX&lt;/span&gt;&lt;/td&gt;&lt;td style="text-align:center;padding:6px;vertical-align:top;"&gt;&lt;img src="qrc:/help/imagens/charizard_vstar.png" width="180" /&gt;&lt;br&gt;&lt;span style="font-size:11px;color:#7F8C8D;"&gt;Charizard VSTAR&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;Alle stellen den Charakter Charizard dar, aber jede hat einen &lt;b&gt;eigenen Namen&lt;/b&gt; (das Suffix "ex", "V", "VMAX", "VSTAR" ist Teil des Namens). Für die Regel sind das &lt;b&gt;5 verschiedene Karten&lt;/b&gt;, und jede darf bis zu 4 Exemplare haben — insgesamt 20 verschiedene Charizards im Deck, alle gültig!&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;h3&gt;Why does this rule exist?&lt;/h3&gt;
-&lt;p&gt;The Pokémon TCG wants you to use &lt;b&gt;variety&lt;/b&gt; instead of stacking the same card. If there were no limit, everyone would play 60 copies of the same powerful card. The 4 copies guarantee strategic diversity and keep the game interesting.&lt;/p&gt;
+&lt;h3&gt;Warum gibt es diese Regel?&lt;/h3&gt;
+&lt;p&gt;Das Pokémon TCG will, dass du &lt;b&gt;Vielfalt&lt;/b&gt; nutzt, statt dieselbe Karte zu stapeln. Gäbe es kein Limit, würde jeder 60 Exemplare derselben mächtigen Karte spielen. Die 4 Exemplare sichern strategische Vielfalt und halten das Spiel interessant.&lt;/p&gt;
 
-&lt;h3&gt;Exception: Basic Energies&lt;/h3&gt;
-&lt;p&gt;Basic Energies (Grass, Fire, Water, Lightning, Psychic, Fighting, Darkness, Metal, Fairy, Dragon, Colorless Energy) &lt;b&gt;have no limit&lt;/b&gt;. You can put 20 Fire Energies in your deck if you want — it does not violate anything.&lt;/p&gt;
-&lt;p&gt;Caution: this only applies to &lt;b&gt;Basic&lt;/b&gt; Energies. &lt;b&gt;Special&lt;/b&gt; Energies (such as Double Colorless Energy, Capture Energy, etc.) follow the normal rule of maximum 4.&lt;/p&gt;
+&lt;h3&gt;Ausnahme: Basis-Energien&lt;/h3&gt;
+&lt;p&gt;Basis-Energien (Pflanze-, Feuer-, Wasser-, Elektro-, Psycho-, Kampf-, Finsternis-, Metall-, Fee-, Drachen-, Farblos-Energie) &lt;b&gt;haben kein Limit&lt;/b&gt;. Du kannst 20 Feuer-Energien in deinen Deck legen, wenn du willst — das verstößt gegen nichts.&lt;/p&gt;
+&lt;p&gt;Achtung: das gilt nur für &lt;b&gt;Basis&lt;/b&gt;-Energien. &lt;b&gt;Spezial&lt;/b&gt;-Energien (wie Double Turbo Energy, Capture Energy usw.) folgen der normalen Regel von höchstens 4.&lt;/p&gt;
 
-&lt;h3&gt;How the application helps you&lt;/h3&gt;
-&lt;p&gt;Whenever you add or remove a card in the Deck Builder, the application automatically recalculates all these rules. If something is out of standard, a visual indication appears (red text, or alert icon) and the specific message points exactly what is wrong. You don't need to count cards by hand — the application does it for you in real time.&lt;/p&gt;</translation>
+&lt;h3&gt;Wie die Anwendung dir hilft&lt;/h3&gt;
+&lt;p&gt;Jedes Mal, wenn du im Deckbuilder eine Karte hinzufügst oder entfernst, berechnet die Anwendung automatisch alle diese Regeln neu. Ist etwas außerhalb des Standards, erscheint eine visuelle Anzeige (roter Text oder Warnsymbol) und die spezifische Meldung zeigt genau, was falsch ist. Du musst keine Karten von Hand zählen — die Anwendung macht das in Echtzeit für dich.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Tamanho-alvo personalizado</source>
@@ -5561,7 +5700,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Decks menores&lt;/h2&gt;&lt;p&gt;Decks oficiais têm 60 cartas. Mas você pode fazer um deck menor (ex.: &lt;b&gt;30 cartas&lt;/b&gt;) para brincar com criança! 👶&lt;/p&gt;&lt;p&gt;Mude o número no topo do montador. Vai aparecer um aviso confirmando.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Smaller decks&lt;/h2&gt;&lt;p&gt;Official decks have 60 cards. But you can make a smaller deck (e.g., &lt;b&gt;30 cards&lt;/b&gt;) to play with kids! 👶&lt;/p&gt;&lt;p&gt;Change the number at the top of the builder. A confirmation notice will appear.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;Kleinere Decks&lt;/h2&gt;&lt;p&gt;Offizielle Decks haben 60 Karten. Aber du kannst einen kleineren Deck (z. B. &lt;b&gt;30 Karten&lt;/b&gt;) bauen, um mit Kindern zu spielen! 👶&lt;/p&gt;&lt;p&gt;Ändere die Zahl oben im Builder. Es erscheint eine Bestätigungswarnung.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Sinergia (pivôs, pontuação)</source>
@@ -5573,7 +5712,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Importar deck&lt;/h2&gt;&lt;p&gt;Já tem um deck escrito num site? Cole aqui! 📋&lt;/p&gt;&lt;p&gt;O app aceita 2 formatos:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📝 &lt;b&gt;PTCGL&lt;/b&gt; (texto que vem do jogo digital oficial)&lt;/li&gt;&lt;li&gt;🔗 &lt;b&gt;URL do Limitless&lt;/b&gt; (link de torneio)&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Import deck&lt;/h2&gt;&lt;p&gt;Already have a deck written on a website? Paste it here! 📋&lt;/p&gt;&lt;p&gt;The app accepts 2 formats:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📝 &lt;b&gt;PTCGL&lt;/b&gt; (text from the official digital game)&lt;/li&gt;&lt;li&gt;🔗 &lt;b&gt;Limitless URL&lt;/b&gt; (tournament link)&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;Deck importieren&lt;/h2&gt;&lt;p&gt;Hast du schon einen Deck auf einer Website? Füge ihn hier ein! 📋&lt;/p&gt;&lt;p&gt;Die App akzeptiert 2 Formate:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📝 &lt;b&gt;PTCGL&lt;/b&gt; (Text aus dem offiziellen digitalen Spiel)&lt;/li&gt;&lt;li&gt;🔗 &lt;b&gt;Limitless-URL&lt;/b&gt; (Turnierlink)&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Exportar (PTCGL / Decklist em PDF)</source>
@@ -5581,7 +5720,7 @@ opponent if they are knocked out! ⚠&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Exportar deck&lt;/h2&gt;&lt;p&gt;Quer mostrar seu deck para um amigo? 🎁&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📋 &lt;b&gt;PTCGL&lt;/b&gt;: copia o texto para colar em qualquer lugar&lt;/li&gt;&lt;li&gt;📄 &lt;b&gt;Decklist em PDF&lt;/b&gt;: gera um arquivo bonitinho estilo torneio!&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Export deck&lt;/h2&gt;&lt;p&gt;Want to show your deck to a friend? 🎁&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📋 &lt;b&gt;PTCGL&lt;/b&gt;: copies the text to paste anywhere&lt;/li&gt;&lt;li&gt;📄 &lt;b&gt;Decklist in PDF&lt;/b&gt;: generates a neat tournament-style file!&lt;/li&gt;&lt;/ul&gt;</translation>
+        <translation>&lt;h2&gt;Deck exportieren&lt;/h2&gt;&lt;p&gt;Willst du deinen Deck einem Freund zeigen? 🎁&lt;/p&gt;&lt;ul&gt;&lt;li&gt;📋 &lt;b&gt;PTCGL&lt;/b&gt;: kopiert den Text, um ihn überall einzufügen&lt;/li&gt;&lt;li&gt;📄 &lt;b&gt;Deckliste als PDF&lt;/b&gt;: erzeugt eine schöne Datei im Turnierstil!&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Pokémon VGC (em breve)</source>
@@ -5638,32 +5777,32 @@ você atualiza aqui. 🔄&lt;/p&gt;
 &lt;h3&gt;💡 Dica&lt;/h3&gt;
 &lt;p&gt;Tudo é salvo no seu computador. Ninguém mais vê suas
 configurações! 🔒&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Settings ⚙&lt;/h2&gt;
+        <translation>&lt;h2&gt;Einstellungen ⚙&lt;/h2&gt;
 
-&lt;h3&gt;What can you change?&lt;/h3&gt;
+&lt;h3&gt;Was lässt sich ändern?&lt;/h3&gt;
 
-&lt;h4&gt;🎨 Appearance&lt;/h4&gt;
+&lt;h4&gt;🎨 Aussehen&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;☀ Light&lt;/li&gt;
-&lt;li&gt;🌙 Dark&lt;/li&gt;
-&lt;li&gt;🔄 Automatic (follows your computer)&lt;/li&gt;
+&lt;li&gt;☀ Hell&lt;/li&gt;
+&lt;li&gt;🌙 Dunkel&lt;/li&gt;
+&lt;li&gt;🔄 Automatisch (folgt deinem Computer)&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;🌐 Language&lt;/h4&gt;
-&lt;p&gt;Choose the app language from 7 options! When you change it, the
-app needs to restart — it is quick!&lt;/p&gt;
+&lt;h4&gt;🌐 Sprache&lt;/h4&gt;
+&lt;p&gt;Wähle die Sprache der Anwendung aus 7 Optionen! Beim Wechseln muss die
+Anwendung neu starten — das geht schnell!&lt;/p&gt;
 
-&lt;h4&gt;🔑 Limitless TCG key&lt;/h4&gt;
-&lt;p&gt;If you have a special key from the Limitless site, you can put it
-here to get more queries. It is not required!&lt;/p&gt;
+&lt;h4&gt;🔑 Limitless-TCG-Schlüssel&lt;/h4&gt;
+&lt;p&gt;Hast du einen besonderen Schlüssel der Limitless-Website, kannst du ihn
+hier eintragen, um mehr Abfragen zu haben. Nicht verpflichtend!&lt;/p&gt;
 
-&lt;h4&gt;📅 Standard Rotation&lt;/h4&gt;
-&lt;p&gt;Says which is the current valid card mark in tournament. When it
-changes, you update it here. 🔄&lt;/p&gt;
+&lt;h4&gt;📅 Standard-Rotation&lt;/h4&gt;
+&lt;p&gt;Gibt an, welches das aktuelle Zeichen der im Turnier gültigen Karten ist. Wenn es sich ändert,
+aktualisierst du es hier. 🔄&lt;/p&gt;
 
-&lt;h3&gt;💡 Tip&lt;/h3&gt;
-&lt;p&gt;Everything is saved on your computer. No one else sees your
-settings! 🔒&lt;/p&gt;</translation>
+&lt;h3&gt;💡 Tipp&lt;/h3&gt;
+&lt;p&gt;Alles wird auf deinem Computer gespeichert. Niemand sonst sieht deine
+Einstellungen! 🔒&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Créditos e licenças ©&lt;/h2&gt;
@@ -5703,39 +5842,39 @@ não é vendido. 💝&lt;/p&gt;
 &lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
 &lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Credits and licenses ©&lt;/h2&gt;
+        <translation>&lt;h2&gt;Credits und Lizenzen ©&lt;/h2&gt;
 
-&lt;h3&gt;Who made it?&lt;/h3&gt;
-&lt;p&gt;This app was made by &lt;b&gt;DragonDRV&lt;/b&gt; with the help of
-&lt;b&gt;Claude Code&lt;/b&gt; (an artificial intelligence)! 🤖&lt;/p&gt;
+&lt;h3&gt;Wer hat es gemacht?&lt;/h3&gt;
+&lt;p&gt;Diese Anwendung wurde von &lt;b&gt;DragonDRV&lt;/b&gt; mit Hilfe von
+&lt;b&gt;Claude Code&lt;/b&gt; (einer künstlichen Intelligenz) erstellt! 🤖&lt;/p&gt;
 
-&lt;h3&gt;Technologies used&lt;/h3&gt;
+&lt;h3&gt;Verwendete Technologien&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — to make the interface pretty&lt;/li&gt;
-&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — to keep your keys safe&lt;/li&gt;
-&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — to save your decks on the computer&lt;/li&gt;
+&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — um die Oberfläche schön zu machen&lt;/li&gt;
+&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — um deine Schlüssel sicher zu speichern&lt;/li&gt;
+&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — um deine Decks auf dem Computer zu speichern&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Where do the cards come from?&lt;/h3&gt;
+&lt;h3&gt;Woher kommen die Karten?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — public site with over 18,000 cards!&lt;/li&gt;
-&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — official tournament site&lt;/li&gt;
+&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — öffentliche Website mit über 18.000 Karten!&lt;/li&gt;
+&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — Website für offizielle Turniere&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Pokémon ❤&lt;/h3&gt;
-&lt;p&gt;All Pokémon, attack names and card images belong
-to &lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;This app is made by fans &lt;b&gt;for fans&lt;/b&gt;! It is not official and
-is not sold. 💝&lt;/p&gt;
+&lt;p&gt;Alle Pokémon, Attackennamen und Kartenbilder gehören
+&lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Diese Anwendung ist von Fans &lt;b&gt;für Fans&lt;/b&gt; gemacht! Sie ist inoffiziell und
+wird nicht verkauft. 💝&lt;/p&gt;
 
-&lt;h3&gt;Can I use it?&lt;/h3&gt;
+&lt;h3&gt;Darf ich sie nutzen?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;✅ Can use at home, for free!&lt;/li&gt;
-&lt;li&gt;✅ Can use for study/learning!&lt;/li&gt;
-&lt;li&gt;❌ Cannot sell!&lt;/li&gt;
+&lt;li&gt;✅ Du darfst sie zu Hause kostenlos nutzen!&lt;/li&gt;
+&lt;li&gt;✅ Du darfst sie zum Lernen nutzen!&lt;/li&gt;
+&lt;li&gt;❌ Du darfst sie nicht verkaufen!&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;Want to talk to the creator?&lt;/h3&gt;
+&lt;h3&gt;Willst du mit dem Macher sprechen?&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
 &lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
@@ -5807,67 +5946,65 @@ você troca.&lt;/li&gt;
 
 &lt;p&gt;💡 Sempre que você ver uma palavra que não entende, volte aqui!&lt;/p&gt;
 </source>
-        <translation>&lt;h2&gt;Glossary 📚&lt;/h2&gt;
+        <translation>&lt;h2&gt;Glossar 📚&lt;/h2&gt;
 
-&lt;p&gt;Meaning of the tricky little words that appear on the cards and
-in this app!&lt;/p&gt;
+&lt;p&gt;Die Bedeutung der schwierigen Wörtchen, die auf den Karten und in
+dieser Anwendung vorkommen!&lt;/p&gt;
 
 &lt;h3&gt;A - B&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;ACE SPEC ⭐&lt;/b&gt;: special card. Only 1 in the whole deck!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Asleep 💤&lt;/b&gt;: the Pokémon is sleeping. Cannot attack.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Supporter 👤&lt;/b&gt;: Trainer type. Only 1 per turn!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Attack ⚔&lt;/b&gt;: the hit the Pokémon deals to the opponent.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Active 💪&lt;/b&gt;: the Pokémon that is fighting now.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Bench 🪑&lt;/b&gt;: up to 5 Pokémon waiting their turn.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Basic 🥚&lt;/b&gt;: the first stage of a Pokémon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ACE SPEC ⭐&lt;/b&gt;: besondere Karte. Nur 1 im ganzen Deck!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Aktiv 💪&lt;/b&gt;: das Pokémon, das gerade kämpft.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Angriff/Attacke ⚔&lt;/b&gt;: der Schlag, den das Pokémon dem Gegner versetzt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Bank 🪑&lt;/b&gt;: bis zu 5 Pokémon, die auf ihren Einsatz warten.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Basis 🥚&lt;/b&gt;: die erste Stufe des Pokémon.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;C - E&lt;/h3&gt;
+&lt;h3&gt;D - E&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Prize Card 🎁&lt;/b&gt;: 6 cards set aside at the start. You
-take 1 each time you knock out a Pokémon!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Confused ❓&lt;/b&gt;: may attack wrong and hurt itself!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Deck 🃏&lt;/b&gt;: the 60 cards you use to play.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Energy 🔋&lt;/b&gt;: what makes attacks work.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Poisoned ☠&lt;/b&gt;: the Pokémon takes damage between turns.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Stadium 🏟&lt;/b&gt;: Trainer card type that stays on the
-table.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Expanded 📜&lt;/b&gt;: format with older cards.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Evolution 🌱➡🌳&lt;/b&gt;: the Pokémon getting stronger!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;ex ✨&lt;/b&gt;: special and powerful Pokémon (SV era).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Deck 🃏&lt;/b&gt;: die 60 Karten, die du zum Spielen nutzt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Energie 🔋&lt;/b&gt;: das, was die Attacken funktionieren lässt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Entwicklung 🌱➡🌳&lt;/b&gt;: das Pokémon wird stärker!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Erweitert 📜&lt;/b&gt;: Format mit älteren Karten.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;ex ✨&lt;/b&gt;: besonderes und mächtiges Pokémon (SV-Ära).&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;F - I&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Stage 1 / Stage 2 🐾👑&lt;/b&gt;: the other evolution stages.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Tool 🧰&lt;/b&gt;: attaches to a Pokémon to give bonus.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Weakness 💔&lt;/b&gt;: type that deals more damage to you.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;HP ❤&lt;/b&gt;: Pokémon hit points.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Item 📦&lt;/b&gt;: Trainer type. Play as many as you want!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Fähigkeit/Ausrüstung 🧰&lt;/b&gt;: wird an ein Pokémon angelegt, um einen Bonus zu geben.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;HP/KP ❤&lt;/b&gt;: Lebenspunkte des Pokémon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Item 📦&lt;/b&gt;: Art von Trainerkarte. Du kannst beliebig viele spielen!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Preiskarte 🎁&lt;/b&gt;: 6 Karten, die am Anfang beiseitegelegt werden. Du
+nimmst 1, jedes Mal wenn du ein Pokémon besiegst!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schlaf 💤&lt;/b&gt;: das Pokémon schläft. Kann nicht angreifen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Schwäche 💔&lt;/b&gt;: Typ, der dir mehr Schaden macht.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stadion 🏟&lt;/b&gt;: Art von Trainerkarte, die auf dem Tisch liegt.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stufe 1 / Stufe 2 🐾👑&lt;/b&gt;: die weiteren Entwicklungsstufen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Unterstützer 👤&lt;/b&gt;: Art von Trainerkarte. Nur 1 pro Zug!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Verwirrt ❓&lt;/b&gt;: kann danebenschlagen und sich verletzen!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Vergiftet ☠&lt;/b&gt;: das Pokémon nimmt Schaden zwischen den Zügen.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;L - P&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Mulligan 🔄&lt;/b&gt;: when no Basic Pokémon comes in hand and
-you swap.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Knockout 💥&lt;/b&gt;: when the Pokémon "dies" in the game.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Standard ⭐&lt;/b&gt;: format with newer cards.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Paralyzed ⚡&lt;/b&gt;: the Pokémon freezes!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;KO 💥&lt;/b&gt;: wenn das Pokémon im Spiel "stirbt".&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Mulligan 🔄&lt;/b&gt;: wenn kein Basis-Pokémon auf die Hand kommt und du
+neu mischst.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Paralyse ⚡&lt;/b&gt;: das Pokémon blockiert!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Standard (Padrão) ⭐&lt;/b&gt;: Format mit neueren Karten.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;h3&gt;Q - V&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Burned 🔥&lt;/b&gt;: the Pokémon takes damage between turns.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Rare Candy 🍬&lt;/b&gt;: skips Stage 1 and evolves straight to Stage 2!&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Retreat 🔄&lt;/b&gt;: switching the Active Pokémon for one from the Bench.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Synergy 🌟&lt;/b&gt;: cards that combine well together.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Trainer 🎓&lt;/b&gt;: cards that are not Pokémon nor Energy.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;V / VMAX / VSTAR ⭐&lt;/b&gt;: special Pokémon types.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Rare Candy 🍬&lt;/b&gt;: überspringt Stufe 1 und entwickelt direkt zu Stufe 2!&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Rückzug 🔄&lt;/b&gt;: das aktive Pokémon gegen eines von der Bank tauschen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Synergie 🌟&lt;/b&gt;: Karten, die gut zusammenpassen.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Trainer 🎓&lt;/b&gt;: Karten, die weder Pokémon noch Energie sind.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;V / VMAX / VSTAR ⭐&lt;/b&gt;: Arten besonderer Pokémon.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Verbrennung 🔥&lt;/b&gt;: das Pokémon nimmt Schaden zwischen den Zügen.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;p&gt;💡 Whenever you see a word you do not understand, come back here!&lt;/p&gt;
-</translation>
+&lt;p&gt;💡 Immer wenn du ein Wort siehst, das du nicht verstehst, komm hierher zurück!&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Glossário&lt;/h2&gt;
@@ -6091,225 +6228,225 @@ nocauteado.&lt;/dd&gt;
 ataque/habilidade VSTAR exclusiva (1 vez por jogo).&lt;/dd&gt;
 &lt;/dl&gt;
 </source>
-        <translation>&lt;h2&gt;Glossary&lt;/h2&gt;
+        <translation>&lt;h2&gt;Glossar&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;Alphabetical list of canonical terms of the Pokémon TCG and the application.
-Whenever a term appears in &lt;i&gt;italic&lt;/i&gt; or bold in
-another Help node, its full definition is here.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Alphabetische Liste kanonischer Begriffe des Pokémon TCG und der Anwendung.
+Immer wenn ein Begriff in einem anderen Hilfeknoten &lt;i&gt;kursiv&lt;/i&gt; oder fett
+markiert erscheint, steht seine vollständige Definition hier.&lt;/p&gt;
 
 &lt;h3&gt;A&lt;/h3&gt;
 &lt;dl&gt;
 &lt;dt&gt;&lt;b&gt;ACE SPEC&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Item card subtype. Strict limit of 1 copy per
-deck (overrides the general rule of maximum 4). Reintroduced in 2024
-(Paldean Fates expansion). Each new expansion adds 1-2 new
-ACE SPEC cards. Gold seal and "ACE SPEC" text below the name visually
-identify them.&lt;/dd&gt;
+&lt;dd&gt;Besonderer Untertyp der Item-Karte. Striktes Limit von 1 Exemplar pro
+Deck (überlagert die allgemeine Regel von höchstens 4). 2024 wieder eingeführt
+(Erweiterung Paldean Fates). Jede neue Erweiterung fügt 1-2 neue ACE SPEC
+hinzu. Goldenes Siegel und der Text "ACE SPEC" unter dem Namen kennzeichnen
+sie visuell.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Asleep&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. The Pokémon cannot attack or retreat. Cure: flip
-a coin at the start of your own turn (heads → wakes up).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Aktiv&lt;/b&gt; (Aktives Pokémon)&lt;/dt&gt;
+&lt;dd&gt;Das einzige Pokémon in Kampfposition. Erhält direkte Angriffe.
+Jeder Spieler hält während der Partie genau 1 aktives Pokémon.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Supporter&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. Strict limit: 1 per turn. Cannot be
-played by Player 1 on the first turn of the game.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Angriff/Attacke&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Aktion, die das aktive Pokémon gegen den Gegner ausführt, sofern
+die Energiekosten bezahlt sind. Jede Attacke listet Kosten in
+Energiesymbolen, Grundschaden und Nebeneffekten.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Attack&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Action that the Active Pokémon executes against the opponent, provided that
-the Energy requirements are paid. Each attack lists cost in
-Energy symbols, base damage and secondary effects.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Schlaf&lt;/b&gt; (Asleep)&lt;/dt&gt;
+&lt;dd&gt;Spezieller Zustand. Pokémon greift weder an noch zieht es sich zurück. Heilung: Münze
+zu Beginn des eigenen Zuges werfen (Kopf → aufgewacht).&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Active&lt;/b&gt; (Active Pokémon)&lt;/dt&gt;
-&lt;dd&gt;The only Pokémon in combat position. Receives direct attacks.
-Each player keeps exactly 1 Active Pokémon during the match.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Unterstützer&lt;/b&gt; (Supporter)&lt;/dt&gt;
+&lt;dd&gt;Untertyp von Trainerkarte. Striktes Limit: 1 pro Zug. Darf von
+Spieler 1 im ersten Zug des Spiels nicht gespielt werden.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;B&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Bench&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Reserve zone where the non-Active Pokémon stay. Maximum
-capacity: 5 Pokémon.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Bank&lt;/b&gt; (Bench)&lt;/dt&gt;
+&lt;dd&gt;Reservezone, in der die nicht-aktiven Pokémon liegen. Höchstkapazität:
+5 Pokémon.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Basic&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Initial stage of a Pokémon. The only stage playable directly
-from hand to the Bench or Active position.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Basis&lt;/b&gt; (Basic)&lt;/dt&gt;
+&lt;dd&gt;Anfangsstufe eines Pokémon. Einzige Stufe, die direkt aus der
+Hand auf die Bank oder als aktives gespielt werden kann.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;C&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Local cache&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Local database of the application that stores cards
-viewed for 7 days. Allows instant reopening without
-internet.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Lokaler Cache&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Lokale Datenbank der Anwendung, die angesehene Karten
+7 Tage lang speichert. Erlaubt sofortiges Wiederöffnen ohne
+Internet.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Prize Card&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;1 of the 6 (or 4 or 3) cards set aside at the start of the match.
-Taken by the player at each opponent's knockout.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Preiskarte&lt;/b&gt; (Prize Card)&lt;/dt&gt;
+&lt;dd&gt;1 der 6 (oder 4 oder 3) zu Beginn der Partie beiseitegelegten Karten.
+Vom Spieler bei jedem KO des Gegners genommen.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Confused&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. When attacking, flip a coin; tails → the attack
-fails and the Pokémon takes 30 damage to itself.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Verwirrt&lt;/b&gt; (Confused)&lt;/dt&gt;
+&lt;dd&gt;Spezieller Zustand. Beim Angriff wird eine Münze geworfen; Zahl → die Attacke
+schlägt fehl und das Pokémon erhält 30 Schaden bei sich selbst.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;D&lt;/h3&gt;
 &lt;dl&gt;
 &lt;dt&gt;&lt;b&gt;Deck&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Set of cards used in a match. Official size: 60 cards.
-Casual sizes supported: 30 or 40 cards.&lt;/dd&gt;
+&lt;dd&gt;In einer Partie genutzte Kartensammlung. Offizielle Größe: 60 Karten.
+Unterstützte Casual-Größen: 30 oder 40 Karten.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Deckbuilder&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Application screen where you edit a deck (add/remove
-cards, validate, export).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Deckbuilder&lt;/b&gt; (Deck-Builder)&lt;/dt&gt;
+&lt;dd&gt;Bildschirm der Anwendung, auf dem man einen Deck bearbeitet (Karten
+hinzufügen/entfernen, prüfen, exportieren).&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;E&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Basic Energy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Energy card with no effect text. 9 elemental types.
-Unlimited in the deck.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Basis-Energie&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Energiekarte ohne Effekttext. 9 Elementartypen.
+Im Deck unbegrenzt.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Special Energy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Energy card with additional effect. Follows the rule of maximum 4
-copies per canonical name.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Spezial-Energie&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Energiekarte mit zusätzlichem Effekt. Folgt der Regel von höchstens 4
+Exemplaren pro kanonischem Namen.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Poisoned&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. Takes 10 damage per poison marker
-between turns.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Vergiftet&lt;/b&gt; (Poisoned)&lt;/dt&gt;
+&lt;dd&gt;Spezieller Zustand. Erhält 10 Schaden pro Giftmarker
+zwischen den Zügen.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Stadium&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. Stays in play. Only 1 Stadium in
-play at a time (replacement discards the previous one).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Stadion&lt;/b&gt; (Stadium)&lt;/dt&gt;
+&lt;dd&gt;Untertyp von Trainerkarte. Bleibt im Spiel. Nur 1 Stadion im
+Spiel zugleich (eine Ersetzung wirft das vorherige ab).&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Expanded&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Competitive format that accepts regulation marks D onward
-(Sword &amp;amp; Shield era). Larger card pool than Standard.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Erweitert&lt;/b&gt; (Expanded)&lt;/dt&gt;
+&lt;dd&gt;Kompetitives Format, das Regulierungszeichen ab D zulässt
+(Ära Sword &amp;amp; Shield). Größerer Kartenpool als der Standard.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Evolution&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Transformation of a Basic Pokémon into Stage 1, or Stage 1 into Stage 2.
-Cures all special conditions on evolution.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Entwicklung&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Verwandlung von Basis-Pokémon in Stufe 1 oder Stufe 1 in Stufe 2.
+Heilt beim Entwickeln alle speziellen Zustände.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;ex&lt;/b&gt; (Pokémon ex)&lt;/dt&gt;
-&lt;dd&gt;Modern subtype (SV era) with lowercase letters. Grants 2 Prize
-Cards to the opponent when knocked out.&lt;/dd&gt;
+&lt;dd&gt;Moderner Untertyp (SV-Ära) in Kleinbuchstaben. Gewährt dem Gegner 2 Preiskarten,
+wenn besiegt.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;F&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Stage 1 / Stage 2&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Evolutionary stages. Stage 1 evolves from Basic; Stage 2 evolves from
-Stage 1.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Stufe 1 / Stufe 2&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Entwicklungsstufen. Stufe 1 entwickelt sich aus Basis; Stufe 2 entwickelt sich aus
+Stufe 1.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Pokémon Tool&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. Attaches to a Pokémon (1 per Pokémon).
-Stays in play.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Pokémon-Ausrüstung&lt;/b&gt; (Pokémon Tool)&lt;/dt&gt;
+&lt;dd&gt;Untertyp von Trainerkarte. Wird an ein Pokémon angelegt (1 pro Pokémon).
+Bleibt im Spiel.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;Format&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Set of tournament rules. Standard: current cards.
-Expanded: older cards. GLC: singleton format with
-type restrictions.&lt;/dd&gt;
+&lt;dd&gt;Satz von Turnierregeln. Standard: aktuelle Karten.
+Erweitert: ältere Karten. GLC: Singleton-Format mit
+Typenbeschränkungen.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Weakness&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Elemental type that multiplies the damage received by the Pokémon
-(SV era: ×2; previous eras: +20 or +30 fixed).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Schwäche&lt;/b&gt; (Weakness)&lt;/dt&gt;
+&lt;dd&gt;Elementartyp, der den vom Pokémon erhaltenen Schaden vervielfacht
+(SV-Ära: ×2; frühere Ären: +20 oder +30 fix).&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;G - I&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;HP&lt;/b&gt; (Hit Points)&lt;/dt&gt;
-&lt;dd&gt;Pokémon's life points. When accumulated damage equals or
-exceeds HP, knockout occurs.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;KP&lt;/b&gt; (Hit Points)&lt;/dt&gt;
+&lt;dd&gt;Lebenspunkte des Pokémon. Erreicht oder übersteigt der angesammelte Schaden
+die KP, kommt es zum KO.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;Item&lt;/b&gt; (Goods)&lt;/dt&gt;
-&lt;dd&gt;Trainer subtype. No limit per turn.&lt;/dd&gt;
+&lt;dd&gt;Untertyp von Trainerkarte. Kein Limit pro Zug.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;L - M&lt;/h3&gt;
 &lt;dl&gt;
 &lt;dt&gt;&lt;b&gt;Limitless TCG&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Official site for competitive tournament coverage
-(play.limitlesstcg.com). Source of competitive deck data
-used by the Synergy panel.&lt;/dd&gt;
+&lt;dd&gt;Offizielle Website zur Berichterstattung über kompetitive Turniere
+(play.limitlesstcg.com). Datenquelle für kompetitive Decks,
+die das Synergie-Panel nutzt.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;Mulligan&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Redraw procedure when not having a Basic Pokémon in the initial
-hand. The opponent draws 1 extra card per declared mulligan.&lt;/dd&gt;
+&lt;dd&gt;Wiederzieh-Verfahren, wenn kein Basis-Pokémon auf der Starthand ist.
+Der Gegner zieht 1 Extrakarte pro erklärtem Mulligan.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;N - P&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Knockout&lt;/b&gt; (KO)&lt;/dt&gt;
-&lt;dd&gt;State in which accumulated damage equals or exceeds the Pokémon's HP.
-A knocked-out Pokémon goes to the discard pile with everything attached.
-Grants prizes to the opponent.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;KO&lt;/b&gt; (Knockout)&lt;/dt&gt;
+&lt;dd&gt;Zustand, in dem der angesammelte Schaden die KP des
+Pokémon erreicht oder übersteigt. Ein besiegtes Pokémon geht mit allem Angelegten in die Ablage.
+Gewährt dem Gegner Preise.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Standard&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Main competitive format. Accepts only cards with the current
-regulation mark (from April 2025: G, H, I).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Standard&lt;/b&gt; (Padrão)&lt;/dt&gt;
+&lt;dd&gt;Wichtigstes kompetitives Format. Lässt nur Karten mit aktuellem
+Regulierungszeichen zu (ab April 2025: G, H, I).&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Paralyzed&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. The Pokémon cannot attack or retreat. Cures
-automatically at the end of the opponent's next turn.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Paralyse&lt;/b&gt; (Paralyzed)&lt;/dt&gt;
+&lt;dd&gt;Spezieller Zustand. Pokémon greift weder an noch zieht es sich zurück. Heilt
+automatisch am Ende des nächsten gegnerischen Zuges.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Pivot (of Synergy)&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Card marked with checkbox in the Deckbuilder for synergy
-analysis. Limit of 3 pivots per query.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Pivot (der Synergie)&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Karte, die im Deckbuilder per Kontrollkästchen für die
+Synergie-Analyse markiert ist. Limit von 3 Pivots pro Abfrage.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;PTCGL&lt;/b&gt; (Pokémon TCG Live)&lt;/dt&gt;
-&lt;dd&gt;Official application of The Pokémon Company for online play.
-Deck export format recognized by the application.&lt;/dd&gt;
+&lt;dd&gt;Offizielle App von The Pokémon Company für das Online-Spiel.
+Deck-Exportformat, das von der Anwendung erkannt wird.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;Q - R&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Burned&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Special Condition. Flip a coin between turns; tails → 20
-damage. Heads → cured.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Verbrennung&lt;/b&gt; (Burned)&lt;/dt&gt;
+&lt;dd&gt;Spezieller Zustand. Münze zwischen den Zügen werfen; Zahl → 20
+Schaden. Kopf → geheilt.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;Rare Candy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Item card that allows skipping Stage 1 and evolving Basic
-directly to Stage 2.&lt;/dd&gt;
+&lt;dd&gt;Item-Karte, die erlaubt, Stufe 1 zu überspringen und ein Basis-Pokémon
+direkt zu Stufe 2 zu entwickeln.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Retreat&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Voluntary action of swapping the Active Pokémon for one from the Bench.
-Energy cost shown in the lower right corner of the card.
-Cures all special conditions.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Rückzug&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Freiwillige Aktion, das aktive Pokémon gegen eines von der Bank zu tauschen.
+Energiekosten unten rechts auf der Karte angegeben.
+Heilt alle speziellen Zustände.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Regulation Mark&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Letter from A to Z printed on modern cards (Sword &amp;amp; Shield
-onward). Identifies in which era the card was released and in which
-formats it is valid.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Regulation Mark&lt;/b&gt; (Regulierungszeichen)&lt;/dt&gt;
+&lt;dd&gt;Buchstabe von A bis Z, auf moderne Karten gedruckt (ab Sword &amp;amp; Shield).
+Kennzeichnet, in welcher Ära die Karte erschien und in welchen
+Formaten sie gültig ist.&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Resistance&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Elemental type that reduces the damage received by the Pokémon (SV era:
--30; previous eras: -20 or -30 fixed).&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Resistenz&lt;/b&gt; (Resistance)&lt;/dt&gt;
+&lt;dd&gt;Elementartyp, der den vom Pokémon erhaltenen Schaden reduziert (SV-Ära:
+-30; frühere Ären: -20 oder -30 fix).&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;S - V&lt;/h3&gt;
 &lt;dl&gt;
-&lt;dt&gt;&lt;b&gt;Synergy&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Score calculated by the application that measures how a card
-combines with your pivots, based on frequency in competitive
-decks.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Synergie&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;Von der Anwendung berechnete Punktzahl, die misst, wie gut eine Karte
+mit deinen Pivots harmoniert, basierend auf der Häufigkeit in
+kompetitiven Decks.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;Standard&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Main competitive format (see above).&lt;/dd&gt;
+&lt;dd&gt;Siehe "Padrão".&lt;/dd&gt;
 
-&lt;dt&gt;&lt;b&gt;Trainer&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Card category that represents strategic actions. Subdivided
-into Item, Supporter, Stadium, Pokémon Tool and ACE SPEC.&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;Trainer&lt;/b&gt; (Trainer)&lt;/dt&gt;
+&lt;dd&gt;Kartenkategorie, die strategische Aktionen darstellt. Unterteilt sich
+in Item, Unterstützer, Stadion, Pokémon-Ausrüstung und ACE SPEC.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;V&lt;/b&gt; (Pokémon V)&lt;/dt&gt;
-&lt;dd&gt;Subtype of the Sword &amp;amp; Shield era. Always Basic. Grants 2
-Prize Cards when knocked out.&lt;/dd&gt;
+&lt;dd&gt;Untertyp der Ära Sword &amp;amp; Shield. Immer Basis. Gewährt 2
+Preiskarten, wenn besiegt.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;VMAX&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Evolution of Pokémon V. Grants 3 Prize Cards when
-knocked out.&lt;/dd&gt;
+&lt;dd&gt;Entwicklung von Pokémon V. Gewährt 3 Preiskarten, wenn
+besiegt.&lt;/dd&gt;
 
 &lt;dt&gt;&lt;b&gt;VSTAR&lt;/b&gt;&lt;/dt&gt;
-&lt;dd&gt;Alternative evolution of Pokémon V. Grants 2 Prize Cards +
-exclusive VSTAR attack/ability (1 time per game).&lt;/dd&gt;
+&lt;dd&gt;Alternative Entwicklung von Pokémon V. Gewährt 2 Preiskarten +
+exklusive VSTAR-Attacke/-Fähigkeit (1 Mal pro Spiel).&lt;/dd&gt;
 &lt;/dl&gt;</translation>
     </message>
     <message>
@@ -6349,38 +6486,38 @@ exemplo: &lt;b&gt;Crystal Charizard&lt;/b&gt; podia ser &lt;img src="qrc:/tipos/
 &lt;h3&gt;💡 Curiosidade&lt;/h3&gt;
 &lt;p&gt;Hoje em dia todo Pokémon no TCG tem &lt;b&gt;só 1 tipo&lt;/b&gt;. As cartas
 multi-tipo são lembranças do passado! 📜&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;Old cards with 2 types! 🎭&lt;/h2&gt;
+        <translation>&lt;h2&gt;Alte Karten mit 2 Typen! 🎭&lt;/h2&gt;
 
-&lt;h3&gt;Did cards with 2 types really exist?&lt;/h3&gt;
-&lt;p&gt;Yes! Long ago (between 2001 and 2007), there were 3 categories of
-special cards that could have &lt;b&gt;more than 1 type&lt;/b&gt; or a type
-different from expected:&lt;/p&gt;
+&lt;h3&gt;Gab es wirklich Karten mit 2 Typen?&lt;/h3&gt;
+&lt;p&gt;Ja! Vor langer Zeit (zwischen 2001 und 2007) gab es 3 Kategorien
+besonderer Karten, die &lt;b&gt;mehr als 1 Typ&lt;/b&gt; oder einen anderen Typ
+als erwartet haben konnten:&lt;/p&gt;
 
 &lt;h3&gt;1. Shining Pokémon ✨ (2001)&lt;/h3&gt;
-&lt;p&gt;Shiny cards with alternate-colored Pokémon. Some used 2 types in
-the attack! For example: &lt;b&gt;Shining Charizard&lt;/b&gt; needed
-&lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Darkness Energy to attack!&lt;/p&gt;
+&lt;p&gt;Glänzende Karten mit Pokémon in alternativer Farbe. Manche nutzten
+2 Typen im Angriff! Zum Beispiel: &lt;b&gt;Shining Charizard&lt;/b&gt; brauchte
+zum Angreifen &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer + &lt;img src="qrc:/tipos/Darkness.png" width="16" height="16" style="vertical-align:middle;" /&gt; Finsternis!&lt;/p&gt;
 
 &lt;h3&gt;2. Crystal Pokémon 💎 (2002-2003)&lt;/h3&gt;
-&lt;p&gt;Cards that changed type depending on the attached Energy! For
-example: &lt;b&gt;Crystal Charizard&lt;/b&gt; could be &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire, &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning or
-&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Water — you chose!&lt;/p&gt;
+&lt;p&gt;Karten, die je nach angelegter Energie den Typ wechselten! Zum
+Beispiel: &lt;b&gt;Crystal Charizard&lt;/b&gt; konnte &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer, &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro oder
+&lt;img src="qrc:/tipos/Water.png" width="16" height="16" style="vertical-align:middle;" /&gt; Wasser sein — du hast gewählt!&lt;/p&gt;
 
 &lt;h3&gt;3. Delta Species δ (2006-2007)&lt;/h3&gt;
-&lt;p&gt;Pokémon with a type &lt;b&gt;different from normal&lt;/b&gt;. For example:
-&lt;b&gt;Charizard δ&lt;/b&gt; was &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Lightning instead of &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Fire!&lt;/p&gt;
+&lt;p&gt;Pokémon mit einem &lt;b&gt;anderen Typ als normal&lt;/b&gt;. Zum Beispiel:
+&lt;b&gt;Charizard δ&lt;/b&gt; war &lt;img src="qrc:/tipos/Lightning.png" width="16" height="16" style="vertical-align:middle;" /&gt; Elektro statt &lt;img src="qrc:/tipos/Fire.png" width="16" height="16" style="vertical-align:middle;" /&gt; Feuer!&lt;/p&gt;
 
-&lt;h3&gt;Can I use these cards today?&lt;/h3&gt;
+&lt;h3&gt;Darf ich diese Karten heute benutzen?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;❌ &lt;b&gt;Standard (tournament):&lt;/b&gt; No!&lt;/li&gt;
-&lt;li&gt;❌ &lt;b&gt;Expanded:&lt;/b&gt; No!&lt;/li&gt;
-&lt;li&gt;✅ &lt;b&gt;Collection:&lt;/b&gt; Yes! They are worth a lot of money! 💰&lt;/li&gt;
-&lt;li&gt;✅ &lt;b&gt;Playing with friends:&lt;/b&gt; Sure! 🎉&lt;/li&gt;
+&lt;li&gt;❌ &lt;b&gt;Standard (Turnier):&lt;/b&gt; Nein!&lt;/li&gt;
+&lt;li&gt;❌ &lt;b&gt;Erweitert:&lt;/b&gt; Nein!&lt;/li&gt;
+&lt;li&gt;✅ &lt;b&gt;Sammlung:&lt;/b&gt; Ja! Sie sind viel Geld wert! 💰&lt;/li&gt;
+&lt;li&gt;✅ &lt;b&gt;Mit Freunden spielen:&lt;/b&gt; Klar! 🎉&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;💡 Trivia&lt;/h3&gt;
-&lt;p&gt;Today every Pokémon in the TCG has &lt;b&gt;only 1 type&lt;/b&gt;. Multi-type
-cards are memories of the past! 📜&lt;/p&gt;</translation>
+&lt;h3&gt;💡 Wissenswertes&lt;/h3&gt;
+&lt;p&gt;Heutzutage hat jedes Pokémon im TCG &lt;b&gt;nur 1 Typ&lt;/b&gt;. Die
+Multi-Typ-Karten sind Erinnerungen aus der Vergangenheit! 📜&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Apêndice: histórico de alterações de regras (1996 → atual)</source>
@@ -6424,42 +6561,42 @@ depois 10, 11, e agora são 10 (Fada saiu).&lt;/li&gt;
 &lt;li&gt;🆕 Em 2025/2026, a marca &lt;b&gt;J&lt;/b&gt; deve entrar no Padrão.&lt;/li&gt;
 &lt;li&gt;❓ Quem sabe o tipo Fada não volta um dia? Ainda não tem aviso!&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Appendix: rules history 📜&lt;/h2&gt;
+        <translation>&lt;h2&gt;Anhang: Regel-Historie 📜&lt;/h2&gt;
 
-&lt;h3&gt;How the game changed over time&lt;/h3&gt;
+&lt;h3&gt;Wie sich das Spiel im Lauf der Zeit veränderte&lt;/h3&gt;
 
-&lt;p&gt;Look how cool — the Pokémon TCG changed A LOT since 1996! 🤯&lt;/p&gt;
+&lt;p&gt;Schau mal, wie cool — das Pokémon TCG hat sich seit 1996 SEHR verändert! 🤯&lt;/p&gt;
 
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Year&lt;/th&gt;&lt;th&gt;What changed&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996&lt;/b&gt; 🇯🇵&lt;/td&gt;&lt;td&gt;The game is launched in Japan!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;1999&lt;/b&gt; 🌎&lt;/td&gt;&lt;td&gt;Reaches the rest of the world. 7 types at the start.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2000&lt;/td&gt;&lt;td&gt;Added &lt;b&gt;Darkness&lt;/b&gt; 🌑 and &lt;b&gt;Metal&lt;/b&gt; ⚙ types.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2003&lt;/td&gt;&lt;td&gt;&lt;b&gt;EX&lt;/b&gt; cards appear (stronger, give 2 prizes)!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Added &lt;b&gt;Dragon&lt;/b&gt; 🐉 type.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;Added &lt;b&gt;Fairy&lt;/b&gt; 🧚 type and Mega Evolutions.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;&lt;b&gt;GX&lt;/b&gt; cards appear (with special attack).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Fairy&lt;/b&gt; type removed 😢. &lt;b&gt;V&lt;/b&gt; and &lt;b&gt;VMAX&lt;/b&gt; cards appear!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;&lt;b&gt;VSTAR&lt;/b&gt; cards arrive!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Scarlet &amp;amp; Violet&lt;/b&gt; era begins. &lt;b&gt;ex&lt;/b&gt; cards (with small letters) replace V.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt; returns after 11 years!&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026 (current!)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;🎉 &lt;b&gt;Current rules&lt;/b&gt;: marks H, I, J valid in Standard. 60-card decks. 6 prizes. ACE SPEC = 1 per deck.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Jahr&lt;/th&gt;&lt;th&gt;Was sich änderte&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;1996&lt;/b&gt; 🇯🇵&lt;/td&gt;&lt;td&gt;Das Spiel erscheint in Japan!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;1999&lt;/b&gt; 🌎&lt;/td&gt;&lt;td&gt;Kommt in den Rest der Welt. 7 Typen am Anfang.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2000&lt;/td&gt;&lt;td&gt;Typen &lt;b&gt;Finsternis&lt;/b&gt; 🌑 und &lt;b&gt;Metall&lt;/b&gt; ⚙ hinzugefügt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2003&lt;/td&gt;&lt;td&gt;Die &lt;b&gt;EX&lt;/b&gt;-Karten erscheinen (stärker, geben 2 Preise)!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2011&lt;/td&gt;&lt;td&gt;Typ &lt;b&gt;Drache&lt;/b&gt; 🐉 hinzugefügt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2014&lt;/td&gt;&lt;td&gt;Typ &lt;b&gt;Fee&lt;/b&gt; 🧚 und Mega-Entwicklungen hinzugefügt.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2017&lt;/td&gt;&lt;td&gt;Die &lt;b&gt;GX&lt;/b&gt;-Karten erscheinen (mit besonderer Attacke).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2020&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Typ &lt;b&gt;Fee entfernt&lt;/b&gt; 😢. Die &lt;b&gt;V&lt;/b&gt;- und &lt;b&gt;VMAX&lt;/b&gt;-Karten erscheinen!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2021&lt;/td&gt;&lt;td&gt;Die &lt;b&gt;VSTAR&lt;/b&gt;-Karten kommen!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2023&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Die Ära &lt;b&gt;Scarlet &amp;amp; Violet&lt;/b&gt; beginnt. Die &lt;b&gt;ex&lt;/b&gt;-Karten (mit kleinen Buchstaben) ersetzen V.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2024&lt;/td&gt;&lt;td&gt;&lt;b&gt;ACE SPEC&lt;/b&gt; kehrt nach 11 Jahren zurück!&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;2026 (aktuell!)&lt;/b&gt;&lt;/td&gt;&lt;td&gt;🎉 &lt;b&gt;Aktuelle Regeln&lt;/b&gt;: Zeichen G, H, I gelten im Standard. Decks aus 60 Karten. 6 Preise. ACE SPEC = 1 pro Deck.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;Important changes&lt;/h3&gt;
+&lt;h3&gt;Wichtige Änderungen&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;📐 In 2003, the game split Trainer into &lt;b&gt;Item&lt;/b&gt;, &lt;b&gt;Supporter&lt;/b&gt;
-and &lt;b&gt;Stadium&lt;/b&gt;.&lt;/li&gt;
-&lt;li&gt;⚠ In 2020, whoever plays first &lt;b&gt;stopped being able to attack&lt;/b&gt; on the
-first turn!&lt;/li&gt;
-&lt;li&gt;🔋 How many types? Changed over time: started with 7, became 9,
-then 10, 11, and now there are 10 (Fairy left).&lt;/li&gt;
+&lt;li&gt;📐 2003 unterteilte das Spiel die Trainerkarte in &lt;b&gt;Item&lt;/b&gt;, &lt;b&gt;Unterstützer&lt;/b&gt;
+und &lt;b&gt;Stadion&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;⚠ 2020 &lt;b&gt;durfte wer zuerst spielt im
+ersten Zug nicht mehr angreifen&lt;/b&gt;!&lt;/li&gt;
+&lt;li&gt;🔋 Wie viele Typen? Das änderte sich mit der Zeit: begann mit 7, wurde 9,
+dann 10, 11, und jetzt sind es 10 (Fee ist raus).&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h3&gt;What is coming next?&lt;/h3&gt;
+&lt;h3&gt;Was kommt als Nächstes?&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;🆕 In 2025/2026, the &lt;b&gt;J&lt;/b&gt; mark should enter Standard.&lt;/li&gt;
-&lt;li&gt;❓ Who knows if Fairy type will return one day? No announcement yet!&lt;/li&gt;
+&lt;li&gt;🆕 2025/2026 soll das Zeichen &lt;b&gt;J&lt;/b&gt; in den Standard kommen.&lt;/li&gt;
+&lt;li&gt;❓ Wer weiß, vielleicht kommt der Typ Fee eines Tages zurück? Noch gibt es keine Ankündigung!&lt;/li&gt;
 &lt;/ul&gt;</translation>
     </message>
     <message>
@@ -6540,79 +6677,79 @@ Ao reinstalar o aplicativo, as preferências precisam ser reconfiguradas.&lt;/p&
 &lt;/table&gt;
 
 &lt;h3&gt;Ver também&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://atalhos"&gt;Atalhos de teclado&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://creditos"&gt;Créditos e licenças&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation>&lt;h2&gt;Settings&lt;/h2&gt;
+        <translation>&lt;h2&gt;Einstellungen&lt;/h2&gt;
 
-&lt;h3&gt;Summary&lt;/h3&gt;
-&lt;p&gt;The Settings window centralizes all application preferences.
-Access: &lt;i&gt;File → Settings&lt;/i&gt; menu or the corresponding shortcut.
-It is organized into thematic groups.&lt;/p&gt;
+&lt;h3&gt;Zusammenfassung&lt;/h3&gt;
+&lt;p&gt;Das Einstellungsfenster bündelt alle Voreinstellungen der
+Anwendung. Zugang: Menü &lt;i&gt;Datei → Einstellungen&lt;/i&gt; oder das entsprechende
+Tastenkürzel. Es ist in thematische Gruppen gegliedert.&lt;/p&gt;
 
-&lt;h3&gt;Available groups&lt;/h3&gt;
+&lt;h3&gt;Verfügbare Gruppen&lt;/h3&gt;
 
-&lt;h4&gt;1. Public data sources&lt;/h4&gt;
-&lt;p&gt;The application queries two public Pokémon card databases:
-&lt;b&gt;TCGdex&lt;/b&gt; (primary) and &lt;b&gt;Scrydex&lt;/b&gt; (alternative).
-Both are free and require no registration. This section is purely
-informational.&lt;/p&gt;
+&lt;h4&gt;1. Öffentliche Datenquellen&lt;/h4&gt;
+&lt;p&gt;Die Anwendung fragt zwei öffentliche Datenbanken für Pokémon-Karten ab:
+&lt;b&gt;TCGdex&lt;/b&gt; (primär) und &lt;b&gt;Scrydex&lt;/b&gt; (Alternative).
+Beide sind kostenlos und erfordern keine Anmeldung. Dieser Abschnitt ist nur
+informativ.&lt;/p&gt;
 
-&lt;h4&gt;2. Limitless TCG (optional key)&lt;/h4&gt;
-&lt;p&gt;Limitless TCG is the main competitive tournament site. An
-API key issued by the site raises the query limit and enables
-access to tournament decks. The key is stored with strong
-encryption on the local computer; the application never transmits the key to
-external servers except Limitless itself.&lt;/p&gt;
-&lt;p&gt;Without the key: the application operates with a smaller query limit. Core
-features remain available.&lt;/p&gt;
+&lt;h4&gt;2. Limitless TCG (optionaler Schlüssel)&lt;/h4&gt;
+&lt;p&gt;Limitless TCG ist die wichtigste Website für kompetitive Turniere. Ein
+von der Website freigegebener API-Schlüssel erhöht das Abfragelimit und ermöglicht
+Zugang zu Turnierdecks. Der Schlüssel wird mit starker
+Verschlüsselung auf dem lokalen Computer gespeichert; die Anwendung übermittelt den Schlüssel nie an
+externe Server außer Limitless selbst.&lt;/p&gt;
+&lt;p&gt;Ohne Schlüssel: die Anwendung arbeitet mit geringerem Abfragelimit. Die
+Hauptfunktionen bleiben verfügbar.&lt;/p&gt;
 
-&lt;h4&gt;3. Appearance&lt;/h4&gt;
-&lt;p&gt;3 visual theme modes:&lt;/p&gt;
+&lt;h4&gt;3. Aussehen&lt;/h4&gt;
+&lt;p&gt;3 visuelle Design-Modi:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Light&lt;/b&gt; — light colors (white background).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Dark&lt;/b&gt; — dark colors (graphite background).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Automatic&lt;/b&gt; — follows the operating system setting.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Hell&lt;/b&gt; — helle Farben (weißer Hintergrund).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Dunkel&lt;/b&gt; — dunkle Farben (grafitfarbener Hintergrund).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Automatisch&lt;/b&gt; — folgt der Einstellung des Betriebssystems.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The change applies immediately without restarting the application.&lt;/p&gt;
+&lt;p&gt;Die Änderung wirkt sofort, ohne die Anwendung neu zu starten.&lt;/p&gt;
 
-&lt;h4&gt;4. Language (F31)&lt;/h4&gt;
-&lt;p&gt;7 localization options:&lt;/p&gt;
+&lt;h4&gt;4. Sprache (F31)&lt;/h4&gt;
+&lt;p&gt;7 Lokalisierungsoptionen:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Auto&lt;/b&gt; — follows the operating system language (default on
-first use).&lt;/li&gt;
-&lt;li&gt;Português (Brasil)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Auto&lt;/b&gt; — folgt der Sprache des Betriebssystems (Voreinstellung beim
+ersten Gebrauch).&lt;/li&gt;
+&lt;li&gt;Português (Brasilien)&lt;/li&gt;
 &lt;li&gt;English (International)&lt;/li&gt;
-&lt;li&gt;日本語 (Japanese)&lt;/li&gt;
-&lt;li&gt;Deutsch (German)&lt;/li&gt;
-&lt;li&gt;Français (French)&lt;/li&gt;
-&lt;li&gt;Español (Latin America)&lt;/li&gt;
-&lt;li&gt;Español (Spain)&lt;/li&gt;
+&lt;li&gt;日本語 (Japanisch)&lt;/li&gt;
+&lt;li&gt;Deutsch&lt;/li&gt;
+&lt;li&gt;Français (Französisch)&lt;/li&gt;
+&lt;li&gt;Español (Lateinamerika)&lt;/li&gt;
+&lt;li&gt;Español (Spanien)&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;b&gt;Changing language requires restarting the application.&lt;/b&gt; A window
-pre-translated into the chosen language confirms the restart.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Der Sprachwechsel erfordert einen Neustart der Anwendung.&lt;/b&gt; Ein in die
+gewählte Sprache vorübersetztes Fenster bestätigt den Neustart.&lt;/p&gt;
 
-&lt;h4&gt;5. Standard regulation (F37)&lt;/h4&gt;
-&lt;p&gt;Defines the current regulation mark and how many previous marks
-remain valid in the Standard format. Examples:&lt;/p&gt;
+&lt;h4&gt;5. Standard-Regulierung (F37)&lt;/h4&gt;
+&lt;p&gt;Legt das aktuelle Regulierungszeichen fest und wie viele frühere Zeichen
+im Standard-Format gültig bleiben. Beispiele:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Current mark = "I", previous = 2 → valid window: G, H, I.&lt;/li&gt;
-&lt;li&gt;Current mark = "J", previous = 2 → valid window: H, I, J.&lt;/li&gt;
+&lt;li&gt;Aktuelles Zeichen = "I", frühere = 2 → gültiges Fenster: G, H, I.&lt;/li&gt;
+&lt;li&gt;Aktuelles Zeichen = "J", frühere = 2 → gültiges Fenster: H, I, J.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The calculation is automatic and propagates to the advanced search filter
-and to the deck validator. When a new mark arrives (e.g., "K"
-in 2026), simply change this field — all filters adjust.&lt;/p&gt;
+&lt;p&gt;Die Berechnung ist automatisch und überträgt sich auf den Filter der erweiterten Suche
+und den Deck-Validator. Wenn ein neues Zeichen kommt (z. B. "K"
+in 2026), genügt es, dieses Feld zu ändern — alle Filter passen sich an.&lt;/p&gt;
 
-&lt;h3&gt;Persistence&lt;/h3&gt;
-&lt;p&gt;All settings are saved locally. There is no cloud.
-On reinstall, preferences need to be reconfigured.&lt;/p&gt;
+&lt;h3&gt;Persistenz&lt;/h3&gt;
+&lt;p&gt;Alle Einstellungen werden lokal gespeichert. Es gibt keine Cloud.
+Bei Neuinstallation der Anwendung müssen die Voreinstellungen neu eingerichtet werden.&lt;/p&gt;
 
-&lt;h3&gt;Edge cases&lt;/h3&gt;
+&lt;h3&gt;Sonderfälle&lt;/h3&gt;
 &lt;table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"&gt;
-&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;If&lt;/th&gt;&lt;th&gt;Then&lt;/th&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Operating system language is not supported by the application.&lt;/td&gt;&lt;td&gt;Auto resolves to "Español (Latin America)" if the system is in the Spanish family; otherwise, Português (Brasil).&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Invalid Limitless key.&lt;/td&gt;&lt;td&gt;An error message appears when trying to use a feature that requires the key. Public access remains available.&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Regulation mark outside A-Z.&lt;/td&gt;&lt;td&gt;The field is highlighted in red. The previous value remains in effect.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr style="background:#eff0f1;"&gt;&lt;th&gt;Wenn&lt;/th&gt;&lt;th&gt;Dann&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Die Sprache des Betriebssystems wird von der Anwendung nicht unterstützt.&lt;/td&gt;&lt;td&gt;Auto wählt "Español (Lateinamerika)", wenn das System zur spanischen Familie gehört; andernfalls Português (Brasilien).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ungültiger Limitless-Schlüssel.&lt;/td&gt;&lt;td&gt;Beim Versuch, eine Funktion zu nutzen, die den Schlüssel erfordert, erscheint eine Fehlermeldung. Der öffentliche Zugang bleibt verfügbar.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Regulierungszeichen außerhalb A-Z.&lt;/td&gt;&lt;td&gt;Das Feld wird rot hervorgehoben. Der vorherige Wert bleibt in Gebrauch.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 
-&lt;h3&gt;See also&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://atalhos"&gt;Keyboard shortcuts&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://creditos"&gt;Credits and licenses&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
+&lt;h3&gt;Siehe auch&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="ajuda://atalhos"&gt;Tastenkürzel&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="ajuda://creditos"&gt;Credits und Lizenzen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</translation>
     </message>
     <message>
         <source>Créditos e licenças</source>
