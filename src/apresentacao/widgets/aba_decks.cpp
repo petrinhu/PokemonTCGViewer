@@ -9,6 +9,7 @@
 #include <QListWidgetItem>
 #include <QInputDialog>
 #include <QMessageBox>
+#include <QCoreApplication>
 #include <QUuid>
 #include <QDateTime>
 #include <QMenu>
@@ -42,10 +43,11 @@ bool confirmarImportComViolacoes(QWidget* parent, const dominio::Deck& deck) {
     const QStringList viols = descreverViolacoes(deck);
     if (viols.isEmpty()) return true;
     const QString msg =
-        QStringLiteral("O deck importado tem regras violadas:\n\n• ")
+        QCoreApplication::translate("AbaDecks", "O deck importado tem regras violadas:\n\n• ")
       + viols.join(QStringLiteral("\n• "))
-      + QStringLiteral("\n\nDeseja salvar mesmo assim?");
-    const auto resp = QMessageBox::question(parent, QStringLiteral("Deck com violações"),
+      + QCoreApplication::translate("AbaDecks", "\n\nDeseja salvar mesmo assim?");
+    const auto resp = QMessageBox::question(parent,
+        QCoreApplication::translate("AbaDecks", "Deck com violações"),
         msg, QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     return resp == QMessageBox::Yes;
 }
@@ -177,8 +179,8 @@ void AbaDecks::importarTexto() {
         m_importador->importar(texto.trimmed(),
             [this](dominio::ResultadoParsePtcgl r) {
                 if (auto* erro = std::get_if<dominio::ErroParsePtcgl>(&r)) {
-                    QMessageBox::warning(this, "Erro de import",
-                        QString("Linha %1: %2").arg(erro->linha).arg(erro->mensagem));
+                    QMessageBox::warning(this, tr("Erro de import"),
+                        tr("Linha %1: %2").arg(erro->linha).arg(erro->mensagem));
                     return;
                 }
                 auto d = std::get<dominio::Deck>(r);
@@ -196,8 +198,8 @@ void AbaDecks::importarTexto() {
     // PTCGL plain text — caminho original
     const auto r = m_serializador->parsear(texto);
     if (auto* erro = std::get_if<dominio::ErroParsePtcgl>(&r)) {
-        QMessageBox::warning(this, "Erro de import",
-            QString("Linha %1: %2").arg(erro->linha).arg(erro->mensagem));
+        QMessageBox::warning(this, tr("Erro de import"),
+            tr("Linha %1: %2").arg(erro->linha).arg(erro->mensagem));
         return;
     }
     auto d = std::get<dominio::Deck>(r);
@@ -244,8 +246,8 @@ void AbaDecks::duplicarDeck(const QString& deck_id) {
 void AbaDecks::deletarDeck(const QString& deck_id) {
     auto d = m_repo->buscar(deck_id);
     if (!d) return;
-    const auto resp = QMessageBox::question(this, "Deletar deck",
-        QString("Tem certeza que quer deletar o deck \"%1\"?").arg(d->nome),
+    const auto resp = QMessageBox::question(this, tr("Deletar deck"),
+        tr("Tem certeza que quer deletar o deck \"%1\"?").arg(d->nome),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (resp != QMessageBox::Yes) return;
     deletarDeckSemConfirmacao(deck_id);
@@ -269,8 +271,8 @@ void AbaDecks::exportarDeck(const QString& deck_id) {
     auto d = m_repo->buscar(deck_id);
     if (!d) return;
     exportarDeckParaClipboard(deck_id);
-    QMessageBox::information(this, "Exportado",
-        QString("Lista do deck \"%1\" copiada para a área de transferência.").arg(d->nome));
+    QMessageBox::information(this, tr("Exportado"),
+        tr("Lista do deck \"%1\" copiada para a área de transferência.").arg(d->nome));
 }
 
 } // namespace apresentacao

@@ -113,8 +113,8 @@ void DialogoEscolherDeck::aoConfirmar()
 {
     QListWidgetItem* item = m_lista->currentItem();
     if (!item) {
-        QMessageBox::warning(this, "Seleção vazia",
-            "Selecione um deck ou crie um novo antes de confirmar.");
+        QMessageBox::warning(this, tr("Seleção vazia"),
+            tr("Selecione um deck ou crie um novo antes de confirmar."));
         return;
     }
     m_deck_id_escolhido = item->data(Qt::UserRole).toString();

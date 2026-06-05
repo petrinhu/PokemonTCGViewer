@@ -177,8 +177,8 @@ void AbaDeckbuilder::configurarLayout() {
     connect(m_act_copiar_ptcgl, &QAction::triggered, this, [this]() {
         const QString texto = m_serializador->emitir(m_deck);
         QGuiApplication::clipboard()->setText(texto);
-        QMessageBox::information(this, "Exportado",
-            "Lista do deck copiada para a área de transferência.");
+        QMessageBox::information(this, tr("Exportado"),
+            tr("Lista do deck copiada para a área de transferência."));
     });
 
     m_act_salvar_pdf = menu_exportar->addAction(tr("Salvar PDF…"));
@@ -193,9 +193,9 @@ void AbaDeckbuilder::configurarLayout() {
     m_btn_deletar->setObjectName("danger");
     apresentacao::animacoes::aplicarHoverAnim(m_btn_deletar);
     connect(m_btn_deletar, &QPushButton::clicked, this, [this]() {
-        const auto resp = QMessageBox::question(this, "Deletar deck",
-            QString("Tem certeza que quer deletar o deck \"%1\"? "
-                    "Esta ação não pode ser desfeita.").arg(m_deck.nome),
+        const auto resp = QMessageBox::question(this, tr("Deletar deck"),
+            tr("Tem certeza que quer deletar o deck \"%1\"? "
+               "Esta ação não pode ser desfeita.").arg(m_deck.nome),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (resp != QMessageBox::Yes) return;
         simularClicarBotaoDeletar();
@@ -246,9 +246,9 @@ void AbaDeckbuilder::configurarLayout() {
         if (novo_valor != 60) {
             const int anterior = m_deck.tamanho_alvo;
             const auto resp = QMessageBox::question(this,
-                QStringLiteral("Confirmar tamanho"),
-                QString("Decks oficiais sempre têm 60 cartas. "
-                        "Confirma o uso de %1 carta(s) como alvo deste deck?").arg(novo_valor),
+                tr("Confirmar tamanho"),
+                tr("Decks oficiais sempre têm 60 cartas. "
+                   "Confirma o uso de %1 carta(s) como alvo deste deck?").arg(novo_valor),
                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
             if (resp != QMessageBox::Yes) {
                 // Reverter o spin sem reentrar no slot
@@ -315,9 +315,9 @@ void AbaDeckbuilder::configurarLayout() {
         for (const auto& it : m_deck.itens) total += it.quantidade;
         if (total >= m_deck.tamanho_alvo) {
             const auto resp = QMessageBox::question(this,
-                QString("Limite de %1 cartas atingido").arg(m_deck.tamanho_alvo),
-                QString("O deck já tem %1 carta(s). O alvo configurado é %2. "
-                        "Adicionar mesmo assim?").arg(total).arg(m_deck.tamanho_alvo),
+                tr("Limite de %1 cartas atingido").arg(m_deck.tamanho_alvo),
+                tr("O deck já tem %1 carta(s). O alvo configurado é %2. "
+                   "Adicionar mesmo assim?").arg(total).arg(m_deck.tamanho_alvo),
                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
             if (resp != QMessageBox::Yes) return;
         }
@@ -329,11 +329,11 @@ void AbaDeckbuilder::configurarLayout() {
             // LITERAL. Pokémon-EX, ex, V, VMAX, VSTAR, GX e Mega contam
             // como nomes diferentes (cada um tem seu próprio slot de 4).
             QMessageBox::information(this,
-                QStringLiteral("Limite de 4 atingido"),
-                QString("Já há 4 cópias de \"%1\" no deck. A regra oficial "
-                        "do Pokémon TCG limita a 4 cartas com mesmo nome "
-                        "(mecânicas como ex / V / VMAX / GX são nomes "
-                        "distintos e não compartilham o limite).")
+                tr("Limite de 4 atingido"),
+                tr("Já há 4 cópias de \"%1\" no deck. A regra oficial "
+                   "do Pokémon TCG limita a 4 cartas com mesmo nome "
+                   "(mecânicas como ex / V / VMAX / GX são nomes "
+                   "distintos e não compartilham o limite).")
                     .arg(c.nome));
         } else if (resultado == dominio::ResultadoAdicao::LimiteAceSpecAtingido) {
             // F25.3: regra oficial — só 1 ACE SPEC por deck somando TODAS as
@@ -343,10 +343,10 @@ void AbaDeckbuilder::configurarLayout() {
             for (const auto& it : m_deck.itens)
                 if (it.subtipo_ace_spec) { existente = it.nome; break; }
             QMessageBox::information(this,
-                QStringLiteral("Limite de 1 carta ACE SPEC por deck"),
-                QString("\"%1\" é uma carta ACE SPEC. O deck já contém \"%2\". "
-                        "A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC "
-                        "por deck — remova \"%2\" antes de adicionar \"%1\".")
+                tr("Limite de 1 carta ACE SPEC por deck"),
+                tr("\"%1\" é uma carta ACE SPEC. O deck já contém \"%2\". "
+                   "A regra oficial do Pokémon TCG permite apenas 1 ACE SPEC "
+                   "por deck — remova \"%2\" antes de adicionar \"%1\".")
                     .arg(c.nome, existente));
         }
 
@@ -615,12 +615,12 @@ void AbaDeckbuilder::salvarDeckEmPdf() {
     doc.print(&printer);
     QFileInfo fi(caminho);
     if (!fi.exists() || fi.size() == 0) {
-        QMessageBox::warning(this, QStringLiteral("Erro ao salvar"),
-            QStringLiteral("Não foi possível salvar o arquivo em:\n%1").arg(caminho));
+        QMessageBox::warning(this, tr("Erro ao salvar"),
+            tr("Não foi possível salvar o arquivo em:\n%1").arg(caminho));
         return;
     }
-    QMessageBox::information(this, QStringLiteral("PDF salvo"),
-        QStringLiteral("Decklist salvo em:\n%1").arg(caminho));
+    QMessageBox::information(this, tr("PDF salvo"),
+        tr("Decklist salvo em:\n%1").arg(caminho));
 }
 
 void AbaDeckbuilder::abrirMenuExportar()

@@ -175,25 +175,25 @@ void AbaCarta::aoClicarAdicionarADeck()
 
     auto deck_opt = m_repo_decks->buscar(deck_id);
     if (!deck_opt) {
-        QMessageBox::warning(this, "Deck nao encontrado",
-            "O deck selecionado nao pôde ser localizado.");
+        QMessageBox::warning(this, tr("Deck não encontrado"),
+            tr("O deck selecionado não pôde ser localizado."));
         return;
     }
     auto deck = *deck_opt;
 
     const auto resultado = m_servico_deckbuilder->tentarAdicionar(deck, m_carta);
     if (resultado == dominio::ResultadoAdicao::LimiteAtingido) {
-        QMessageBox::warning(this, "Limite atingido",
-            QString("Ja ha 4 copias de \"%1\" no deck \"%2\" (somando "
-                    "mecanicas ex/V/VMAX/VSTAR/GX).")
+        QMessageBox::warning(this, tr("Limite atingido"),
+            tr("Já há 4 cópias de \"%1\" no deck \"%2\" (somando "
+               "mecânicas ex/V/VMAX/VSTAR/GX).")
                 .arg(m_carta.nome, deck.nome));
         return;
     }
 
     deck.atualizado_em = QDateTime::currentMSecsSinceEpoch();
     m_repo_decks->atualizar(deck);
-    QMessageBox::information(this, "Adicionada",
-        QString("\"%1\" adicionada ao deck \"%2\".").arg(m_carta.nome, deck.nome));
+    QMessageBox::information(this, tr("Adicionada"),
+        tr("\"%1\" adicionada ao deck \"%2\".").arg(m_carta.nome, deck.nome));
 }
 
 } // namespace apresentacao
