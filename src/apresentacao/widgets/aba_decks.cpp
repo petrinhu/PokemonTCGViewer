@@ -165,6 +165,11 @@ void AbaDecks::importarTexto() {
     const QString texto = QInputDialog::getMultiLineText(
         this, "Importar deck", "Cole texto PTCGL ou URL/ID do Limitless:", "", &ok);
     if (!ok || texto.isEmpty()) return;
+    if (texto.size() > 64 * 1024) {   // AUD-SEC-7: limita o paste (deck poisoning / parse-DoS)
+        QMessageBox::warning(this, tr("Importar deck"),
+            tr("O texto colado é grande demais (máximo 64 KB)."));
+        return;
+    }
 
     static const QRegularExpression reUrlOuId(
         QStringLiteral(R"RE(^(?:https?://(?:www\.)?limitlesstcg\.com/decks/list/)?(\d+)\s*$)RE"));

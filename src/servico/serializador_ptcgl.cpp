@@ -77,7 +77,7 @@ dominio::ResultadoParsePtcgl SerializadorPtcgl::parsear(const QString& texto) co
 
         dominio::DeckItem it;
         it.carta_id_api  = m.captured(3).toLower() + "-" + m.captured(4);
-        it.quantidade    = m.captured(1).toInt();
+        it.quantidade    = qBound(1, m.captured(1).toInt(), 60);  // AUD-SEC-7: clamp [1,60]
         it.nome          = m.captured(2).trimmed();
         it.set_ptcgo     = m.captured(3);
         it.numero        = m.captured(4);

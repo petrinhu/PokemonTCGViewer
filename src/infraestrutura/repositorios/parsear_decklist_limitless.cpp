@@ -48,7 +48,7 @@ dominio::Deck parsearDecklistLimitless(const QByteArray& dados) {
             dominio::DeckItem it;
             it.set_ptcgo    = cardMatch.captured(1);
             it.numero       = cardMatch.captured(2);
-            it.quantidade   = cardMatch.captured(3).toInt();
+            it.quantidade   = qBound(1, cardMatch.captured(3).toInt(), 60);  // AUD-SEC-7: clamp [1,60]
             it.nome         = cardMatch.captured(4).trimmed();
             it.supertipo    = secaoAtual;
             it.subtipo_basic = false; // resolvido depois para Energy
