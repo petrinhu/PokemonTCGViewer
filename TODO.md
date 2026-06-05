@@ -38,17 +38,17 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | AUD-QA-6 | W3 | TESTE | **Concluído 2026-06-05** (smoke): `test_janela_principal` constrói a `JanelaPrincipal` com DB isolado (`setTestModeEnabled`), valida QMenuBar + QStatusBar (fatias) + QStackedWidget central do F39. Regressão F25.0.2 (deck duplicado) não coberta (path privado de abertura de deck). | Alta | — | Média | 🟡 Parcial | — |
 | T4 | W3 | TESTE | **Concluído 2026-06-05**: opção `-DSANITIZE=ON` no CMake (ASan+UBSan); build `build_asan/` + suíte 31/31 sob ASan/UBSan **sem nenhum erro de sanitizer**. Inclui `test_uaf_callbacks` (regressão dos 3 UAF). | Alta | — | Média | ✅ Concluído | ✓ |
 | AUD-SEC-6 | W3 | TESTE | **Concluído 2026-06-05**: `gitleaks` consertado (`/usr/local/bin/gitleaks` quebrado → `.broken.bak`; resolve real 8.30.0); `osv-scanner` 2.3.8 instalado (`~/go/bin`, gate T12); `grype` 0.112.0 presente (cobre T5/deps). Obs: projeto C++/CMake sem manifest p/ osv-scan — fica como gate CI. | Média | — | Baixa | ✅ Concluído | ✓ |
-| AUD-I18N-1 | W4 | I18N | Envolver os **12 QMessageBox PT-BR hardcoded** em `tr()` (`aba_carta.cpp:175,183,192`; `dialogo_escolher_deck.cpp:116`; `aba_decks.cpp:175,194,242,267`; `aba_deckbuilder.cpp:180,196`) + `lupdate` + traduzir nos 6 locales (hoje intraduzíveis). Consolida AUD-I18N-1/2. Viola `feedback_i18n_enforce`. | Crítica | — | Baixa | ⏳ Pendente | — |
-| AUD-I18N-7 | W4 | I18N | Reinjetar metadados do badge γ (`extra-translation-source`/`extra-human-reviewed`) nos 6 `.ts` (exigência do F31; hoje ausentes → badge nunca aparece). | Alta | — | Baixa | ⏳ Pendente | — |
-| AUD-I18N-CI | W4 | I18N | Corrigir o gate de cobertura do F31 para medir **divergência-da-source** (não ausência de `unfinished`) — hoje dá falso-verde com 95% de fallback EN. | Alta | — | Baixa | ⏳ Pendente | — |
-| F31.3.2 | W4 | FUNC | Tradução nativa do Help **ja_JP** (63/66 strings = fallback EN). = AUD-I18N-3. | Média | F31.3.1 | Alta | ⏳ Pendente | — |
-| F31.4.2 | W4 | FUNC | Tradução nativa do Help **de_DE** + re-rodar `test_smoke_layout_alemao`. | Média | F31.4.1 | Alta | ⏳ Pendente | — |
-| F31.5.2 | W4 | FUNC | Tradução nativa do Help **fr_FR**. | Média | F31.5.1 | Alta | ⏳ Pendente | — |
-| F31.6.2 | W4 | FUNC | Tradução nativa do Help **es_419**. | Média | F31.6.1 | Alta | ⏳ Pendente | — |
-| F31.7.2 | W4 | FUNC | Tradução nativa do Help **es_ES**. | Média | F31.7.1 | Alta | ⏳ Pendente | — |
-| AUD-I18N-6 | W4 | I18N | Revisão linha-a-linha do espanhol (~42 strings; divergências es_419 vs es_ES do glossário TPCi). | Média | F31.6.2, F31.7.2 | Média | ⏳ Pendente | — |
-| PEND-i18n-F38 | W4 | I18N | Revisar tradução do diálogo de confirmação F38 nos 6 locales (ja_JP contra pokemon-card.com; gênero fr/es). | Média | — | Baixa | ⏳ Pendente | — |
-| F31 | W4 | FUNC | Fechar o **master i18n** (UI completa; pendia só o Help). | Média | F31.3.2, F31.4.2, F31.5.2, F31.6.2, F31.7.2 | Média | ⏳ Pendente | — |
+| AUD-I18N-1 | W4 | I18N | Envolver os **12 QMessageBox PT-BR hardcoded** em `tr()` (`aba_carta.cpp:175,183,192`; `dialogo_escolher_deck.cpp:116`; `aba_decks.cpp:175,194,242,267`; `aba_deckbuilder.cpp:180,196`) + `lupdate` + traduzir nos 6 locales (hoje intraduzíveis). Consolida AUD-I18N-1/2. Viola `feedback_i18n_enforce`. | Crítica | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| AUD-I18N-7 | W4 | I18N | Reinjetar metadados do badge γ (`extra-translation-source`/`extra-human-reviewed`) nos 6 `.ts` (exigência do F31; hoje ausentes → badge nunca aparece). | Alta | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| AUD-I18N-CI | W4 | I18N | Corrigir o gate de cobertura do F31 para medir **divergência-da-source** (não ausência de `unfinished`) — hoje dá falso-verde com 95% de fallback EN. | Alta | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| F31.3.2 | W4 | FUNC | Tradução nativa do Help **ja_JP** (63/66 strings = fallback EN). = AUD-I18N-3. | Média | F31.3.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| F31.4.2 | W4 | FUNC | Tradução nativa do Help **de_DE** + re-rodar `test_smoke_layout_alemao`. | Média | F31.4.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| F31.5.2 | W4 | FUNC | Tradução nativa do Help **fr_FR**. | Média | F31.5.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| F31.6.2 | W4 | FUNC | Tradução nativa do Help **es_419**. | Média | F31.6.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| F31.7.2 | W4 | FUNC | Tradução nativa do Help **es_ES**. | Média | F31.7.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| AUD-I18N-6 | W4 | I18N | Revisão linha-a-linha do espanhol (~42 strings; divergências es_419 vs es_ES do glossário TPCi). | Média | F31.6.2, F31.7.2 | Média | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| PEND-i18n-F38 | W4 | I18N | Revisar tradução do diálogo de confirmação F38 nos 6 locales (ja_JP contra pokemon-card.com; gênero fr/es). | Média | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| F31 | W4 | FUNC | Fechar o **master i18n** (UI completa; pendia só o Help). | Média | F31.3.2, F31.4.2, F31.5.2, F31.6.2, F31.7.2 | Média | ✅ Concluído (W4, 2026-06-05) | ✓ |
 | AUD-ARQ-1 | W5 | CONTRATO | Decompor `janela_principal.cpp` (**1158L**, regressão A9/C3): extrair `DialogoSobre` (~160L) + `ConstrutorMenuPrincipal` (~233L); nenhuma função >40L. | Média | — | Média | ⏳ Pendente | — |
 | AUD-ARQ-2 | W5 | CONTRATO | Renomear constantes `kCamelCase`→ALL_CAPS (`kOrdem`/`kSemFiltro`/`kVazio` em `exportador_pdf_decklist.cpp:57`, `regulamentos.cpp:6,16`) + regra de lint anti-`k[A-Z]`. | Baixa | — | Baixa | ⏳ Pendente | — |
 | AUD-COD-6 | W5 | BUG | Blindar `fade_widget`/`HoverAnimator` contra duplo `setGraphicsEffect` no mesmo widget (UAF latente — hoje alvos disjuntos não disparam). | Média | — | Baixa | ⏳ Pendente | — |

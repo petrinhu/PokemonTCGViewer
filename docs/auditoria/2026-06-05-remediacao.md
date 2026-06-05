@@ -23,9 +23,9 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | AUD-A11Y-1 | 🔴 | Card da grade inalcançável por teclado (LBI art.63). |
 | AUD-A11Y-2 | 🔴 | Foco visível removido globalmente (LBI art.63). |
 | AUD-A11Y-3 | 🔴 | Contraste reprova em massa (LBI art.63). |
-| AUD-I18N-1 | 🔴 | `QMessageBox` PT-BR fora de `tr()` — intraduzível. |
-| AUD-I18N-2 | 🔴 | 7 `QMessageBox` PT-BR fora de `tr()`. |
-| AUD-I18N-3 | 🔴 | Help 95% fallback EN. |
+| AUD-I18N-1 | ✅ | **FECHADO** — 19 QMessageBox envolvidos em `tr()` + traduzidos nos 6 locales. |
+| AUD-I18N-2 | ✅ | **FECHADO** — consolidado no I18N-1. |
+| AUD-I18N-3 | ✅ | **FECHADO** — Help nativo nos 5 locales (gate: ja 100%, de 99%, es/fr 98.5–98.8%). |
 | AUD-LEGAL-4 | 🔴 | Qt LGPL static exige relink (condiciona F33.3). |
 
 ---
@@ -106,14 +106,14 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
-| AUD-I18N-1 | 🔴 CRÍTICO | Aberto | Relaciona F31 | `lupdate` capta as strings + 6 locales traduzidos + hook i18n verde |
-| AUD-I18N-2 | 🔴 CRÍTICO | Aberto | Relaciona F31 | `lupdate` capta + 6 locales traduzidos + hook i18n verde |
-| AUD-I18N-3 | 🔴 CRÍTICO | Aberto | F31.3.2/4.2/5.2/6.2/7.2 | Divergência-da-source do Help ≥ meta por locale |
-| AUD-I18N-4 | 🟠 IMPORTANTE | Aberto | F30.5 / F31.3.2 | Strings VGC em japonês nativo |
+| AUD-I18N-1 | 🔴 CRÍTICO | **Fechado** (2026-06-05: 19 QMessageBox em tr() + traduzidos) | TODO ✅ | `lupdate` captou + 6 locales traduzidos — **verde** |
+| AUD-I18N-2 | 🔴 CRÍTICO | **Fechado** (consolidado no I18N-1) | TODO ✅ | idem I18N-1 |
+| AUD-I18N-3 | 🔴 CRÍTICO | **Fechado** (2026-06-05: Help nativo via 6 agentes i18n-l10n-specialist) | TODO ✅ | Divergência-da-source do Help ≥95% por locale — **verde** |
+| AUD-I18N-4 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: VGC ja_JP nativo) | TODO ✅ | Strings VGC em japonês nativo |
 | AUD-I18N-5 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: json+ts corrigidos, dativo aplicado, `.qm` regenerado) | TODO ✅ | de_DE usa ENTSPRICHT/ENTSPRECHEN — **feito** |
-| AUD-I18N-6 | 🟠 IMPORTANTE | Aberto | F31.6.x / F31.7.x | Divergências es-ES vs es-419 confirmadas |
-| AUD-I18N-7 | 🟠 IMPORTANTE | Aberto | Relaciona F31 | Badge γ aparece (metadados nos `.ts`) |
-| AUD-I18N-CI | 🟠 IMPORTANTE | Aberto | Relaciona F31 | Gate de CI mede divergência-da-source (não `unfinished`) |
+| AUD-I18N-6 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: es_419/es_ES nativos 98.5–98.8%, peninsular vs LATAM distinguido) | TODO ✅ | Divergências es-ES vs es-419 aplicadas |
+| AUD-I18N-7 | 🟠 IMPORTANTE | **Fechado** (verificado 2026-06-05: badge γ presente nos 6 `.ts`; audit estava desatualizado) | TODO ✅ | `<extra-human-reviewed>`/`<extra-translation-source>` presentes |
+| AUD-I18N-CI | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `cobertura_i18n.py` mede divergência + exclui universais; exit 0) | TODO ✅ | Gate mede divergência-da-source — **verde** |
 | AUD-I18N-8 | 🟢 COSMÉTICO | Aberto | Relaciona F31 | `tr()` no checkbox Pokémon |
 
 ## Capítulo 7 — Licenças, Compliance & Privacidade
@@ -139,9 +139,11 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 4 | 16 | 16 | 36 |
+| Aberto | 1 | 12 | 16 | 29 |
 | Em andamento | 3 | 7 | 1 | 11 |
-| Fechado | 6 | 11 | 2 | 19 |
+| Fechado | 9 | 15 | 2 | 26 |
+
+> **W4 concluída 2026-06-05** (i18n): I18N-1/2 (19 QMessageBox→tr), I18N-3/4 (Help+VGC nativos nos 5 locales via 6 agentes i18n-l10n-specialist), I18N-6 (es peninsular vs LATAM), I18N-7 (badge γ já presente), I18N-CI (gate de divergência criado+corrigido, exit 0). Cobertura real: ja 100% · de 99% · es/fr 98.5–98.8%. **26 fechados. Único crítico aberto: LEGAL-4** (linkagem Qt Windows, W8). Os 3 A11Y críticos seguem "em andamento" (aguardam Orca manual).
 
 > **W3 concluída 2026-06-05** (núcleo): SEC-1/2/3/7 (cripto AEAD + input limits), QA-3 (teste de chaves), T4 (ASan, 3 UAF fechados), QA-2/QA-4 (parsing de cartas/decks/resultados), SEC-6 (gitleaks + osv-scanner + grype). Residuais de baixo ROI deferidos: QA-5 atalhos contextuais (globais testados), QA-6 regressão F25.0.2 (smoke F39 testado), orquestração async de `resultados_limitless`. **19 achados fechados · zero UAF crítico.** Restam abertos: I18N-1/2/3 e LEGAL-4 (críticos), + cosméticos (W5) e itens de produto (W6+).
 
