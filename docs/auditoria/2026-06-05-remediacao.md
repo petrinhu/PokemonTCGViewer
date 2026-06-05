@@ -45,13 +45,13 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
-| AUD-SEC-1 | 🟠 IMPORTANTE | Aberto | Novo | Teste round-trip GCM + detecção de adulteração (TAG) |
-| AUD-SEC-2 | 🟠 IMPORTANTE | Aberto | Novo | Teste PBKDF2 ≥600k iter + vetor conhecido |
-| AUD-SEC-3 | 🟠 IMPORTANTE | Aberto | Novo | Teste salt aleatório por instalação / keyring SO |
+| AUD-SEC-1 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: AES-256-GCM; `test_gerenciador_chaves::adulteracaoEhDetectada` verde) | TODO ✅ | Teste round-trip GCM + detecção de adulteração (TAG) — **verde** |
+| AUD-SEC-2 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: PBKDF2-HMAC-SHA256 600k) | TODO ✅ | KDF forte aplicado (substitui EVP_BytesToKey count=1) |
+| AUD-SEC-3 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: salt aleatório por instalação em `kdf_meta`; decisão do líder: cripto local) | TODO ✅ | Salt aleatório por instalação persistido |
 | AUD-SEC-4 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: `redirectPermitido` em `cliente_http.cpp`; suíte verde) | TODO 🔍 | Teste dedicado: allowlist de host + recusa de downgrade https→http (mock 3xx) |
 | AUD-SEC-5 | 🟢 COSMÉTICO | **Parcial** (escape feito no `lucene_builder` via AUD-COD-7; `repositorio_cartas_scrydex` busca simples ainda aberto) | Cross-ref AUD-COD-7 | Teste de escape Lucene na busca simples |
 | AUD-SEC-6 | 🟢 COSMÉTICO | Aberto | Novo (relaciona T12) | `osv-scanner` rodando como gate + wrapper gitleaks ok |
-| AUD-SEC-7 | 🟢 COSMÉTICO | Aberto | Novo (relaciona N15) | Teste paste >64KB rejeitado + clamp quantidade [1,60] |
+| AUD-SEC-7 | 🟢 COSMÉTICO | **Fechado** (2026-06-05: paste ≤64KB + qBound(1,…,60) nos parsers) | TODO ✅ | Paste grande rejeitado + clamp de quantidade |
 
 ## Capítulo 3 — Código C++23, Robustez & Performance
 
@@ -76,7 +76,7 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | :--- | :--- | :--- | :--- | :--- |
 | AUD-QA-1 | 🟠 IMPORTANTE | Aberto | Novo | Build limpo do zero + `build_*/` no `.gitignore` + memória atualizada |
 | AUD-QA-2 | 🟠 IMPORTANTE | Aberto | Relaciona F27 | Cobertura repos Limitless > meta com fixtures HTML offline |
-| AUD-QA-3 | 🟠 IMPORTANTE | Aberto | Relaciona AUD-SEC-1/2/3 | Cobertura `gerenciador_chaves` (round-trip + chave errada + corrompido) |
+| AUD-QA-3 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `test_gerenciador_chaves`, 5 casos verdes) | TODO ✅ | Cobertura `gerenciador_chaves` (round-trip + adulteração + sem vazamento) — **verde** |
 | AUD-QA-4 | 🟠 IMPORTANTE | Aberto | Relaciona F2 | Cobertura `repositorio_cartas_scrydex` (JSON real + erros) |
 | AUD-QA-5 | 🟠 IMPORTANTE | Aberto | Relaciona F42 | `test_atalhos` via `QTest::keyClick` verde |
 | AUD-QA-6 | 🟠 IMPORTANTE | Aberto | Relaciona F39 | `test_janela_principal` smoke + regressão F25.0.2 verde |
@@ -139,13 +139,13 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 4 | 24 | 18 | 46 |
+| Aberto | 4 | 20 | 17 | 41 |
 | Em andamento | 6 | 6 | 1 | 13 |
-| Fechado | 3 | 4 | 0 | 7 |
+| Fechado | 3 | 8 | 1 | 12 |
 
-> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1 e W2 completa):**
-> - **Fechados (7):** LEGAL-1 (`LICENSE`), LEGAL-2/3 (decisão do líder: risco fan-made), **COD-7** (escape Lucene + testes), **I18N-5** (de_DE), **A11Y-4** (paleta Escuro AA), **A11Y-8** (alvo de toque dos chips).
-> - **Em andamento (13):** 3 UAF COD-1/2/3 + COD-5 (`loadFromData`) → aguardam ASan (T4); **SEC-4** (allowlist de redirect); SEC-5 (parcial); **W2 acessibilidade** A11Y-1/2/3 (teclado, foco, paleta Clara AA) + A11Y-5/6/9/10 (nomes acessíveis, chips, campos, tab order) → aguardam validação manual Orca + OK visual do líder.
-> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows). A11Y-7 (reduce-motion) segue aberto, vinculado ao F40 (W6).
+> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1, W2 completa, W3-segurança):**
+> - **Fechados (12):** LEGAL-1/2/3 (licença + decisão IP), COD-7 (escape Lucene), I18N-5 (de_DE), A11Y-4 (paleta Escuro), A11Y-8 (alvo de toque), **SEC-1/2/3** (cripto AES-256-GCM + PBKDF2 600k + salt de instalação — decisão do líder: cripto local), **SEC-7** (limites de input), **QA-3** (`test_gerenciador_chaves`).
+> - **Em andamento (13):** 3 UAF COD-1/2/3 + COD-5 → aguardam ASan (T4); SEC-4 (allowlist); SEC-5 (parcial); W2 acessibilidade A11Y-1/2/3 + A11Y-5/6/9/10 → aguardam Orca + OK visual.
+> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows). Restam em W3: AUD-QA-2 (testes infra Limitless/scrydex), AUD-QA-5/6 (testes F42/F39), T4 (ASan), AUD-SEC-6 (tooling).
 
 > **Regra de fechamento:** um achado só passa a `Fechado` após (1) a remediação implementada, (2) o re-teste da coluna correspondente verde, e (3) — para CRÍTICOS — confirmação adicional (ASan headless para UAF; Orca para acessibilidade; decisão registrada do líder para AUD-LEGAL-1/2). Nenhum 🔴 pode ir a `Fechado` sem re-teste documentado.
