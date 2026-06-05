@@ -16,6 +16,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Subtipo %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marca de regulação %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Planta</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1131,6 +1139,10 @@ Esta ação NÃO pode ser desfeita.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Buscar carta por nome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Buscar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1166,7 +1178,15 @@ imagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Marcar %1 como pivô para Sinergia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Selecionar para deletar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selecionar %1 para deletar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1216,6 +1236,10 @@ imagem</source>
     <name>apresentacao::TelaInicial</name>
     <message>
         <source>Pesquisar carta por nome...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pesquisar carta por nome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

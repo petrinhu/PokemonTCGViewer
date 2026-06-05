@@ -15,6 +15,14 @@
         <translation>🎮 ポケモンVGC — 制作中。バージョン2.0をお待ちください</translation>
     </message>
     <message>
+        <source>Subtipo %1</source>
+        <translation>サブタイプ %1</translation>
+    </message>
+    <message>
+        <source>Marca de regulação %1</source>
+        <translation>レギュレーションマーク %1</translation>
+    </message>
+    <message>
         <source>Planta</source>
         <translation>くさ</translation>
     </message>
@@ -1137,6 +1145,10 @@ Esta ação NÃO pode ser desfeita.</source>
         <translation>カード名で検索…</translation>
     </message>
     <message>
+        <source>Buscar carta por nome</source>
+        <translation>名前でカードを検索</translation>
+    </message>
+    <message>
         <source>Buscar</source>
         <translation>検索</translation>
     </message>
@@ -1173,8 +1185,16 @@ imagem</source>
         <translation>シナジーの基準としてマーク</translation>
     </message>
     <message>
+        <source>Marcar %1 como pivô para Sinergia</source>
+        <translation>%1 をシナジーの基準としてマーク</translation>
+    </message>
+    <message>
         <source>Selecionar para deletar</source>
         <translation>削除対象として選択</translation>
+    </message>
+    <message>
+        <source>Selecionar %1 para deletar</source>
+        <translation>削除対象として %1 を選択</translation>
     </message>
     <message>
         <source>Pokémon</source>
@@ -1224,6 +1244,10 @@ imagem</source>
     <message>
         <source>Pesquisar carta por nome...</source>
         <translation>カード名で検索…</translation>
+    </message>
+    <message>
+        <source>Pesquisar carta por nome</source>
+        <translation>名前でカードを検索</translation>
     </message>
     <message>
         <source>Buscar</source>

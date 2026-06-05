@@ -15,6 +15,14 @@
         <translation>🎮 Pokémon VGC — Under construction, wait for version 2.0</translation>
     </message>
     <message>
+        <source>Subtipo %1</source>
+        <translation>Subtype %1</translation>
+    </message>
+    <message>
+        <source>Marca de regulação %1</source>
+        <translation>Regulation Mark %1</translation>
+    </message>
+    <message>
         <source>Planta</source>
         <translation>Grass</translation>
     </message>
@@ -1137,6 +1145,10 @@ This action CANNOT be undone.</translation>
         <translation>Search card by name...</translation>
     </message>
     <message>
+        <source>Buscar carta por nome</source>
+        <translation>Search card by name</translation>
+    </message>
+    <message>
         <source>Buscar</source>
         <translation>Search</translation>
     </message>
@@ -1173,8 +1185,16 @@ image</translation>
         <translation>Mark as pivot for Synergy</translation>
     </message>
     <message>
+        <source>Marcar %1 como pivô para Sinergia</source>
+        <translation>Mark %1 as pivot for Synergy</translation>
+    </message>
+    <message>
         <source>Selecionar para deletar</source>
         <translation>Select for deletion</translation>
+    </message>
+    <message>
+        <source>Selecionar %1 para deletar</source>
+        <translation>Select %1 to delete</translation>
     </message>
     <message>
         <source>Pokémon</source>
@@ -1224,6 +1244,10 @@ image</translation>
     <message>
         <source>Pesquisar carta por nome...</source>
         <translation>Search card by name...</translation>
+    </message>
+    <message>
+        <source>Pesquisar carta por nome</source>
+        <translation>Search card by name</translation>
     </message>
     <message>
         <source>Buscar</source>

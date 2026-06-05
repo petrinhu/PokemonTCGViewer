@@ -15,6 +15,14 @@
         <translation>🎮 Pokémon VGC — En construction, attendez la version 2.0</translation>
     </message>
     <message>
+        <source>Subtipo %1</source>
+        <translation>Sous-type %1</translation>
+    </message>
+    <message>
+        <source>Marca de regulação %1</source>
+        <translation>Marque de régulation %1</translation>
+    </message>
+    <message>
         <source>Planta</source>
         <translation>Plante</translation>
     </message>
@@ -1137,6 +1145,10 @@ Cette action ne peut PAS être annulée.</translation>
         <translation>Rechercher une carte par nom…</translation>
     </message>
     <message>
+        <source>Buscar carta por nome</source>
+        <translation>Rechercher une carte par nom</translation>
+    </message>
+    <message>
         <source>Buscar</source>
         <translation>Rechercher</translation>
     </message>
@@ -1173,8 +1185,16 @@ de l'image</translation>
         <translation>Marquer comme pivot pour la Synergie</translation>
     </message>
     <message>
+        <source>Marcar %1 como pivô para Sinergia</source>
+        <translation>Marquer %1 comme carte pivot pour la Synergie</translation>
+    </message>
+    <message>
         <source>Selecionar para deletar</source>
         <translation>Sélectionner pour supprimer</translation>
+    </message>
+    <message>
+        <source>Selecionar %1 para deletar</source>
+        <translation>Sélectionner %1 à supprimer</translation>
     </message>
     <message>
         <source>Pokémon</source>
@@ -1224,6 +1244,10 @@ de l'image</translation>
     <message>
         <source>Pesquisar carta por nome...</source>
         <translation>Rechercher une carte par nom…</translation>
+    </message>
+    <message>
+        <source>Pesquisar carta por nome</source>
+        <translation>Rechercher une carte par nom</translation>
     </message>
     <message>
         <source>Buscar</source>

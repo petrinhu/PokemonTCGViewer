@@ -15,6 +15,14 @@
         <translation>🎮 Pokémon VGC — Im Aufbau, warte auf Version 2.0</translation>
     </message>
     <message>
+        <source>Subtipo %1</source>
+        <translation>Unterart %1</translation>
+    </message>
+    <message>
+        <source>Marca de regulação %1</source>
+        <translation>Regulationszeichen %1</translation>
+    </message>
+    <message>
         <source>Planta</source>
         <translation>Pflanze</translation>
     </message>
@@ -403,11 +411,11 @@
     </message>
     <message>
         <source>Card passa se MATCHA QUALQUER um dos chips marcados — busca ampla</source>
-        <translation>Karte passt, wenn sie IRGENDEINEN der markierten Chips MATCHT — breite Suche</translation>
+        <translation>Karte passt, wenn sie IRGENDEINEM der markierten Chips ENTSPRICHT — breite Suche</translation>
     </message>
     <message>
         <source>Card precisa MATCHAR TODOS os chips marcados — busca restritiva</source>
-        <translation>Karte muss ALLE markierten Chips MATCHEN — eingeschränkte Suche</translation>
+        <translation>Karte muss ALLEN markierten Chips ENTSPRECHEN — eingeschränkte Suche</translation>
     </message>
     <message>
         <source>Item</source>
@@ -1137,6 +1145,10 @@ Diese Aktion kann NICHT rückgängig gemacht werden.</translation>
         <translation>Karte nach Namen suchen…</translation>
     </message>
     <message>
+        <source>Buscar carta por nome</source>
+        <translation>Karte nach Namen suchen</translation>
+    </message>
+    <message>
         <source>Buscar</source>
         <translation>Suchen</translation>
     </message>
@@ -1173,8 +1185,16 @@ des Bildes</translation>
         <translation>Als Dreh- und Angelpunkt für Synergie markieren</translation>
     </message>
     <message>
+        <source>Marcar %1 como pivô para Sinergia</source>
+        <translation>%1 als Ankerkarte für Synergie markieren</translation>
+    </message>
+    <message>
         <source>Selecionar para deletar</source>
         <translation>Zum Löschen auswählen</translation>
+    </message>
+    <message>
+        <source>Selecionar %1 para deletar</source>
+        <translation>%1 zum Löschen auswählen</translation>
     </message>
     <message>
         <source>Pokémon</source>
@@ -1224,6 +1244,10 @@ des Bildes</translation>
     <message>
         <source>Pesquisar carta por nome...</source>
         <translation>Karte nach Namen suchen…</translation>
+    </message>
+    <message>
+        <source>Pesquisar carta por nome</source>
+        <translation>Karte nach Namen durchsuchen</translation>
     </message>
     <message>
         <source>Buscar</source>
