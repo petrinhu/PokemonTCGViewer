@@ -33,6 +33,12 @@ public:
         std::function<void(dominio::Deck, QString)> callback
     ) override;
 
+    // Exposto como estático para testes unitários: parse puro JSON->entidade,
+    // sem rede (AUD-QA-2). standing = um "standing" da API; torneio = metadados.
+    static dominio::ResultadoCompetitivo parsearResultado(
+        const QJsonObject& standing,
+        const QJsonObject& torneio);
+
 private:
     ClienteHttp&            m_cliente;
     GerenciadorCacheCartas& m_cache;
@@ -49,10 +55,6 @@ private:
         const QString&    nome_carta,
         int               limite,
         std::function<void(QVector<dominio::ResultadoCompetitivo>, QString)> callback
-    );
-    static dominio::ResultadoCompetitivo parsearResultado(
-        const QJsonObject& standing,
-        const QJsonObject& torneio
     );
 };
 
