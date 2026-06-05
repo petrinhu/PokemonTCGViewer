@@ -88,10 +88,10 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
-| AUD-A11Y-1 | 🔴 CRÍTICO | Aberto | Novo | Teste manual Orca (Fedora KDE) + navegação só por teclado |
-| AUD-A11Y-2 | 🔴 CRÍTICO | Aberto | Novo | Inspeção visual de foco em todos os controles + Orca |
-| AUD-A11Y-3 | 🔴 CRÍTICO | Aberto | Relaciona CONTRACT §7.3 | Recalcular contraste (≥4.5:1 texto / ≥3:1 não-texto) na paleta Claro |
-| AUD-A11Y-4 | 🟠 IMPORTANTE | Aberto | Relaciona AUD-A11Y-3 | Recalcular contraste na paleta Escuro |
+| AUD-A11Y-1 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: focusPolicy+keyPressEvent no card; build verde) | TODO 🔍 | Teste manual Orca (Fedora KDE) + navegação só por teclado |
+| AUD-A11Y-2 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: FocusHalo AA + bloco :focus no QSS) | TODO 🔍 | Inspeção visual de foco em todos os controles + Orca |
+| AUD-A11Y-3 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: paleta Claro AA + tokens de texto; 15 pares recalculados ≥AA) | TODO 🔍 | OK visual do líder + Orca; contraste já recalculado e PASSA |
+| AUD-A11Y-4 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: paleta Escuro AA, recalculada e verificada) | TODO ✅ | Contraste Escuro ≥4.5/≥3 — **PASSA** |
 | AUD-A11Y-5 | 🟠 IMPORTANTE | Aberto | Relaciona F38 | Orca anuncia nome da carta no checkbox |
 | AUD-A11Y-6 | 🟠 IMPORTANTE | Aberto | Relaciona F34.2 | Orca anuncia chips + tooltip presente |
 | AUD-A11Y-7 | 🟠 IMPORTANTE | Aberto | Relaciona F40 | Toggle de movimento + respeito a prefers-reduced-motion |
@@ -139,13 +139,13 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 7 | 30 | 18 | 55 |
-| Em andamento | 3 | 2 | 1 | 6 |
-| Fechado | 3 | 2 | 0 | 5 |
+| Aberto | 4 | 29 | 18 | 51 |
+| Em andamento | 6 | 2 | 1 | 9 |
+| Fechado | 3 | 3 | 0 | 6 |
 
-> **Atualização 2026-06-05 (pós-decisões do líder + onda W1):**
-> - **Fechados (5):** LEGAL-1 (`LICENSE` corrigido), LEGAL-2/3 (decisão do líder: risco consciente fan-made), **COD-7** (escape Lucene + 2 testes), **I18N-5** (de_DE ENTSPRICHT/ENTSPRECHEN, `.qm` regenerado).
-> - **Em andamento (6):** os **3 UAF** COD-1/2/3 + COD-5 (`loadFromData`) com fix QPointer aplicado (build 0/0 + 29/29) → aguardam re-teste ASan (T4); **SEC-4** (allowlist de redirect aplicada, falta teste dedicado); SEC-5 (parcial via COD-7).
-> - **7 críticos ainda abertos:** A11Y-1/2/3 (acessibilidade/LBI), I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows).
+> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1 e W2-críticos):**
+> - **Fechados (6):** LEGAL-1 (`LICENSE`), LEGAL-2/3 (decisão do líder: risco fan-made), **COD-7** (escape Lucene + testes), **I18N-5** (de_DE), **A11Y-4** (paleta Escuro AA verificada).
+> - **Em andamento (9):** 3 UAF COD-1/2/3 + COD-5 (`loadFromData`) com fix QPointer → aguardam ASan (T4); **SEC-4** (allowlist de redirect); SEC-5 (parcial via COD-7); **A11Y-1** (card por teclado), **A11Y-2** (anel de foco AA), **A11Y-3** (paleta Clara AA + tokens de texto, 15 pares ≥AA) → aguardam validação manual Orca + OK visual do líder.
+> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows).
 
 > **Regra de fechamento:** um achado só passa a `Fechado` após (1) a remediação implementada, (2) o re-teste da coluna correspondente verde, e (3) — para CRÍTICOS — confirmação adicional (ASan headless para UAF; Orca para acessibilidade; decisão registrada do líder para AUD-LEGAL-1/2). Nenhum 🔴 pode ir a `Fechado` sem re-teste documentado.
