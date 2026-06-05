@@ -45,3 +45,4 @@ build_*/
 
 # Worktrees isolados (superpowers)
 .worktrees/
+__pycache__/
