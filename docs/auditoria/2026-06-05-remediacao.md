@@ -1,0 +1,151 @@
+# Rastreio de Remediação — Auditoria 2026-06-05
+
+[← Índice mestre](2026-06-05-indice.md)
+
+Tabela de rastreio de todos os 66 achados. Toda remediação começa em **Aberto**. Atualizar o status (`Aberto` → `Em andamento` → `Fechado`) à medida que cada achado for tratado, e registrar o re-teste correspondente.
+
+**Legenda de status:** `Aberto` · `Em andamento` · `Fechado`
+
+---
+
+## Bloqueadores de release (priorizar)
+
+Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo nas tabelas por capítulo abaixo.
+
+| ID | Sev. | Por quê bloqueia |
+| :--- | :--- | :--- |
+| AUD-COD-1 | 🔴 | UAF / crash em `AbaCarta` (página dinâmica F39). |
+| AUD-COD-2 | 🔴 | UAF em `StripCartasDeck`. |
+| AUD-COD-3 | 🔴 | UAF em `PainelBuscaCartas`. |
+| AUD-LEGAL-1 | ✅ | **RESOLVIDO 2026-06-05**: `LICENSE` corrigido para PolyForm Noncommercial 1.0.0 canônica (com *Distribution License*) — permite redistribuição não-comercial. |
+| AUD-LEGAL-2 | ✅ | **Decisão do líder 2026-06-05: risco consciente (fan-made)** — arte mantida, apoiada no disclaimer + caráter não-comercial. Não bloqueia mais. |
+| AUD-LEGAL-3 | ✅ | **Decisão do líder 2026-06-05: risco consciente (fan-made)** — símbolos mantidos. |
+| AUD-A11Y-1 | 🔴 | Card da grade inalcançável por teclado (LBI art.63). |
+| AUD-A11Y-2 | 🔴 | Foco visível removido globalmente (LBI art.63). |
+| AUD-A11Y-3 | 🔴 | Contraste reprova em massa (LBI art.63). |
+| AUD-I18N-1 | 🔴 | `QMessageBox` PT-BR fora de `tr()` — intraduzível. |
+| AUD-I18N-2 | 🔴 | 7 `QMessageBox` PT-BR fora de `tr()`. |
+| AUD-I18N-3 | 🔴 | Help 95% fallback EN. |
+| AUD-LEGAL-4 | 🔴 | Qt LGPL static exige relink (condiciona F33.3). |
+
+---
+
+## Capítulo 1 — Arquitetura
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-ARQ-1 | 🟠 IMPORTANTE | Aberto | Novo (relaciona F39) | Build STRICT 0/0 + revisão de tamanho de função (< 40L) |
+| AUD-ARQ-2 | 🟠 IMPORTANTE | Aberto | Novo | Grep ALL_CAPS + build STRICT |
+| AUD-ARQ-3 | 🟢 COSMÉTICO | Aberto | Novo (relaciona F39/F35) | Build STRICT (0 warning de membro não usado) |
+| AUD-ARQ-4 | 🟢 COSMÉTICO | Aberto | Novo | Build do target infraestrutura sem `Qt6::Gui` |
+| AUD-ARQ-5 | 🟢 COSMÉTICO | Aberto | Novo (padrão F25.0.4/5) | Inspeção visual + grep de hex hardcoded |
+| AUD-ARQ-6 | 🟢 COSMÉTICO | Aberto | Novo | Grep de magic numbers de layout |
+
+## Capítulo 2 — Segurança
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-SEC-1 | 🟠 IMPORTANTE | Aberto | Novo | Teste round-trip GCM + detecção de adulteração (TAG) |
+| AUD-SEC-2 | 🟠 IMPORTANTE | Aberto | Novo | Teste PBKDF2 ≥600k iter + vetor conhecido |
+| AUD-SEC-3 | 🟠 IMPORTANTE | Aberto | Novo | Teste salt aleatório por instalação / keyring SO |
+| AUD-SEC-4 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: `redirectPermitido` em `cliente_http.cpp`; suíte verde) | TODO 🔍 | Teste dedicado: allowlist de host + recusa de downgrade https→http (mock 3xx) |
+| AUD-SEC-5 | 🟢 COSMÉTICO | **Parcial** (escape feito no `lucene_builder` via AUD-COD-7; `repositorio_cartas_scrydex` busca simples ainda aberto) | Cross-ref AUD-COD-7 | Teste de escape Lucene na busca simples |
+| AUD-SEC-6 | 🟢 COSMÉTICO | Aberto | Novo (relaciona T12) | `osv-scanner` rodando como gate + wrapper gitleaks ok |
+| AUD-SEC-7 | 🟢 COSMÉTICO | Aberto | Novo (relaciona N15) | Teste paste >64KB rejeitado + clamp quantidade [1,60] |
+
+## Capítulo 3 — Código C++23, Robustez & Performance
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-COD-1 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: QPointer em `aba_carta.cpp`; build+suíte verdes) | TODO 🔍 | Suíte sob ASan headless (T4) + teste request-em-voo após deleteLater |
+| AUD-COD-2 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: QPointer em `strip_cartas_deck.cpp`) | TODO 🔍 | Suíte sob ASan headless (T4) + teste recriação de AbaDeckbuilder |
+| AUD-COD-3 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: QPointer em `painel_busca_cartas.cpp`) | TODO 🔍 | Suíte sob ASan headless (T4) + teste consultarCartas pós-destruição |
+| AUD-COD-4 | 🟠 IMPORTANTE (menor/defensivo) | Aberto | Novo | Revisão de captura `self` em `exibir` |
+| AUD-COD-5 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: `loadFromData` checado em `strip_cartas_deck.cpp`) | TODO 🔍 | Teste loadFromData com dados inválidos → qWarning |
+| AUD-COD-6 | 🟠 IMPORTANTE | Aberto | Novo | Suíte sob ASan + teste setGraphicsEffect no mesmo widget |
+| AUD-COD-7 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `escaparLucene` + 2 testes Ho-Oh/Type:Null verdes) | TODO ✅ | Teste busca com `-`/`:` — **verde** |
+| AUD-COD-8 | 🟢 COSMÉTICO | Aberto | Novo | Grep do constexpr `MAX_COPIAS_POR_NOME` |
+| AUD-COD-9 | 🟢 COSMÉTICO | Aberto | Novo | Inspeção do cache static do template |
+| AUD-COD-10 | 🟢 COSMÉTICO | Aberto | Novo | Teste de cliques rápidos de troca de tema |
+
+> Recomendação sistêmica do capítulo (não é achado individual, mas deve ser rastreada): **gate `ast-grep` no pre-commit** que barra lambda capturando `this` cru passada a `get/buscar/consultar` em classe `QWidget`. Status: **Aberto**.
+
+## Capítulo 4 — Testes & Qualidade de Build
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-QA-1 | 🟠 IMPORTANTE | Aberto | Novo | Build limpo do zero + `build_*/` no `.gitignore` + memória atualizada |
+| AUD-QA-2 | 🟠 IMPORTANTE | Aberto | Relaciona F27 | Cobertura repos Limitless > meta com fixtures HTML offline |
+| AUD-QA-3 | 🟠 IMPORTANTE | Aberto | Relaciona AUD-SEC-1/2/3 | Cobertura `gerenciador_chaves` (round-trip + chave errada + corrompido) |
+| AUD-QA-4 | 🟠 IMPORTANTE | Aberto | Relaciona F2 | Cobertura `repositorio_cartas_scrydex` (JSON real + erros) |
+| AUD-QA-5 | 🟠 IMPORTANTE | Aberto | Relaciona F42 | `test_atalhos` via `QTest::keyClick` verde |
+| AUD-QA-6 | 🟠 IMPORTANTE | Aberto | Relaciona F39 | `test_janela_principal` smoke + regressão F25.0.2 verde |
+| AUD-QA-7 | 🟢 COSMÉTICO | Aberto | Novo (relaciona F19) | Build após remoção dos repos mortos |
+| AUD-QA-8 | 🟢 COSMÉTICO | Aberto | Novo | `gcovr` gerando relatório de cobertura |
+| AUD-QA-9 | 🟢 COSMÉTICO | Aberto | Novo (relaciona H1/T7) | `checksec` Release com FORTIFY=Yes |
+
+## Capítulo 5 — Acessibilidade
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-A11Y-1 | 🔴 CRÍTICO | Aberto | Novo | Teste manual Orca (Fedora KDE) + navegação só por teclado |
+| AUD-A11Y-2 | 🔴 CRÍTICO | Aberto | Novo | Inspeção visual de foco em todos os controles + Orca |
+| AUD-A11Y-3 | 🔴 CRÍTICO | Aberto | Relaciona CONTRACT §7.3 | Recalcular contraste (≥4.5:1 texto / ≥3:1 não-texto) na paleta Claro |
+| AUD-A11Y-4 | 🟠 IMPORTANTE | Aberto | Relaciona AUD-A11Y-3 | Recalcular contraste na paleta Escuro |
+| AUD-A11Y-5 | 🟠 IMPORTANTE | Aberto | Relaciona F38 | Orca anuncia nome da carta no checkbox |
+| AUD-A11Y-6 | 🟠 IMPORTANTE | Aberto | Relaciona F34.2 | Orca anuncia chips + tooltip presente |
+| AUD-A11Y-7 | 🟠 IMPORTANTE | Aberto | Relaciona F40 | Toggle de movimento + respeito a prefers-reduced-motion |
+| AUD-A11Y-8 | 🟠 IMPORTANTE | Aberto | Relaciona F34.2 | Medição de alvo de toque ≥24×28 px |
+| AUD-A11Y-9 | 🟠 IMPORTANTE | Aberto | Novo | Orca anuncia accessibleName dos campos |
+| AUD-A11Y-10 | 🟠 IMPORTANTE | Aberto | Relaciona F40 | Navegação por Tab na ordem correta nos diálogos |
+| AUD-A11Y-11 | 🟢 COSMÉTICO | Aberto | — (resolve com A11Y-3) | Recálculo de contraste |
+| AUD-A11Y-12 | 🟢 COSMÉTICO | Aberto | — | Orca lê a action da toolbar (não regredir) |
+| AUD-A11Y-13 | 🟢 COSMÉTICO | Aberto | — (resolve com A11Y-3) | Recálculo do FocusHalo Claro |
+
+## Capítulo 6 — i18n & l10n
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-I18N-1 | 🔴 CRÍTICO | Aberto | Relaciona F31 | `lupdate` capta as strings + 6 locales traduzidos + hook i18n verde |
+| AUD-I18N-2 | 🔴 CRÍTICO | Aberto | Relaciona F31 | `lupdate` capta + 6 locales traduzidos + hook i18n verde |
+| AUD-I18N-3 | 🔴 CRÍTICO | Aberto | F31.3.2/4.2/5.2/6.2/7.2 | Divergência-da-source do Help ≥ meta por locale |
+| AUD-I18N-4 | 🟠 IMPORTANTE | Aberto | F30.5 / F31.3.2 | Strings VGC em japonês nativo |
+| AUD-I18N-5 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: json+ts corrigidos, dativo aplicado, `.qm` regenerado) | TODO ✅ | de_DE usa ENTSPRICHT/ENTSPRECHEN — **feito** |
+| AUD-I18N-6 | 🟠 IMPORTANTE | Aberto | F31.6.x / F31.7.x | Divergências es-ES vs es-419 confirmadas |
+| AUD-I18N-7 | 🟠 IMPORTANTE | Aberto | Relaciona F31 | Badge γ aparece (metadados nos `.ts`) |
+| AUD-I18N-CI | 🟠 IMPORTANTE | Aberto | Relaciona F31 | Gate de CI mede divergência-da-source (não `unfinished`) |
+| AUD-I18N-8 | 🟢 COSMÉTICO | Aberto | Relaciona F31 | `tr()` no checkbox Pokémon |
+
+## Capítulo 7 — Licenças, Compliance & Privacidade
+
+| ID | Sev. | Status remediação | Item TODO | Re-teste |
+| :--- | :--- | :--- | :--- | :--- |
+| AUD-LEGAL-1 | 🔴 CRÍTICO | **Fechado** (2026-06-05) | TODO ✅ | `LICENSE` = PolyForm Noncommercial 1.0.0 canônica com *Distribution License*; redistribuição não-comercial permitida. Decisão do líder: manter não-comercial. |
+| AUD-LEGAL-2 | 🔴 CRÍTICO | **Fechado** (2026-06-05) | TODO 💡 | Decisão registrada do líder: risco consciente (fan-made); arte oficial mantida sob disclaimer + uso não-comercial. |
+| AUD-LEGAL-3 | 🔴 CRÍTICO | **Fechado** (2026-06-05) | TODO 💡 | Decisão registrada do líder: risco consciente (fan-made). README não cita `.webp` (inexatidão só no histórico F16). |
+| AUD-LEGAL-4 | 🔴 CRÍTICO | Aberto | **Condiciona F33.3** | Linkagem dinâmica (windeployqt) OU `.o`/`.a` + relink publicados |
+| AUD-LEGAL-5 | 🟠 IMPORTANTE | Aberto | Relaciona F33 | `LICENSES/openssl` + `NOTICE` + `THIRD_PARTY.md` presentes |
+| AUD-LEGAL-6 | 🟠 IMPORTANTE | Aberto | Relaciona F33.2/F33.3 | `LICENSES/qt-LGPL` + Qt separável no pacote |
+| AUD-LEGAL-7 | 🟠 IMPORTANTE | Aberto | Relaciona F2/F33 | ToS Scrydex lido/arquivado + atribuição se exigida |
+| AUD-LEGAL-8 | 🟠 IMPORTANTE | Aberto | Relaciona F27 (cross-ref AUD-SEC-4) | Rate-limit + User-Agent identificável + robots.txt respeitado |
+| AUD-LEGAL-9 | 🟠 IMPORTANTE | Aberto | **Condiciona F33.2** | App-id neutro + disclaimer + screenshots sem arte oficial |
+| AUD-LEGAL-10 | 🟠 IMPORTANTE | Aberto | Relaciona F30 | Nó Créditos do Help corrigido pós AUD-LEGAL-1 |
+| AUD-LEGAL-11 | 🟢 COSMÉTICO | Aberto | Relaciona F40 | Seção de privacidade presente |
+| AUD-LEGAL-12 | 🟢 COSMÉTICO | Aberto | Relaciona F33.1/F33.2 | MetaInfo AppStream válido (license SPDX + screenshots limpos) |
+
+---
+
+## Resumo de progresso
+
+| Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
+| :--- | :---: | :---: | :---: | :---: |
+| Aberto | 7 | 30 | 18 | 55 |
+| Em andamento | 3 | 2 | 1 | 6 |
+| Fechado | 3 | 2 | 0 | 5 |
+
+> **Atualização 2026-06-05 (pós-decisões do líder + onda W1):**
+> - **Fechados (5):** LEGAL-1 (`LICENSE` corrigido), LEGAL-2/3 (decisão do líder: risco consciente fan-made), **COD-7** (escape Lucene + 2 testes), **I18N-5** (de_DE ENTSPRICHT/ENTSPRECHEN, `.qm` regenerado).
+> - **Em andamento (6):** os **3 UAF** COD-1/2/3 + COD-5 (`loadFromData`) com fix QPointer aplicado (build 0/0 + 29/29) → aguardam re-teste ASan (T4); **SEC-4** (allowlist de redirect aplicada, falta teste dedicado); SEC-5 (parcial via COD-7).
+> - **7 críticos ainda abertos:** A11Y-1/2/3 (acessibilidade/LBI), I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows).
+
+> **Regra de fechamento:** um achado só passa a `Fechado` após (1) a remediação implementada, (2) o re-teste da coluna correspondente verde, e (3) — para CRÍTICOS — confirmação adicional (ASan headless para UAF; Orca para acessibilidade; decisão registrada do líder para AUD-LEGAL-1/2). Nenhum 🔴 pode ir a `Fechado` sem re-teste documentado.

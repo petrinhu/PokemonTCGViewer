@@ -15,14 +15,14 @@ Cada arquivo abaixo é **autossuficiente**; este `CLAUDE.md` é o único lugar o
 
 ## Pendências
 
-A tabela de pendências e planejamento do projeto está em `TODO.md` na raiz (arquivo canônico).
+A tabela de pendências e planejamento do projeto está em `TODO.md` na raiz (arquivo canônico, padrão 9 colunas ordenado por execução — a coluna **Onda** marca passos paralelizáveis). Dossiê de auditoria em `docs/auditoria/` (última: 2026-06-05).
 
 ## Stack
 
 | Camada | Tecnologia |
 | :--- | :--- |
 | Linguagem | C++23 (GCC 13+ / Clang 16+) |
-| Framework UI | Qt 6.5+ (testado com 6.10.2) |
+| Framework UI | Qt 6.5+ (testado com 6.11.1) |
 | Build | CMake 3.16+ |
 | Criptografia | OpenSSL (AES-256 para secrets locais) |
 | Persistência | SQLite via QSqlQuery com `bindValue()` |
