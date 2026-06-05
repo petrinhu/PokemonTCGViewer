@@ -28,7 +28,9 @@ QPushButton* criarChipSubtipo(QWidget* parent, const QString& objName,
     b->setProperty("class", "chip");
     b->setCheckable(true);
     b->setEnabled(false);
-    b->setMinimumHeight(28);
+    b->setMinimumSize(36, 28);  // A11Y-8: alvo de toque/foco >= 24px
+    b->setToolTip(QObject::tr("Subtipo %1").arg(texto));          // A11Y-6
+    b->setAccessibleName(QObject::tr("Subtipo %1").arg(texto));   // A11Y-6
     return b;
 }
 
@@ -40,6 +42,8 @@ QPushButton* criarChipLetra(QWidget* parent, const QString& letra)
     b->setCheckable(true);
     b->setEnabled(false);
     b->setMinimumSize(40, 32);
+    b->setToolTip(QObject::tr("Marca de regulação %1").arg(letra));         // A11Y-6
+    b->setAccessibleName(QObject::tr("Marca de regulação %1").arg(letra));  // A11Y-6
     return b;
 }
 

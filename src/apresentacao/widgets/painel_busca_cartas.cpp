@@ -28,6 +28,7 @@ PainelBuscaCartas::PainelBuscaCartas(
 
     m_campo = new QLineEdit(this);
     m_campo->setPlaceholderText(tr("Buscar carta por nome..."));
+    m_campo->setAccessibleName(tr("Buscar carta por nome"));
     connect(m_campo, &QLineEdit::returnPressed, this, &PainelBuscaCartas::buscar);
 
     m_btn = new QPushButton(tr("Buscar"), this);

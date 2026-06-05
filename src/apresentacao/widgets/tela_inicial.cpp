@@ -32,6 +32,7 @@ void TelaInicial::configurar()
 
     m_campo = new QLineEdit(m_container_busca);
     m_campo->setPlaceholderText(tr("Pesquisar carta por nome..."));
+    m_campo->setAccessibleName(tr("Pesquisar carta por nome"));
     m_campo->setFrame(false);
     m_campo->setStyleSheet("background: transparent; font-size: 15px;");
     connect(m_campo, &QLineEdit::returnPressed, this, &TelaInicial::aoSubmeter);

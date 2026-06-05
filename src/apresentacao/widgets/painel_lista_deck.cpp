@@ -85,6 +85,7 @@ void PainelListaDeck::atualizar(const dominio::Deck& deck,
                 cb_pivot = new QCheckBox(container);
                 cb_pivot->setObjectName(QStringLiteral("cbPivot"));
                 cb_pivot->setToolTip(tr("Marcar como pivô para Sinergia"));
+                cb_pivot->setAccessibleName(tr("Marcar %1 como pivô para Sinergia").arg(it.nome));
                 cb_pivot->setChecked(m_pivots.contains(it.carta_id_api));
                 cb_pivot->setEnabled(m_pivots.contains(it.carta_id_api)
                                      || m_pivots.size() < LIMITE_PIVOTS);
@@ -105,6 +106,7 @@ void PainelListaDeck::atualizar(const dominio::Deck& deck,
             auto* cb_sel = new QCheckBox(container);
             cb_sel->setObjectName(QStringLiteral("cbSelecionar"));
             cb_sel->setToolTip(tr("Selecionar para deletar"));
+            cb_sel->setAccessibleName(tr("Selecionar %1 para deletar").arg(it.nome));
             cb_sel->setChecked(m_selecao.contains(it.carta_id_api));
             rowLayout->addWidget(cb_sel);
             m_checkboxes_selecao.insert(it.carta_id_api, cb_sel);

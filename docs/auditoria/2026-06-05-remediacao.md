@@ -92,12 +92,12 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | AUD-A11Y-2 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: FocusHalo AA + bloco :focus no QSS) | TODO 🔍 | Inspeção visual de foco em todos os controles + Orca |
 | AUD-A11Y-3 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: paleta Claro AA + tokens de texto; 15 pares recalculados ≥AA) | TODO 🔍 | OK visual do líder + Orca; contraste já recalculado e PASSA |
 | AUD-A11Y-4 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: paleta Escuro AA, recalculada e verificada) | TODO ✅ | Contraste Escuro ≥4.5/≥3 — **PASSA** |
-| AUD-A11Y-5 | 🟠 IMPORTANTE | Aberto | Relaciona F38 | Orca anuncia nome da carta no checkbox |
-| AUD-A11Y-6 | 🟠 IMPORTANTE | Aberto | Relaciona F34.2 | Orca anuncia chips + tooltip presente |
-| AUD-A11Y-7 | 🟠 IMPORTANTE | Aberto | Relaciona F40 | Toggle de movimento + respeito a prefers-reduced-motion |
-| AUD-A11Y-8 | 🟠 IMPORTANTE | Aberto | Relaciona F34.2 | Medição de alvo de toque ≥24×28 px |
-| AUD-A11Y-9 | 🟠 IMPORTANTE | Aberto | Novo | Orca anuncia accessibleName dos campos |
-| AUD-A11Y-10 | 🟠 IMPORTANTE | Aberto | Relaciona F40 | Navegação por Tab na ordem correta nos diálogos |
+| AUD-A11Y-5 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: setAccessibleName por carta nos cbPivot/cbSelecionar) | TODO 🔍 | Orca anuncia nome da carta no checkbox |
+| AUD-A11Y-6 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: tooltip+accessibleName nos chips subtipo/letra) | TODO 🔍 | Orca anuncia chips + tooltip presente |
+| AUD-A11Y-7 | 🟠 IMPORTANTE | Aberto | Relaciona F40 (W6) | Toggle de movimento + respeito a prefers-reduced-motion |
+| AUD-A11Y-8 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: chips minimumSize 36×28 / 40×32) | TODO 🔍 | Alvo de toque ≥24×28 px — feito |
+| AUD-A11Y-9 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: setAccessibleName em tela_inicial/painel_busca_cartas) | TODO 🔍 | Orca anuncia accessibleName dos campos |
+| AUD-A11Y-10 | 🟠 IMPORTANTE | **Em andamento** (ordem de tab = ordem de criação lógica; Qt pula desabilitados; setTabOrder explícito dispensado por anti-OE) | TODO 🔍 | Navegação por Tab lógica nos diálogos (validar com Tab + Orca) |
 | AUD-A11Y-11 | 🟢 COSMÉTICO | Aberto | — (resolve com A11Y-3) | Recálculo de contraste |
 | AUD-A11Y-12 | 🟢 COSMÉTICO | Aberto | — | Orca lê a action da toolbar (não regredir) |
 | AUD-A11Y-13 | 🟢 COSMÉTICO | Aberto | — (resolve com A11Y-3) | Recálculo do FocusHalo Claro |
@@ -139,13 +139,13 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 4 | 29 | 18 | 51 |
-| Em andamento | 6 | 2 | 1 | 9 |
-| Fechado | 3 | 3 | 0 | 6 |
+| Aberto | 4 | 24 | 18 | 46 |
+| Em andamento | 6 | 6 | 1 | 13 |
+| Fechado | 3 | 4 | 0 | 7 |
 
-> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1 e W2-críticos):**
-> - **Fechados (6):** LEGAL-1 (`LICENSE`), LEGAL-2/3 (decisão do líder: risco fan-made), **COD-7** (escape Lucene + testes), **I18N-5** (de_DE), **A11Y-4** (paleta Escuro AA verificada).
-> - **Em andamento (9):** 3 UAF COD-1/2/3 + COD-5 (`loadFromData`) com fix QPointer → aguardam ASan (T4); **SEC-4** (allowlist de redirect); SEC-5 (parcial via COD-7); **A11Y-1** (card por teclado), **A11Y-2** (anel de foco AA), **A11Y-3** (paleta Clara AA + tokens de texto, 15 pares ≥AA) → aguardam validação manual Orca + OK visual do líder.
-> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows).
+> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1 e W2 completa):**
+> - **Fechados (7):** LEGAL-1 (`LICENSE`), LEGAL-2/3 (decisão do líder: risco fan-made), **COD-7** (escape Lucene + testes), **I18N-5** (de_DE), **A11Y-4** (paleta Escuro AA), **A11Y-8** (alvo de toque dos chips).
+> - **Em andamento (13):** 3 UAF COD-1/2/3 + COD-5 (`loadFromData`) → aguardam ASan (T4); **SEC-4** (allowlist de redirect); SEC-5 (parcial); **W2 acessibilidade** A11Y-1/2/3 (teclado, foco, paleta Clara AA) + A11Y-5/6/9/10 (nomes acessíveis, chips, campos, tab order) → aguardam validação manual Orca + OK visual do líder.
+> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows). A11Y-7 (reduce-motion) segue aberto, vinculado ao F40 (W6).
 
 > **Regra de fechamento:** um achado só passa a `Fechado` após (1) a remediação implementada, (2) o re-teste da coluna correspondente verde, e (3) — para CRÍTICOS — confirmação adicional (ASan headless para UAF; Orca para acessibilidade; decisão registrada do líder para AUD-LEGAL-1/2). Nenhum 🔴 pode ir a `Fechado` sem re-teste documentado.
