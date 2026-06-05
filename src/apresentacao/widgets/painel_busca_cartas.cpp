@@ -4,6 +4,7 @@
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
+#include <QPointer>
 
 namespace apresentacao {
 
@@ -53,12 +54,13 @@ void PainelBuscaCartas::buscar()
 
     m_grid->mostrarCarregando();
     m_servico->consultarCartas(consulta,
-        [this](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
+        [self = QPointer<PainelBuscaCartas>(this)](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
+            if (!self) return;
             if (!erro.isEmpty()) {
-                m_grid->limpar();
+                self->m_grid->limpar();
                 return;
             }
-            m_grid->exibirCartas(cartas);
+            self->m_grid->exibirCartas(cartas);
         });
 }
 

@@ -11,6 +11,7 @@
 #include <QMessageBox>
 #include <QDateTime>
 #include <QDebug>
+#include <QPointer>
 
 namespace apresentacao {
 
@@ -106,12 +107,13 @@ void AbaCarta::carregarDetalhesCarta()
     qDebug() << "AbaCarta: buscando detalhes completos para id=" << m_carta.id;
 
     m_servico_cartas->consultarCartaPorId(m_carta.id,
-        [this](dominio::CartaPokemon carta, QString erro) {
+        [self = QPointer<AbaCarta>(this)](dominio::CartaPokemon carta, QString erro) {
+            if (!self) return;
             if (!erro.isEmpty()) {
                 qWarning() << "AbaCarta: erro ao buscar detalhes de"
-                           << m_carta.id << ":" << erro;
-                m_painel_detalhe->exibirErro("Erro ao carregar detalhes: " + erro);
-                mostrarStatus("Erro ao carregar dados: " + erro, true);
+                           << self->m_carta.id << ":" << erro;
+                self->m_painel_detalhe->exibirErro("Erro ao carregar detalhes: " + erro);
+                self->mostrarStatus("Erro ao carregar dados: " + erro, true);
                 return;
             }
 
@@ -121,10 +123,10 @@ void AbaCarta::carregarDetalhesCarta()
                      << "| numero:" << carta.numero_impresso
                      << "| ataques:" << carta.ataques.size();
 
-            m_carta = carta;          // ptcgoCode agora disponível
-            m_painel_detalhe->exibirCarta(carta);
-            carregarResultados();     // usa ptcgoCode/numero da carta fresca
-            mostrarStatus(
+            self->m_carta = carta;          // ptcgoCode agora disponível
+            self->m_painel_detalhe->exibirCarta(carta);
+            self->carregarResultados();     // usa ptcgoCode/numero da carta fresca
+            self->mostrarStatus(
                 QString("%1 — %2 | HP %3 | %4")
                     .arg(carta.nome)
                     .arg(carta.numero_impresso.isEmpty()
@@ -146,15 +148,16 @@ void AbaCarta::carregarResultados()
         : m_carta.nome;
     qDebug() << "AbaCarta: buscando resultados com chave" << chave;
     m_servico_resultados->buscarResultados(chave, 20,
-        [this](QVector<dominio::ResultadoCompetitivo> resultados, QString erro) {
+        [self = QPointer<AbaCarta>(this)](QVector<dominio::ResultadoCompetitivo> resultados, QString erro) {
+            if (!self) return;
             if (!erro.isEmpty()) {
                 qWarning() << "AbaCarta: erro ao buscar resultados:" << erro;
-                m_painel_resultados->exibirErro("Erro ao buscar resultados: " + erro);
+                self->m_painel_resultados->exibirErro("Erro ao buscar resultados: " + erro);
                 return;
             }
             qDebug() << "AbaCarta: recebidos" << resultados.size()
                      << "resultados competitivos";
-            m_painel_resultados->exibirResultados(resultados);
+            self->m_painel_resultados->exibirResultados(resultados);
         });
 }
 

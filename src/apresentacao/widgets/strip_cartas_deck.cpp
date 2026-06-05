@@ -95,7 +95,10 @@ void StripCartasDeck::carregarImagemMini(QPointer<QWidget> mini_widget,
     if (auto dados = m_cache.recuperarImagem(url_imagem); dados.has_value()) {
         if (mini_widget) {
             QPixmap px;
-            px.loadFromData(*dados);
+            if (!px.loadFromData(*dados)) {
+                qWarning() << "StripCartasDeck: dados corrompidos no cache para" << url_imagem;
+                return;
+            }
             setter(px);
         }
         return;
@@ -103,12 +106,15 @@ void StripCartasDeck::carregarImagemMini(QPointer<QWidget> mini_widget,
 
     // Busca via HTTP async
     m_cliente.get(url_imagem, {},
-        [this, mini_widget, url_imagem, setter = std::move(setter)]
+        [self = QPointer<StripCartasDeck>(this), mini_widget, url_imagem, setter = std::move(setter)]
         (QByteArray dados, QString erro) {
-            if (!erro.isEmpty() || dados.isEmpty() || !mini_widget) return;
-            m_cache.salvarImagem(url_imagem, dados);
+            if (!self || !mini_widget || !erro.isEmpty() || dados.isEmpty()) return;
+            self->m_cache.salvarImagem(url_imagem, dados);
             QPixmap px;
-            px.loadFromData(dados);
+            if (!px.loadFromData(dados)) {
+                qWarning() << "StripCartasDeck: decodificação falhou" << url_imagem;
+                return;
+            }
             setter(px);
         });
 }
@@ -129,17 +135,17 @@ void StripCartasDeck::atualizar(const dominio::Deck& deck) {
         qDebug() << "  fetching:" << consulta;
 
         m_repo_cartas.buscarCartas(consulta, 1, 1,
-            [this, mini_ptr, consulta](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
+            [self = QPointer<StripCartasDeck>(this), mini_ptr, consulta](QVector<dominio::CartaPokemon> cartas, const QString& erro) {
                 qDebug() << "  resp:" << consulta << "→" << cartas.size() << "cartas, erro:" << erro;
                 if (!cartas.isEmpty())
                     qDebug() << "  url_real:" << cartas.first().url_imagem_pequena;
 
-                if (!erro.isEmpty() || cartas.isEmpty() || !mini_ptr) return;
+                if (!self || !mini_ptr || !erro.isEmpty() || cartas.isEmpty()) return;
 
                 const QString url_real = cartas.first().url_imagem_pequena;
                 if (url_real.isEmpty()) return;
 
-                carregarImagemMini(mini_ptr, url_real,
+                self->carregarImagemMini(mini_ptr, url_real,
                     [mini_ptr](const QPixmap& px) {
                         if (auto* m = qobject_cast<MiniCarta*>(mini_ptr.data()))
                             m->definirImagem(px);
