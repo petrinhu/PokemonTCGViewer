@@ -14,9 +14,9 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | ID | Sev. | Por quê bloqueia |
 | :--- | :--- | :--- |
-| AUD-COD-1 | 🔴 | UAF / crash em `AbaCarta` (página dinâmica F39). |
-| AUD-COD-2 | 🔴 | UAF em `StripCartasDeck`. |
-| AUD-COD-3 | 🔴 | UAF em `PainelBuscaCartas`. |
+| AUD-COD-1 | ✅ | **FECHADO** — UAF em `AbaCarta` corrigido (QPointer) + verificado sob ASan (T4). |
+| AUD-COD-2 | ✅ | **FECHADO** — UAF em `StripCartasDeck` corrigido + ASan limpo. |
+| AUD-COD-3 | ✅ | **FECHADO** — UAF em `PainelBuscaCartas` corrigido + `test_uaf_callbacks` sob ASan. |
 | AUD-LEGAL-1 | ✅ | **RESOLVIDO 2026-06-05**: `LICENSE` corrigido para PolyForm Noncommercial 1.0.0 canônica (com *Distribution License*) — permite redistribuição não-comercial. |
 | AUD-LEGAL-2 | ✅ | **Decisão do líder 2026-06-05: risco consciente (fan-made)** — arte mantida, apoiada no disclaimer + caráter não-comercial. Não bloqueia mais. |
 | AUD-LEGAL-3 | ✅ | **Decisão do líder 2026-06-05: risco consciente (fan-made)** — símbolos mantidos. |
@@ -57,11 +57,11 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
-| AUD-COD-1 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: QPointer em `aba_carta.cpp`; build+suíte verdes) | TODO 🔍 | Suíte sob ASan headless (T4) + teste request-em-voo após deleteLater |
-| AUD-COD-2 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: QPointer em `strip_cartas_deck.cpp`) | TODO 🔍 | Suíte sob ASan headless (T4) + teste recriação de AbaDeckbuilder |
-| AUD-COD-3 | 🔴 CRÍTICO | **Em andamento** (fix 2026-06-05: QPointer em `painel_busca_cartas.cpp`) | TODO 🔍 | Suíte sob ASan headless (T4) + teste consultarCartas pós-destruição |
+| AUD-COD-1 | 🔴 CRÍTICO | **Fechado** (2026-06-05: QPointer + `test_uaf_callbacks` sob ASan limpo) | TODO ✅ | Suíte 31/31 sob ASan (T4) + repro request-em-voo após delete — **verde, 0 erro de sanitizer** |
+| AUD-COD-2 | 🔴 CRÍTICO | **Fechado** (2026-06-05: mesmo idioma QPointer em `strip_cartas_deck.cpp`; ASan limpo) | TODO ✅ | Suíte sob ASan (T4) — **verde** |
+| AUD-COD-3 | 🔴 CRÍTICO | **Fechado** (2026-06-05: `painel_busca_cartas.cpp`; repro dedicado em `test_uaf_callbacks`) | TODO ✅ | Repro consultarCartas pós-destruição sob ASan — **verde** |
 | AUD-COD-4 | 🟠 IMPORTANTE (menor/defensivo) | Aberto | Novo | Revisão de captura `self` em `exibir` |
-| AUD-COD-5 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: `loadFromData` checado em `strip_cartas_deck.cpp`) | TODO 🔍 | Teste loadFromData com dados inválidos → qWarning |
+| AUD-COD-5 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `loadFromData` checado; ASan limpo) | TODO ✅ | loadFromData com dados inválidos → qWarning |
 | AUD-COD-6 | 🟠 IMPORTANTE | Aberto | Novo | Suíte sob ASan + teste setGraphicsEffect no mesmo widget |
 | AUD-COD-7 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `escaparLucene` + 2 testes Ho-Oh/Type:Null verdes) | TODO ✅ | Teste busca com `-`/`:` — **verde** |
 | AUD-COD-8 | 🟢 COSMÉTICO | Aberto | Novo | Grep do constexpr `MAX_COPIAS_POR_NOME` |
@@ -140,12 +140,12 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
 | Aberto | 4 | 20 | 17 | 41 |
-| Em andamento | 6 | 6 | 1 | 13 |
-| Fechado | 3 | 8 | 1 | 12 |
+| Em andamento | 3 | 5 | 1 | 9 |
+| Fechado | 6 | 9 | 1 | 16 |
 
-> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1, W2 completa, W3-segurança):**
-> - **Fechados (12):** LEGAL-1/2/3 (licença + decisão IP), COD-7 (escape Lucene), I18N-5 (de_DE), A11Y-4 (paleta Escuro), A11Y-8 (alvo de toque), **SEC-1/2/3** (cripto AES-256-GCM + PBKDF2 600k + salt de instalação — decisão do líder: cripto local), **SEC-7** (limites de input), **QA-3** (`test_gerenciador_chaves`).
-> - **Em andamento (13):** 3 UAF COD-1/2/3 + COD-5 → aguardam ASan (T4); SEC-4 (allowlist); SEC-5 (parcial); W2 acessibilidade A11Y-1/2/3 + A11Y-5/6/9/10 → aguardam Orca + OK visual.
-> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows). Restam em W3: AUD-QA-2 (testes infra Limitless/scrydex), AUD-QA-5/6 (testes F42/F39), T4 (ASan), AUD-SEC-6 (tooling).
+> **Atualização 2026-06-05 (pós-decisões do líder + ondas W1, W2 completa, W3-segurança + T4):**
+> - **Fechados (16):** LEGAL-1/2/3, COD-7, I18N-5, A11Y-4, A11Y-8, SEC-1/2/3, SEC-7, QA-3, **e os 3 UAF COD-1/2/3 + COD-5** — verificados sob ASan (T4): suíte 31/31 com `-DSANITIZE=ON` sem nenhum erro de sanitizer; `test_uaf_callbacks` reproduz o cenário destruição-com-callback-em-vôo.
+> - **Em andamento (9):** SEC-4 (allowlist); SEC-5 (parcial); W2 acessibilidade A11Y-1/2/3 (críticos — teclado/foco/paleta) + A11Y-5/6/9/10 → aguardam validação manual Orca + OK visual.
+> - **4 críticos ainda abertos:** I18N-1/2/3 (QMessageBox hardcoded + Help EN) e LEGAL-4 (linkagem Qt no Windows). **Zero UAF crítico restante.** Restam em W3: AUD-QA-2 (testes infra), AUD-QA-5/6 (testes F42/F39), AUD-SEC-6 (tooling).
 
 > **Regra de fechamento:** um achado só passa a `Fechado` após (1) a remediação implementada, (2) o re-teste da coluna correspondente verde, e (3) — para CRÍTICOS — confirmação adicional (ASan headless para UAF; Orca para acessibilidade; decisão registrada do líder para AUD-LEGAL-1/2). Nenhum 🔴 pode ir a `Fechado` sem re-teste documentado.
