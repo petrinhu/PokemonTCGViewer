@@ -41,6 +41,7 @@ reports/
 exemplos/
 .superpowers/
 build_cxx23_strict/
+build_*/
 
 # Worktrees isolados (superpowers)
 .worktrees/

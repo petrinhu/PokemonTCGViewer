@@ -22,6 +22,15 @@ if(STRICT_BUILD)
                         -Wformat=2 -Wimplicit-fallthrough -Wno-unused-parameter)
 endif()
 
+# T4: AddressSanitizer + UndefinedBehaviorSanitizer. Build separado
+# (ex.: -B build_asan -DSANITIZE=ON) para rodar a suíte de testes e pegar
+# use-after-free / leaks / UB headless, sem precisar da UI.
+option(SANITIZE "Compila e linka com ASan + UBSan (T4)" OFF)
+if(SANITIZE)
+    add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    add_link_options(-fsanitize=address,undefined)
+endif()
+
 find_package(Qt6 REQUIRED COMPONENTS
     Core
     Gui

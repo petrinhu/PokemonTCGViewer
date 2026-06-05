@@ -68,6 +68,7 @@ adicionar_teste(test_servico_consulta_criterios test_servico_consulta_criterios.
 adicionar_teste_widget(test_dialogo_busca_avancada test_dialogo_busca_avancada.cpp)
 adicionar_teste_widget(test_aba_pesquisa_avancada test_aba_pesquisa_avancada.cpp)
 adicionar_teste_widget(test_aba_pesquisa_completer test_aba_pesquisa_completer.cpp)
+adicionar_teste_widget(test_uaf_callbacks test_uaf_callbacks.cpp)
 adicionar_teste_widget(test_smoke_layout_alemao test_smoke_layout_alemao.cpp)
 # F31: o qt_add_translations do binário principal embute os .qm em
 # PokemonTCGViewer; o test target precisa do seu próprio para carregar
