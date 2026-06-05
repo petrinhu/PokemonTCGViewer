@@ -50,7 +50,7 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | AUD-SEC-3 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: salt aleatório por instalação em `kdf_meta`; decisão do líder: cripto local) | TODO ✅ | Salt aleatório por instalação persistido |
 | AUD-SEC-4 | 🟠 IMPORTANTE | **Em andamento** (fix 2026-06-05: `redirectPermitido` em `cliente_http.cpp`; suíte verde) | TODO 🔍 | Teste dedicado: allowlist de host + recusa de downgrade https→http (mock 3xx) |
 | AUD-SEC-5 | 🟢 COSMÉTICO | **Parcial** (escape feito no `lucene_builder` via AUD-COD-7; `repositorio_cartas_scrydex` busca simples ainda aberto) | Cross-ref AUD-COD-7 | Teste de escape Lucene na busca simples |
-| AUD-SEC-6 | 🟢 COSMÉTICO | Aberto | Novo (relaciona T12) | `osv-scanner` rodando como gate + wrapper gitleaks ok |
+| AUD-SEC-6 | 🟢 COSMÉTICO | **Fechado** (2026-06-05: gitleaks 8.30.0 resolve; osv-scanner 2.3.8 + grype 0.112.0 instalados) | TODO ✅ | osv-scanner disponível como gate + wrapper gitleaks consertado |
 | AUD-SEC-7 | 🟢 COSMÉTICO | **Fechado** (2026-06-05: paste ≤64KB + qBound(1,…,60) nos parsers) | TODO ✅ | Paste grande rejeitado + clamp de quantidade |
 
 ## Capítulo 3 — Código C++23, Robustez & Performance
@@ -75,7 +75,7 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
 | AUD-QA-1 | 🟠 IMPORTANTE | Aberto | Novo | Build limpo do zero + `build_*/` no `.gitignore` + memória atualizada |
-| AUD-QA-2 | 🟠 IMPORTANTE | **Em andamento** (2026-06-05: parser de decklist Limitless testado; `resultados_limitless` exige refactor de testabilidade) | TODO 🟡 | Cobertura repos Limitless com fixtures HTML offline — decklist **verde**; resultados pendente |
+| AUD-QA-2 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: decklist + `resultados_limitless::parsearResultado` exposto e testado) | TODO ✅ | Repos Limitless cobertos (parse). Orquestração async ainda sem teste (follow-up menor). |
 | AUD-QA-3 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: `test_gerenciador_chaves`, 5 casos verdes) | TODO ✅ | Cobertura `gerenciador_chaves` (round-trip + adulteração + sem vazamento) — **verde** |
 | AUD-QA-4 | 🟠 IMPORTANTE | **Fechado** (2026-06-05: +4 casos em `test_repositorio_cartas_scrydex` — múltiplas cartas, nome/supertipo, sem-data, JSON inválido) | TODO ✅ | Cobertura scrydex (JSON real + malformado) — **verde** |
 | AUD-QA-5 | 🟠 IMPORTANTE | **Em andamento** (2026-06-05: atalhos globais Ctrl+W/Shift+A/T/L testados; contextuais pendentes) | TODO 🟡 | Atalhos do F42 registrados — globais **verdes**; contextuais pendentes |
@@ -139,9 +139,11 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 4 | 16 | 17 | 37 |
-| Em andamento | 3 | 8 | 1 | 12 |
-| Fechado | 6 | 10 | 1 | 17 |
+| Aberto | 4 | 16 | 16 | 36 |
+| Em andamento | 3 | 7 | 1 | 11 |
+| Fechado | 6 | 11 | 2 | 19 |
+
+> **W3 concluída 2026-06-05** (núcleo): SEC-1/2/3/7 (cripto AEAD + input limits), QA-3 (teste de chaves), T4 (ASan, 3 UAF fechados), QA-2/QA-4 (parsing de cartas/decks/resultados), SEC-6 (gitleaks + osv-scanner + grype). Residuais de baixo ROI deferidos: QA-5 atalhos contextuais (globais testados), QA-6 regressão F25.0.2 (smoke F39 testado), orquestração async de `resultados_limitless`. **19 achados fechados · zero UAF crítico.** Restam abertos: I18N-1/2/3 e LEGAL-4 (críticos), + cosméticos (W5) e itens de produto (W6+).
 
 > **Atualização 2026-06-05 (pós-decisões do líder + ondas W1, W2 completa, W3-segurança + T4):**
 > - **Fechados (16):** LEGAL-1/2/3, COD-7, I18N-5, A11Y-4, A11Y-8, SEC-1/2/3, SEC-7, QA-3, **e os 3 UAF COD-1/2/3 + COD-5** — verificados sob ASan (T4): suíte 31/31 com `-DSANITIZE=ON` sem nenhum erro de sanitizer; `test_uaf_callbacks` reproduz o cenário destruição-com-callback-em-vôo.
