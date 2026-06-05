@@ -3,15 +3,42 @@
 #include <QNetworkRequest>
 #include <QNetworkReply>
 #include <QUrl>
+#include <QStringList>
 #include <QDebug>
 
 namespace infraestrutura {
 
+namespace {
+
+// Allowlist de redirect (AUD-SEC-4): só seguimos 3xx para os domínios
+// registráveis conhecidos do app e nunca rebaixamos https→http. Fecha
+// SSRF e vazamento de cabeçalho (ex.: X-Access-Key) via redirect para host
+// arbitrário servido por endpoint comprometido.
+bool redirectPermitido(const QUrl& origem, const QUrl& destino)
+{
+    if (origem.scheme() == QLatin1String("https")
+            && destino.scheme() != QLatin1String("https"))
+        return false;  // recusa downgrade de segurança
+
+    static const QStringList dominios = {
+        QStringLiteral("pokemontcg.io"),
+        QStringLiteral("limitlesstcg.com"),
+    };
+    const QString host = destino.host();
+    for (const QString& d : dominios) {
+        if (host == d || host.endsWith(QLatin1Char('.') + d))
+            return true;
+    }
+    return false;
+}
+
+} // anon
+
 ClienteHttp::ClienteHttp(QObject* parent)
     : QObject(parent)
 {
-    // Aprovação manual de cada redirect — permite cross-origin (ex: limitlesstcg.com → www.)
-    // sem depender dos critérios de "segurança" do Qt que bloqueiam redirects legítimos.
+    // Aprovação manual de cada redirect: seguimos só 3xx para a allowlist de
+    // domínios do app (redirectPermitido) e nunca rebaixamos https→http.
     m_gerenciador.setRedirectPolicy(QNetworkRequest::ManualRedirectPolicy);
 }
 
@@ -36,10 +63,17 @@ void ClienteHttp::get(
     QNetworkReply* reply = m_gerenciador.get(requisicao);
     m_pendentes.insert(reply);
 
-    // Aprova todos os redirects (3xx) sem restrição de origem
-    connect(reply, &QNetworkReply::redirected, reply, [reply](const QUrl& destino) {
-        qDebug() << "ClienteHttp: redirect aprovado para" << destino.toString();
-        reply->redirectAllowed();
+    // Segue redirects (3xx) apenas para a allowlist de domínios; bloqueia o
+    // resto (SSRF) e o downgrade https→http (AUD-SEC-4).
+    connect(reply, &QNetworkReply::redirected, reply, [reply, qurl](const QUrl& destino) {
+        if (redirectPermitido(qurl, destino)) {
+            qDebug() << "ClienteHttp: redirect aprovado para" << destino.toString();
+            reply->redirectAllowed();
+        } else {
+            qWarning() << "ClienteHttp: redirect BLOQUEADO para" << destino.toString()
+                       << "— fora da allowlist ou downgrade de esquema";
+            reply->abort();
+        }
     });
 
     connect(reply, &QNetworkReply::finished, reply, [this, reply, callback, url]() {
