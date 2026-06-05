@@ -8,11 +8,28 @@ namespace dominio::lucene_builder {
 
 namespace {
 
+// Escapa os metacaracteres do Lucene (equivalente a QueryParser.escape) para
+// tratá-los como literais — evita query malformada e injeção de campo/operador
+// via nomes como "Ho-Oh", "Type: Null" ou termo do usuário contendo ':' '(' '-'.
+QString escaparLucene(const QString& texto)
+{
+    static const QString meta = R"(\+-!():^[]"{}~*?|&/)";
+    QString out;
+    out.reserve(texto.size() * 2);
+    for (const QChar c : texto) {
+        if (meta.contains(c)) out.append(QLatin1Char('\\'));
+        out.append(c);
+    }
+    return out;
+}
+
 QString parteNome(const QString& nome)
 {
     if (nome.isEmpty()) return {};
     static const QRegularExpression reEspacos(R"(\s+)");
-    QString termo = nome;
+    // Escapa primeiro os literais do usuário; só DEPOIS injeta os curingas '*'
+    // das lacunas entre palavras (que são intencionais, não devem ser escapados).
+    QString termo = escaparLucene(nome);
     termo.replace(reEspacos, "*");
     return QStringLiteral("name:*%1*").arg(termo);
 }

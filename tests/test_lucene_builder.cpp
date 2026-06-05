@@ -22,6 +22,8 @@ private slots:
     void formatoPersonalizado_usaMarcasInformadas();
     void sets_geraSetIdOR();
     void raridades_geraRarityComAspas();
+    void nomeComHifen_escapaOperador();
+    void nomeComDoisPontos_escapaCampo();
 };
 
 void TestLuceneBuilder::vazio_retornaStringVazia()
@@ -109,6 +111,21 @@ void TestLuceneBuilder::raridades_geraRarityComAspas()
 {
     dominio::CriteriosBusca c; c.raridades = {"Rare Holo"};
     QCOMPARE(montar(c), QString("rarity:\"Rare Holo\""));
+}
+
+void TestLuceneBuilder::nomeComHifen_escapaOperador()
+{
+    // "Ho-Oh": o '-' é o operador "prohibit" do Lucene — deve virar literal.
+    dominio::CriteriosBusca c; c.nome = "Ho-Oh";
+    QCOMPARE(montar(c), QString("name:*Ho\\-Oh*"));
+}
+
+void TestLuceneBuilder::nomeComDoisPontos_escapaCampo()
+{
+    // "Type: Null": o ':' separa campo no Lucene — sem escape, injetaria um
+    // campo "Null". Escapado, fica literal; o espaço vira curinga normalmente.
+    dominio::CriteriosBusca c; c.nome = "Type: Null";
+    QCOMPARE(montar(c), QString("name:*Type\\:*Null*"));
 }
 
 QTEST_GUILESS_MAIN(TestLuceneBuilder)
