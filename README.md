@@ -75,7 +75,7 @@ Todos os documentos são autossuficientes; este README é o hub.
 
 ### Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE) — uso pessoal e não-comercial apenas.
+[GNU Affero General Public License v3.0](LICENSE): copyleft forte; uso comercial permitido, obriga disponibilizar o fonte.
 
 **Autor:** DragonDRV <petrinhu@yahoo.com.br>
 
@@ -152,6 +152,6 @@ All documents are self-contained; this README is the hub.
 
 ### License
 
-[PolyForm Noncommercial 1.0.0](LICENSE) — personal and non-commercial use only.
+[GNU Affero General Public License v3.0](LICENSE). Copyleft forte; uso comercial permitido, mas o fonte deve ser disponibilizado.
 
 **Author:** DragonDRV <petrinhu@yahoo.com.br>
