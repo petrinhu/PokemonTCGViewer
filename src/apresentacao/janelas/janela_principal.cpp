@@ -1079,9 +1079,10 @@ void JanelaPrincipal::abrirSobre()
         "<a href='https://codeberg.org/petrinhu/PokemonTCGViewer'>"
         "codeberg.org/petrinhu/PokemonTCGViewer</a></p>"
         "<p><b>Licença:</b> "
-        "<a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>"
-        "PolyForm Noncommercial License 1.0.0</a> — uso pessoal e educacional "
-        "permitido, uso comercial proibido.</p>"
+        "<a href='https://www.gnu.org/licenses/agpl-3.0.html'>"
+        "GNU Affero General Public License v3.0 (AGPL-3.0)</a> — software livre/copyleft: "
+        "usar, estudar, modificar e redistribuir (inclusive comercialmente) são permitidos; "
+        "derivados e uso em rede exigem disponibilizar o código-fonte sob a mesma licença.</p>"
 
         "<h3>Contato &amp; reportes (F31 i18n)</h3>"
         "<p>📧 <a href='mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback'>"

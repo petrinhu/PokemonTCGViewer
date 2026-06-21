@@ -1245,7 +1245,7 @@ Esta ação NÃO pode ser desfeita.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Versão:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, com Deckbuilder, importação/exportação, sinergia baseada em torneios e validação de regras de construção.&lt;/p&gt;&lt;h3&gt;Estado atual&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Tema:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Idioma:&lt;/b&gt; pt-br &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Tecnologias&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Linguagem/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistência:&lt;/b&gt; SQLite (Domínio público)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Criptografia:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tipografia:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tema:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Regras &amp;amp; dados&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Regras:&lt;/b&gt; oficiais de &lt;a href=&apos;https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/&apos;&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; com chave gratuita obtida de &lt;a href=&apos;https://dev.pokemontcg.io&apos;&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resultados de torneios:&lt;/b&gt; &lt;a href=&apos;https://limitlesstcg.com&apos;&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Equipe&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ideia, autoria, design principal, arquitetura, vibe coding básico, stack, mid/back/fundação:&lt;/b&gt; &lt;a href=&apos;https://github.com/DragonDRV&apos;&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;UI/UX frontend principal, vibe coding avançado, tokens do Claude Code:&lt;/b&gt; Petrus (pai do DragonDRV ali...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Recursos visuais&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ícone do app:&lt;/b&gt; &lt;a href=&apos;https://blog.google/products/gemini/updated-image-editing-model/&apos;&gt;Nano Banana&lt;/a&gt; (modelo de imagem do Google Gemini, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ícones dos botões:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pós-processamento:&lt;/b&gt; &lt;a href=&apos;https://www.remove.bg&apos;&gt;remove.bg&lt;/a&gt; (remoção de fundo)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Site:&lt;/b&gt; &lt;a href=&apos;https://claude.com/claude-code&apos;&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repositório &amp;amp; licença&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repositório:&lt;/b&gt; &lt;a href=&apos;https://codeberg.org/petrinhu/PokemonTCGViewer&apos;&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Licença:&lt;/b&gt; &lt;a href=&apos;https://polyformproject.org/licenses/noncommercial/1.0.0/&apos;&gt;PolyForm Noncommercial License 1.0.0&lt;/a&gt; — uso pessoal e educacional permitido, uso comercial proibido.&lt;/p&gt;&lt;h3&gt;Contato &amp;amp; reportes (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href=&apos;mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback&apos;&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href=&apos;https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n&apos;&gt;Codeberg Issues (label i18n)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Reportes de tradução: por favor escreva em &lt;b&gt;português&lt;/b&gt; ou &lt;b&gt;inglês internacional&lt;/b&gt; — são os idiomas que o mantenedor lê com fluência.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Por favor não me processem, não tenho dinheiro e não ganho nada com isso, só gastei uns 15 milhões de tokens (isso não é brincadeira!) da Anthropic, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</source>
+        <source>&lt;h2&gt;PokemonTCGViewer&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Versão:&lt;/b&gt; %1 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Build:&lt;/b&gt; %2&lt;/p&gt;&lt;p&gt;Aplicativo desktop para visualização e pesquisa de cartas do Pokémon TCG, com Deckbuilder, importação/exportação, sinergia baseada em torneios e validação de regras de construção.&lt;/p&gt;&lt;h3&gt;Estado atual&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Tema:&lt;/b&gt; %3 &amp;nbsp;·&amp;nbsp; &lt;b&gt;Idioma:&lt;/b&gt; pt-br &amp;nbsp;·&amp;nbsp; &lt;b&gt;Standard:&lt;/b&gt; %4&lt;/p&gt;&lt;h3&gt;Tecnologias&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Linguagem/Framework:&lt;/b&gt; C++23, Qt 6 (LGPL-3)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Persistência:&lt;/b&gt; SQLite (Domínio público)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Criptografia:&lt;/b&gt; OpenSSL (Apache-2)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tipografia:&lt;/b&gt; Inter (SIL OFL)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Tema:&lt;/b&gt; KDE Breeze Icons (LGPL-3)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Regras &amp;amp; dados&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Regras:&lt;/b&gt; oficiais de &lt;a href=&apos;https://www.pokemon.com/br/jogo-de-cartas-colecionaveis-pokemon/&apos;&gt;pokemon.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;API:&lt;/b&gt; com chave gratuita obtida de &lt;a href=&apos;https://dev.pokemontcg.io&apos;&gt;dev.pokemontcg.io&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Resultados de torneios:&lt;/b&gt; &lt;a href=&apos;https://limitlesstcg.com&apos;&gt;Limitless TCG&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Equipe&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ideia, autoria, design principal, arquitetura, vibe coding básico, stack, mid/back/fundação:&lt;/b&gt; &lt;a href=&apos;https://github.com/DragonDRV&apos;&gt;DragonDRV&lt;/a&gt; 🐉&lt;/li&gt;&lt;li&gt;&lt;b&gt;UI/UX frontend principal, vibe coding avançado, tokens do Claude Code:&lt;/b&gt; Petrus (pai do DragonDRV ali...)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Recursos visuais&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Ícone do app:&lt;/b&gt; &lt;a href=&apos;https://blog.google/products/gemini/updated-image-editing-model/&apos;&gt;Nano Banana&lt;/a&gt; (modelo de imagem do Google Gemini, &lt;i&gt;gemini-2.5-flash-image&lt;/i&gt;)&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ícones dos botões:&lt;/b&gt; Noto Color Emoji&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pós-processamento:&lt;/b&gt; &lt;a href=&apos;https://www.remove.bg&apos;&gt;remove.bg&lt;/a&gt; (remoção de fundo)&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claude Code&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Site:&lt;/b&gt; &lt;a href=&apos;https://claude.com/claude-code&apos;&gt;claude.com/claude-code&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;b&gt;Plugin:&lt;/b&gt; superpowers&lt;/li&gt;&lt;li&gt;&lt;b&gt;Skills:&lt;/b&gt; brainstorming, writing-plans, executing-plans, test-driven-development, finishing-a-development-branch, using-git-worktrees, tab_pendencias, memo_persistente&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hooks:&lt;/b&gt; security_reminder_hook&lt;/li&gt;&lt;li&gt;&lt;b&gt;Agents:&lt;/b&gt; code-architect, code-explorer, code-reviewer, Explore, Plan, general-purpose&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Repositório &amp;amp; licença&lt;/h3&gt;&lt;p&gt;&lt;b&gt;Repositório:&lt;/b&gt; &lt;a href=&apos;https://codeberg.org/petrinhu/PokemonTCGViewer&apos;&gt;codeberg.org/petrinhu/PokemonTCGViewer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Licença:&lt;/b&gt; &lt;a href=&apos;https://www.gnu.org/licenses/agpl-3.0.html&apos;&gt;GNU Affero General Public License v3.0 (AGPL-3.0)&lt;/a&gt; — software livre/copyleft: usar, estudar, modificar e redistribuir (inclusive comercialmente) são permitidos; derivados e uso em rede exigem disponibilizar o código-fonte sob a mesma licença.&lt;/p&gt;&lt;h3&gt;Contato &amp;amp; reportes (F31 i18n)&lt;/h3&gt;&lt;p&gt;📧 &lt;a href=&apos;mailto:petrinhu@yahoo.com.br?subject=PokemonTCGViewer — feedback&apos;&gt;petrinhu@yahoo.com.br&lt;/a&gt;&lt;br&gt;🐉 &lt;a href=&apos;https://codeberg.org/petrinhu/PokemonTCGViewer/issues/new?labels=i18n&apos;&gt;Codeberg Issues (label i18n)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Reportes de tradução: por favor escreva em &lt;b&gt;português&lt;/b&gt; ou &lt;b&gt;inglês internacional&lt;/b&gt; — são os idiomas que o mantenedor lê com fluência.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Pokémon e suas marcas pertencem à The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/i&gt;&lt;/p&gt;&lt;p&gt;&lt;i&gt;Por favor não me processem, não tenho dinheiro e não ganho nada com isso, só gastei uns 15 milhões de tokens (isso não é brincadeira!) da Anthropic, hehe… 😭💸&lt;/i&gt;&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2544,6 +2544,46 @@ entrada, ação default destacada nos diálogos custom.&lt;/li&gt;
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>&lt;h2&gt;Créditos e licenças ©&lt;/h2&gt;
+
+&lt;h3&gt;Quem fez?&lt;/h3&gt;
+&lt;p&gt;Este aplicativo foi feito por &lt;b&gt;DragonDRV&lt;/b&gt; com a ajuda do
+&lt;b&gt;Claude Code&lt;/b&gt; (uma inteligência artificial)! 🤖&lt;/p&gt;
+
+&lt;h3&gt;Tecnologias usadas&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — para fazer a interface bonita&lt;/li&gt;
+&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — para guardar suas chaves com segurança&lt;/li&gt;
+&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — para guardar seus decks no computador&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;De onde vêm as cartas?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — site público com mais de 18.000 cartas!&lt;/li&gt;
+&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — site de torneios oficiais&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Pokémon ❤&lt;/h3&gt;
+&lt;p&gt;Todos os Pokémon, nomes de ataques e imagens das cartas pertencem
+à &lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Este aplicativo é feito por fãs &lt;b&gt;para fãs&lt;/b&gt;! Não é oficial e
+não é vendido. 💝&lt;/p&gt;
+
+&lt;h3&gt;Posso usar?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;✅ Pode usar de graça, em casa e na escola!&lt;/li&gt;
+&lt;li&gt;✅ Pode estudar e mudar o código!&lt;/li&gt;
+&lt;li&gt;✅ Pode compartilhar — mas mantendo o código aberto para todo mundo! (software livre AGPL)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Quer falar com o criador?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
+&lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
+&lt;/ul&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>&lt;h2&gt;Créditos e licenças&lt;/h2&gt;
 
 &lt;h3&gt;Resumo&lt;/h3&gt;
@@ -2583,15 +2623,16 @@ empresas. Não é vendido. Toda a propriedade intelectual exibida
 pertence aos respectivos titulares.&lt;/p&gt;
 
 &lt;h3&gt;Licença do aplicativo&lt;/h3&gt;
-&lt;p&gt;O código-fonte deste aplicativo é distribuído sob a:&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;PolyForm Noncommercial License 1.0.0&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;O código-fonte deste aplicativo é software livre, distribuído sob a:&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;GNU Affero General Public License v3.0 (AGPL-3.0)&lt;/b&gt;&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;✅ Uso pessoal permitido.&lt;/li&gt;
-&lt;li&gt;✅ Uso educacional permitido.&lt;/li&gt;
-&lt;li&gt;❌ Uso comercial proibido.&lt;/li&gt;
-&lt;li&gt;✅ Modificações permitidas (sob mesma licença).&lt;/li&gt;
-&lt;li&gt;✅ Redistribuição permitida (mantendo crédito).&lt;/li&gt;
+&lt;li&gt;✅ Uso livre — pessoal, educacional e comercial.&lt;/li&gt;
+&lt;li&gt;✅ Estudo e modificação do código permitidos.&lt;/li&gt;
+&lt;li&gt;✅ Redistribuição permitida, inclusive de versões modificadas.&lt;/li&gt;
+&lt;li&gt;⚠ Copyleft forte: derivados e versões modificadas devem ser distribuídos sob a AGPL-3.0, com o código-fonte disponível.&lt;/li&gt;
+&lt;li&gt;🌐 Uso em rede (servidor): os usuários têm direito ao código-fonte (AGPL §13).&lt;/li&gt;
 &lt;/ul&gt;
+&lt;p&gt;O conteúdo Pokémon citado acima NÃO é coberto por esta licença.&lt;/p&gt;
 &lt;p&gt;Texto completo da licença disponível no repositório
 (arquivo LICENSE).&lt;/p&gt;
 
@@ -3784,46 +3825,6 @@ você atualiza aqui. 🔄&lt;/p&gt;
 &lt;h3&gt;💡 Dica&lt;/h3&gt;
 &lt;p&gt;Tudo é salvo no seu computador. Ninguém mais vê suas
 configurações! 🔒&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;h2&gt;Créditos e licenças ©&lt;/h2&gt;
-
-&lt;h3&gt;Quem fez?&lt;/h3&gt;
-&lt;p&gt;Este aplicativo foi feito por &lt;b&gt;DragonDRV&lt;/b&gt; com a ajuda do
-&lt;b&gt;Claude Code&lt;/b&gt; (uma inteligência artificial)! 🤖&lt;/p&gt;
-
-&lt;h3&gt;Tecnologias usadas&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🛠 &lt;b&gt;Qt&lt;/b&gt; — para fazer a interface bonita&lt;/li&gt;
-&lt;li&gt;🔐 &lt;b&gt;OpenSSL&lt;/b&gt; — para guardar suas chaves com segurança&lt;/li&gt;
-&lt;li&gt;💾 &lt;b&gt;SQLite&lt;/b&gt; — para guardar seus decks no computador&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h3&gt;De onde vêm as cartas?&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🌐 &lt;b&gt;pokemontcg.io&lt;/b&gt; — site público com mais de 18.000 cartas!&lt;/li&gt;
-&lt;li&gt;🏆 &lt;b&gt;Limitless TCG&lt;/b&gt; — site de torneios oficiais&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h3&gt;Pokémon ❤&lt;/h3&gt;
-&lt;p&gt;Todos os Pokémon, nomes de ataques e imagens das cartas pertencem
-à &lt;b&gt;The Pokémon Company / Nintendo / Game Freak / Creatures Inc.&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Este aplicativo é feito por fãs &lt;b&gt;para fãs&lt;/b&gt;! Não é oficial e
-não é vendido. 💝&lt;/p&gt;
-
-&lt;h3&gt;Posso usar?&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;✅ Pode usar em casa, de graça!&lt;/li&gt;
-&lt;li&gt;✅ Pode usar para estudar/aprender!&lt;/li&gt;
-&lt;li&gt;❌ Não pode vender!&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h3&gt;Quer falar com o criador?&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;📧 petrinhu@yahoo.com.br&lt;/li&gt;
-&lt;li&gt;🐉 codeberg.org/petrinhu/PokemonTCGViewer&lt;/li&gt;
-&lt;/ul&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
