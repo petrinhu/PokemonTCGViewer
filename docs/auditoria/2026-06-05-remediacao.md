@@ -17,7 +17,7 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | AUD-COD-1 | ✅ | **FECHADO** — UAF em `AbaCarta` corrigido (QPointer) + verificado sob ASan (T4). |
 | AUD-COD-2 | ✅ | **FECHADO** — UAF em `StripCartasDeck` corrigido + ASan limpo. |
 | AUD-COD-3 | ✅ | **FECHADO** — UAF em `PainelBuscaCartas` corrigido + `test_uaf_callbacks` sob ASan. |
-| AUD-LEGAL-1 | ✅ | **RESOLVIDO 2026-06-05**: `LICENSE` corrigido para PolyForm Noncommercial 1.0.0 canônica (com *Distribution License*) — permite redistribuição não-comercial. |
+| AUD-LEGAL-1 | ✅ | **RESOLVIDO (AGPL-3.0)**: licença trocada para GNU AGPL-3.0 (FOSS copyleft, OSI) — redistribuição permitida inclusive comercial; desbloqueia F33. |
 | AUD-LEGAL-2 | ✅ | **Decisão do líder 2026-06-05: risco consciente (fan-made)** — arte mantida, apoiada no disclaimer + caráter não-comercial. Não bloqueia mais. |
 | AUD-LEGAL-3 | ✅ | **Decisão do líder 2026-06-05: risco consciente (fan-made)** — símbolos mantidos. |
 | AUD-A11Y-1 | 🔴 | Card da grade inalcançável por teclado (LBI art.63). |
@@ -120,7 +120,7 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | ID | Sev. | Status remediação | Item TODO | Re-teste |
 | :--- | :--- | :--- | :--- | :--- |
-| AUD-LEGAL-1 | 🔴 CRÍTICO | **Fechado** (2026-06-05) | TODO ✅ | `LICENSE` = PolyForm Noncommercial 1.0.0 canônica com *Distribution License*; redistribuição não-comercial permitida. Decisão do líder: manter não-comercial. |
+| AUD-LEGAL-1 | 🔴 CRÍTICO | **Fechado** (AGPL-3.0) | TODO ✅ | `LICENSE` = GNU AGPL-3.0 (FOSS copyleft, OSI); redistribuição permitida inclusive comercial; §13 rede. Desbloqueia F33; facilita Flathub. |
 | AUD-LEGAL-2 | 🔴 CRÍTICO | **Fechado** (2026-06-05) | TODO 💡 | Decisão registrada do líder: risco consciente (fan-made); arte oficial mantida sob disclaimer + uso não-comercial. |
 | AUD-LEGAL-3 | 🔴 CRÍTICO | **Fechado** (2026-06-05) | TODO 💡 | Decisão registrada do líder: risco consciente (fan-made). README não cita `.webp` (inexatidão só no histórico F16). |
 | AUD-LEGAL-4 | 🔴 CRÍTICO | Aberto | **Condiciona F33.3** | Linkagem dinâmica (windeployqt) OU `.o`/`.a` + relink publicados |
@@ -129,7 +129,7 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 | AUD-LEGAL-7 | 🟠 IMPORTANTE | Aberto | Relaciona F2/F33 | ToS Scrydex lido/arquivado + atribuição se exigida |
 | AUD-LEGAL-8 | 🟠 IMPORTANTE | Aberto | Relaciona F27 (cross-ref AUD-SEC-4) | Rate-limit + User-Agent identificável + robots.txt respeitado |
 | AUD-LEGAL-9 | 🟠 IMPORTANTE | Aberto | **Condiciona F33.2** | App-id neutro + disclaimer + screenshots sem arte oficial |
-| AUD-LEGAL-10 | 🟠 IMPORTANTE | Aberto | Relaciona F30 | Nó Créditos do Help corrigido pós AUD-LEGAL-1 |
+| AUD-LEGAL-10 | 🟠 IMPORTANTE | **Fechado** (AGPL-3.0, 6 locales) | TODO ✅ | Nó Créditos do Help + diálogo Sobre refletem AGPL-3.0 |
 | AUD-LEGAL-11 | 🟢 COSMÉTICO | Aberto | Relaciona F40 | Seção de privacidade presente |
 | AUD-LEGAL-12 | 🟢 COSMÉTICO | Aberto | Relaciona F33.1/F33.2 | MetaInfo AppStream válido (license SPDX + screenshots limpos) |
 
@@ -139,9 +139,11 @@ Subconjunto de maior prioridade, replicado aqui por destaque. Detalhe completo n
 
 | Status | 🔴 CRÍTICO | 🟠 IMPORTANTE | 🟢 COSMÉTICO | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| Aberto | 1 | 12 | 16 | 29 |
+| Aberto | 1 | 11 | 16 | 28 |
 | Em andamento | 3 | 7 | 1 | 11 |
-| Fechado | 9 | 15 | 2 | 26 |
+| Fechado | 9 | 16 | 2 | 27 |
+
+> **Atualização licença → AGPL-3.0**: o blocker AUD-LEGAL-1 (que na auditoria era PolyForm/Strict proibindo distribuir) foi resolvido em definitivo trocando a licença para **GNU AGPL-3.0** (FOSS copyleft, OSI-approved): permite redistribuição inclusive comercial com fonte aberto + §13 de rede. Desbloqueia F33, facilita Flathub (AUD-LEGAL-9) e é compatível com Qt LGPL-3.0 (AUD-LEGAL-6). AUD-LEGAL-10 (texto de licença no Help/Sobre) fechado junto, retraduzido nos 6 locales. IP de terceiros (AUD-LEGAL-2/3) segue com decisão "risco consciente" — AGPL cobre o código, não a IP Pokémon.
 
 > **W4 concluída 2026-06-05** (i18n): I18N-1/2 (19 QMessageBox→tr), I18N-3/4 (Help+VGC nativos nos 5 locales via 6 agentes i18n-l10n-specialist), I18N-6 (es peninsular vs LATAM), I18N-7 (badge γ já presente), I18N-CI (gate de divergência criado+corrigido, exit 0). Cobertura real: ja 100% · de 99% · es/fr 98.5–98.8%. **26 fechados. Único crítico aberto: LEGAL-4** (linkagem Qt Windows, W8). Os 3 A11Y críticos seguem "em andamento" (aguardam Orca manual).
 
