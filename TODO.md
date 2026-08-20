@@ -1,4 +1,6 @@
-# PokemonTCGViewer — Planejamento
+> **ESTRUTURA CANÔNICA DO ARQUIVO — NÃO QUEBRAR A TABELA:** (1) **Comentários e instruções** (só no cabeçalho, acima da tabela) · (2) **TABELA UNIFICADA** (exatamente uma tabela markdown de trabalho: `| ID | Onda | … | Status |`) · **EOF** imediatamente após a última linha da tabela. **Proibido:** segunda tabela; linha em branco **dentro** da tabela (o Markdown parte o arquivo em várias tabelas); qualquer seção de checklist/INBOX/WSJF **depois** da tabela (isso vai no cabeçalho).
+
+# TODO — PokemonTCGViewer
 
 Arquivo canônico de pendências, auditoria técnica e conformidade com o contrato. Ordenado por **ordem de execução** (de cima para baixo); a coluna **Onda** marca passos de igual valor paralelizáveis.
 
@@ -16,9 +18,42 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 
 > **Nota de fidelidade**: descrições completas das funcionalidades concluídas vivem em `CHANGELOG.md` e `docs/superpowers/specs/` (regra docs-hub — não duplicar). As ressalvas `⚠` das funcionalidades F1–F24 referenciavam N1–N15/C1–C8/H1, **todos confirmados corrigidos** na auditoria 2026-06-05; `⚠` mantido apenas onde há achado novo (F31.x.1, F34.2, F39, F42).
 
----
+## Scoring WSJF (justificativa da ordem)
 
-## Plano ativo — ordenado por onda
+`CoD = Valor + Criticidade + Redução de Risco` · `WSJF = CoD / Job Size` (escalas 1–20). Rank = WSJF decrescente. Itens cosméticos batelados (AUD-LIMP) e features de produto de baixo valor relativo omitidos da tabela detalhada (anti-OE, porte solo).
+
+- **#1 · AUD-COD-1 (3 UAF)** (onda W1) · Valor 14 · Criticidade 20 · Red. Risco 20 · **CoD 54** ÷ Job Size 3 = **WSJF 18.0**
+- **#2 · AUD-I18N-5 (de_DE)** (onda W1) · Valor 8 · Criticidade 9 · Red. Risco 6 · **CoD 23** ÷ Job Size 2 = **WSJF 11.5**
+- **#3 · AUD-A11Y-2 (foco)** (onda W2) · Valor 14 · Criticidade 16 · Red. Risco 14 · **CoD 44** ÷ Job Size 4 = **WSJF 11.0**
+- **#4 · AUD-SEC-4 (SSRF/chave)** (onda W1) · Valor 12 · Criticidade 15 · Red. Risco 16 · **CoD 43** ÷ Job Size 4 = **WSJF 10.8**
+- **#5 · AUD-COD-7 (Lucene)** (onda W1) · Valor 13 · Criticidade 11 · Red. Risco 10 · **CoD 34** ÷ Job Size 4 = **WSJF 8.5**
+- **#6 · AUD-I18N-1 (12 tr)** (onda W4) · Valor 14 · Criticidade 14 · Red. Risco 12 · **CoD 40** ÷ Job Size 5 = **WSJF 8.0**
+- **#7 · AUD-A11Y-1 (teclado)** (onda W2) · Valor 15 · Criticidade 16 · Red. Risco 14 · **CoD 45** ÷ Job Size 8 = **WSJF 5.6**
+- **#8 · AUD-QA-5 (test F42)** (onda W3) · Valor 11 · Criticidade 9 · Red. Risco 16 · **CoD 36** ÷ Job Size 5 = **WSJF 7.2**
+- **#9 · AUD-A11Y-3 (contraste claro)** (onda W2) · Valor 15 · Criticidade 14 · Red. Risco 12 · **CoD 41** ÷ Job Size 8 = **WSJF 5.1**
+- **#10 · AUD-QA-2 (test infra)** (onda W3) · Valor 12 · Criticidade 10 · Red. Risco 17 · **CoD 39** ÷ Job Size 8 = **WSJF 4.9**
+- **#11 · AUD-I18N-7 + CI** (onda W4) · Valor 11 · Criticidade 9 · Red. Risco 12 · **CoD 32** ÷ Job Size 5 = **WSJF 6.4**
+- **#12 · AUD-SEC-1 (cripto)** (onda W3) · Valor 11 · Criticidade 12 · Red. Risco 14 · **CoD 37** ÷ Job Size 10 = **WSJF 3.7**
+- **#13 · AUD-ARQ-1 (god module)** (onda W5) · Valor 9 · Criticidade 6 · Red. Risco 11 · **CoD 26** ÷ Job Size 10 = **WSJF 2.6**
+- **#14 · F31.x.2 (Help nativo)** (onda W4) · Valor 13 · Criticidade 8 · Red. Risco 6 · **CoD 27** ÷ Job Size 16 = **WSJF 1.7**
+- **#15 · AUD-LEGAL-1 (licença)** (onda W7) · Valor 18 · Criticidade 18 · Red. Risco 20 · **CoD 56** ÷ Job Size 4 = **WSJF 14.0**¹
+- **#16 · AUD-LEGAL-2/3 (IP)** (onda W7) · Valor 17 · Criticidade 17 · Red. Risco 18 · **CoD 52** ÷ Job Size 8 = **WSJF 6.5**¹
+- **#17 · F40 / F36 / F41 (produto)** (onda W6) · Valor 12 · Criticidade 6 · Red. Risco 4 · **CoD 22** ÷ Job Size 9 = **WSJF 2.4**
+- **#18 · F33 (release)** (onda W8) · Valor 20 · Criticidade 12 · Red. Risco 8 · **CoD 40** ÷ Job Size 18 = **WSJF 2.2**
+
+¹ **AUD-LEGAL-1/2/3 têm WSJF altíssimo** (bloqueiam release e são one-way-door irreversível após publicação) mas são **decisões do líder**, não execução de engenharia — por isso ficam em W7 (gate de pré-release) e não em W1. Recomenda-se **decidi-las cedo** via AskUserQuestion mesmo que a implementação fique para W7/W8, pois condicionam todo o trabalho de empacotamento.
+
+**Leitura da ordem**: W1 sobe ao topo porque junta crash real (UAF, máxima redução de risco) + correções triviais de alto valor. Acessibilidade (W2) vem antes de segurança-cripto (W3) por ser bloqueador legal (LBI) de menor esforço. i18n (W4) fecha o F31 (desbloqueia F33). Débito de código (W5) e produto (W6) precedem o gate legal (W7) e o empacotamento (W8). Wiki/docs iniciante (W9) é item fixo de fim-de-tabela.
+
+## Nota sobre o histórico concluído (auditado)
+
+Funcionalidades e verificações já entregues. Descrições completas em `CHANGELOG.md` e `docs/superpowers/specs/`.
+
+> **Fusão de tabelas (2026-08-20):** `## Plano ativo — ordenado por onda` (55 itens) e `## Histórico concluído (auditado)` (66 itens) viraram UMA tabela só, na ordem original: plano ativo primeiro, histórico depois. Zero ID em comum entre as duas. A tabela de scoring WSJF (sem coluna Status) virou os bullets acima. O que separa ativo de histórico agora é a coluna Status de cada linha.
+
+> **Conversão de Status (2026-08-20):** 11 linhas traziam `✅ Concluído (W4, 2026-06-05)`, fora do vocabulário fechado. A célula de Status passou a `✅ Concluído` e o carimbo `(entregue na onda W4, 2026-06-05)` foi para o fim da Descrição Técnica; nenhuma informação perdida.
+
+## TABELA UNIFICADA
 
 | ID | Onda | Grupo | Descrição Técnica | Prioridade | Pré-requisito | Dificuldade | Status | Estado Auditado |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -38,17 +73,17 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | AUD-QA-6 | W3 | TESTE | **Concluído 2026-06-05** (smoke): `test_janela_principal` constrói a `JanelaPrincipal` com DB isolado (`setTestModeEnabled`), valida QMenuBar + QStatusBar (fatias) + QStackedWidget central do F39. Regressão F25.0.2 (deck duplicado) não coberta (path privado de abertura de deck). | Alta | — | Média | 🟡 Parcial | — |
 | T4 | W3 | TESTE | **Concluído 2026-06-05**: opção `-DSANITIZE=ON` no CMake (ASan+UBSan); build `build_asan/` + suíte 31/31 sob ASan/UBSan **sem nenhum erro de sanitizer**. Inclui `test_uaf_callbacks` (regressão dos 3 UAF). | Alta | — | Média | ✅ Concluído | ✓ |
 | AUD-SEC-6 | W3 | TESTE | **Concluído 2026-06-05**: `gitleaks` consertado (`/usr/local/bin/gitleaks` quebrado → `.broken.bak`; resolve real 8.30.0); `osv-scanner` 2.3.8 instalado (`~/go/bin`, gate T12); `grype` 0.112.0 presente (cobre T5/deps). Obs: projeto C++/CMake sem manifest p/ osv-scan — fica como gate CI. | Média | — | Baixa | ✅ Concluído | ✓ |
-| AUD-I18N-1 | W4 | I18N | Envolver os **12 QMessageBox PT-BR hardcoded** em `tr()` (`aba_carta.cpp:175,183,192`; `dialogo_escolher_deck.cpp:116`; `aba_decks.cpp:175,194,242,267`; `aba_deckbuilder.cpp:180,196`) + `lupdate` + traduzir nos 6 locales (hoje intraduzíveis). Consolida AUD-I18N-1/2. Viola `feedback_i18n_enforce`. | Crítica | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| AUD-I18N-7 | W4 | I18N | Reinjetar metadados do badge γ (`extra-translation-source`/`extra-human-reviewed`) nos 6 `.ts` (exigência do F31; hoje ausentes → badge nunca aparece). | Alta | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| AUD-I18N-CI | W4 | I18N | Corrigir o gate de cobertura do F31 para medir **divergência-da-source** (não ausência de `unfinished`) — hoje dá falso-verde com 95% de fallback EN. | Alta | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| F31.3.2 | W4 | FUNC | Tradução nativa do Help **ja_JP** (63/66 strings = fallback EN). = AUD-I18N-3. | Média | F31.3.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| F31.4.2 | W4 | FUNC | Tradução nativa do Help **de_DE** + re-rodar `test_smoke_layout_alemao`. | Média | F31.4.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| F31.5.2 | W4 | FUNC | Tradução nativa do Help **fr_FR**. | Média | F31.5.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| F31.6.2 | W4 | FUNC | Tradução nativa do Help **es_419**. | Média | F31.6.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| F31.7.2 | W4 | FUNC | Tradução nativa do Help **es_ES**. | Média | F31.7.1 | Alta | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| AUD-I18N-6 | W4 | I18N | Revisão linha-a-linha do espanhol (~42 strings; divergências es_419 vs es_ES do glossário TPCi). | Média | F31.6.2, F31.7.2 | Média | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| PEND-i18n-F38 | W4 | I18N | Revisar tradução do diálogo de confirmação F38 nos 6 locales (ja_JP contra pokemon-card.com; gênero fr/es). | Média | — | Baixa | ✅ Concluído (W4, 2026-06-05) | ✓ |
-| F31 | W4 | FUNC | Fechar o **master i18n** (UI completa; pendia só o Help). | Média | F31.3.2, F31.4.2, F31.5.2, F31.6.2, F31.7.2 | Média | ✅ Concluído (W4, 2026-06-05) | ✓ |
+| AUD-I18N-1 | W4 | I18N | Envolver os **12 QMessageBox PT-BR hardcoded** em `tr()` (`aba_carta.cpp:175,183,192`; `dialogo_escolher_deck.cpp:116`; `aba_decks.cpp:175,194,242,267`; `aba_deckbuilder.cpp:180,196`) + `lupdate` + traduzir nos 6 locales (hoje intraduzíveis). Consolida AUD-I18N-1/2. Viola `feedback_i18n_enforce`. (entregue na onda W4, 2026-06-05) | Crítica | — | Baixa | ✅ Concluído | ✓ |
+| AUD-I18N-7 | W4 | I18N | Reinjetar metadados do badge γ (`extra-translation-source`/`extra-human-reviewed`) nos 6 `.ts` (exigência do F31; hoje ausentes → badge nunca aparece). (entregue na onda W4, 2026-06-05) | Alta | — | Baixa | ✅ Concluído | ✓ |
+| AUD-I18N-CI | W4 | I18N | Corrigir o gate de cobertura do F31 para medir **divergência-da-source** (não ausência de `unfinished`) — hoje dá falso-verde com 95% de fallback EN. (entregue na onda W4, 2026-06-05) | Alta | — | Baixa | ✅ Concluído | ✓ |
+| F31.3.2 | W4 | FUNC | Tradução nativa do Help **ja_JP** (63/66 strings = fallback EN). = AUD-I18N-3. (entregue na onda W4, 2026-06-05) | Média | F31.3.1 | Alta | ✅ Concluído | ✓ |
+| F31.4.2 | W4 | FUNC | Tradução nativa do Help **de_DE** + re-rodar `test_smoke_layout_alemao`. (entregue na onda W4, 2026-06-05) | Média | F31.4.1 | Alta | ✅ Concluído | ✓ |
+| F31.5.2 | W4 | FUNC | Tradução nativa do Help **fr_FR**. (entregue na onda W4, 2026-06-05) | Média | F31.5.1 | Alta | ✅ Concluído | ✓ |
+| F31.6.2 | W4 | FUNC | Tradução nativa do Help **es_419**. (entregue na onda W4, 2026-06-05) | Média | F31.6.1 | Alta | ✅ Concluído | ✓ |
+| F31.7.2 | W4 | FUNC | Tradução nativa do Help **es_ES**. (entregue na onda W4, 2026-06-05) | Média | F31.7.1 | Alta | ✅ Concluído | ✓ |
+| AUD-I18N-6 | W4 | I18N | Revisão linha-a-linha do espanhol (~42 strings; divergências es_419 vs es_ES do glossário TPCi). (entregue na onda W4, 2026-06-05) | Média | F31.6.2, F31.7.2 | Média | ✅ Concluído | ✓ |
+| PEND-i18n-F38 | W4 | I18N | Revisar tradução do diálogo de confirmação F38 nos 6 locales (ja_JP contra pokemon-card.com; gênero fr/es). (entregue na onda W4, 2026-06-05) | Média | — | Baixa | ✅ Concluído | ✓ |
+| F31 | W4 | FUNC | Fechar o **master i18n** (UI completa; pendia só o Help). (entregue na onda W4, 2026-06-05) | Média | F31.3.2, F31.4.2, F31.5.2, F31.6.2, F31.7.2 | Média | ✅ Concluído | ✓ |
 | AUD-ARQ-1 | W5 | CONTRATO | Decompor `janela_principal.cpp` (**1158L**, regressão A9/C3): extrair `DialogoSobre` (~160L) + `ConstrutorMenuPrincipal` (~233L); nenhuma função >40L. | Média | — | Média | ⏳ Pendente | — |
 | AUD-ARQ-2 | W5 | CONTRATO | Renomear constantes `kCamelCase`→ALL_CAPS (`kOrdem`/`kSemFiltro`/`kVazio` em `exportador_pdf_decklist.cpp:57`, `regulamentos.cpp:6,16`) + regra de lint anti-`k[A-Z]`. | Baixa | — | Baixa | ⏳ Pendente | — |
 | AUD-COD-6 | W5 | BUG | Blindar `fade_widget`/`HoverAnimator` contra duplo `setGraphicsEffect` no mesmo widget (UAF latente — hoje alvos disjuntos não disparam). | Média | — | Baixa | ⏳ Pendente | — |
@@ -77,46 +112,6 @@ Arquivo canônico de pendências, auditoria técnica e conformidade com o contra
 | AUD-LEGAL-12 | W8 | LEGAL | MetaInfo AppStream válido (license SPDX, summary EN, screenshots limpos). | Baixa | AUD-LEGAL-1 | Baixa | ⏳ Pendente | — |
 | F33 | W8 | FUNC | **Release multi-plataforma** (F33.1 CI · F33.2 Flatpak · F33.3 Windows · F33.4 .deb · F33.5 .rpm · F33.6 AUR). Tag `v1.0.0` ao iniciar. Bloqueadores legais 1/2/3 resolvidos; resta AUD-LEGAL-4 (linkagem Qt). | Alta | F31, F36, F40, F41, T3, T6, T9, T11, AUD-LEGAL-4 | Alta | ⏳ Pendente | — |
 | DOC-WIKI | W9 | DOC | Wiki do repo (Codeberg/Forgejo wiki-native) + documentação `.md` extensa em registro **didático para iniciante em computação** (deriva de `docs/`, linka sem duplicar). Execução via `technical-writer`/`ux-writer`. | Baixa | F33 | Média | ⏳ Pendente | — |
-
----
-
-## Scoring WSJF (justificativa da ordem)
-
-`CoD = Valor + Criticidade + Redução de Risco` · `WSJF = CoD / Job Size` (escalas 1–20). Rank = WSJF decrescente. Itens cosméticos batelados (AUD-LIMP) e features de produto de baixo valor relativo omitidos da tabela detalhada (anti-OE, porte solo).
-
-| Rank | ID | Onda | Valor | Criticidade | Red. Risco | CoD | Job Size | WSJF |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | AUD-COD-1 (3 UAF) | W1 | 14 | 20 | 20 | 54 | 3 | **18.0** |
-| 2 | AUD-I18N-5 (de_DE) | W1 | 8 | 9 | 6 | 23 | 2 | **11.5** |
-| 3 | AUD-A11Y-2 (foco) | W2 | 14 | 16 | 14 | 44 | 4 | **11.0** |
-| 4 | AUD-SEC-4 (SSRF/chave) | W1 | 12 | 15 | 16 | 43 | 4 | **10.8** |
-| 5 | AUD-COD-7 (Lucene) | W1 | 13 | 11 | 10 | 34 | 4 | **8.5** |
-| 6 | AUD-I18N-1 (12 tr) | W4 | 14 | 14 | 12 | 40 | 5 | **8.0** |
-| 7 | AUD-A11Y-1 (teclado) | W2 | 15 | 16 | 14 | 45 | 8 | **5.6** |
-| 8 | AUD-QA-5 (test F42) | W3 | 11 | 9 | 16 | 36 | 5 | **7.2** |
-| 9 | AUD-A11Y-3 (contraste claro) | W2 | 15 | 14 | 12 | 41 | 8 | **5.1** |
-| 10 | AUD-QA-2 (test infra) | W3 | 12 | 10 | 17 | 39 | 8 | **4.9** |
-| 11 | AUD-I18N-7 + CI | W4 | 11 | 9 | 12 | 32 | 5 | **6.4** |
-| 12 | AUD-SEC-1 (cripto) | W3 | 11 | 12 | 14 | 37 | 10 | **3.7** |
-| 13 | AUD-ARQ-1 (god module) | W5 | 9 | 6 | 11 | 26 | 10 | **2.6** |
-| 14 | F31.x.2 (Help nativo) | W4 | 13 | 8 | 6 | 27 | 16 | **1.7** |
-| 15 | AUD-LEGAL-1 (licença) | W7 | 18 | 18 | 20 | 56 | 4 | **14.0**¹ |
-| 16 | AUD-LEGAL-2/3 (IP) | W7 | 17 | 17 | 18 | 52 | 8 | **6.5**¹ |
-| 17 | F40 / F36 / F41 (produto) | W6 | 12 | 6 | 4 | 22 | 9 | **2.4** |
-| 18 | F33 (release) | W8 | 20 | 12 | 8 | 40 | 18 | **2.2** |
-
-¹ **AUD-LEGAL-1/2/3 têm WSJF altíssimo** (bloqueiam release e são one-way-door irreversível após publicação) mas são **decisões do líder**, não execução de engenharia — por isso ficam em W7 (gate de pré-release) e não em W1. Recomenda-se **decidi-las cedo** via AskUserQuestion mesmo que a implementação fique para W7/W8, pois condicionam todo o trabalho de empacotamento.
-
-**Leitura da ordem**: W1 sobe ao topo porque junta crash real (UAF, máxima redução de risco) + correções triviais de alto valor. Acessibilidade (W2) vem antes de segurança-cripto (W3) por ser bloqueador legal (LBI) de menor esforço. i18n (W4) fecha o F31 (desbloqueia F33). Débito de código (W5) e produto (W6) precedem o gate legal (W7) e o empacotamento (W8). Wiki/docs iniciante (W9) é item fixo de fim-de-tabela.
-
----
-
-## Histórico concluído (auditado)
-
-Funcionalidades e verificações já entregues. Descrições completas em `CHANGELOG.md` e `docs/superpowers/specs/`.
-
-| ID | Onda | Grupo | Descrição Técnica | Prioridade | Pré-requisito | Dificuldade | Status | Estado Auditado |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | F1 | — | FUNC | Arquitetura em 4 camadas com dependências dirigidas | Crítica | — | Alta | ✅ Concluído | ✓ |
 | F2 | — | FUNC | Integração com API de cartas (atual: pokemontcg.io/Scrydex) | Crítica | F1 | Alta | ✅ Concluído | ✓ |
 | F3 | — | FUNC | Integração com Limitless TCG (endpoints públicos) | Alta | F1 | Média | ✅ Concluído | ✓ |
