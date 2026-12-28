@@ -1,0 +1,88 @@
+name: CI
+
+# Uma execução por push, em qualquer ramo ou tag. Não há execução de pull_request: ela testaria
+# a junção simulada pelo GitHub, e essa junção é testada pelo push na main.
+#
+# Sem checagem de vulnerabilidades conhecidas: o projeto não fixa código de terceiros. Qt e
+# OpenSSL vêm da distribuição, que é quem os atualiza.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo cancela a execução antiga do mesmo ramo, nunca uma da main ou de uma tag.
+concurrency:
+  group: ci-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) && github.run_id || github.ref }}
+  cancel-in-progress: ${{ !(github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
+
+jobs:
+  # Compila e testa, a não ser que uma execução verde já tenha tido este mesmo conteúdo, fora
+  # Markdown (nenhum teste lê). Assim, texto depois de um push vermelho ainda compila.
+  # Na dúvida, ou por disparo manual, compila.
+  scope:
+    name: Scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # lista as execuções verdes
+    outputs:
+      proven: ${{ steps.scope.outputs.proven }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: scope
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for sha in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?status=success&per_page=100" --jq '.workflow_runs[].head_sha'); do
+            if git diff --quiet "$sha" HEAD -- . ':(exclude)*.md'; then
+              echo "same content as $sha, already green" | tee -a "$GITHUB_STEP_SUMMARY"
+              echo proven=true >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+
+  linux:
+    name: Linux (gcc, Debug, strict)
+    needs: scope
+    if: needs.scope.outputs.proven != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Imagem por digest e versão LTS: o Qt fica na 6.10.2 e o GCC na 15.
+    container: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LANG: C.UTF-8
+      QT_QPA_PLATFORM: offscreen # não há tela
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Packages
+        run: |
+          apt-get update -q
+          apt-get install -qy --no-install-recommends cmake fonts-dejavu-core g++ libgl-dev \
+            libqt6sql6-sqlite libssl-dev ninja-build qt6-base-dev qt6-charts-dev qt6-l10n-tools \
+            qt6-svg-plugins qt6-tools-dev qt6-tools-dev-tools
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSTRICT_BUILD=ON
+      - name: Build
+        run: cmake --build build
+      # Sem DNS: um teste que dependa da internet falha aqui. Nenhum teste encontrado é falha.
+      - name: Test
+        id: test
+        run: |
+          : > /etc/resolv.conf
+          ctest --test-dir build --output-on-failure --no-tests=error -j4
+      # Um teste que se pula conta como aprovado: diz quais foram, em toda execução.
+      - name: Skipped tests
+        if: always() && steps.test.conclusion != 'skipped'
+        run: |
+          log=build/Testing/Temporary/LastTest.log
+          {
+            echo "### Tests that skipped themselves: $(grep -c '^SKIP' "$log" || true)"
+            grep '^SKIP' "$log" | sed 's/^/    /' || true
+          } | tee -a "$GITHUB_STEP_SUMMARY"
